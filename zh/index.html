@@ -1019,7 +1019,12 @@ function drawGuest(g,t){
   const _p=tp(x+.5,y+.5),cx=_p[0]+g.ox,cy=_p[1]+g.oy-(g.lift>0?Math.sin(Math.PI*Math.min(1,(2.4-g.lift)/2.4))*95:0);
   if(g.ani){const A=ANI[g.ani],S=A.sz,dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];if(Math.abs(dx)>1)g.face=dx>0?1:-1;const f=((g.face||1)>0)!==nativeRight(A.e)?-1:1,b=Math.abs(Math.sin(t*8*Math.min(1.4,g.sp*1.6)+g.ph))*S*.07,wob=Math.sin(t*8+g.ph)*.06;
     ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx,cy,S*.32,S*.11,0,0,7);ctx.fill();
-    ctx.save();ctx.translate(cx,cy-b);ctx.rotate(wob);ctx.scale(f,1);ctx.drawImage(eimg(A.e),-S/2,-S*.92,S,S);ctx.restore();
+    const wk=g.state==='walk',bb=wk?b:g.state==='eat'?Math.abs(Math.sin(t*7+g.ph))*2:0;
+    ctx.save();ctx.translate(cx,cy-bb);ctx.rotate(wk?wob:0);ctx.scale(f,1);ctx.drawImage(eimg(A.e),-S/2,-S*.92,S,S);ctx.restore();
+    const mx=cx+(g.face||1)*S*.32,my=cy-S*.45;
+    if(g.state==='eat'){const p=Math.max(.3,g.timer/g.dur),bite=Math.max(0,Math.sin(t*7+g.ph)),fs=10+12*p;ctx.drawImage(eimg(g.food),mx-fs/2-bite*3*(g.face||1),my-fs/2+bite*3,fs,fs);}
+    if(g.carry)drawCone(mx,my+6,Math.max(1,Math.ceil(g.carry.n*g.carry.left/g.carry.dur)),g.carry.big,t,g.ph);
+    if(g.think){const tx=cx+S*.3,ty=cy-S-6;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(tx,ty,10,0,7);ctx.fill();ctx.beginPath();ctx.arc(tx-6,ty+11,2.5,0,7);ctx.fill();ctx.drawImage(eimg(g.think),tx-8,ty-8,16,16);}
     if(g.sayOn>0){g.sayOn-=gdt;bubble(cx,cy-S-10,A.name);}return;}
   const b=g.state==='eat'?Math.abs(Math.sin(t*7+g.ph))*1.5:g.state==='walk'?Math.abs(Math.sin(t*9+g.ph))*3:0;
   ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx,cy,7,3,0,0,7);ctx.fill();
@@ -2092,7 +2097,7 @@ function drawJob(c,x,y,J,t,g){g=g||{};const ph=g.ph||0,mv=g.state==='walk'||g.st
   c.restore();}
 JOBS.forEach(j=>{try{const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c=cv2.getContext('2d');c.translate(48,92);c.scale(1.9,1.9);drawJob(c,0,0,JOBI[j[0]],0,{ph:0,state:'idle'});ITEMS['job_'+j[0]].thumb=cv2.toDataURL();}catch(e){}});
 function spawnResident(job,x,y){const J=JOBI[job];const g={px:x,py:y,tx:x,ty:y,t:1,lx:null,ly:null,e:J.head,job,sp:.75+Math.random()*.5,ox:(Math.random()-.5)*16,oy:(Math.random()-.5)*8,ph:Math.random()*6,state:'walk',cool:4+Math.random()*4,fxT:.6+Math.random()*2,sayT:.2+Math.random(),sayOn:0,alt:0,spin:0,zoom:0,siren:0,fl:0};guests.push(g);return g;}
-function spawnAni(id,x,y){const A=ANI[id];const g={px:x,py:y,tx:x,ty:y,t:1,lx:null,ly:null,e:A.e,ani:id,sp:A.sz>45?.45+Math.random()*.25:.6+Math.random()*.5,ox:(Math.random()-.5)*14,oy:(Math.random()-.5)*6,ph:Math.random()*6,state:'walk',cool:Infinity,alt:0};guests.push(g);return g;}
+function spawnAni(id,x,y){const A=ANI[id];const g={px:x,py:y,tx:x,ty:y,t:1,lx:null,ly:null,e:A.e,ani:id,sp:A.sz>45?.45+Math.random()*.25:.6+Math.random()*.5,ox:(Math.random()-.5)*14,oy:(Math.random()-.5)*6,ph:Math.random()*6,state:'walk',cool:1+Math.random()*3,alt:0};guests.push(g);return g;}
 function addAni(id,x,y){if(!isWalk(x,y)){toast('Tap on a path 🛤️ to add animals');snd(180,.15,'square',.06,.8);return;}
   const g=spawnAni(id,x,y),A=ANI[id];undoStack.push([{t:'p',g,add:true}]);const [cx,cy]=guestWorld(g);for(let i=0;i<14;i++){const an=Math.random()*6.283,sp=60+Math.random()*120;P({x:cx,y:cy-20,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-120,life:.9,c:SPR[i%SPR.length],r:2.5});}
   snd(440+Math.random()*200,.15,'triangle',.15,2);sayName(A.name);changed();}
@@ -2170,7 +2175,7 @@ function guestVerb(g){
     case'fishing':return['fishing',''];case'crocfeed':return['feeding','the crocodiles'];case'school':return['learning',''];
     case'patient':return['visiting','the doctor'];case'dental':return g.stage===1?['brushing','teeth']:['visiting','the dentist'];
   }return['walking',''];}
-function guestDesc(g){if(g.ani){const A=ANI[g.ani],a=A.sz>=48?'big':A.sz<=26?'small':'cute';g.sayOn=2;return mk(A.e,ZHM?[['这只'],zw(a,'a'),['的'+A.name+'正在'],zw('walking','v'),['。']]:[['The '],[a,'a'],[' '+A.name.toLowerCase()+' is '],['walking','v'],['.']]);}const [v,ex]=guestVerb(g);if(ZHM){const subj=g.job?JOBI[g.job].name:ZT(SUBJ[g.e]||'person'),vo=zhVO(v,ex);return mk(g.job?JOBI[g.job].head:g.e,[[subj+'正在'],zw(v,'v',vo[0]),[vo[1]+'。']]);}return mk(g.job?JOBI[g.job].head:g.e,[['The '+subjOf(g)+' is '],[v,'v'],[(ex?' '+ex:'')+'.']]);}
+function guestDesc(g){if(g.ani){const A=ANI[g.ani],a=A.sz>=48?'big':A.sz<=26?'small':'cute';g.sayOn=2;const [v,ex]=guestVerb(g);if(ZHM){const vo=zhVO(v,ex);return mk(A.e,[['这只'],zw(a,'a'),['的'+A.name+'正在'],zw(v,'v',vo[0]),[vo[1]+'。']]);}return mk(A.e,[['The '],[a,'a'],[' '+A.name.toLowerCase()+' is '],[v,'v'],[(ex?' '+ex:'')+'.']]);}const [v,ex]=guestVerb(g);if(ZHM){const subj=g.job?JOBI[g.job].name:ZT(SUBJ[g.e]||'person'),vo=zhVO(v,ex);return mk(g.job?JOBI[g.job].head:g.e,[[subj+'正在'],zw(v,'v',vo[0]),[vo[1]+'。']]);}return mk(g.job?JOBI[g.job].head:g.e,[['The '+subjOf(g)+' is '],[v,'v'],[(ex?' '+ex:'')+'.']]);}
 function petDesc(B,st){const v=st.happy>0?(B.sp==='dog'?'wagging':'purring'):PV[st.pose]||'standing',a=B.ex.fluffy?'fluffy':B.size<.8?'small':B.size>1.12?'big':'cute';
   if(ZHM)return mk(B.sp==='dog'?'🐕':'🐈',[['这只'],zw(a,'a'),['的'+B.name.replace(/\s*\(.*\)/,'')+'正在'],zw(v,'v'),['。']]);
   return mk(B.sp==='dog'?'🐕':'🐈',[['The '],[a,'a'],[' '+B.name.replace(/\s*\(.*\)/,'')+' is '],[v,'v'],[v==='wagging'?' its tail.':'.']]);}
