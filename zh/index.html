@@ -2638,7 +2638,7 @@ function frameInner(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#8fd66b';ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(W/2,H/2);
-  if(shake>0){shake-=dt;const m=Math.min(1,shake)*14;ctx.translate((Math.random()-.5)*m,(Math.random()-.5)*m);}
+  shake=0;
   ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-cam.y);
   const vx0=cam.x-W/2/cam.z,vx1=cam.x+W/2/cam.z,vy0=cam.y-H/2/cam.z,vy1=cam.y+H/2/cam.z;
   if(drv)updateVehicle(dt,t);
