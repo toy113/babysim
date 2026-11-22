@@ -209,6 +209,7 @@ const CATS=[
   {id:'animals',name:'Animals',icon:'🐼'},
   {id:'fantasy',name:'Fantasy',icon:'🧚'},
   {id:'food',name:'Food & Shops',icon:'🍦'},
+  {id:'eat',name:'Restaurants',icon:'🍜'},
   {id:'decor',name:'Decor',icon:'🌳'}
 ];
 // id, emoji, name, category, size, color, animation
@@ -387,6 +388,9 @@ const ITEMS={}, LIST=[];
 RIDES.forEach(([id,e,name,cat,s,col,anim])=>{const it={id,e,name,cat,s,col,anim,kind:'ride'};ITEMS[id]=it;LIST.push(it);});
 FUTURE.forEach(f=>{ITEMS[f[0]].fut=f[5];});
 SHOPS.forEach(([id,e,name,col])=>{const it={id,e,name,cat:'food',s:1,col,anim:'none',kind:'shop'};ITEMS[id]=it;LIST.push(it);});
+const RGRP=[["thai", "🇹🇭 Thai", "🇹🇭 泰国菜"], ["japan", "🇯🇵 Japanese", "🇯🇵 日本料理"], ["china", "🇨🇳 Chinese", "🇨🇳 中国菜"], ["korea", "🇰🇷 Korean", "🇰🇷 韩国菜"], ["asia", "🍛 Asian", "🍛 亚洲美食"], ["west", "🍝 Western", "🍝 西餐"], ["world", "🌮 World", "🌮 世界美食"], ["cafe", "🧁 Cafés & Sweets", "🧁 咖啡和甜点"]];
+const RESTO=[["r_padthai", "🍜", "Pad Thai", "泰式炒河粉", "thai", "#e63946", "🇹🇭"], ["r_tomyum", "🍲", "Tom Yum Soup", "冬阴功汤", "thai", "#f4a261", "🇹🇭"], ["r_somtam", "🥗", "Som Tam Papaya Salad", "青木瓜沙拉", "thai", "#2a9d8f", "🇹🇭"], ["r_greencurry", "🍛", "Green Curry", "绿咖喱", "thai", "#e9c46a", "🇹🇭"], ["r_massaman", "🍛", "Massaman Curry", "马沙文咖喱", "thai", "#e63946", "🇹🇭"], ["r_mangorice", "🥭", "Mango Sticky Rice", "芒果糯米饭", "thai", "#f4a261", "🇹🇭"], ["r_khaomangai", "🍗", "Khao Man Gai Chicken Rice", "海南鸡饭", "thai", "#2a9d8f", "🇹🇭"], ["r_padkrapao", "🍳", "Pad Kra Pao", "打抛饭", "thai", "#e9c46a", "🇹🇭"], ["r_mooping", "🍢", "Moo Ping Grill", "烤猪肉串", "thai", "#e63946", "🇹🇭"], ["r_satay", "🍢", "Satay", "沙爹串", "thai", "#f4a261", "🇹🇭"], ["r_khaosoi", "🍜", "Khao Soi", "泰北咖喱面", "thai", "#2a9d8f", "🇹🇭"], ["r_boatnoodle", "🍜", "Boat Noodles", "船面", "thai", "#e9c46a", "🇹🇭"], ["r_tomkha", "🥥", "Tom Kha Gai", "椰汁鸡汤", "thai", "#e63946", "🇹🇭"], ["r_larb", "🥗", "Larb", "泰式肉末沙拉", "thai", "#f4a261", "🇹🇭"], ["r_khaopad", "🍚", "Thai Fried Rice", "泰式炒饭", "thai", "#2a9d8f", "🇹🇭"], ["r_mookata", "🥓", "Moo Kata BBQ", "泰式烤肉火锅", "thai", "#e9c46a", "🇹🇭"], ["r_thaitea", "🧋", "Thai Milk Tea", "泰式奶茶", "thai", "#e63946", "🇹🇭"], ["r_roti", "🫓", "Roti Stall", "泰式煎饼摊", "thai", "#f4a261", "🇹🇭"], ["r_khanomkrok", "🥞", "Khanom Krok", "椰奶小煎饼", "thai", "#2a9d8f", "🇹🇭"], ["r_thaiseafood", "🦐", "Thai Seafood", "泰式海鲜", "thai", "#e9c46a", "🇹🇭"], ["r_yentafo", "🍜", "Yen Ta Fo", "粉红汤面", "thai", "#e63946", "🇹🇭"], ["r_bualoy", "🥣", "Bua Loy", "椰奶汤圆", "thai", "#f4a261", "🇹🇭"], ["r_sushibar", "🍣", "Sushi Bar", "寿司吧", "japan", "#d62828", "🇯🇵"], ["r_ramen", "🍜", "Ramen Shop", "拉面店", "japan", "#f1faee", "🇯🇵"], ["r_tempura", "🍤", "Tempura House", "天妇罗屋", "japan", "#264653", "🇯🇵"], ["r_takoyaki", "🐙", "Takoyaki Stand", "章鱼烧摊", "japan", "#ffb4a2", "🇯🇵"], ["r_onigiri", "🍙", "Onigiri Shop", "饭团店", "japan", "#d62828", "🇯🇵"], ["r_bento", "🍱", "Bento Shop", "便当店", "japan", "#f1faee", "🇯🇵"], ["r_udon", "🍲", "Udon House", "乌冬面屋", "japan", "#264653", "🇯🇵"], ["r_yakitori", "🍢", "Yakitori Grill", "日式烤鸡串", "japan", "#ffb4a2", "🇯🇵"], ["r_katsucurry", "🍛", "Katsu Curry", "日式咖喱猪排", "japan", "#d62828", "🇯🇵"], ["r_okonomiyaki", "🥞", "Okonomiyaki", "大阪烧", "japan", "#f1faee", "🇯🇵"], ["r_gyoza", "🥟", "Gyoza House", "日式煎饺", "japan", "#264653", "🇯🇵"], ["r_mochi", "🍡", "Mochi Shop", "麻糬店", "japan", "#ffb4a2", "🇯🇵"], ["r_matcha", "🍵", "Matcha Café", "抹茶咖啡馆", "japan", "#d62828", "🇯🇵"], ["r_taiyaki", "🐟", "Taiyaki Stand", "鲷鱼烧摊", "japan", "#f1faee", "🇯🇵"], ["r_shabu", "🫕", "Shabu-Shabu", "涮涮锅", "japan", "#264653", "🇯🇵"], ["r_sukiyaki", "🥘", "Sukiyaki", "寿喜烧", "japan", "#ffb4a2", "🇯🇵"], ["r_kakigori", "🍧", "Kakigori Ice", "日式刨冰", "japan", "#d62828", "🇯🇵"], ["r_dorayaki", "🥮", "Dorayaki", "铜锣烧", "japan", "#f1faee", "🇯🇵"], ["r_kaiten", "🍣", "Conveyor Sushi", "回转寿司", "japan", "#264653", "🇯🇵"], ["r_yakiniku", "🥩", "Yakiniku BBQ", "日式烤肉", "japan", "#ffb4a2", "🇯🇵"], ["r_dimsum", "🥟", "Dim Sum", "点心", "china", "#c1121f", "🇨🇳"], ["r_hotpot", "🍲", "Hot Pot", "火锅", "china", "#ffb703", "🇨🇳"], ["r_pekingduck", "🦆", "Peking Duck", "北京烤鸭", "china", "#9b2226", "🇨🇳"], ["r_noodlehouse", "🍜", "Noodle House", "面馆", "china", "#c1121f", "🇨🇳"], ["r_baozi", "🥟", "Baozi Buns", "包子铺", "china", "#ffb703", "🇨🇳"], ["r_chfriedrice", "🍚", "Fried Rice House", "炒饭店", "china", "#9b2226", "🇨🇳"], ["r_mapo", "🌶️", "Mapo Tofu", "麻婆豆腐", "china", "#c1121f", "🇨🇳"], ["r_mooncakes", "🥮", "Mooncake Bakery", "月饼店", "china", "#ffb703", "🇨🇳"], ["r_bobatea", "🧋", "Bubble Tea Shop", "珍珠奶茶店", "china", "#9b2226", "🇨🇳"], ["r_fortune", "🥠", "Fortune Cookies", "幸运饼干店", "china", "#c1121f", "🇨🇳"], ["r_kbbq", "🥩", "Korean BBQ", "韩式烤肉", "korea", "#457b9d", "🇰🇷"], ["r_bibimbap", "🍲", "Bibimbap", "石锅拌饭", "korea", "#e63946", "🇰🇷"], ["r_kchicken", "🍗", "Korean Fried Chicken", "韩式炸鸡", "korea", "#f1faee", "🇰🇷"], ["r_tteok", "🌶️", "Tteokbokki", "炒年糕", "korea", "#457b9d", "🇰🇷"], ["r_kimchi", "🥬", "Kimchi House", "泡菜屋", "korea", "#e63946", "🇰🇷"], ["r_kimbap", "🍙", "Kimbap", "紫菜包饭", "korea", "#f1faee", "🇰🇷"], ["r_ramyeon", "🍜", "Ramyeon", "韩国拉面", "korea", "#457b9d", "🇰🇷"], ["r_bingsu", "🍧", "Bingsu", "韩式雪冰", "korea", "#e63946", "🇰🇷"], ["r_indiancurry", "🍛", "Indian Curry", "印度咖喱", "asia", "#ff7b00", "🌏"], ["r_naan", "🫓", "Naan Bakery", "馕饼店", "asia", "#06d6a0", "🌏"], ["r_pho", "🍜", "Pho", "越南河粉", "asia", "#ffd166", "🌏"], ["r_banhmi", "🥖", "Banh Mi", "越南法棍", "asia", "#ff7b00", "🌏"], ["r_springroll", "🥢", "Spring Rolls", "春卷", "asia", "#06d6a0", "🌏"], ["r_nasigoreng", "🍳", "Nasi Goreng", "印尼炒饭", "asia", "#ffd166", "🌏"], ["r_laksa", "🍜", "Laksa", "叻沙", "asia", "#ff7b00", "🌏"], ["r_biryani", "🍚", "Biryani", "印度香饭", "asia", "#06d6a0", "🌏"], ["r_kebab", "🥙", "Kebab", "烤肉卷", "asia", "#ffd166", "🌏"], ["r_samosa", "🥟", "Samosa", "咖喱角", "asia", "#ff7b00", "🌏"], ["r_steak", "🥩", "Steakhouse", "牛排馆", "west", "#8d5524", "🍽️"], ["r_pasta", "🍝", "Pasta House", "意面屋", "west", "#3a86ff", "🍽️"], ["r_ribs", "🍖", "BBQ Ribs", "烤肋排", "west", "#ef476f", "🍽️"], ["r_fishchips", "🐟", "Fish & Chips", "炸鱼薯条", "west", "#2b9348", "🍽️"], ["r_hotdogcart", "🌭", "Hot Dog Cart", "热狗车", "west", "#8d5524", "🍽️"], ["r_fries", "🍟", "French Fries", "薯条店", "west", "#3a86ff", "🍽️"], ["r_sandwichshop", "🥪", "Sandwich Shop", "三明治店", "west", "#ef476f", "🍽️"], ["r_pancakes", "🥞", "Pancake House", "松饼屋", "west", "#2b9348", "🍽️"], ["r_waffles", "🧇", "Waffle Stand", "华夫饼摊", "west", "#8d5524", "🍽️"], ["r_bagel", "🥯", "Bagel Shop", "百吉饼店", "west", "#3a86ff", "🍽️"], ["r_saladbar", "🥗", "Salad Bar", "沙拉吧", "west", "#ef476f", "🍽️"], ["r_friedchicken", "🍗", "Fried Chicken", "炸鸡店", "west", "#2b9348", "🍽️"], ["r_lobster", "🦞", "Lobster Shack", "龙虾小屋", "west", "#8d5524", "🍽️"], ["r_tacotruck", "🌮", "Taco Truck", "墨西哥卷饼车", "world", "#ff006e", "🌎"], ["r_burrito", "🌯", "Burrito Bar", "墨西哥卷店", "world", "#fb8500", "🌎"], ["r_paella", "🥘", "Paella", "西班牙海鲜饭", "world", "#8338ec", "🌎"], ["r_fondue", "🫕", "Fondue", "奶酪火锅", "world", "#ff006e", "🌎"], ["r_falafel", "🧆", "Falafel", "炸豆丸子", "world", "#fb8500", "🌎"], ["r_crepe", "🥞", "Crêpe Stand", "可丽饼摊", "world", "#8338ec", "🌎"], ["r_churros", "🥖", "Churros", "吉事果", "world", "#ff006e", "🌎"], ["r_pretzel", "🥨", "Pretzel Stand", "椒盐卷饼摊", "world", "#fb8500", "🌎"], ["r_cupcakecafe", "🧁", "Cupcake Café", "纸杯蛋糕店", "cafe", "#ffafcc", "☕"], ["r_bakery", "🥐", "Bakery", "面包店", "cafe", "#cdb4db", "☕"], ["r_chocoshop", "🍫", "Chocolate Shop", "巧克力店", "cafe", "#a2d2ff", "☕"], ["r_coffeehouse", "☕", "Coffee House", "咖啡馆", "cafe", "#bde0fe", "☕"], ["r_pieshop", "🥧", "Pie Shop", "派店", "cafe", "#ffafcc", "☕"], ["r_cakeshop", "🎂", "Cake Shop", "蛋糕店", "cafe", "#cdb4db", "☕"], ["r_smoothie", "🥤", "Smoothie Bar", "果昔吧", "cafe", "#a2d2ff", "☕"], ["r_fruitstand", "🍓", "Fruit Stand", "水果摊", "cafe", "#bde0fe", "☕"], ["r_cookieshop", "🍪", "Cookie Shop", "饼干店", "cafe", "#ffafcc", "☕"]];
+RESTO.forEach(([id,e,name,zh,grp,col,flag])=>{const it={id,e,name,cat:'eat',s:2,col,anim:'none',kind:'shop',resto:true,grp,flag,zh};ITEMS[id]=it;LIST.push(it);});
 const POOLS=[
  ['pool_mega','🏊','Mega Swimming Pool',4,{deck:['#f4f1ea','#e4ded0'],wall:'#4f9fd0',water:'#38b6ff',styles:['swim','float','play','dive','dive','slide','slide'],board:1,slide:1,lanes:1,cap:16}],
  ['pool_lagoon','🏝️','Tropical Lagoon Pool',4,{deck:['#f3dfa2','#ead08a'],wall:'#2fa89f',water:'#2ad4c4',styles:['swim','float','float','play','slide','slide'],slide:1,palms:1,cap:16}],
@@ -480,7 +484,7 @@ const THINGS=[
  ['science','🚀 Space & Science',[['🚀','Rocket'],['🛸','UFO'],['🛰️','Satellite'],['🪐','Planet'],['🌌','Galaxy'],['☄️','Comet'],['🌠','Shooting Star'],['🌑','New Moon'],['🌕','Full Moon'],['🌓','Half Moon'],['🧪','Test Tube'],['🧫','Petri Dish'],['🧬','DNA'],['⚗️','Lab Flask'],['⚛️','Atom'],['🦠','Microbe'],['🪫','Low Battery'],['🌏','Globe'],['🔮','Crystal Ball'],['🌋','Volcano']]],
  ['outdoor','☂️ Outdoors',[['☂️','Umbrella'],['🌂','Closed Umbrella'],['⛺','Tent'],['🧳','Suitcase'],['🎣','Fishing Rod'],['🪵','Wood'],['🚦','Traffic Light'],['🚧','Construction Sign'],['🛑','Stop Sign'],['⛽','Gas Pump'],['🚏','Bus Stop'],['📮','Mailbox'],['⚓','Anchor'],['🛞','Wheel'],['🎫','Ticket'],['📯','Post Horn'],['🔔','Bell'],['🪧','Sign'],['⚖️','Scale'],['🏺','Vase']]]
 ];
-let curSub='home';
+let curSub='home',curRSub='thai';
 const LCOLS=[['red','#d01012'],['blue','#0055bf'],['yellow','#f2cd37'],['green','#237841'],['white','#f4f4f4'],['black','#2a3640'],['orange','#fe8a18'],['lime','#a5ca18'],['pink','#fc97ac'],['purple','#8320b7'],['brown','#6b4a2f'],['tan','#e4cd9e'],['gray','#a0a5a9'],['azure','#36aebf'],['dark gray','#6c6e68']];
 const LSHAPES=[['b11','1×1 Brick','one by one brick','brick',1,1,3],['b12','1×2 Brick','one by two brick','brick',1,2,3],['b14','1×4 Brick','one by four brick','brick',1,4,3],['b22','2×2 Brick','two by two brick','brick',2,2,3],['b24','2×4 Brick','two by four brick','brick',2,4,3],
  ['p11','1×1 Plate','one by one plate','plate',1,1,1],['p22','2×2 Plate','two by two plate','plate',2,2,1],['p24','2×4 Plate','two by four plate','plate',2,4,1],['p44','4×4 Base Plate','big base plate','plate',4,4,1],['t11','1×1 Tile','smooth tile','tile',1,1,1],
@@ -560,7 +564,7 @@ const ZOO=[
 ZOO.forEach(([id,e,name,hab,animals,beh,fx])=>{const it={id,e,name,cat:'zoo',s:4,col:HAB[hab][0],kind:'zoo',hab,animals,beh,fx,anim:'none'};ITEMS[id]=it;LIST.push(it);});
 const ZSIZE={'🐉':88,'🐲':92,'🦖':78,'🦕':82,'🦏':66,'🐳':86,'🐋':90,'🐘':68,'🐬':54,'🦄':68,'🦅':60,'🦁':60,'🐯':60,'🐆':52,'🦘':56,'🐒':44,'🐵':44,'🦍':60,'🐙':62,'🦑':54,'🐧':40,'🦇':34,'🦩':50,'🦚':60,'🦈':68,'🐻':60,'🦒':76,'🦓':54,'🐊':60,'🦋':30,'🐸':38};
 const GUEST_E=['🧒','👧','👦','👩','👨','🧑','👵','👴','👶'];
-const FOOD={icecream:'🍦',popcorn:'🍿',burger:'🍔',pizza:'🍕',candy:'🍭',juice:'🧃',donut:'🍩'};
+const FOOD={icecream:'🍦',popcorn:'🍿',burger:'🍔',pizza:'🍕',candy:'🍭',juice:'🧃',donut:'🍩'};RESTO.forEach(r=>FOOD[r[0]]=r[1]);
 const REACT={thrill:['😱','🙌','🤩','😆'],space:['🤩','😱','🙌'],water:['💦','😆','🙌'],def:['😄','🥳','🙌','😍']};
 const capOf=it=>it.s===1?2:it.s===2?5:8;
 
@@ -594,7 +598,7 @@ function zApply(){if(!ZHM)return;
   for(const id in DRESS)DRESS[id].name=ZT(DRESS[id].name);DRESS_SLOTS.forEach(d=>d[2]=ZT(d[2]));
   for(const id in JOBI){JOBI[id].name=ZT(JOBI[id].name);JOBI[id].say=ZT(JOBI[id].say);}
   for(const id in LSH){LSH[id].name=ZT(LSH[id].name);LSH[id].say=ZT(LSH[id].say);}
-  CATS.forEach(c=>c.name=ZT(c.name));THINGS.forEach(t=>t[1]=ZT(t[1]));VEH.forEach(v=>{v.name=ZT(v.name);if(v.sl)v.sl=ZT(v.sl);});
+  CATS.forEach(c=>c.name=c.id==='eat'?'餐厅':ZT(c.name));for(const r of RESTO)ITEMS[r[0]].name=r[3];THINGS.forEach(t=>t[1]=ZT(t[1]));VEH.forEach(v=>{v.name=ZT(v.name);if(v.sl)v.sl=ZT(v.sl);});
   SCHOOL_ACTS.forEach(a=>{a.b=ZT(a.b);a.say=ZT(a.say);});for(const k in SHOP_FOOD)SHOP_FOOD[k]=ZT(SHOP_FOOD[k]);MMODES.forEach(m=>m[1]=ZT(m[1]));
   for(let i=0;i<NUMW.length;i++)NUMW[i]=ZNUM[i]||NUMW[i];
   document.documentElement.lang='zh-CN';document.title='积木乐园';
@@ -685,6 +689,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
   if(it.palace){drawPalace(o,t,alpha,blocked);return;}
   if(it.fut){drawFuture(o,t,alpha,blocked,riders);return;}
+  if(it.resto){drawResto(o,t,alpha,blocked);return;}
   const T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
   const h=it.kind==='ride'?10:it.kind==='shop'?6:0;
   ctx.globalAlpha=alpha;
@@ -910,6 +915,29 @@ const FUT={
       ctx.strokeStyle='#ccd';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-6,y+3);ctx.lineTo(x-7,y+24);ctx.moveTo(x+6,y+3);ctx.lineTo(x+7,y+24);ctx.stroke();ctx.fillStyle='#262c52';ctx.fillRect(x-10,y+23,20,4);
       if(S[i])fRider(x,y+24,S[i],F.rt,.85);}}
 };
+function drawResto(o,t,alpha,blocked){const it=ITEMS[o.id],s=2,X=o.x,Y=o.y,col=it.col,pt=(u,v,z)=>{const p=tp(X+u,Y+v);return[p[0],p[1]-z];};
+  ctx.globalAlpha=alpha;const T=pt(0,0,0),R=pt(s,0,0),B=pt(s,s,0),L=pt(0,s,0),h=6;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  poly([pt(0,s,h),pt(s,s,h),B,L]);ctx.fillStyle='#b9a891';ctx.fill();poly([pt(s,s,h),pt(s,0,h),R,B]);ctx.fillStyle='#9c8b74';ctx.fill();
+  poly([pt(0,0,h),pt(s,0,h),pt(s,s,h),pt(0,s,h)]);ctx.fillStyle='#efe4d2';ctx.fill();
+  const a=.2,b=1.42,H=40,z=h;
+  poly([pt(a,b,z),pt(b,b,z),pt(b,b,z+H),pt(a,b,z+H)]);ctx.fillStyle='#fff6e8';ctx.fill();
+  poly([pt(b,b,z),pt(b,a,z),pt(b,a,z+H),pt(b,b,z+H)]);ctx.fillStyle='#e8d6bb';ctx.fill();
+  for(const [u0,u1] of [[.32,.68],[.86,1.22]]){poly([pt(u0,b,z+12),pt(u1,b,z+12),pt(u1,b,z+28),pt(u0,b,z+28)]);ctx.fillStyle='#9bd4f0';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();}
+  poly([pt(b,1.02,z),pt(b,.62,z),pt(b,.62,z+26),pt(b,1.02,z+26)]);ctx.fillStyle=sh(col,-.35);ctx.fill();
+  ctx.fillStyle='#ffd166';const dk=pt(b,.7,z+12);ctx.beginPath();ctx.arc(dk[0],dk[1],1.8,0,7);ctx.fill();
+  poly([pt(a,a,z+H),pt(b,a,z+H),pt(b,b,z+H),pt(a,b,z+H)]);ctx.fillStyle=sh(col,-.1);ctx.fill();
+  const N=6;for(let i=0;i<N;i++){const u0=a+(b-a)*i/N,u1=a+(b-a)*(i+1)/N;poly([pt(u0,b,z+H-3),pt(u1,b,z+H-3),pt(u1,b+.3,z+H-15),pt(u0,b+.3,z+H-15)]);ctx.fillStyle=i%2?'#ffffff':col;ctx.fill();
+    poly([pt(b,u1,z+H-3),pt(b,u0,z+H-3),pt(b+.3,u0,z+H-15),pt(b+.3,u1,z+H-15)]);ctx.fillStyle=i%2?'#f1f1f1':sh(col,-.12);ctx.fill();}
+  for(const [tu,tv] of [[.75,1.76],[1.76,.75]]){const c=pt(tu,tv,z);ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.ellipse(c[0],c[1]+1,11,5,0,0,7);ctx.fill();
+    ctx.strokeStyle='#6b4f3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(c[0],c[1]-9);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(c[0],c[1]-10,10,4.5,0,0,7);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
+    ctx.drawImage(eimg(it.e),c[0]-6,c[1]-20,12,12);}
+  const c=pt((a+b)/2,(a+b)/2,z+H),bob=Math.sin(t*2.5+o.x*.7+o.y)*2;
+  ctx.strokeStyle='#555';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(c[0],c[1]-8+bob);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c[0],c[1]-26+bob,20,0,7);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=4;ctx.stroke();
+  ctx.drawImage(eimg(it.e),c[0]-16,c[1]-42+bob,32,32);ctx.drawImage(eimg(it.flag),c[0]+11,c[1]-54+bob,17,17);
+  if(alpha===1){for(let k=0;k<3;k++){const q=((t*.5+k/3+o.x*.13)%1+1)%1;ctx.globalAlpha=(1-q)*.55;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c[0]-12+k*7+Math.sin(q*6+k)*4,c[1]-50-q*34,3+q*7,0,7);ctx.fill();}ctx.globalAlpha=1;}
+  ctx.globalAlpha=1;}
 function drawFuture(o,t,alpha,blocked,riders){const it=ITEMS[o.id],s=it.s,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
   ctx.save();try{ctx.globalAlpha=alpha;const c=fBase(o,it,T,R,B,L,t,alpha,blocked);const S=[];if(riders)for(const g of riders)S[g.slot]=g;
     const F={o,it,cx:c[0],cy:c[1],hw:s*32,hh:s*16,n:capOf(it),S,t:t+o.x*.37+o.y*.61,rt:t,col:it.col,live:alpha===1&&blocked===undefined};
@@ -2849,17 +2877,19 @@ $('title').onclick=openSave;
 
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'">'+c.icon+' '+c.name+'</button>').join('');
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
-  const st=$('subtabs');st.classList.toggle('on',(curCat==='things'||curCat==='lego')&&mode!=='wand');
+  const st=$('subtabs');st.classList.toggle('on',(curCat==='things'||curCat==='lego'||curCat==='eat')&&mode!=='wand');
   if(curCat==='lego'){st.innerHTML='<button class="sub" id="lSpin" style="background:#ffd23f;font-weight:800">🌀 Spin my LEGO</button><button class="sub" id="lRot">🔄 Turn piece</button>'+LCOLS.map(([n,c])=>'<button class="sub'+(n===legoCol?' on':'')+'" data-lc="'+n+'" style="display:flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:'+c+';border:2px solid rgba(0,0,0,.15);display:inline-block"></span>'+ZT(n)+'</button>').join('');
     st.querySelector('#lRot').onclick=()=>{legoRot=(legoRot+1)%4;sayName('Turn!');renderItems();};st.querySelector('#lSpin').onclick=spinLego;
     st.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{legoCol=b.dataset.lc;sayName(ZT(legoCol));renderTabs();renderItems();});return;}
+  if(curCat==='eat'){st.innerHTML=RGRP.map(([k,en,zh])=>'<button class="sub'+(k===curRSub?' on':'')+'" data-s="'+k+'">'+(ZHM?zh:en)+'</button>').join('');
+    st.querySelectorAll('.sub').forEach(b=>b.onclick=()=>{curRSub=b.dataset.s;renderTabs();renderItems();$('items').scrollLeft=0;});return;}
   st.innerHTML=curCat==='things'?THINGS.map(([k,lab])=>'<button class="sub'+(k===curSub?' on':'')+'" data-s="'+k+'">'+lab+'</button>').join(''):'';
   st.querySelectorAll('.sub').forEach(b=>b.onclick=()=>{curSub=b.dataset.s;renderTabs();renderItems();$('items').scrollLeft=0;});}
 function renderItems(){
   if(curCat==='lego'&&mode!=='wand')legoThumbs();
   if(mode==='wand'){$('items').innerHTML=WAND.map(([w,e])=>'<button class="card'+(w===selWand?' on':'')+'" data-w="'+w+'"><span class="em">'+e+'</span><span class="nm" style="font-size:14px">'+ZT(w)+'</span></button>').join('');
     $('items').querySelectorAll('.card').forEach(b=>b.onclick=()=>{selWand=b.dataset.w;renderItems();sayName(ZT(selWand==='normal'?'back to normal':selWand));});return;}
-  const list=LIST.filter(i=>i.cat===curCat&&(curCat!=='things'||i.sub===curSub));
+  const list=LIST.filter(i=>i.cat===curCat&&(curCat!=='things'||i.sub===curSub)&&(curCat!=='eat'||i.grp===curRSub));
   $('items').innerHTML=list.map(i=>{
     const icon=i.thumb?'<img class="pimg" src="'+i.thumb+'">':i.kind==='ground'?'<div class="sw" style="background:'+i.col+'"></div>':'<span class="em">'+i.e+'</span>';
     const sz=i.s>1?'<span class="sz">'+i.s+'×'+i.s+'</span>':'';
