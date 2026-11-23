@@ -171,7 +171,7 @@ body.parent #bParent{background:#6c5ce7;color:#fff}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 .pop{animation:pop .3s}
 #toast{font-size:20px;padding:12px 20px;border-radius:22px;max-width:92vw;text-align:center}
-</style>
+#tapstart{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#ffd23f,#ff9f1c 60%,#ff5a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}#tapstart button{width:170px;height:170px;border-radius:50%;background:#fff;font-size:80px;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:pop 1.6s ease-in-out infinite}#tapstart h1{margin:0;font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.15)}#tapstart p{margin:0;font-size:15px;font-weight:600;max-width:320px}</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -226,6 +226,7 @@ body.parent #bParent{background:#6c5ce7;color:#fff}
   <div class="meq" id="mEq"></div>
   <div class="mans" id="mAns"></div>
 </div></div>
+<div id="tapstart"><h1 id="tsT">🎡 Block Park</h1><button id="tsB">▶️</button><p id="tsP">Tap to start · Sound on 🔊</p></div>
 <div id="toast"></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 
@@ -1998,7 +1999,7 @@ function daysRender(){const T=TM;let h='<h2>📅 '+LZ('Days of the Week','一星
   document.querySelectorAll('.dyb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const d=DAYS[i];sayName(LZ(d[0],d[1]));if(i===T.i){T.i++;snd(400+i*80,.12,'triangle',.12,1.3);if(T.i===7){chime();setTimeout(()=>sayName(LZ('Seven days make a week!','七天是一个星期！')),900);}daysRender();}});}
 
 // ---------- ALPHABET ----------
-function sayLang(text,lang){if(!soundOn)return;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.85;u.pitch=1.1;const vs=S.getVoices().filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));if(vs.length)u.voice=vs.find(v=>/female|kanya|premwadee|samantha|google/i.test(v.name))||vs[0];S.speak(u);}catch(e){}}
+function sayLang(text,lang){if(!soundOn)return;try{const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.85;u.pitch=1.1;const vs=S.getVoices().filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));if(vs.length)u.voice=vs.find(v=>/female|kanya|premwadee|samantha|google/i.test(v.name))||vs[0];ttsSpeak(u,1);}catch(e){}}
 const THAI=[['ก','ไก่','🐔'],['ข','ไข่','🥚'],['ฃ','ขวด','🍾','ขอ'],['ค','ควาย','🐃'],['ฅ','คน','🧍','คอ'],['ฆ','ระฆัง','🔔','คอ'],['ง','งู','🐍'],['จ','จาน','🍽️'],['ฉ','ฉิ่ง','🎵'],['ช','ช้าง','🐘'],['ซ','โซ่','⛓️'],['ฌ','เฌอ','🌳','ชอ'],['ญ','หญิง','👩','ยอ'],['ฎ','ชฎา','👑','ดอ'],['ฏ','ปฏัก','🔱','ตอ'],['ฐ','ฐาน','🏛️','ถอ'],['ฑ','มณโฑ','👸','ทอ'],['ฒ','ผู้เฒ่า','👴','ทอ'],['ณ','เณร','🙏','นอ'],['ด','เด็ก','🧒'],['ต','เต่า','🐢'],['ถ','ถุง','🛍️'],['ท','ทหาร','💂'],['ธ','ธง','🚩'],['น','หนู','🐭'],['บ','ใบไม้','🍃'],['ป','ปลา','🐟'],['ผ','ผึ้ง','🐝'],['ฝ','ฝา','🫙'],['พ','พาน','🏺'],['ฟ','ฟัน','🦷'],['ภ','สำเภา','⛵','พอ'],['ม','ม้า','🐴'],['ย','ยักษ์','👹'],['ร','เรือ','🚣'],['ล','ลิง','🐒'],['ว','แหวน','💍'],['ศ','ศาลา','🛖','สอ'],['ษ','ฤๅษี','🧙','สอ'],['ส','เสือ','🐯'],['ห','หีบ','🧰'],['ฬ','จุฬา','🪁','ลอ'],['อ','อ่าง','🛁'],['ฮ','นกฮูก','🦉']];
 const ENGABC=[['A','Apple','🍎','苹果'],['B','Ball','⚽','球'],['C','Cat','🐱','猫'],['D','Dog','🐶','狗'],['E','Egg','🥚','蛋'],['F','Fish','🐟','鱼'],['G','Grapes','🍇','葡萄'],['H','Hat','🎩','帽子'],['I','Ice cream','🍦','冰淇淋'],['J','Juice','🧃','果汁'],['K','Kite','🪁','风筝'],['L','Lion','🦁','狮子'],['M','Moon','🌙','月亮'],['N','Nose','👃','鼻子'],['O','Orange','🍊','橙子'],['P','Pig','🐷','猪'],['Q','Queen','👸','女王'],['R','Rabbit','🐰','兔子'],['S','Sun','☀️','太阳'],['T','Tree','🌳','树'],['U','Umbrella','☂️','雨伞'],['V','Violin','🎻','小提琴'],['W','Whale','🐳','鲸鱼'],['X','X-ray','🩻','X光'],['Y','Yo-yo','🪀','溜溜球'],['Z','Zebra','🦓','斑马']];
 let AB={set:'th',mode:'learn'};
@@ -4250,7 +4251,7 @@ const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine
 const MMODES=[['mix','🎲 Mix'],['count','🔢 Count'],['add','➕ Add'],['sub','➖ Take Away'],['mul','🧺 Groups'],['div','🍪 Share']];
 let mathMode='mix',mathCur=null,mathBusy=false,mathT=[],mStars=+(LS.get('bpb_mstars')||0);
 let mathLv={count:0,add:0,sub:0,mul:0,div:0},mathRun={count:0,add:0,sub:0,mul:0,div:0};try{const L=JSON.parse(LS.get('bpb_mlv')||'null');if(L)mathLv=L;}catch(e){}
-function speakQ(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(text);u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.82:.88;u.pitch=1.15;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;S.speak(u);}catch(e){}}
+function speakQ(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(text);u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.82:.88;u.pitch=1.15;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;ttsSpeak(u,0);}catch(e){}}
 function speakNew(text){try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}speakQ(text);}
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const IRR={mouse:'mice',sheep:'sheep',fish:'fish',deer:'deer',goose:'geese',bison:'bison',child:'children'};
@@ -4753,11 +4754,22 @@ let toastT=0;
 let muteToast=false;
 function toast(msg,ms){if(muteToast)return;msg=ZT(msg);const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||1600);}
 let ttsVoice=null;
+function ttsSpeak(u,cancel){const S=window.speechSynthesis;if(!S)return;try{S.resume();}catch(e){}if(cancel&&(S.speaking||S.pending)){S.cancel();setTimeout(()=>{try{S.speak(u);}catch(e){}},90);}else S.speak(u);}
+let AUDIO_OK=false;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0);}catch(e){}
+  try{if(IOS&&!window.__silent){const a=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');a.loop=true;a.volume=0.01;a.setAttribute('playsinline','');a.play().catch(()=>{});window.__silent=a;}}catch(e){}
+  try{const S=window.speechSynthesis;if(S){S.getVoices();const u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u);}}catch(e){}
+  AUDIO_OK=true;}
+function hasTTS(){try{return !!window.speechSynthesis&&speechSynthesis.getVoices().length>0;}catch(e){return false;}}
+try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{ttsVoice=null;try{pickVoice();}catch(e){}};}catch(e){}
+document.addEventListener('pointerdown',()=>{if(!AUDIO_OK)unlockAudio();},{capture:true});
+
 function pickVoice(){try{const V=speechSynthesis.getVoices();if(ZHM){ttsVoice=V.find(v=>/^zh[-_]CN/i.test(v.lang)&&/Ting|Xiaoxiao|Google|Female|Yu-shu|Lili/i.test(v.name))||V.find(v=>/^zh[-_](CN|Hans)/i.test(v.lang))||V.find(v=>/^cmn/i.test(v.lang))||V.find(v=>/^zh/i.test(v.lang))||null;return;}ttsVoice=V.find(v=>/^en[-_]US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny|Zira|Female/i.test(v.name))||V.find(v=>/^en[-_]US/i.test(v.lang))||V.find(v=>/^en/i.test(v.lang))||null;}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
-function sayName(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;S.cancel();
+function sayName(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;
   const u=new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g,'').replace(/&/g,' and ').replace(/MEGA/g,'Mega').replace(/LEGO/g,'Lego').trim());
-  u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.92;u.pitch=1.15;u.volume=1;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;S.speak(u);}catch(e){}}
+  u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.92;u.pitch=1.15;u.volume=1;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;ttsSpeak(u,1);}catch(e){}}
 function setMode(m){const was=mode;mode=m;document.querySelectorAll('.tool[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if((was==='wand')!==(m==='wand')){renderTabs();renderItems();}if(m==='wand'){toast('🪄 Pick a magic word, then tap something!');}}
 document.querySelectorAll('.tool[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);snd(600,.06,'triangle',.08,1.2);});
 $('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(.8);
@@ -4774,6 +4786,10 @@ function kidUI(){document.querySelectorAll('[data-l]').forEach(e=>{const [en,zh]
     ht=setTimeout(()=>{stop();document.body.classList.add('parent');snd(880,.12,'triangle',.1,1.3);},1200);};
   P.onpointerup=P.onpointerleave=()=>{if(P.classList.contains('hold')&&performance.now()-t0<1200){stop();toast(ZHM?'👨‍👩‍👦 家长请按住 ⚙️':'👨‍👩‍👦 Grown-ups: press and hold ⚙️');}else stop();};}
 kidUI();
+(function(){const T=$('tapstart');if(!T)return;$('tsT').textContent=ZHM?'🎡 积木乐园':'🎡 Block Park';$('tsP').textContent=ZHM?'点一下开始 · 打开声音 🔊':'Tap to start · Sound on 🔊';
+  const go=()=>{unlockAudio();if(!soundOn){soundOn=true;try{LS.set('bpb_sound','1');}catch(e){}$('bSound').textContent='🔊';}T.remove();snd(660,.12,'triangle',.12,1.5);setTimeout(()=>{sayName(ZHM?'欢迎来到积木乐园！':'Welcome to Block Park!');},120);
+    setTimeout(()=>{if(!hasTTS())toast(ZHM?'🔇 这个浏览器不能朗读。请用 Chrome 或 Safari 打开。':'🔇 No voice here. Please open the link in Chrome or Safari.',6000);},2500);};
+  T.addEventListener('click',go);})();
 $('bSave').onclick=openSave;
 $('stCollect').onclick=openCollection;
 $('title').onclick=openSave;
