@@ -1710,12 +1710,12 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['pass','🛂','Passport','护照','#e8f7ff']];
+function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['pass','🛂','Passport','护照','#e8f7ff']];
   let h='<h2>🎓 '+LZ('Learning Games','学习游戏')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">';
   h+=T.map(t=>'<button class="lrn" data-k="'+t[0]+'" style="border-radius:20px;padding:14px 6px;background:'+t[4]+';font-size:16px;font-weight:800"><span style="font-size:46px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
   openModal(h);$('mx').onclick=closeModal;
   document.querySelectorAll('.lrn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sayName(b.textContent.trim().slice(2));
-    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,pass:openPassport})[k]();});}
+    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,pass:openPassport})[k]();});}
 function backBtn(){return '<button class="btn w" id="lback">🎓</button>';}
 function bindBack(){if($('lback'))$('lback').onclick=openLearn;}
 
@@ -1807,6 +1807,120 @@ function moneyRender(){const M=MO;const sum=M.tray.reduce((a,b)=>a+b,0);
       openModal('<h2>🛍️ '+LZ('You bought it!','买到了！')+'</h2><div style="text-align:center;font-size:90px">'+M.it[0]+'</div><p style="text-align:center;font-size:18px">'+M.tray.join(' + ')+' = <b>'+M.price+'</b></p><div class="row" style="justify-content:center"><button class="btn g" id="mnx" style="font-size:18px">➡️ '+LZ('Shop more','继续买')+'</button>'+backBtn()+'</div>');$('mnx').onclick=openMoney;bindBack();}
     else if(s<M.price){snd(220,.2,'square',.08,.7);sayName(LZ('Not enough! We need '+(M.price-s)+' more.','不够！还需要'+(M.price-s)+'块。'));}
     else{snd(220,.2,'square',.08,.7);sayName(LZ('Too much! Take '+(s-M.price)+' back.','太多了！拿回'+(s-M.price)+'块。'));}};}
+
+// ---------- SAFETY ----------
+const SAFEQ=[
+['🚦🔴','The light is red. What do we do?','红灯亮了，我们该怎么做？',['✋','Stop and wait','停下来等'],['🏃','Run across','跑过去']],
+['🚦🟢','The walking man is green. What first?','绿色小人亮了，先做什么？',['👀','Look left and right','先看左右'],['🙈','Close your eyes and go','闭眼就走']],
+['🚗🛣️','You are near a busy road.','你在很多车的马路旁边。',['🤝','Hold a grown-up\'s hand','牵着大人的手'],['⚽','Play ball there','在那里玩球']],
+['🦓','Where should we cross the road?','我们应该在哪里过马路？',['🦓','At the zebra crossing','在斑马线'],['🚙','Between parked cars','在停着的车中间']],
+['🚘','You get in the car.','你坐上车了。',['🔒','Buckle your seat belt','系好安全带'],['🤸','Stand on the seat','站在座位上']],
+['🚲','You want to ride your bike.','你想骑自行车。',['⛑️','Wear a helmet','戴头盔'],['🙃','Ride with no hands','放手骑']],
+['🛵','You ride on a motorbike with dad.','你和爸爸坐摩托车。',['⛑️','Wear a helmet','戴头盔'],['🧍','Stand up and wave','站起来挥手']],
+['🧑‍🦱🍬','A stranger says: Come with me, I have candy!','陌生人说：跟我走，我有糖！',['🙅','Say NO and tell a grown-up','说不，告诉大人'],['🚶','Go with them','跟他走']],
+['🚪🔔','Someone you don\'t know knocks on the door.','不认识的人敲门。',['📣','Call mom or dad','叫爸爸妈妈'],['🚪','Open the door','开门']],
+['🛒😢','You get lost in a big shop.','你在大商场里走丢了。',['🧑‍💼','Stay there and ask a shop worker','站着不动，找店员帮忙'],['🏃','Run outside to look','跑到外面找']],
+['📞','Do you know mom\'s phone number?','你知道妈妈的电话吗？',['🔢','Learn it by heart','背下来'],['🤷','No need','不用知道']],
+['🏊','You want to go swimming.','你想去游泳。',['🦺','Swim with a grown-up and a life jacket','和大人一起，穿救生衣'],['🌊','Jump in alone','自己跳下去']],
+['🌊⚠️','The water looks deep.','水看起来很深。',['🚫','Stay away from the edge','离水边远一点'],['🏃','Run along the edge','在水边跑']],
+['🔥🍳','The stove is on and the pan is hot.','炉子开着，锅很烫。',['🚫','Don\'t touch. Stay back','不要碰，离远点'],['✋','Touch the pan','摸锅']],
+['🔥🏠','There is a fire and smoke!','着火了，有烟！',['🚪','Get out fast and stay low','赶快低头出去'],['🛏️','Hide under the bed','躲在床底下']],
+['🔌','You see a power socket.','你看到一个插座。',['🚫','Never put fingers inside','千万不要把手指伸进去'],['👉','Poke it','用手指戳']],
+['💊','You find some pills that look like candy.','你发现像糖果一样的药丸。',['🧑','Give them to a grown-up','交给大人'],['😋','Eat them','吃掉']],
+['🔪','A sharp knife is on the table.','桌上有一把锋利的刀。',['🚫','Don\'t touch. Tell a grown-up','不要碰，告诉大人'],['🗡️','Play with it','拿来玩']],
+['🪟','The window is open up high.','高高的窗户开着。',['🚫','Don\'t climb near windows','不要爬窗户'],['🧗','Climb up to look','爬上去看']],
+['🐕','You see a dog you don\'t know.','你看到一只不认识的狗。',['🙋','Ask the owner before touching','先问主人才能摸'],['🤚','Grab its tail','抓它的尾巴']],
+['🧴🧪','There is a bottle of cleaning stuff.','有一瓶清洁剂。',['🚫','Never drink it','千万不能喝'],['🥤','Taste it','尝一尝']],
+['☀️🔥','It is very hot and sunny outside.','外面很热，太阳很大。',['🧢','Wear a hat and drink water','戴帽子，多喝水'],['🌞','Stay in the sun all day','一整天晒太阳']],
+['⚡⛈️','There is lightning outside.','外面在打闪电。',['🏠','Go inside','进到屋里'],['🌳','Stand under a tree','站在树下']],
+['🚑','Someone is badly hurt!','有人受了重伤！',['📞','Get a grown-up to call for help','找大人打电话求救'],['🙈','Walk away','走开']]];
+let SF=null;
+function openSafety(){openModal('<h2>🚦 '+LZ('Safety Heroes','安全小英雄')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="sfr" style="padding:18px 6px;font-size:16px;background:#2ec4b6"><span style="font-size:44px">🚸</span><br>'+LZ('Cross the Road','过马路')+'</button><button class="btn" id="sfq" style="padding:18px 6px;font-size:16px;background:#ff6b6b"><span style="font-size:44px">🛡️</span><br>'+LZ('Safe or Not?','安全吗？')+'</button></div><div class="row" style="justify-content:center">'+backBtn()+'</div>');
+  $('mx').onclick=closeModal;bindBack();$('sfr').onclick=roadStart;$('sfq').onclick=()=>{SF={i:0,score:0,order:[...Array(SAFEQ.length).keys()].sort(()=>Math.random()-.5).slice(0,10)};safeRender();};}
+function safeSay(){if(!SF||SF.i>=SF.order.length)return;const q=SAFEQ[SF.order[SF.i]];sayName(LZ(q[1],q[2]));}
+function safeRender(){if(SF.i>=SF.order.length){chime();sayName(LZ('You are a Safety Hero!','你是安全小英雄！'));openModal('<h2>🦸 '+LZ('Safety Hero!','安全小英雄！')+' <button class="x" id="mx">✕</button></h2><div style="text-align:center;font-size:70px">🏅</div><p style="text-align:center;font-size:20px">⭐ '+SF.score+'/'+SF.order.length+'</p><div class="row" style="justify-content:center"><button class="btn g" id="sag">🔄</button>'+backBtn()+'</div>');$('mx').onclick=closeModal;bindBack();$('sag').onclick=()=>{SF={i:0,score:0,order:[...Array(SAFEQ.length).keys()].sort(()=>Math.random()-.5).slice(0,10)};safeRender();};return;}
+  const q=SAFEQ[SF.order[SF.i]];const a=[[q[3],1],[q[4],0]].sort(()=>Math.random()-.5);
+  let h='<h2>🛡️ '+LZ('Safe or Not?','安全吗？')+' <span style="font-size:14px">'+(SF.i+1)+'/'+SF.order.length+' ⭐'+SF.score+'</span><button class="x" id="mx">✕</button></h2><div style="text-align:center;font-size:64px">'+q[0]+'</div>';
+  h+='<div style="background:#fff3b0;border-radius:14px;padding:10px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center"><button class="btn w" id="ssay" style="padding:6px 10px">🔊</button>'+esc(LZ(q[1],q[2]))+'</div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">'+a.map(([o,g])=>'<button class="sopt" data-g="'+g+'" style="border-radius:18px;padding:12px 6px;background:#e8f7ff;font-size:15px;font-weight:700"><span style="font-size:46px">'+o[0]+'</span><br>'+esc(LZ(o[1],o[2]))+'</button>').join('')+'</div><div class="row" style="justify-content:center">'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('ssay').onclick=safeSay;setTimeout(safeSay,250);
+  document.querySelectorAll('.sopt').forEach(b=>b.onclick=()=>{if(b.dataset.g==='1'){if(!SF.miss)SF.score++;SF.miss=0;chime();b.style.background='#d8f3dc';sayName(LZ('Yes! That is safe! ','对！这样很安全！')+LZ(q[3][1],q[3][2]));SF.i++;setTimeout(safeRender,2200);}
+    else{SF.miss=1;snd(200,.25,'square',.08,.6);b.style.background='#ffadad';sayName(LZ('Oh no! That is not safe!','哎呀！那样不安全！'));}});}
+// Cross the road mini game
+let RD=null;
+function roadStart(){if(RD&&RD.tm)clearInterval(RD.tm);RD={light:'red',t:0,lookL:0,lookR:0,pos:0,done:0,walking:0,ok:0,round:(RD?RD.round:0)};RD.tm=setInterval(roadTick,250);roadRender();sayName(LZ('Wait for the green man. Look left and right!','等绿色小人，先看左右！'));}
+function roadTick(){const R=RD;if(!R||!$('road')){clearInterval(R&&R.tm);return;}R.t+=.25;
+  const cyc=R.t%12;const nl=cyc<6?'red':'green';if(nl!==R.light){R.light=nl;snd(nl==='green'?880:440,.15,'sine',.1,1);if(nl==='green')sayName(LZ('Green! Did you look left and right?','绿灯了！看左右了吗？'));roadRender();}
+  if(R.walking){R.pos+=.12;if(R.pos>=1){R.walking=0;R.done=1;R.round++;chime();sayName(LZ('You crossed safely! Great job!','安全过马路了！真棒！'));clearInterval(R.tm);}roadRender();}
+  else if(R.light==='red'&&$('rcars')){$('rcars').style.left=(-60+((R.t*90)%420))+'px';}}
+function roadRender(){const R=RD;const g=R.light==='green';
+  let h='<h2>🚸 '+LZ('Cross the Road','过马路')+' <button class="x" id="mx">✕</button></h2>';
+  h+='<div id="road" style="position:relative;height:230px;border-radius:18px;overflow:hidden;background:#95d5b2">';
+  h+='<div style="position:absolute;left:0;right:0;top:60px;height:110px;background:#495057"></div>';
+  for(let i=0;i<6;i++)h+='<div style="position:absolute;left:'+(120+i*0)+'px;top:'+(64+i*17)+'px;width:80px;height:10px;background:#fff"></div>';
+  h+='<div style="position:absolute;right:12px;top:4px;background:#222;border-radius:10px;padding:4px 6px;font-size:26px;line-height:1.1;text-align:center">'+(g?'<span style="opacity:.2">🧍</span><br><span style="filter:hue-rotate(60deg)">🚶</span>':'🧍<br><span style="opacity:.2">🚶</span>')+'<div style="width:20px;height:20px;border-radius:50%;margin:2px auto;background:'+(g?'#2ec4b6':'#e63946')+'"></div></div>';
+  if(!g)h+='<div id="rcars" style="position:absolute;left:-60px;top:72px;font-size:44px;white-space:nowrap">🚗 &nbsp; &nbsp; &nbsp; 🚌</div>';
+  else h+='<div style="position:absolute;left:10px;top:110px;font-size:40px">🚗</div><div style="position:absolute;right:10px;top:72px;font-size:40px;transform:scaleX(-1)">🚕</div>';
+  const top=R.done?190:(10+R.pos*175);h+='<div style="position:absolute;left:140px;top:'+top+'px;font-size:40px;transition:top .25s">🧒</div>';
+  h+='<div style="position:absolute;left:6px;top:6px;font-size:13px;font-weight:800;background:#fff;border-radius:8px;padding:2px 6px">'+(R.lookL?'✅':'⬜')+' 👈 &nbsp;'+(R.lookR?'✅':'⬜')+' 👉</div></div>';
+  if(R.done)h+='<div style="text-align:center;font-size:20px;font-weight:800;margin-top:8px">🎉 '+LZ('Safe crossing!','安全过马路！')+' ×'+R.round+'</div><div class="row" style="justify-content:center"><button class="btn g" id="ragain">🔄 '+LZ('Again','再来')+'</button>'+backBtn()+'</div>';
+  else h+='<div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn w" id="rl" style="font-size:18px">👈 '+LZ('Look left','看左边')+'</button><button class="btn w" id="rr" style="font-size:18px">👉 '+LZ('Look right','看右边')+'</button></div><div class="row" style="justify-content:center"><button class="btn g" id="rw" style="font-size:22px;padding:12px 26px">🚶 '+LZ('Walk!','走！')+'</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=()=>{clearInterval(R.tm);closeModal();};bindBack();if($('lback'))$('lback').onclick=()=>{clearInterval(R.tm);openLearn();};
+  if($('ragain'))$('ragain').onclick=roadStart;
+  if($('rl'))$('rl').onclick=()=>{R.lookL=1;snd(600,.08,'triangle',.08,1.2);sayName(LZ('Look left!','看左边！'));roadRender();};
+  if($('rr'))$('rr').onclick=()=>{R.lookR=1;snd(700,.08,'triangle',.08,1.2);sayName(LZ('Look right!','看右边！'));roadRender();};
+  if($('rw'))$('rw').onclick=()=>{if(R.walking)return;if(!g){snd(200,.3,'square',.1,.6);sayName(LZ('Stop! The light is red. Wait for green!','停！是红灯，等绿灯！'));toast('✋ '+LZ('Red means STOP!','红灯要停！'));return;}
+    if(!R.lookL||!R.lookR){snd(300,.2,'square',.08,.8);sayName(LZ('Wait! Look left and right first!','等一下！先看左右！'));return;}R.walking=1;sayName(LZ('Walk carefully!','小心走！'));};}
+
+// ---------- TIME & ROUTINES ----------
+const ROUTINES=[['🌅','Morning','早上',[['🛏️','Wake up','起床'],['🚽','Use the toilet','上厕所'],['🪥','Brush teeth','刷牙'],['👕','Get dressed','穿衣服'],['🥣','Eat breakfast','吃早餐'],['🎒','Go to school','去上学']]],
+ ['🌙','Bedtime','睡前',[['🛁','Take a bath','洗澡'],['👚','Put on pajamas','穿睡衣'],['🪥','Brush teeth','刷牙'],['📖','Read a story','讲故事'],['😴','Go to sleep','睡觉']]],
+ ['🧼','Wash Hands','洗手',[['💧','Wet your hands','打湿双手'],['🧼','Add soap','抹肥皂'],['👐','Scrub 20 seconds','搓20秒'],['🚿','Rinse','冲干净'],['🧻','Dry your hands','擦干']]],
+ ['🌱','Grow a Plant','种植物',[['🕳️','Dig a hole','挖个洞'],['🌰','Put in a seed','放种子'],['🟫','Cover with soil','盖上土'],['💧','Water it','浇水'],['🌻','It grows!','长大了！']]],
+ ['🦋','Butterfly','蝴蝶',[['🥚','Egg','卵'],['🐛','Caterpillar','毛毛虫'],['🫛','Cocoon','蛹'],['🦋','Butterfly','蝴蝶']]],
+ ['🍽️','Meal Time','吃饭时间',[['🧼','Wash hands','洗手'],['🪑','Sit at the table','坐到桌边'],['🍚','Eat your food','吃饭'],['🙏','Say thank you','说谢谢'],['🧽','Help clean up','帮忙收拾']]],
+ ['🧒','Growing Up','长大',[['👶','Baby','婴儿'],['🧒','Child','小孩'],['🧑','Teen','少年'],['👨','Grown-up','大人'],['👴','Grandpa','爷爷']]],
+ ['🏫','School Day','上学的一天',[['🚌','Ride to school','坐车去学校'],['👋','Say hi to teacher','和老师问好'],['📚','Learn','学习'],['🍱','Lunch','吃午饭'],['🏠','Go home','回家']]]];
+const WHENQ=[['🌅','🛏️','Wake up','起床','m'],['🌅','🥣','Eat breakfast','吃早餐','m'],['☀️','🍱','Eat lunch','吃午饭','a'],['☀️','🛝','Play at the park in the sunshine','在阳光下去公园玩','a'],['🌙','😴','Go to sleep','睡觉','n'],['🌙','🌟','See the stars','看星星','n'],['🌅','🐓','The rooster crows','公鸡打鸣','m'],['🌙','🦉','Owls wake up','猫头鹰醒来','n'],['🌙','📖','Bedtime story','睡前故事','n'],['☀️','😎','The sun is high and hot','太阳又高又热','a'],['🌅','🎒','Go to school','去上学','m'],['🌙','🌕','The moon comes out','月亮出来了','n']];
+const WHEN={m:['🌅','Morning','早上'],a:['☀️','Afternoon','下午'],n:['🌙','Night','晚上']};
+const DAYS=[['Monday','星期一','🟡'],['Tuesday','星期二','🩷'],['Wednesday','星期三','🟢'],['Thursday','星期四','🟠'],['Friday','星期五','🔵'],['Saturday','星期六','🟣'],['Sunday','星期日','🔴']];
+let TM=null;
+function openTime(){openModal('<h2>⏰ '+LZ('Time & Routines','时间和日常')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+  [['tro','🔢','What comes next?','排顺序','#e0f2ff'],['twh','🌗','When do we do it?','什么时候做？','#fff3b0'],['tcl','🕒','Clock','时钟','#ffe5ec'],['tdy','📅','Days of the week','一星期','#d8f3dc']].map(t=>'<button class="tmb" id="'+t[0]+'" style="border-radius:18px;padding:14px 6px;background:'+t[4]+';font-size:15px;font-weight:800"><span style="font-size:42px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div><div class="row" style="justify-content:center">'+backBtn()+'</div>');
+  $('mx').onclick=closeModal;bindBack();$('tro').onclick=()=>routineStart(0);$('twh').onclick=()=>{TM={k:'when',i:0,score:0,order:[...Array(WHENQ.length).keys()].sort(()=>Math.random()-.5).slice(0,8)};whenRender();};$('tcl').onclick=()=>clockStart(1);$('tdy').onclick=daysStart;}
+function routineStart(ri){const R=ROUTINES[ri%ROUTINES.length];const sh=R[3].map((s,i)=>[s,i]).sort(()=>Math.random()-.5);TM={k:'rt',ri:ri%ROUTINES.length,R,sh,got:[]};routineRender();sayName(LZ(R[1]+'! What comes first?',R[2]+'！先做什么？'));}
+function routineRender(){const T=TM,R=T.R;let h='<h2>'+R[0]+' '+LZ(R[1],R[2])+' <span style="font-size:13px">'+(T.ri+1)+'/'+ROUTINES.length+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="display:flex;gap:4px;flex-wrap:wrap;min-height:70px;background:#f8f6ff;border-radius:14px;padding:6px;align-items:center">'+T.got.map((s,i)=>'<div style="text-align:center;font-size:11px;font-weight:700;width:58px"><span style="font-size:32px">'+s[0]+'</span><br>'+(i+1)+'. '+esc(LZ(s[1],s[2]))+'</div>'+(i<R[3].length-1?'<span>➡️</span>':'')).join('')+'</div>';
+  const done=T.got.length===R[3].length;
+  if(!done)h+='<div class="lbl">'+LZ('Tap what comes next:','点下一步：')+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+T.sh.filter(x=>!T.got.includes(x[0])).map(([s,i])=>'<button class="rtc" data-i="'+i+'" style="border-radius:16px;padding:8px 2px;background:#fff6e5;font-size:13px;font-weight:700"><span style="font-size:40px">'+s[0]+'</span><br>'+esc(LZ(s[1],s[2]))+'</button>').join('')+'</div>';
+  else h+='<div class="row" style="justify-content:center"><button class="btn g" id="rtn" style="font-size:18px">➡️ '+LZ('Next','下一个')+'</button></div>';
+  h+='<div class="row" style="justify-content:center">'+backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;bindBack();if($('rtn'))$('rtn').onclick=()=>routineStart(T.ri+1);
+  document.querySelectorAll('.rtc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===T.got.length){const s=R[3][i];T.got.push(s);snd(500+i*90,.12,'triangle',.12,1.3);sayName(LZ(s[1],s[2]));if(T.got.length===R[3].length){chime();setTimeout(()=>sayName(LZ('Great! You put them in order!','太棒了！顺序都对了！')),900);}routineRender();}
+    else{snd(220,.2,'square',.08,.7);b.style.opacity=.4;setTimeout(()=>b.style.opacity=1,500);sayName(LZ('Not yet! What comes '+(T.got.length?'next':'first')+'?','还不是！'+(T.got.length?'下一步':'第一步')+'是什么？'));}});}
+function whenRender(){const T=TM;if(T.i>=T.order.length){chime();sayName(LZ('Great job!','太棒了！'));openModal('<h2>🌗 '+LZ('All done!','完成了！')+'</h2><p style="text-align:center;font-size:22px">⭐ '+T.score+'/'+T.order.length+'</p><div class="row" style="justify-content:center"><button class="btn w" id="tb">⏰</button>'+backBtn()+'</div>');$('tb').onclick=openTime;bindBack();return;}
+  const q=WHENQ[T.order[T.i]];let h='<h2>🌗 '+LZ('When do we do it?','什么时候？')+' <span style="font-size:13px">'+(T.i+1)+'/'+T.order.length+'</span><button class="x" id="mx">✕</button></h2><div style="text-align:center;font-size:80px">'+q[1]+'</div><div style="text-align:center;font-size:20px;font-weight:800;margin-bottom:10px">'+esc(LZ(q[2],q[3]))+'</div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+Object.keys(WHEN).map(k=>'<button class="whb" data-k="'+k+'" style="border-radius:16px;padding:10px 2px;background:'+(k==='n'?'#3c3c64;color:#fff':k==='a'?'#ffe066':'#ffd6a5')+';font-size:15px;font-weight:800"><span style="font-size:40px">'+WHEN[k][0]+'</span><br>'+LZ(WHEN[k][1],WHEN[k][2])+'</button>').join('')+'</div><div class="row" style="justify-content:center">'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();setTimeout(()=>sayName(LZ('When do we '+q[2].toLowerCase()+'?',q[3]+'是什么时候？')),200);
+  document.querySelectorAll('.whb').forEach(b=>b.onclick=()=>{if(b.dataset.k===q[4]){if(!T.miss)T.score++;T.miss=0;chime();sayName(LZ('Yes! In the '+WHEN[q[4]][1].toLowerCase()+'!','对！在'+WHEN[q[4]][2]+'！'));T.i++;setTimeout(whenRender,1500);}else{T.miss=1;snd(220,.2,'square',.08,.7);b.style.opacity=.35;}});}
+function clockSVG(h,m){const a=(h%12+m/60)*30,b=m*6;let s='<svg viewBox="0 0 200 200" style="width:200px;display:block;margin:6px auto"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#6c5ce7" stroke-width="8"/>';
+  for(let i=1;i<=12;i++){const t=i*30*Math.PI/180;s+='<text x="'+(100+72*Math.sin(t))+'" y="'+(100-72*Math.cos(t))+'" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#33304a">'+i+'</text>';}
+  s+='<line x1="100" y1="100" x2="'+(100+42*Math.sin(a*Math.PI/180))+'" y2="'+(100-42*Math.cos(a*Math.PI/180))+'" stroke="#e63946" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="'+(100+64*Math.sin(b*Math.PI/180))+'" y2="'+(100-64*Math.cos(b*Math.PI/180))+'" stroke="#457b9d" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#33304a"/></svg>';return s;}
+function clockStart(lv){const half=lv>6;const th=1+Math.floor(Math.random()*12),tm=half&&Math.random()<.5?30:0;TM={k:'clock',lv,th,tm,h:12,m:0};clockRender();sayName(clockWords(th,tm,1));}
+function clockWords(h,m,ask){return ZHM?(ask?'把时钟拨到':'')+h+'点'+(m?'半':''):(ask?'Make it ':'')+(m?'half past '+h:h+' o\'clock');}
+function clockRender(){const T=TM;let h='<h2>🕒 '+LZ('Set the clock','拨时钟')+' <span style="font-size:13px">'+LZ('Level','第')+' '+T.lv+LZ('','关')+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="text-align:center;font-size:22px;font-weight:800;background:#fff3b0;border-radius:14px;padding:6px">🎯 '+clockWords(T.th,T.tm,1)+'</div>'+clockSVG(T.h,T.m);
+  h+='<div style="font-size:12px;text-align:center;color:#666">'+LZ('🔴 short hand = hour · 🔵 long hand = minutes','🔴 短针 = 小时 · 🔵 长针 = 分钟')+'</div>';
+  h+='<div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn r" id="chm">🔴 ◀</button><button class="btn r" id="chp">🔴 ▶</button>'+(T.lv>6?'<button class="btn" id="cmn" style="background:#457b9d">🔵 '+(T.m?':00':':30')+'</button>':'')+'</div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn g" id="cok" style="font-size:18px">✅ '+LZ('Done!','好了！')+'</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();
+  const tick=()=>{snd(800,.04,'square',.05,1);clockRender();};
+  $('chp').onclick=()=>{T.h=T.h%12+1;tick();};$('chm').onclick=()=>{T.h=(T.h+10)%12+1;tick();};if($('cmn'))$('cmn').onclick=()=>{T.m=T.m?0:30;tick();};
+  $('cok').onclick=()=>{if(T.h===T.th&&T.m===T.tm){chime();sayName(LZ('Yes! It is ','对！现在是')+clockWords(T.th,T.tm,0)+(ZHM?'！':'!'));setTimeout(()=>clockStart(Math.min(12,T.lv+1)),1600);}else{snd(220,.2,'square',.08,.7);sayName(LZ('Not yet. That is ','还不对，这是')+clockWords(T.h,T.m,0)+(ZHM?'。':'.'));}};}
+function daysStart(){TM={k:'days',i:0};daysRender();}
+function daysRender(){const T=TM;let h='<h2>📅 '+LZ('Days of the Week','一星期七天')+' <button class="x" id="mx">✕</button></h2><div style="display:flex;flex-direction:column;gap:5px">'+DAYS.map((d,i)=>'<button class="dyb" data-i="'+i+'" style="border-radius:14px;padding:8px;font-size:18px;font-weight:800;text-align:left;background:'+(i<T.i?'#d8f3dc':'#f8f6ff')+'">'+d[2]+' '+(i+1)+'. '+LZ(d[0],d[1])+(i<T.i?' ✅':'')+'</button>').join('')+'</div>';
+  h+='<p style="text-align:center;font-weight:700">'+(T.i<7?LZ('Tap the days in order!','按顺序点每一天！'):'🎉 '+LZ('7 days make a week!','七天是一个星期！'))+'</p><div class="row" style="justify-content:center"><button class="btn w" id="dyr">🔄</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('dyr').onclick=daysStart;
+  document.querySelectorAll('.dyb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const d=DAYS[i];sayName(LZ(d[0],d[1]));if(i===T.i){T.i++;snd(400+i*80,.12,'triangle',.12,1.3);if(T.i===7){chime();setTimeout(()=>sayName(LZ('Seven days make a week!','七天是一个星期！')),900);}daysRender();}});}
 
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
