@@ -1710,12 +1710,12 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['pass','🛂','Passport','护照','#e8f7ff']];
-  let h='<h2>🎓 '+LZ('Learning Games','学习游戏')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">';
-  h+=T.map(t=>'<button class="lrn" data-k="'+t[0]+'" style="border-radius:20px;padding:14px 6px;background:'+t[4]+';font-size:16px;font-weight:800"><span style="font-size:46px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
+function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['pass','🛂','Passport','护照','#e8f7ff']];
+  let h='<h2>🎓 '+LZ('Learning Games','学习游戏')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
+  h+=T.map(t=>'<button class="lrn" data-k="'+t[0]+'" style="border-radius:18px;padding:10px 4px;background:'+t[4]+';font-size:13px;font-weight:800;line-height:1.2"><span style="font-size:38px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
   openModal(h);$('mx').onclick=closeModal;
   document.querySelectorAll('.lrn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sayName(b.textContent.trim().slice(2));
-    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,pass:openPassport})[k]();});}
+    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,pass:openPassport})[k]();});}
 function backBtn(){return '<button class="btn w" id="lback">🎓</button>';}
 function bindBack(){if($('lback'))$('lback').onclick=openLearn;}
 
@@ -1958,6 +1958,85 @@ function recRender(){const R=RC;if(R.i>=R.order.length){chime();sayName(LZ('You 
   openModal(h);$('mx').onclick=closeModal;bindBack();setTimeout(()=>sayName(LZ('Where does the '+t[1]+' go?',t[2]+'放哪里？')),200);
   document.querySelectorAll('.rcb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===t[3]){if(!R.miss)R.score++;R.miss=0;chime();$('rcit').style.transform='translateY(140px) scale(.3)';const tip=BINTIP[k];sayName(LZ('Yes! ','对！')+LZ(tip[0],tip[1]));R.i++;setTimeout(recRender,2300);}
     else{R.miss=1;snd(220,.2,'square',.08,.7);b.style.opacity=.35;sayName(LZ('Hmm, not that bin. Try again!','嗯，不是这个桶，再试试！'));}});}
+
+// ---------- MEMORY MATCH ----------
+const MEMSETS={animals:['🐶','🐱','🐰','🐼','🦁','🐸','🐵','🐧','🦒','🐢'],fruit:['🍎','🍌','🍇','🍓','🍉','🍍','🥭','🍒','🥝','🍊'],go:['🚗','🚌','🚀','✈️','🚂','🚲','🚁','⛵','🚜','🚒'],ocean:['🐟','🐬','🐙','🦀','🐳','🦈','🐚','🪼','🦭','🐠']};
+let MM=null;
+function openMemory(){openModal('<h2>🧠 '+LZ('Memory Match','记忆翻牌')+' <button class="x" id="mx">✕</button></h2><div class="lbl">'+LZ('Pick cards','选卡片')+'</div><div class="row" id="mmset">'+Object.keys(MEMSETS).map(k=>'<button class="btn w mms" data-k="'+k+'" style="font-size:26px">'+MEMSETS[k][0]+MEMSETS[k][1]+'</button>').join('')+'</div><div class="lbl">'+LZ('How many?','几对？')+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+[[3,'⭐ 3'],[6,'⭐⭐ 6'],[8,'⭐⭐⭐ 8']].map(l=>'<button class="btn mml" data-n="'+l[0]+'" style="font-size:18px;padding:14px 4px">'+l[1]+' '+LZ('pairs','对')+'</button>').join('')+'</div><div class="row" style="justify-content:center">'+backBtn()+'</div>');
+  $('mx').onclick=closeModal;bindBack();let set='animals';const ms=[...document.querySelectorAll('.mms')];const hl=()=>ms.forEach(b=>b.style.background=b.dataset.k===set?'#ffd23f':'');hl();ms.forEach(b=>b.onclick=()=>{set=b.dataset.k;hl();});
+  document.querySelectorAll('.mml').forEach(b=>b.onclick=()=>memStart(set,+b.dataset.n));}
+function memStart(set,n){const e=MEMSETS[set].slice().sort(()=>Math.random()-.5).slice(0,n);const cards=e.concat(e).sort(()=>Math.random()-.5).map(x=>({e:x,up:0,done:0}));MM={set,n,cards,open:[],moves:0,lock:0};memRender();sayName(LZ('Find the pairs!','找出一样的两张！'));}
+function memRender(){const M=MM,cols=M.n===3?3:4;const done=M.cards.every(c=>c.done);
+  let h='<h2>🧠 '+LZ('Memory Match','记忆翻牌')+' <span style="font-size:14px">👆'+M.moves+'</span><button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat('+cols+',1fr);gap:8px;max-width:340px;margin:0 auto">';
+  h+=M.cards.map((c,i)=>'<button class="mmc" data-i="'+i+'" style="aspect-ratio:3/4;border-radius:14px;font-size:'+(cols===3?46:36)+'px;background:'+(c.done?'#d8f3dc':c.up?'#fff':'linear-gradient(135deg,#6c5ce7,#a29bfe)')+';box-shadow:0 3px 0 rgba(0,0,0,.12);transition:transform .2s">'+(c.up||c.done?c.e:'<span style="font-size:24px;color:#fff">❓</span>')+'</button>').join('')+'</div>';
+  if(done)h+='<div style="text-align:center;font-size:22px;font-weight:800;margin-top:10px">🎉 '+LZ('All pairs found in '+M.moves+' tries!','用了'+M.moves+'次全部找到了！')+'</div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn g" id="mmag">🔄</button><button class="btn w" id="mmmenu">🧠</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('mmag').onclick=()=>memStart(M.set,M.n);$('mmmenu').onclick=openMemory;
+  document.querySelectorAll('.mmc').forEach(b=>b.onclick=()=>{if(M.lock)return;const c=M.cards[+b.dataset.i];if(c.up||c.done)return;c.up=1;M.open.push(c);snd(600,.06,'triangle',.08,1.3);
+    if(M.open.length===2){M.moves++;const [a,b2]=M.open;if(a.e===b2.e){a.done=b2.done=1;a.up=b2.up=0;M.open=[];snd(900,.15,'triangle',.12,1.3);if(M.cards.every(x=>x.done)){chime();sayName(LZ('You found them all! Super memory!','全部找到了！记忆力超强！'));}}
+      else{M.lock=1;setTimeout(()=>{a.up=b2.up=0;M.open=[];M.lock=0;memRender();},900);}}
+    memRender();});}
+
+// ---------- MUSIC ----------
+const NOTES=[[262,'Do','#e63946'],[294,'Re','#f77f00'],[330,'Mi','#fcbf49'],[349,'Fa','#80b918'],[392,'Sol','#2ec4b6'],[440,'La','#4895ef'],[494,'Ti','#7b2cbf'],[523,'Do','#ff4d9d']];
+const SONGS=[['⭐','Twinkle Twinkle','小星星',[0,0,4,4,5,5,4,3,3,2,2,1,1,0]],['🐑','Mary Had a Little Lamb','玛丽有只小羊羔',[2,1,0,1,2,2,2,1,1,1,2,4,4]],['🔔','Do Re Mi','哆来咪',[0,1,2,3,4,5,6,7]],['🐦','Bird Song','小鸟之歌',[4,2,4,2,4,5,4,3,2,1,0]]];
+let MU=null;
+function note(i,d){const f=NOTES[i][0];snd(f,d||.45,'triangle',.18,1.001);snd(f*2,(d||.45)*.6,'sine',.05,1.001);}
+function drum(k){if(k==='big')snd(110,.35,'sine',.35,.45);else if(k==='small')snd(300,.12,'square',.08,.6);else snd(2400,.08,'triangle',.05,.9);}
+function openMusic(){MU={mode:'free'};musRender();}
+function musRender(){const U=MU;let h='<h2>🎵 '+LZ('Music Time','音乐时间')+' <button class="x" id="mx">✕</button></h2><div class="row" style="margin:0 0 8px">'+[['free','🎹 '+LZ('Play','弹奏')],['song','🎶 '+LZ('Songs','歌曲')],['copy','🔁 '+LZ('Copy me','跟我弹')],['hl','⬆️⬇️ '+LZ('High or low','高还是低')]].map(m=>'<button class="btn '+(U.mode===m[0]?'':'w')+' mum" data-m="'+m[0]+'" style="padding:8px 10px">'+m[1]+'</button>').join('')+'</div>';
+  let msg='';if(U.mode==='free')msg=LZ('Tap the bars and the drums!','敲一敲琴键和鼓！');
+  else if(U.mode==='song'){if(U.song==null)msg=LZ('Pick a song, then tap the glowing bar!','选一首歌，然后敲发光的琴键！');else{const S=SONGS[U.song];msg=S[0]+' '+LZ(S[1],S[2])+' · '+(U.pos>=S[3].length?'🎉 '+LZ('You played the song!','你弹完了！'):(U.pos+1)+'/'+S[3].length);}}
+  else if(U.mode==='copy')msg=U.seq?(U.listen?'👂 '+LZ('Listen...','听...'):'🎹 '+LZ('Your turn! ','轮到你了！')+(U.inp.length)+'/'+U.seq.length)+' · ⭐'+U.score:LZ('Listen, then play it back!','听一听，再弹出来！');
+  else msg=LZ('Which sound is HIGHER?','哪个声音更高？')+' ⭐'+(U.score||0);
+  h+='<div style="background:#fff3b0;border-radius:14px;padding:8px;font-weight:800;text-align:center;min-height:22px">'+msg+'</div>';
+  if(U.mode==='song'&&U.song==null)h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+SONGS.map((s,i)=>'<button class="btn w musg" data-i="'+i+'" style="padding:12px 4px;font-size:15px"><span style="font-size:30px">'+s[0]+'</span><br>'+LZ(s[1],s[2])+'</button>').join('')+'</div>';
+  if(U.mode==='hl')h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><button class="mhl" data-k="0" style="height:110px;border-radius:20px;background:#ffd6a5;font-size:44px">🐻<br><span style="font-size:16px;font-weight:800">1</span></button><button class="mhl" data-k="1" style="height:110px;border-radius:20px;background:#caf0f8;font-size:44px">🐦<br><span style="font-size:16px;font-weight:800">2</span></button></div><div class="row" style="justify-content:center"><button class="btn y" id="mhp" style="font-size:18px">🔊 '+LZ('Play again','再听一次')+'</button></div>';
+  else{const target=U.mode==='song'&&U.song!=null&&U.pos<SONGS[U.song][3].length?SONGS[U.song][3][U.pos]:-1;
+    h+='<div style="display:flex;gap:4px;align-items:flex-end;justify-content:center;background:#6b4226;border-radius:16px;padding:10px 6px;margin-top:10px">'+NOTES.map((n,i)=>'<button class="mnb" data-i="'+i+'" style="flex:1;height:'+(130-i*8)+'px;border-radius:10px;background:'+n[2]+';color:#fff;font-weight:800;font-size:12px;'+(i===target?'box-shadow:0 0 0 4px #fff,0 0 16px 6px #fff;':'')+'">'+n[1]+'</button>').join('')+'</div>';
+    if(U.mode==='free')h+='<div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="mdr" data-k="big" style="font-size:44px;width:80px;height:80px;border-radius:50%;background:#e9c46a">🥁</button><button class="mdr" data-k="small" style="font-size:34px;width:66px;height:66px;border-radius:50%;background:#f4a261">🪘</button><button class="mdr" data-k="bell" style="font-size:30px;width:60px;height:60px;border-radius:50%;background:#ffe066">🔔</button></div>';}
+  if(U.mode==='copy'&&!U.seq)h+='<div class="row" style="justify-content:center"><button class="btn g" id="mcs" style="font-size:18px">▶️ '+LZ('Start','开始')+'</button></div>';
+  if(U.mode==='song'&&U.song!=null)h+='<div class="row" style="justify-content:center"><button class="btn w" id="msl">🎶</button></div>';
+  h+='<div class="row" style="justify-content:center">'+backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;bindBack();
+  document.querySelectorAll('.mum').forEach(b=>b.onclick=()=>{MU={mode:b.dataset.m,score:0};if(MU.mode==='hl')hlNew();else musRender();});
+  document.querySelectorAll('.musg').forEach(b=>b.onclick=()=>{U.song=+b.dataset.i;U.pos=0;musRender();});
+  if($('msl'))$('msl').onclick=()=>{U.song=null;musRender();};
+  if($('mcs'))$('mcs').onclick=()=>{U.seq=[Math.floor(Math.random()*8),Math.floor(Math.random()*8)];U.score=0;copyPlay();};
+  document.querySelectorAll('.mdr').forEach(b=>b.onclick=()=>{drum(b.dataset.k);b.style.transform='scale(.9)';setTimeout(()=>b.style.transform='',120);});
+  document.querySelectorAll('.mnb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;note(i);b.style.transform='translateY(4px)';setTimeout(()=>b.style.transform='',120);
+    if(U.mode==='song'&&U.song!=null){const S=SONGS[U.song][3];if(U.pos<S.length&&i===S[U.pos]){U.pos++;if(U.pos>=S.length)setTimeout(chime,500);musRender();}}
+    if(U.mode==='copy'&&U.seq&&!U.listen){U.inp.push(i);if(U.seq[U.inp.length-1]!==i){snd(150,.3,'square',.08,.7);sayName(LZ('Oops! Listen again.','哎呀！再听一次。'));setTimeout(copyPlay,900);return;}
+      if(U.inp.length===U.seq.length){U.score++;chime();sayName(LZ('Yes!','对了！'));U.seq.push(Math.floor(Math.random()*8));if(U.seq.length>7)U.seq=U.seq.slice(0,2);setTimeout(copyPlay,1400);}else musRender();}});
+  document.querySelectorAll('.mhl').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===U.hi){U.score=(U.score||0)+1;chime();sayName(LZ('Yes! That one is higher, like a little bird!','对！那个更高，像小鸟一样！'));setTimeout(hlNew,1600);}else{snd(150,.25,'square',.08,.7);sayName(LZ('That one is lower, like a big bear. Listen again!','那个更低，像大熊一样。再听一次！'));}});
+  if($('mhp'))$('mhp').onclick=hlPlay;}
+function copyPlay(){const U=MU;if(!U||U.mode!=='copy')return;U.listen=1;U.inp=[];musRender();U.seq.forEach((n,k)=>setTimeout(()=>{if(MU!==U)return;note(n,.35);const b=document.querySelector('.mnb[data-i="'+n+'"]');if(b){b.style.boxShadow='0 0 0 4px #fff,0 0 16px 6px #fff';setTimeout(()=>b.style.boxShadow='',300);}},600+k*550));setTimeout(()=>{if(MU!==U)return;U.listen=0;musRender();},600+U.seq.length*550);}
+function hlNew(){const U=MU;let a=Math.floor(Math.random()*8),b=Math.floor(Math.random()*8);while(Math.abs(a-b)<3){b=Math.floor(Math.random()*8);}U.pair=[a,b];U.hi=a>b?0:1;musRender();setTimeout(hlPlay,300);}
+function hlPlay(){const U=MU;if(!U.pair)return;note(U.pair[0],.5);setTimeout(()=>{if(MU===U)note(U.pair[1],.5);},800);}
+
+// ---------- ANIMAL HOMES ----------
+const HABS={sea:['🌊','Sea','大海','#48cae4'],forest:['🌳','Forest','森林','#52b788'],desert:['🏜️','Desert','沙漠','#e9c46a'],ice:['🧊','Ice & Snow','冰雪','#caf0f8'],farm:['🏡','Farm','农场','#ffd6a5'],grass:['🌾','Grassland','草原','#d4a373'],pond:['🪷','Pond & River','池塘和河流','#90e0ef'],sky:['☁️','Sky & Trees','天空和树上','#e0f2ff']};
+const ANIMHOME=[['🐟','fish','鱼','sea','🦐','tiny shrimp','小虾','Fish breathe with gills!','鱼用鳃呼吸！'],['🐬','dolphin','海豚','sea','🐟','fish','鱼','Dolphins are very smart!','海豚非常聪明！'],['🐙','octopus','章鱼','sea','🦀','crabs','螃蟹','An octopus has eight arms!','章鱼有八条腿！'],['🦈','shark','鲨鱼','sea','🐟','fish','鱼','Sharks have many rows of teeth!','鲨鱼有好几排牙齿！'],
+['🐒','monkey','猴子','forest','🍌','bananas','香蕉','Monkeys swing from tree to tree!','猴子在树之间荡来荡去！'],['🐻','bear','熊','forest','🍯','honey','蜂蜜','Bears sleep all winter!','熊整个冬天都在睡觉！'],['🦊','fox','狐狸','forest','🐭','mice','老鼠','Foxes have bushy tails!','狐狸有毛茸茸的尾巴！'],['🐯','tiger','老虎','forest','🥩','meat','肉','Every tiger has different stripes!','每只老虎的条纹都不一样！'],
+['🐪','camel','骆驼','desert','🌵','desert plants','沙漠植物','Camels can go a long time without water!','骆驼可以很久不喝水！'],['🦂','scorpion','蝎子','desert','🦗','bugs','虫子','Scorpions glow under special light!','蝎子在特别的光下会发光！'],['🦎','lizard','蜥蜴','desert','🦗','bugs','虫子','Lizards love warm sunshine!','蜥蜴喜欢温暖的阳光！'],
+['🐧','penguin','企鹅','ice','🐟','fish','鱼','Penguins slide on their tummies!','企鹅用肚子滑冰！'],['🐻‍❄️','polar bear','北极熊','ice','🦭','seals','海豹','Polar bears are great swimmers!','北极熊很会游泳！'],['🦭','seal','海豹','ice','🐟','fish','鱼','Seals clap their flippers!','海豹会拍鳍！'],
+['🐄','cow','奶牛','farm','🌿','grass','草','Cows give us milk!','奶牛给我们牛奶！'],['🐔','chicken','鸡','farm','🌾','grain','谷子','Hens lay eggs!','母鸡会下蛋！'],['🐖','pig','猪','farm','🌽','corn','玉米','Pigs roll in mud to stay cool!','猪在泥里打滚降温！'],['🐑','sheep','绵羊','farm','🌿','grass','草','Sheep give us wool!','绵羊给我们羊毛！'],
+['🦁','lion','狮子','grass','🥩','meat','肉','A lion\'s roar is very loud!','狮子的吼声很响！'],['🦒','giraffe','长颈鹿','grass','🍃','tree leaves','树叶','Giraffes eat leaves high in trees!','长颈鹿吃高处的树叶！'],['🦓','zebra','斑马','grass','🌿','grass','草','Zebras have black and white stripes!','斑马有黑白条纹！'],['🐘','elephant','大象','grass','🍌','fruit and plants','水果和植物','Elephants drink with their trunks!','大象用鼻子喝水！'],
+['🐸','frog','青蛙','pond','🪰','flies','苍蝇','Frogs catch flies with their tongue!','青蛙用舌头抓苍蝇！'],['🦆','duck','鸭子','pond','🌾','seeds','种子','Ducks paddle with webbed feet!','鸭子用蹼脚划水！'],['🐊','crocodile','鳄鱼','pond','🐟','fish','鱼','Crocodiles have very strong jaws!','鳄鱼的嘴巴很有力！'],
+['🦉','owl','猫头鹰','sky','🐭','mice','老鼠','Owls hunt at night!','猫头鹰晚上捕猎！'],['🦜','parrot','鹦鹉','sky','🌰','nuts','坚果','Parrots can talk!','鹦鹉会说话！'],['🐿️','squirrel','松鼠','sky','🌰','nuts','坚果','Squirrels hide nuts for winter!','松鼠为冬天藏坚果！']];
+const FOODS=['🐟','🍌','🍯','🥩','🌿','🌾','🌽','🌰','🦐','🐭','🍃','🌵','🦗','🪰','🦭','🦀'];
+let AH=null;
+function openHomes(){AH={order:ANIMHOME.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,8),i:0,score:0,step:'home'};ahRender();}
+function ahRender(){const A=AH;if(A.i>=A.order.length){chime();sayName(LZ('You know so much about animals!','你懂好多动物知识！'));openModal('<h2>🐾 '+LZ('Animal Expert!','动物小专家！')+' <button class="x" id="mx">✕</button></h2><div style="text-align:center;font-size:60px">🦁🐧🐒</div><p style="text-align:center;font-size:22px">⭐ '+A.score+'/'+(A.order.length*2)+'</p><div class="row" style="justify-content:center"><button class="btn g" id="aha">🔄</button>'+backBtn()+'</div>');$('mx').onclick=closeModal;$('aha').onclick=openHomes;bindBack();return;}
+  const a=ANIMHOME[A.order[A.i]];let h='<h2>🐾 '+(A.step==='home'?LZ('Where does it live?','它住在哪里？'):LZ('What does it eat?','它吃什么？'))+' <span style="font-size:13px">'+(A.i+1)+'/'+A.order.length+' ⭐'+A.score+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="text-align:center;font-size:80px;line-height:1.1">'+a[0]+'</div><div style="text-align:center;font-size:20px;font-weight:800;margin-bottom:8px">'+esc(LZ(a[1],a[2]))+'</div>';
+  if(A.step==='home'){if(!A.opts){const o=[a[3]];const ks=Object.keys(HABS).filter(k=>k!==a[3]).sort(()=>Math.random()-.5);o.push(ks[0],ks[1]);A.opts=o.sort(()=>Math.random()-.5);}
+    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+A.opts.map(k=>'<button class="aho" data-k="'+k+'" style="border-radius:18px;padding:10px 2px;background:'+HABS[k][3]+';font-size:14px;font-weight:800"><span style="font-size:42px">'+HABS[k][0]+'</span><br>'+LZ(HABS[k][1],HABS[k][2])+'</button>').join('')+'</div>';}
+  else{if(!A.opts){const o=[a[4]];const fs=FOODS.filter(f=>f!==a[4]).sort(()=>Math.random()-.5);o.push(fs[0],fs[1]);A.opts=o.sort(()=>Math.random()-.5);}
+    h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+A.opts.map(f=>'<button class="ahf" data-f="'+f+'" style="border-radius:18px;height:90px;background:#fff6e5;font-size:50px">'+f+'</button>').join('')+'</div>';}
+  h+='<div class="row" style="justify-content:center">'+backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;bindBack();
+  setTimeout(()=>sayName(A.step==='home'?LZ('Where does the '+a[1]+' live?',a[2]+'住在哪里？'):LZ('What does the '+a[1]+' eat?',a[2]+'吃什么？')),200);
+  document.querySelectorAll('.aho').forEach(b=>b.onclick=()=>{if(b.dataset.k===a[3]){if(!A.miss)A.score++;A.miss=0;chime();sayName(LZ('Yes! The '+a[1]+' lives in the '+HABS[a[3]][1].toLowerCase()+'.','对！'+a[2]+'住在'+HABS[a[3]][2]+'。'));A.step='food';A.opts=null;setTimeout(ahRender,1900);}else{A.miss=1;snd(220,.2,'square',.08,.7);b.style.opacity=.35;}});
+  document.querySelectorAll('.ahf').forEach(b=>b.onclick=()=>{if(b.dataset.f===a[4]){if(!A.miss)A.score++;A.miss=0;chime();sayName(LZ('Yes! It eats '+a[5]+'. '+a[7],'对！它吃'+a[6]+'。'+a[8]));A.step='home';A.opts=null;A.i++;setTimeout(ahRender,2600);}else{A.miss=1;snd(220,.2,'square',.08,.7);b.style.opacity=.35;}});}
 
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
