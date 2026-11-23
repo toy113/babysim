@@ -131,33 +131,76 @@ textarea{height:110px;font-size:12px;resize:none}
 .bar{height:14px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:12px}
 .bar div{height:100%;background:linear-gradient(90deg,#ffd23f,#ff5a8a)}
 .note{font-size:13px;color:#887;margin-top:8px}
+/* ---- Kid-friendly UI (4 y/o) ---- */
+#top{gap:5px;align-items:flex-start;flex-wrap:wrap;padding-left:8px;padding-right:8px}
+.kbtn{pointer-events:auto;background:#fff;border-radius:20px;min-width:54px;height:62px;padding:4px 8px;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:16px;line-height:1;flex:none}
+.kbtn .ki{font-size:30px;line-height:1}
+.kbtn small{font-size:12.5px;font-weight:800;margin-top:3px}
+.kbtn.learn{background:#ffd23f;min-width:60px}
+.kbtn.learn .ki{animation:wig 2.6s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(12deg)}95%{transform:rotate(-6deg)}}
+.kbtn.quest{background:#ff9f1c;color:#fff}
+.kbtn.drive{background:#2ec4b6;color:#fff}
+.kbtn.star{height:44px;font-size:16px;min-width:0;padding:0 10px;flex-direction:row;gap:4px;border-radius:16px;margin-top:9px}
+.kbtn.sm{min-width:44px;width:44px;height:44px;font-size:21px;border-radius:50%;margin-top:9px;padding:0}
+.kbtn:active,.kbtn.press{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+#pbar{display:none;flex-basis:100%;gap:6px;flex-wrap:wrap;pointer-events:auto;background:rgba(255,255,255,.92);border-radius:18px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#pbar .plbl{font-size:12px;font-weight:800;color:#6c5ce7;width:100%;padding:0 4px}
+body.parent #pbar{display:flex}
+body.parent #bParent{background:#6c5ce7;color:#fff}
+#bParent{background:#f1f1f1}
+#bParent.hold{background:conic-gradient(#6c5ce7 var(--p,0%),#fff 0)}
+.tool{height:62px;min-width:68px;flex-direction:column;justify-content:center;gap:2px;padding:0 10px;border-radius:18px}
+.tool .ti{font-size:28px;line-height:1}
+.tool small{font-size:12.5px;font-weight:800}
+.tool.rm{min-width:56px;background:#ffe5e5}
+.tool.sm{width:44px;min-width:44px;height:44px;border-radius:50%;padding:0}
+#tabs{gap:6px;padding:2px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:68px;padding:2px;border-radius:18px;gap:2px;transition:transform .15s}
+.tab .ti{font-size:30px;line-height:1}
+.tab small{font-size:10.5px;font-weight:800;line-height:1.05;max-width:66px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab.on{background:#ffd23f;transform:scale(1.07);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.sub{padding:9px 14px;font-size:14px;border-radius:14px}
+.card{width:100px;height:112px;border-radius:20px}
+.card .em{font-size:46px}
+.card .pimg{width:70px;height:70px}
+.card .nm{font-size:12.5px}
+.x{width:48px;height:48px;font-size:22px;border-radius:16px}
+.btn{min-height:48px;border-radius:14px}
+.box{border-radius:28px}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.pop{animation:pop .3s}
+#toast{font-size:20px;padding:12px 20px;border-radius:22px;max-width:92vw;text-align:center}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="top">
-  <div class="pill" id="title">🎡 My Park</div>
-  <div class="pill" id="stGuests">👥 0</div>
-  <button class="pill" id="stCollect">⭐ 0/50</button>
-  <button class="pill qbtn" id="bQuest">🎯 Quest</button>
-  <button class="pill" id="bBook">📖</button>
-  <button class="pill" id="bLearn" style="background:#ffd23f;font-weight:800">🎓</button>
-  <button class="pill qbtn" id="bMath" style="background:#2ec4b6;color:#fff">🔢 Math</button>
-  <button class="pill" id="bLang" style="font-weight:800">中文</button>
+  <button class="kbtn learn" id="bLearn"><span class="ki">🎓</span><small data-l="Learn|学习">Learn</small></button>
+  <button class="kbtn quest qbtn" id="bQuest"><span class="ki">🎯</span><small data-l="Quest|任务">Quest</small></button>
+  <button class="kbtn drive" id="bDrive"><span class="ki">🚗</span><small data-l="Drive|开车">Drive</small></button>
+  <button class="kbtn star" id="stCollect">⭐ 0/50</button>
   <div class="spacer"></div>
-  <button class="ibtn drive" id="bDrive">🚗 Drive</button>
-  <button class="ibtn" id="bUndo" title="Undo">↶</button>
-  <button class="ibtn" id="bSound" title="Sound">🔊</button>
-  <button class="ibtn save" id="bSave">💾 Save</button>
+  <button class="kbtn sm" id="bUndo" title="Undo">↶</button>
+  <button class="kbtn sm" id="bParent" title="Grown-ups">⚙️</button>
+  <div id="pbar"><div class="plbl" data-l="👨‍👩‍👦 For grown-ups|👨‍👩‍👦 家长区">For grown-ups</div>
+    <button class="pill" id="title">🎡 My Park</button>
+    <div class="pill" id="stGuests">👥 0</div>
+    <button class="pill" id="bBook">📖</button>
+    <button class="pill qbtn" id="bMath" style="background:#2ec4b6;color:#fff">🔢 Math</button>
+    <button class="pill" id="bLang" style="font-weight:800">中文</button>
+    <button class="pill" id="bSound" title="Sound">🔊</button>
+    <button class="pill" id="bSave" style="background:#ffd23f">💾 Save</button>
+  </div>
 </div>
 
 <div id="bottom">
   <div id="tools">
-    <button class="tool" data-mode="look">✋ Look</button>
-    <button class="tool on" data-mode="build">🔨 Build</button>
-    <button class="tool rm" data-mode="remove">🧹 Remove</button>
-    <button class="tool wand" data-mode="wand">🪄 Magic</button>
+    <button class="tool" data-mode="look"><span class="ti">✋</span><small data-l="Play|玩">Play</small></button>
+    <button class="tool on" data-mode="build"><span class="ti">🔨</span><small data-l="Build|建造">Build</small></button>
+    <button class="tool wand" data-mode="wand"><span class="ti">🪄</span><small data-l="Magic|魔法">Magic</small></button>
+    <button class="tool rm" data-mode="remove"><span class="ti">🧹</span><small data-l="Remove|清除">Remove</small></button>
     <button class="tool sm" id="zOut">➖</button>
     <button class="tool sm" id="zIn">➕</button>
     <button class="tool sm" id="bHome" title="Go to park">🎯</button>
@@ -1728,12 +1771,12 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['pass','🛂','Passport','护照','#e8f7ff']];
+function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff']];
   let h='<h2>🎓 '+LZ('Learning Games','学习游戏')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">';
   h+=T.map(t=>'<button class="lrn" data-k="'+t[0]+'" style="border-radius:18px;padding:10px 4px;background:'+t[4]+';font-size:13px;font-weight:800;line-height:1.2"><span style="font-size:38px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
   openModal(h);$('mx').onclick=closeModal;
   document.querySelectorAll('.lrn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sayName(b.textContent.trim().slice(2));
-    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),pass:openPassport})[k]();});}
+    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:()=>openMaze(5),space:openSpace,math:()=>{closeModal();$('bMath').click();},pass:openPassport})[k]();});}
 function backBtn(){return '<button class="btn w" id="lback">🎓</button>';}
 function bindBack(){if($('lback'))$('lback').onclick=openLearn;}
 
@@ -2192,6 +2235,115 @@ function bridgeRender(){const B=BRG,cw=Math.floor(Math.min(300,40*B.gap)/B.gap);
       B.car=c;if(!B.deck[c]){B.state='fall';bridgeRender();snd(150,.5,'sawtooth',.12,.4);sayName(LZ('Splash! There is a hole in the bridge. Add a plank!','扑通！桥上有个洞，加一块木板！'));setTimeout(()=>{if(BRG===B){B.state='build';B.car=-1;bridgeRender();}},2200);return;}
       if(!brSupported(c)){B.state='fall';bridgeRender();snd(120,.6,'sawtooth',.12,.4);sayName(LZ('Crack! That plank is too far from a pillar. Add a pillar!','咔嚓！那块木板离桥墩太远了，加个桥墩！'));setTimeout(()=>{if(BRG===B){B.state='build';B.car=-1;bridgeRender();}},2400);return;}
       snd(300+c*30,.06,'triangle',.06,1);const el=$('brcar');const cw=Math.floor(Math.min(300,40*B.gap)/B.gap);el.style.left=(60+c*cw+cw/2-20)+'px';setTimeout(step,480);};setTimeout(step,400);};}
+
+// ---------- LITTLE DENTIST CLINIC ----------
+const DPAT=[['🐶','Puppy','小狗'],['🐱','Kitty','小猫'],['🐰','Bunny','小兔'],['🦁','Lion','狮子'],['🐻','Bear','小熊'],['🐵','Monkey','小猴'],['🐯','Tiger','老虎'],['🐼','Panda','熊猫'],['🦊','Fox','狐狸'],['🐷','Piggy','小猪']];
+const DTOOLS=[['mirror','🔍','Look','看一看'],['brush','🪥','Brush','刷牙'],['drill','🔧','Fix','补牙'],['water','💧','Rinse','冲水']];
+let DC=null,DCN=0;try{DCN=+LS.get('bpb_dent')||0;}catch(e){}
+function openDentist(){const p=DPAT[Math.floor(Math.random()*DPAT.length)];const teeth=[];for(let i=0;i<12;i++)teeth.push({dirty:0,hole:0,seen:0});
+  const idx=[...Array(12).keys()].sort(()=>Math.random()-.5);idx.slice(0,3).forEach(i=>teeth[i].dirty=2);idx.slice(3,5).forEach(i=>teeth[i].hole=1);
+  DC={p,teeth,tool:'mirror',step:0,rinsed:0};dentRender();sayName(LZ('Hello Doctor! '+p[1]+' has a toothache. Look in the mouth!','医生你好！'+p[2]+'牙疼。看看嘴巴里面！'));}
+function dentLeft(){const D=DC;return{dirty:D.teeth.filter(t=>t.dirty>0).length,hole:D.teeth.filter(t=>t.hole).length,unseen:D.teeth.filter(t=>!t.seen&&(t.hole||t.dirty)).length};}
+function dentRender(){const D=DC,L=dentLeft();const done=!L.dirty&&!L.hole&&D.rinsed;
+  let h='<h2>🦷 '+LZ('Little Dentist','小牙医')+' <span style="font-size:13px">👨‍⚕️'+DCN+'</span><button class="x" id="mx">✕</button></h2>';
+  let msg;if(done)msg=LZ('All better! Give a sticker!','治好了！送一张贴纸！');else if(L.unseen)msg=LZ('🔍 Look at each tooth to find problems!','🔍 看看每颗牙，找出问题！');else if(L.dirty)msg=LZ('🪥 Brush the yellow teeth!','🪥 刷干净黄黄的牙！');else if(L.hole)msg=LZ('🔧 Fix the holes!','🔧 把洞补好！');else msg=LZ('💧 Rinse the mouth!','💧 冲一冲嘴巴！');
+  h+='<div style="display:flex;align-items:center;gap:8px;background:#e0fbfc;border-radius:14px;padding:6px 10px"><span style="font-size:46px">'+D.p[0]+'</span><b style="font-size:16px">'+msg+'</b></div>';
+  const tooth=(t,i)=>{const show=t.seen;let bg='#fff',ic='';if(show&&t.dirty>0){bg=t.dirty>1?'#e9d8a6':'#f4ecd0';ic='🦠';}if(show&&t.hole){bg='#fff';ic='⚫';}if(t.fixed)ic='⭐';
+    return '<button class="dth" data-i="'+i+'" style="width:40px;height:'+(i<6?50:46)+'px;background:'+bg+';border-radius:'+(i<6?'10px 10px 16px 16px':'16px 16px 10px 10px')+';font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)">'+(show?ic:'')+'</button>';};
+  h+='<div style="margin:10px auto;background:#9d0208;border-radius:46% 46% 50% 50%;padding:16px 10px;max-width:330px"><div style="display:flex;gap:4px;justify-content:center;background:#ff8fab;border-radius:26px 26px 10px 10px;padding:6px 6px 0">'+D.teeth.slice(0,6).map((t,i)=>tooth(t,i)).join('')+'</div><div style="height:22px;display:flex;align-items:center;justify-content:center"><div style="width:110px;height:16px;background:#ff4d6d;border-radius:50%"></div></div><div style="display:flex;gap:4px;justify-content:center;background:#ff8fab;border-radius:10px 10px 26px 26px;padding:0 6px 6px">'+D.teeth.slice(6).map((t,i)=>tooth(t,i+6)).join('')+'</div></div>';
+  if(!done)h+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+DTOOLS.map(t=>'<button class="dtl" data-t="'+t[0]+'" style="border-radius:16px;padding:6px 2px;font-weight:800;font-size:13px;background:'+(D.tool===t[0]?'#6c5ce7;color:#fff':'#f1eefc')+'"><span style="font-size:32px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
+  else h+='<div style="text-align:center;font-size:60px">⭐🦷✨</div><div class="row" style="justify-content:center"><button class="btn g" id="dnx" style="font-size:18px">➡️ '+LZ('Next patient','下一位病人')+'</button>'+backBtn()+'</div>';
+  if(!done)h+='<div class="row" style="justify-content:center">'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();if($('dnx'))$('dnx').onclick=openDentist;
+  document.querySelectorAll('.dtl').forEach(b=>b.onclick=()=>{D.tool=b.dataset.t;const t=DTOOLS.find(x=>x[0]===D.tool);sayName(LZ(t[2],t[3]));if(D.tool==='water'){const L2=dentLeft();if(L2.dirty||L2.hole){sayName(LZ('Not yet! Fix all the teeth first.','还没好！先把牙齿都治好。'));}else{D.rinsed=1;DCN++;try{LS.set('bpb_dent',DCN);}catch(e){}snd(500,.4,'sine',.1,1.8);chime();const tip=DTIPS[DCN%DTIPS.length];setTimeout(()=>sayName(LZ('All better! ','治好啦！')+LZ(tip[0],tip[1])),300);}}dentRender();});
+  document.querySelectorAll('.dth').forEach(b=>b.onclick=()=>{const t=D.teeth[+b.dataset.i];
+    if(D.tool==='mirror'){t.seen=1;if(t.hole){snd(300,.15,'square',.07,.8);sayName(LZ('A hole! We need to fix it.','有个洞！要补一补。'));}else if(t.dirty){snd(400,.1,'triangle',.07,.9);sayName(LZ('Germs! Brush it.','有细菌！刷一刷。'));}else{snd(900,.06,'triangle',.06,1.2);}}
+    else if(D.tool==='brush'){if(!t.seen){sayName(LZ('Look first with the mirror!','先用镜子看一看！'));}else if(t.dirty>0){t.dirty--;snd(1000+Math.random()*300,.05,'triangle',.06,.8);if(!t.dirty)sayName(LZ('Clean!','干净了！'));}}
+    else if(D.tool==='drill'){if(!t.seen){sayName(LZ('Look first with the mirror!','先用镜子看一看！'));}else if(t.hole){t.hole=0;t.fixed=1;snd(1800,.25,'sawtooth',.04,1.02);setTimeout(()=>snd(800,.1,'triangle',.1,1.3),260);sayName(LZ('Fixed! Good job, doctor!','补好了！医生真棒！'));}else sayName(LZ('This tooth is okay.','这颗牙没问题。'));}
+    dentRender();});}
+
+// ---------- OPPOSITES ----------
+const OPPS=[['🐘','big','大','🐭','small','小'],['🔥','hot','热','🧊','cold','冷'],['🐆','fast','快','🐢','slow','慢'],['🦒','tall','高','🐁','short','矮'],['☀️','day','白天','🌙','night','晚上'],['😊','happy','开心','😢','sad','难过'],['🍷','full','满','🫙','empty','空'],['⬆️','up','上','⬇️','down','下'],['🔊','loud','大声','🤫','quiet','安静'],['🏋️','heavy','重','🪶','light','轻'],['🚪','open','开','🔒','closed','关'],['💧','wet','湿','🏜️','dry','干'],['🧼','clean','干净','💩','dirty','脏'],['🐍','long','长','🐛','short','短'],['👴','old','老','👶','young','小'],['🌕','round','圆','⬛','square','方'],['➕','more','多','➖','less','少'],['🟢','go','走','🔴','stop','停'],['😴','asleep','睡着','😃','awake','醒着'],['🍬','sweet','甜','🍋','sour','酸']];
+let OP=null;
+function openOpp(){OP={i:0,score:0,order:OPPS.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,10)};oppRender();}
+function oppRender(){const O=OP;if(O.i>=O.order.length){chime();sayName(LZ('Great job with opposites!','反义词真棒！'));openModal('<h2>↔️ '+LZ('Opposites Star!','反义词小明星！')+' <button class="x" id="mx">✕</button></h2><p style="text-align:center;font-size:24px">⭐ '+O.score+'/'+O.order.length+'</p><div class="row" style="justify-content:center"><button class="btn g" id="opa">🔄</button>'+backBtn()+'</div>');$('mx').onclick=closeModal;$('opa').onclick=openOpp;bindBack();return;}
+  const q=OPPS[O.order[O.i]],flip=O.i%2===1;const A=flip?[q[3],q[4],q[5]]:[q[0],q[1],q[2]],B=flip?[q[0],q[1],q[2]]:[q[3],q[4],q[5]];
+  if(O.optFor!==O.i){const o=[B];const others=OPPS.filter((_,j)=>j!==O.order[O.i]).sort(()=>Math.random()-.5).slice(0,2).map(x=>Math.random()<.5?[x[0],x[1],x[2]]:[x[3],x[4],x[5]]);O.opts=o.concat(others).sort(()=>Math.random()-.5);O.optFor=O.i;O.miss=0;}
+  let h='<h2>↔️ '+LZ('Opposites','反义词')+' <span style="font-size:13px">'+(O.i+1)+'/'+O.order.length+' ⭐'+O.score+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="text-align:center;background:#fff3b0;border-radius:18px;padding:10px"><div style="font-size:80px;line-height:1.1">'+A[0]+'</div><div style="font-size:26px;font-weight:900">'+LZ(A[1].toUpperCase(),A[2])+'</div><div style="font-weight:700">'+LZ('What is the opposite?','相反的是什么？')+'</div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">'+O.opts.map((o,i)=>'<button class="opo" data-i="'+i+'" style="border-radius:18px;padding:8px 2px;background:#e0f2ff;font-size:15px;font-weight:800"><span style="font-size:50px">'+o[0]+'</span><br>'+LZ(o[1],o[2])+'</button>').join('')+'</div><div class="row" style="justify-content:center">'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();setTimeout(()=>sayName(LZ(A[1]+'! What is the opposite of '+A[1]+'?',A[2]+'！'+A[2]+'的反义词是什么？')),200);
+  document.querySelectorAll('.opo').forEach(b=>b.onclick=()=>{const o=O.opts[+b.dataset.i];if(o[1]===B[1]&&o[0]===B[0]){if(!O.miss)O.score++;chime();b.style.background='#d8f3dc';sayName(LZ(A[1]+' and '+B[1]+'!',A[2]+'和'+B[2]+'！'));O.i++;setTimeout(oppRender,1700);}else{O.miss=1;snd(220,.2,'square',.08,.7);b.style.opacity=.35;sayName(LZ(o[1],o[2]));}});}
+
+// ---------- SHARING (fair share) ----------
+const SHL=[[4,2],[6,2],[6,3],[8,2],[8,4],[9,3],[10,2],[10,5],[12,3],[12,4],[12,6],[15,3]];
+const SHF=['🐶','🐱','🐰','🐻','🐼','🦊'],SHT=[['🍪','cookies','饼干'],['🍓','strawberries','草莓'],['🍬','candies','糖果'],['🍩','donuts','甜甜圈'],['🍇','grapes','葡萄']];
+let SH=null,SHLV=1;try{SHLV=+LS.get('bpb_share')||1;}catch(e){}
+function openShare(lv){lv=lv||SHLV;const L=SHL[Math.min(lv,SHL.length)-1],t=SHT[(lv-1)%SHT.length];SH={lv,n:L[0],f:L[1],t,plates:Array(L[1]).fill(0),friends:SHF.slice().sort(()=>Math.random()-.5).slice(0,L[1])};shareRender();sayName(LZ('Share '+L[0]+' '+t[1]+' with '+L[1]+' friends. Everyone gets the same!','把'+L[0]+'个'+t[2]+'分给'+L[1]+'个朋友，每人一样多！'));}
+function shareRender(){const S=SH;const used=S.plates.reduce((a,b)=>a+b,0),left=S.n-used;
+  let h='<h2>🍪 '+LZ('Fair Share','平均分')+' <span style="font-size:13px">'+LZ('Level','第')+' '+S.lv+LZ('','关')+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="text-align:center;font-weight:800;font-size:16px">'+LZ('Tap a friend\'s plate to give one '+S.t[0],'点朋友的盘子，给一个'+S.t[0])+'</div>';
+  h+='<div style="background:#fff3b0;border-radius:18px;padding:8px;margin:6px 0;min-height:56px;text-align:center;font-size:30px;line-height:1.2">'+(left?S.t[0].repeat(left):'✨')+'<div style="font-size:13px;font-weight:800">'+LZ('Left: ','还剩：')+left+'</div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat('+Math.min(3,S.f)+',1fr);gap:8px">'+S.plates.map((c,i)=>'<button class="shp" data-i="'+i+'" style="border-radius:20px;padding:6px;background:#f8f6ff"><div style="font-size:40px">'+S.friends[i]+'</div><div style="min-height:52px;border-radius:50%;background:#fff;border:4px solid #dee2e6;font-size:22px;padding:4px;line-height:1.15">'+S.t[0].repeat(c)+'</div><div style="font-weight:900;font-size:18px">'+c+'</div></button>').join('')+'</div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn g" id="shok" style="font-size:18px">✅ '+LZ('Done!','分好了！')+'</button><button class="btn w" id="shrs">🔄</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('shrs').onclick=()=>{S.plates=S.plates.map(()=>0);shareRender();};
+  document.querySelectorAll('.shp').forEach(b=>b.onclick=()=>{if(!left){sayName(LZ('No more left!','没有了！'));return;}const i=+b.dataset.i;S.plates[i]++;snd(500+S.plates[i]*60,.08,'triangle',.1,1.3);sayName(String(S.plates[i]));shareRender();});
+  $('shok').onclick=()=>{const same=S.plates.every(c=>c===S.plates[0]);if(left){sayName(LZ('There are still '+left+' left. Keep sharing!','还剩'+left+'个，继续分！'));return;}
+    if(!same){snd(220,.2,'square',.08,.7);sayName(LZ('Oh no, not fair! Someone has more. Try again!','哎呀，不公平！有人多了。再试试！'));return;}
+    chime();const each=S.plates[0];if(S.lv>=SHLV){SHLV=Math.min(SHL.length,S.lv+1);try{LS.set('bpb_share',SHLV);}catch(e){}}
+    sayName(LZ(S.n+' shared by '+S.f+' is '+each+' each. Fair!',S.n+'分给'+S.f+'个人，每人'+each+'个。很公平！'));
+    openModal('<h2>🎉 '+LZ('Fair share!','分得很公平！')+'</h2><div style="text-align:center;font-size:40px">'+S.friends.join(' ')+'</div><p style="text-align:center;font-size:24px;font-weight:900">'+S.n+' ÷ '+S.f+' = '+each+'</p><p style="text-align:center">'+LZ('Everyone gets '+each+' '+S.t[0],'每人'+each+'个'+S.t[0])+'</p><div class="row" style="justify-content:center">'+(S.lv<SHL.length?'<button class="btn g" id="shn" style="font-size:18px">➡️ '+LZ('Next','下一关')+'</button>':'')+'<button class="btn w" id="sha">🔄</button>'+backBtn()+'</div>');
+    if($('shn'))$('shn').onclick=()=>openShare(S.lv+1);$('sha').onclick=()=>openShare(S.lv);bindBack();};}
+
+// ---------- MAZE ----------
+let MZ=null;const MZH=[['🐰','🥕'],['🐭','🧀'],['🐶','🦴'],['🐝','🌸'],['🐧','🐟'],['🚀','🪐']];
+function openMaze(sz){sz=sz||5;const N=sz,W=[];for(let y=0;y<N;y++){W.push([]);for(let x=0;x<N;x++)W[y].push({n:1,e:1,s:1,w:1,v:0});}
+  const st=[[0,0]];W[0][0].v=1;while(st.length){const [x,y]=st[st.length-1];const nb=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<N&&ny<N&&!W[ny][nx].v;});
+    if(!nb.length){st.pop();continue;}const [dx,dy,a,b]=nb[Math.floor(Math.random()*nb.length)];W[y][x][a]=0;W[y+dy][x+dx][b]=0;W[y+dy][x+dx].v=1;st.push([x+dx,y+dy]);}
+  const hero=MZH[Math.floor(Math.random()*MZH.length)];const stars=[];while(stars.length<Math.floor(N/2)){const s=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];if((s[0]||s[1])&&!(s[0]===N-1&&s[1]===N-1)&&!stars.some(q=>q[0]===s[0]&&q[1]===s[1]))stars.push(s);}
+  MZ={N,W,x:0,y:0,hero,stars,got:0,done:0,trail:{'0,0':1}};mazeRender();sayName(LZ('Help '+hero[0]+' find the way!','帮小伙伴找到路！'));}
+function mazeRender(){const M=MZ,N=M.N,cs=Math.floor(300/N);
+  let g='<div id="mzb" style="position:relative;width:'+(cs*N+6)+'px;height:'+(cs*N+6)+'px;margin:6px auto;background:#d8f3dc;border:3px solid #2d6a4f;border-radius:10px;touch-action:none">';
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=M.W[y][x],b='4px solid #2d6a4f';const hasS=M.stars.some(s=>s[0]===x&&s[1]===y);const e=(M.x===x&&M.y===y)?M.hero[0]:(x===N-1&&y===N-1)?M.hero[1]:hasS?'⭐':'';
+    g+='<div style="position:absolute;left:'+(x*cs)+'px;top:'+(y*cs)+'px;width:'+cs+'px;height:'+cs+'px;box-sizing:border-box;'+(c.n?'border-top:'+b+';':'')+(c.s?'border-bottom:'+b+';':'')+(c.w?'border-left:'+b+';':'')+(c.e?'border-right:'+b+';':'')+'background:'+(M.trail[x+','+y]?'#b7e4c7':'transparent')+';display:flex;align-items:center;justify-content:center;font-size:'+Math.floor(cs*.62)+'px">'+e+'</div>';}
+  g+='</div>';
+  let h='<h2>🧭 '+LZ('Maze','迷宫')+' <span style="font-size:13px">⭐'+M.got+'</span><button class="x" id="mx">✕</button></h2>'+g;
+  if(M.done)h+='<div style="text-align:center;font-size:20px;font-weight:800">🎉 '+LZ('You made it!','走出来了！')+'</div><div class="row" style="justify-content:center"><button class="btn g mzs" data-s="5">5×5</button><button class="btn g mzs" data-s="7">7×7</button><button class="btn g mzs" data-s="9">9×9</button>'+backBtn()+'</div>';
+  else h+='<div style="display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,58px);gap:6px;justify-content:center;margin-top:6px"><span></span><button class="mzd" data-d="n" style="font-size:32px;border-radius:16px;background:#e0f2ff">⬆️</button><span></span><button class="mzd" data-d="w" style="font-size:32px;border-radius:16px;background:#e0f2ff">⬅️</button><button class="mzd" data-d="s" style="font-size:32px;border-radius:16px;background:#e0f2ff">⬇️</button><button class="mzd" data-d="e" style="font-size:32px;border-radius:16px;background:#e0f2ff">➡️</button></div><div class="row" style="justify-content:center"><button class="btn w mzs" data-s="5">5×5</button><button class="btn w mzs" data-s="7">7×7</button><button class="btn w mzs" data-s="9">9×9</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();document.querySelectorAll('.mzs').forEach(b=>b.onclick=()=>openMaze(+b.dataset.s));
+  document.querySelectorAll('.mzd').forEach(b=>b.onclick=()=>mazeMove(b.dataset.d));
+  const bx=$('mzb');let sx0=null,sy0=null;bx.onpointerdown=e=>{sx0=e.clientX;sy0=e.clientY;};bx.onpointerup=e=>{if(sx0==null)return;const dx=e.clientX-sx0,dy=e.clientY-sy0;sx0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;mazeMove(Math.abs(dx)>Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n'));};}
+function mazeMove(d){const M=MZ;if(M.done)return;const c=M.W[M.y][M.x];if(c[d]){snd(160,.1,'square',.06,.8);return;}M.x+=d==='e'?1:d==='w'?-1:0;M.y+=d==='s'?1:d==='n'?-1:0;M.trail[M.x+','+M.y]=1;snd(520,.05,'triangle',.07,1.2);
+  const si=M.stars.findIndex(s=>s[0]===M.x&&s[1]===M.y);if(si>=0){M.stars.splice(si,1);M.got++;snd(1000,.12,'triangle',.1,1.3);}
+  if(M.x===M.N-1&&M.y===M.N-1){M.done=1;chime();sayName(LZ('Yummy! You found the way!','找到路啦！'));}mazeRender();}
+
+// ---------- SPACE TRIP ----------
+const PLANETS=[['☀️','Sun','太阳','#ffd60a',60,['The Sun is a star. It is super hot!','太阳是一颗恒星，超级热！'],['Never look straight at the Sun!','千万不要直接看太阳！']],
+['🪨','Mercury','水星','#adb5bd',16,['Mercury is the closest planet to the Sun.','水星离太阳最近。'],['A year on Mercury is only 88 days!','水星上一年只有88天！']],
+['🟡','Venus','金星','#e9c46a',24,['Venus is the hottest planet!','金星是最热的行星！'],['Venus spins backwards!','金星是倒着转的！']],
+['🌍','Earth','地球','#4895ef',25,['Earth is our home! It has water and air.','地球是我们的家！有水和空气。'],['Earth has one Moon.','地球有一个月亮。']],
+['🔴','Mars','火星','#e76f51',20,['Mars is the red planet.','火星是红色的星球。'],['Robots drive around on Mars!','有机器人在火星上开车！']],
+['🟠','Jupiter','木星','#f4a261',48,['Jupiter is the biggest planet!','木星是最大的行星！'],['Jupiter has a giant storm called the Red Spot.','木星上有一个叫大红斑的巨大风暴。']],
+['🪐','Saturn','土星','#e9c46a',42,['Saturn has beautiful rings of ice and rock!','土星有冰和石头组成的漂亮光环！'],['Saturn could float in a giant bathtub!','土星能浮在一个超大的浴缸里！']],
+['🔵','Uranus','天王星','#90e0ef',32,['Uranus rolls on its side like a ball!','天王星侧着身子滚，像个球！'],['Uranus is very, very cold.','天王星非常非常冷。']],
+['🫐','Neptune','海王星','#3a0ca3',31,['Neptune is the farthest planet.','海王星是最远的行星。'],['Neptune has the fastest winds!','海王星的风最快！']]];
+let SP=null;try{SP={vis:JSON.parse(LS.get('bpb_space')||'{}'),at:3};}catch(e){SP={vis:{},at:3};}
+function openSpace(){SP.sel=null;spaceRender();sayName(LZ('Tap a planet to fly there!','点一颗星球，飞过去！'));}
+function spaceRender(){const S=SP;const n=Object.keys(S.vis).length;
+  let h='<h2>🚀 '+LZ('Space Trip','太空旅行')+' <span style="font-size:13px">🏅'+n+'/9</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div id="spb" style="position:relative;height:150px;border-radius:16px;background:radial-gradient(circle at 20% 30%,#3a0ca3,#10002b);overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 8px">';
+  h+='<div style="display:flex;align-items:center;gap:10px;height:100%;padding:0 6px;width:max-content">'+PLANETS.map((p,i)=>'<button class="spp" data-i="'+i+'" style="background:none;display:flex;flex-direction:column;align-items:center;color:#fff;font-size:11px;font-weight:800;position:relative"><div style="width:'+p[4]+'px;height:'+p[4]+'px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,'+p[3]+' 45%,'+p[3]+');box-shadow:0 0 '+(i?6:24)+'px '+p[3]+';'+(i===6?'outline:3px solid #f4d58d;outline-offset:4px;':'')+'"></div>'+LZ(p[1],p[2])+(S.vis[i]?' 🏅':'')+(S.at===i?'<span style="position:absolute;top:-18px;font-size:22px">🚀</span>':'')+'</button>').join('')+'</div></div>';
+  if(S.sel!=null){const p=PLANETS[S.sel];h+='<div style="background:#f8f6ff;border-radius:16px;padding:10px;margin-top:8px;display:flex;gap:10px;align-items:center"><div style="width:70px;height:70px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,'+p[3]+' 45%,'+p[3]+')"></div><div><b style="font-size:20px">'+LZ(p[1],p[2])+'</b><div style="font-size:15px">• '+esc(LZ(p[5][0],p[5][1]))+'</div><div style="font-size:15px">• '+esc(LZ(p[6][0],p[6][1]))+'</div></div></div>';}
+  else h+='<div style="text-align:center;font-weight:700;margin-top:8px">'+LZ('Tap a planet to fly there!','点一颗星球，飞过去！')+'</div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn y" id="spq">❓ '+LZ('Space quiz','太空问答')+'</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('spq').onclick=spaceQuiz;
+  document.querySelectorAll('.spp').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const from=S.at;S.at=i;S.sel=i;S.vis[i]=1;try{LS.set('bpb_space',JSON.stringify(S.vis));}catch(e){}snd(200,.6,'sawtooth',.06,3);const p=PLANETS[i];spaceRender();const sb=$('spb');if(sb)sb.scrollLeft=Math.max(0,b.offsetLeft-120);
+    setTimeout(()=>sayName(LZ(p[1]+'! '+p[5][0]+' '+p[6][0],p[2]+'！'+p[5][1]+p[6][1])),400);if(Object.keys(S.vis).length===9&&from!==i)setTimeout(chime,300);});}
+const SPQ=[['Which planet is our home?','哪颗星球是我们的家？',3],['Which is the biggest planet?','哪颗是最大的行星？',5],['Which planet has big rings?','哪颗行星有大光环？',6],['Which is the red planet?','哪颗是红色星球？',4],['Which planet is closest to the Sun?','哪颗行星离太阳最近？',1],['Which is the hottest planet?','哪颗是最热的行星？',2],['Which planet is the farthest?','哪颗行星最远？',8],['Which one is a star?','哪一个是恒星？',0]];
+function spaceQuiz(){const Q=SPQ[Math.floor(Math.random()*SPQ.length)];const o=[Q[2]];while(o.length<3){const j=Math.floor(Math.random()*9);if(!o.includes(j))o.push(j);}o.sort(()=>Math.random()-.5);
+  let h='<h2>❓ '+LZ('Space Quiz','太空问答')+' <button class="x" id="mx">✕</button></h2><div style="background:#fff3b0;border-radius:16px;padding:12px;font-size:20px;font-weight:800;text-align:center">'+LZ(Q[0],Q[1])+'</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">'+o.map(j=>{const p=PLANETS[j];return '<button class="spa" data-j="'+j+'" style="border-radius:18px;padding:10px 2px;background:#10002b;color:#fff;font-weight:800"><div style="width:54px;height:54px;margin:0 auto 4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,'+p[3]+' 45%,'+p[3]+')"></div>'+LZ(p[1],p[2])+'</button>';}).join('')+'</div><div class="row" style="justify-content:center"><button class="btn w" id="spm">🚀</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('spm').onclick=openSpace;setTimeout(()=>sayName(LZ(Q[0],Q[1])),200);
+  document.querySelectorAll('.spa').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,p=PLANETS[j];if(j===Q[2]){chime();b.style.outline='4px solid #2ec4b6';sayName(LZ('Yes! '+p[1]+'!','对！'+p[2]+'！'));setTimeout(spaceQuiz,1800);}else{snd(220,.2,'square',.08,.7);b.style.opacity=.35;sayName(LZ('That is '+p[1]+'.','那是'+p[2]+'。'));}});}
 
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
@@ -4281,13 +4433,21 @@ $('bFold').onclick=()=>{const b=$('bottom');b.classList.toggle('collapsed');$('b
 $('bUndo').onclick=undo;
 $('bSound').onclick=()=>{soundOn=!soundOn;LS.set('bpb_sound',soundOn?'1':'0');$('bSound').textContent=soundOn?'🔊':'🔇';if(soundOn)snd(660,.1,'triangle',.12,1.5);};
 $('bSound').textContent=soundOn?'🔊':'🔇';
+function kidUI(){document.querySelectorAll('[data-l]').forEach(e=>{const [en,zh]=e.dataset.l.split('|');e.textContent=ZHM?zh:en;});
+  document.querySelectorAll('.tool[data-mode]').forEach(b=>b.addEventListener('click',()=>{const l=b.querySelector('small');if(l)sayName(l.textContent);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}));
+  document.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{const l=b.querySelector('small');if(l)sayName(l.textContent);}));
+  const P=$('bParent');let ht=null,t0=0,raf=0;const stop=()=>{clearTimeout(ht);cancelAnimationFrame(raf);P.classList.remove('hold');P.style.removeProperty('--p');};
+  P.onpointerdown=e=>{e.preventDefault();if(document.body.classList.contains('parent')){document.body.classList.remove('parent');return;}t0=performance.now();P.classList.add('hold');const tick=()=>{P.style.setProperty('--p',Math.min(100,(performance.now()-t0)/12)+'%');raf=requestAnimationFrame(tick);};tick();
+    ht=setTimeout(()=>{stop();document.body.classList.add('parent');snd(880,.12,'triangle',.1,1.3);},1200);};
+  P.onpointerup=P.onpointerleave=()=>{if(P.classList.contains('hold')&&performance.now()-t0<1200){stop();toast(ZHM?'👨‍👩‍👦 家长请按住 ⚙️':'👨‍👩‍👦 Grown-ups: press and hold ⚙️');}else stop();};}
+kidUI();
 $('bSave').onclick=openSave;
 $('stCollect').onclick=openCollection;
 $('title').onclick=openSave;
 
-function renderTabs(){$('tabs').innerHTML=CATS.map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'">'+c.icon+' '+c.name+'</button>').join('');
-  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
-  const st=$('subtabs');st.classList.toggle('on',(curCat==='things'||curCat==='lego'||curCat==='eat'||curCat==='toys'||curCat==='farm'||curCat==='world')&&mode!=='wand');
+function renderTabs(){$('tabs').innerHTML=CATS.map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'"><span class="ti">'+c.icon+'</span><small>'+c.name+'</small></button>').join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;{const cc=CATS.find(x=>x.id===curCat);if(cc)sayName(cc.name);}if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
+  const st=$('subtabs');st.classList.toggle('on',(curCat==='things'||curCat==='lego'||curCat==='eat'||curCat==='toys'||curCat==='farm'||curCat==='world'||curCat==='famous')&&mode!=='wand');
   if(curCat==='lego'){st.innerHTML='<button class="sub" id="lSpin" style="background:#ffd23f;font-weight:800">🌀 Spin my LEGO</button><button class="sub" id="lRot">🔄 Turn piece</button>'+LCOLS.map(([n,c])=>'<button class="sub'+(n===legoCol?' on':'')+'" data-lc="'+n+'" style="display:flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:'+c+';border:2px solid rgba(0,0,0,.15);display:inline-block"></span>'+ZT(n)+'</button>').join('');
     st.querySelector('#lRot').onclick=()=>{legoRot=(legoRot+1)%4;sayName('Turn!');renderItems();};st.querySelector('#lSpin').onclick=spinLego;
     st.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{legoCol=b.dataset.lc;sayName(ZT(legoCol));renderTabs();renderItems();});return;}
@@ -4317,7 +4477,7 @@ function renderItems(){
   }).join('');
   $('items').querySelectorAll('.card').forEach(b=>b.onclick=()=>{sel=b.dataset.id;setMode('build');renderItems();const it=ITEMS[sel];sayName(it.kind==='lego'?(ZHM?ZT(legoCol)+'的'+it.say:legoCol+' '+it.say):it.name);snd(700,.08,'triangle',.1,1.3);toast(it.kind==='ground'?'Drag on the grass to paint '+it.name:'Tap the grass to build '+it.e+' '+it.name);});
 }
-function updateStats(){$('stGuests').textContent='👥 '+guests.length;$('stCollect').textContent='⭐ '+ever.size+'/'+RIDE_TOTAL;$('title').textContent='🎡 '+parkName;}
+function updateStats(){$('stGuests').textContent='👥 '+guests.length;$('stCollect').textContent='⭐ '+ever.size;$('title').textContent='🎡 '+parkName;}
 setInterval(updateStats,500);
 
 // ---------- SAVE / LOAD ----------
