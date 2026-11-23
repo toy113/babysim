@@ -142,7 +142,7 @@ textarea{height:110px;font-size:12px;resize:none}
   <button class="pill" id="stCollect">⭐ 0/50</button>
   <button class="pill qbtn" id="bQuest">🎯 Quest</button>
   <button class="pill" id="bBook">📖</button>
-  <button class="pill" id="bPass">🛂</button><button class="pill" id="bCode">🤖</button><button class="pill" id="bBody">🧍</button><button class="pill" id="bCook">🍳</button>
+  <button class="pill" id="bLearn" style="background:#ffd23f;font-weight:800">🎓</button>
   <button class="pill qbtn" id="bMath" style="background:#2ec4b6;color:#fff">🔢 Math</button>
   <button class="pill" id="bLang" style="font-weight:800">中文</button>
   <div class="spacer"></div>
@@ -1709,6 +1709,105 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   h+='<div class="row" style="justify-content:center">'+(C.i<49?'<button class="btn g" id="ckn" style="font-size:17px">➡️ '+LZ('Next recipe','下一道菜')+'</button>':'')+'<button class="btn w" id="cka">🔄</button><button class="btn w" id="ckm">📖</button></div>';
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
+// ---------- LEARNING HUB ----------
+function openLearn(){const T=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['pass','🛂','Passport','护照','#e8f7ff']];
+  let h='<h2>🎓 '+LZ('Learning Games','学习游戏')+' <button class="x" id="mx">✕</button></h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">';
+  h+=T.map(t=>'<button class="lrn" data-k="'+t[0]+'" style="border-radius:20px;padding:14px 6px;background:'+t[4]+';font-size:16px;font-weight:800"><span style="font-size:46px">'+t[1]+'</span><br>'+LZ(t[2],t[3])+'</button>').join('')+'</div>';
+  openModal(h);$('mx').onclick=closeModal;
+  document.querySelectorAll('.lrn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;sayName(b.textContent.trim().slice(2));
+    ({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,pass:openPassport})[k]();});}
+function backBtn(){return '<button class="btn w" id="lback">🎓</button>';}
+function bindBack(){if($('lback'))$('lback').onclick=openLearn;}
+
+// ---------- BRUSH TEETH (dentist game) ----------
+const SNACKS=[['🍬','candy','糖果',7],['🍭','lollipop','棒棒糖',7],['🍫','chocolate','巧克力',6],['🥤','soda','汽水',6],['🍩','donut','甜甜圈',6],['🍪','cookie','饼干',5],['🍰','cake','蛋糕',6],['🍟','fries','薯条',4],['🍎','apple','苹果',2],['🥕','carrot','胡萝卜',2],['🧀','cheese','奶酪',1],['🥛','milk','牛奶',1]];
+const DTIPS=[['Brush two times a day: morning and night!','每天刷两次牙：早上和晚上！'],['Use a tiny bit of toothpaste, as small as a pea!','牙膏只要挤一点点，像豌豆那么大！'],['Brush for two minutes!','刷牙要刷两分钟！'],['Brush the front, the back and the top of every tooth!','每颗牙的前面、后面和上面都要刷！'],['Spit out the toothpaste. Don\'t swallow it!','把牙膏吐出来，不要吞下去！'],['Sweet snacks feed the germs. Water is the best drink!','甜食会喂饱细菌，水是最好的饮料！'],['Visit the dentist two times a year!','每年看两次牙医！'],['Don\'t forget to brush your tongue too!','别忘了也要刷刷舌头！'],['Crunchy fruit and veggies help clean teeth!','脆脆的水果和蔬菜能帮忙清洁牙齿！'],['Milk and cheese make teeth strong!','牛奶和奶酪让牙齿更坚固！']];
+let BR=null,BRN=0;try{BRN=+LS.get('bpb_brush')||0;}catch(e){}
+function openBrush(){const sn=SNACKS[Math.floor(Math.random()*SNACKS.length)];const teeth=[];for(let i=0;i<16;i++)teeth.push({g:0});
+  const pick=[...Array(16).keys()].sort(()=>Math.random()-.5).slice(0,sn[3]);for(const i of pick)teeth[i].g=3;
+  BR={sn,teeth,stage:'eat',paste:0};brushRender();sayName(LZ('Yum, '+sn[1]+'! Now the germs are coming!','好吃的'+sn[2]+'！细菌来啦！'));}
+function brushRender(){const B=BR;const dirty=B.teeth.filter(t=>t.g>0).length;
+  let h='<h2>🪥 '+LZ('Dr. Toothbrush','牙刷小医生')+' <span style="font-size:14px">✨'+BRN+'</span><button class="x" id="mx">✕</button></h2>';
+  let msg;if(B.stage==='eat')msg=LZ('You ate '+B.sn[1]+' '+B.sn[0]+'. Tap the toothpaste!','你吃了'+B.sn[2]+B.sn[0]+'，点牙膏！');else if(B.stage==='brush')msg=LZ('Rub the teeth to brush away the germs! 🦠 '+dirty,'在牙齿上来回刷，赶走细菌！🦠 '+dirty);else if(B.stage==='rinse')msg=LZ('All clean! Tap the water to rinse and spit!','全干净了！点水漱口，吐出来！');else msg=LZ('Sparkly teeth! ✨','牙齿亮晶晶！✨');
+  h+='<div style="background:#e0fbfc;border-radius:14px;padding:8px;font-weight:700;font-size:16px;text-align:center">'+msg+'</div>';
+  const tooth=(t,i)=>'<div class="tth" data-i="'+i+'" style="width:34px;height:'+(i<8?44:40)+'px;background:'+(t.g>0?(t.g>2?'#f1e3a0':'#f8f0c8'):'#ffffff')+';border-radius:'+(i<8?'8px 8px 14px 14px':'14px 14px 8px 8px')+';display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)">'+(t.g>0?'🦠':B.stage==='done'?'✨':'')+'</div>';
+  h+='<div id="mouth" style="touch-action:none;user-select:none;margin:10px auto;background:#9d0208;border-radius:46% 46% 50% 50%;padding:18px 10px;max-width:340px;position:relative">';
+  h+='<div style="display:flex;gap:3px;justify-content:center;background:#ff8fab;border-radius:30px 30px 10px 10px;padding:6px 6px 0">'+B.teeth.slice(0,8).map((t,i)=>tooth(t,i)).join('')+'</div>';
+  h+='<div style="height:26px;display:flex;align-items:center;justify-content:center"><div style="width:120px;height:18px;background:#ff4d6d;border-radius:50%"></div></div>';
+  h+='<div style="display:flex;gap:3px;justify-content:center;background:#ff8fab;border-radius:10px 10px 30px 30px;padding:0 6px 6px">'+B.teeth.slice(8).map((t,i)=>tooth(t,i+8)).join('')+'</div></div>';
+  h+='<div class="row" style="justify-content:center">';
+  if(B.stage==='eat')h+='<button class="btn y" id="bpst" style="font-size:20px">🧴 '+LZ('Toothpaste','牙膏')+'</button>';
+  if(B.stage==='rinse')h+='<button class="btn g" id="brin" style="font-size:20px">💧 '+LZ('Rinse','漱口')+'</button>';
+  if(B.stage==='done')h+='<button class="btn g" id="bagain" style="font-size:18px">🔄 '+LZ('Again','再来')+'</button>';
+  h+=backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;bindBack();
+  if($('bpst'))$('bpst').onclick=()=>{B.stage='brush';snd(600,.15,'sine',.1,1.4);sayName(LZ('A tiny bit, like a pea! Now brush!','一点点就好，像豌豆那么大！开始刷吧！'));brushRender();};
+  if($('brin'))$('brin').onclick=()=>{B.stage='done';chime();BRN++;try{LS.set('bpb_brush',BRN);}catch(e){}const tip=DTIPS[BRN%DTIPS.length];sayName(LZ('Sparkly clean! ','亮晶晶！')+LZ(tip[0],tip[1]));toast('🦷 '+LZ(tip[0],tip[1]),5000);brushRender();};
+  if($('bagain'))$('bagain').onclick=openBrush;
+  const M=$('mouth');let last=null;
+  const scrub=(x,y)=>{if(B.stage!=='brush')return;const el=document.elementFromPoint(x,y);const td=el&&el.closest&&el.closest('.tth');if(!td)return;const i=+td.dataset.i,t=B.teeth[i];
+    if(last===i&&t.g<=0)return;last=i;if(t.g>0){t.g--;snd(900+Math.random()*300,.05,'triangle',.06,.8);td.style.background=t.g>0?'#f8f0c8':'#ffffff';if(t.g<=0){td.textContent='🫧';snd(1200,.1,'sine',.08,1.5);
+      if(B.teeth.every(q=>q.g<=0)){B.stage='rinse';setTimeout(()=>{brushRender();sayName(LZ('No more germs! Now rinse!','细菌都没了！现在漱口！'));},400);}}}};
+  M.onpointerdown=e=>{last=null;scrub(e.clientX,e.clientY);};M.onpointermove=e=>{if(e.buttons||e.pointerType==='touch')scrub(e.clientX,e.clientY);};}
+
+// ---------- FEELINGS ----------
+const FEELS={happy:['😊','happy','开心'],sad:['😢','sad','难过'],angry:['😠','angry','生气'],scared:['😨','scared','害怕'],surprised:['😲','surprised','惊讶'],tired:['😴','tired','累'],shy:['😳','shy','害羞'],proud:['🥳','proud','骄傲']};
+const FSCN=[['🍦⬇️','Mali dropped her ice cream on the floor.','玛丽的冰淇淋掉在地上了。','sad',['🤗','Give a hug','给她一个拥抱'],['😝','Laugh at her','笑她']],
+['🎁','Ben got a birthday present!','小本收到了生日礼物！','happy',['🎉','Say happy birthday','说生日快乐'],['🙈','Take his present','拿走他的礼物']],
+['🧱💥','Someone knocked over Tom\'s block tower.','有人把汤姆的积木塔推倒了。','angry',['🧱','Help build it again','帮他重新搭'],['💥','Knock it down more','再推倒']],
+['⛈️','Big thunder goes BOOM in the night.','晚上打了一个很响的雷。','scared',['🫂','Stay close and hold hands','靠近一点，牵着手'],['👻','Say there are ghosts','说有鬼']],
+['🎂❓','Surprise! Everyone jumps out with a cake!','惊喜！大家拿着蛋糕跳出来！','surprised',['🎶','Sing together','一起唱歌'],['😒','Walk away','走开']],
+['🛝🛝','Nong played at the park all day long.','小朋友在公园玩了一整天。','tired',['🛏️','Take a rest','休息一下'],['🏃','Run more','再跑']],
+['👋👀','A new friend says hello at school.','学校里有新朋友打招呼。','shy',['👋','Wave and smile','挥手微笑'],['🙅','Ignore them','不理他']],
+['🏆','Lily finished her big puzzle all by herself!','莉莉自己完成了一个大拼图！','proud',['👏','Clap for her','为她鼓掌'],['🧩','Mess it up','弄乱它']],
+['🐶🏠','Puppy is lost and can\'t find home.','小狗迷路了，找不到家。','scared',['🙋','Tell a grown-up','告诉大人'],['🏃','Run away','跑开']],
+['🎈💨','Pim\'s balloon flew away into the sky.','小皮的气球飞走了。','sad',['💬','Say: I am sorry','说：我很遗憾'],['😂','Say: Ha ha!','说：哈哈！']],
+['🧸✂️','Someone took Jay\'s toy without asking.','有人没问就拿走了小杰的玩具。','angry',['🗣️','Use words: May I have it back?','用说的：可以还给我吗？'],['👊','Hit them','打他']],
+['🌈','A big rainbow appears after the rain!','雨后出现了一道大彩虹！','surprised',['👉','Show your friends','给朋友看'],['😑','Look away','不看']],
+['🐕🎾','Grandma\'s dog wants to play ball with you.','奶奶的狗想和你玩球。','happy',['🎾','Throw the ball','丢球'],['😤','Shout at the dog','对狗大叫']],
+['💉','Today is a doctor visit for a shot.','今天要去看医生打针。','scared',['🤝','Hold mom\'s hand','握着妈妈的手'],['🦵','Kick the doctor','踢医生']],
+['🥱🌙','It is late at night and very dark.','已经很晚了，天很黑。','tired',['📖','Read a story and sleep','讲故事然后睡觉'],['📺','Watch TV all night','整晚看电视']],
+['🎤👨‍👩‍👧','You have to sing in front of everyone.','你要在大家面前唱歌。','shy',['🌬️','Take a big breath','深呼吸'],['😭','Hide forever','永远躲起来']],
+['🚲','You learned to ride a bike!','你学会骑自行车了！','proud',['😄','Tell your family','告诉家人'],['🚲💥','Crash on purpose','故意撞车']],
+['🍪🧒🧒','Your friend shares a cookie with you.','朋友和你分享饼干。','happy',['🙏','Say thank you','说谢谢'],['🍪','Grab all the cookies','抢走所有饼干']],
+['🏠👵','Grandpa is going home and you will miss him.','爷爷要回家了，你会想他。','sad',['📞','Plan to call him','约好打电话'],['🚪','Slam the door','用力关门']],
+['🦖🎁','You open a box and a toy dino jumps out!','你打开盒子，跳出一只玩具恐龙！','surprised',['😆','Laugh and play','笑着一起玩'],['😡','Throw the box','扔盒子']]];
+let FE={i:0,score:0,step:'feel',order:[]};
+function openFeel(){FE={i:0,score:0,step:'feel',order:[...Array(FSCN.length).keys()].sort(()=>Math.random()-.5).slice(0,8)};feelRender();feelSay();}
+function feelSay(){if(FE.i>=FE.order.length)return;const s=FSCN[FE.order[FE.i]];sayName(FE.step==='feel'?LZ(s[1]+' How do they feel?',s[2]+'他会有什么感觉？'):LZ('What can we do to help?','我们可以怎么做？'));}
+function feelRender(){if(FE.i>=FE.order.length){chime();sayName(LZ('Great job! You understand feelings!','太棒了！你懂得别人的感受！'));
+    openModal('<h2>💛 '+LZ('Feelings Expert!','情绪小专家！')+' <button class="x" id="mx">✕</button></h2><div style="text-align:center;font-size:60px">🥰</div><p style="text-align:center;font-size:18px">⭐ '+FE.score+'/'+(FE.order.length*2)+'</p><p>'+LZ('All feelings are okay. When we feel big feelings, we can breathe, talk, and ask for a hug!','所有的情绪都没关系。有大大的情绪时，可以深呼吸、说出来、要一个拥抱！')+'</p><div class="row" style="justify-content:center"><button class="btn g" id="fag">🔄</button>'+backBtn()+'</div>');$('mx').onclick=closeModal;$('fag').onclick=openFeel;bindBack();return;}
+  const s=FSCN[FE.order[FE.i]];let h='<h2>😊 '+LZ('How do they feel?','他们有什么感觉？')+' <span style="font-size:14px">'+(FE.i+1)+'/'+FE.order.length+' ⭐'+FE.score+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="text-align:center;font-size:64px;line-height:1.2">'+s[0]+'</div><div style="background:#fff3b0;border-radius:14px;padding:10px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center"><button class="btn w" id="fsay" style="padding:6px 10px">🔊</button>'+esc(LZ(s[1],s[2]))+'</div>';
+  if(FE.step==='feel'){const opts=[s[3]];const ks=Object.keys(FEELS).filter(k=>k!==s[3]).sort(()=>Math.random()-.5);opts.push(ks[0],ks[1],ks[2]);opts.sort(()=>Math.random()-.5);
+    h+='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px">'+opts.map(k=>'<button class="fopt" data-k="'+k+'" style="border-radius:16px;padding:8px;background:#f1eefc;font-size:16px;font-weight:700"><span style="font-size:44px">'+FEELS[k][0]+'</span><br>'+LZ(FEELS[k][1],FEELS[k][2])+'</button>').join('')+'</div>';}
+  else{const a=[[s[4],1],[s[5],0]].sort(()=>Math.random()-.5);h+='<div style="text-align:center;margin-top:8px;font-size:40px">'+FEELS[s[3]][0]+'</div><div class="lbl" style="text-align:center">'+LZ('What can we do?','我们可以怎么做？')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+a.map(([o,g])=>'<button class="fact" data-g="'+g+'" style="border-radius:16px;padding:10px;background:#e8f7ff;font-size:15px;font-weight:700"><span style="font-size:40px">'+o[0]+'</span><br>'+esc(LZ(o[1],o[2]))+'</button>').join('')+'</div>';}
+  h+='<div class="row" style="justify-content:center">'+backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;$('fsay').onclick=feelSay;bindBack();
+  document.querySelectorAll('.fopt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===s[3]){FE.score++;chime();sayName(LZ('Yes! They feel '+FEELS[k][1]+'.','对！他们觉得'+FEELS[k][2]+'。'));FE.step='help';setTimeout(()=>{feelRender();feelSay();},1500);}else{snd(220,.2,'square',.08,.7);b.style.opacity=.3;sayName(LZ('Hmm, look again. Is it '+FEELS[k][1]+'?','嗯，再想想，是'+FEELS[k][2]+'吗？'));}});
+  document.querySelectorAll('.fact').forEach(b=>b.onclick=()=>{if(b.dataset.g==='1'){FE.score++;chime();sayName(LZ('That is kind! Good choice!','真善良！选得好！'));FE.i++;FE.step='feel';setTimeout(()=>{feelRender();if(FE.i<FE.order.length)feelSay();},1500);}else{snd(220,.2,'square',.08,.7);b.style.opacity=.3;sayName(LZ('Oh no, that would not help. Try the other one!','哎呀，那样没有帮助。试试另一个！'));}});}
+
+// ---------- COIN SHOP ----------
+const SHOPI=[['🍎','apple','苹果'],['🍌','banana','香蕉'],['🧃','juice','果汁'],['🍦','ice cream','冰淇淋'],['🎈','balloon','气球'],['🧸','teddy bear','泰迪熊'],['🚗','toy car','玩具车'],['🪁','kite','风筝'],['📚','book','书'],['🖍️','crayons','蜡笔'],['⚽','ball','球'],['🍩','donut','甜甜圈'],['🥐','croissant','牛角包'],['🦖','dino toy','恐龙玩具'],['🪀','yo-yo','溜溜球'],['🎨','paint set','颜料'],['🍉','watermelon','西瓜'],['🧁','cupcake','纸杯蛋糕'],['🚂','toy train','玩具火车'],['🪅','piñata','彩罐']];
+let MO=null,MOLV=1;try{MOLV=+LS.get('bpb_money')||1;}catch(e){}
+function openMoney(){const lv=MOLV,r=Math.random;const it=SHOPI[Math.floor(r()*SHOPI.length)];
+  let price,coins;if(lv<=8){price=1+Math.floor(r()*Math.min(5,1+Math.ceil(lv/2)+1));coins=[1];}else if(lv<=18){price=3+Math.floor(r()*8);coins=[1,2,5];}else{price=6+Math.floor(r()*15);coins=[1,2,5,10];}
+  MO={lv,it,price,coins,tray:[]};moneyRender();setTimeout(()=>sayName(LZ('The '+it[1]+' costs '+price+'. Put '+price+' in the tray!',it[2]+'要'+price+'块钱。放'+price+'块钱进盘子里！')),300);}
+const coinHTML=(v,cls,i)=>'<button class="'+cls+'" data-v="'+v+'"'+(i!=null?' data-i="'+i+'"':'')+' style="width:'+(v>=5?54:46)+'px;height:'+(v>=5?54:46)+'px;border-radius:50%;background:'+(v===10?'radial-gradient(#ffe066,#e09f3e)':v===5?'radial-gradient(#e9ecef,#adb5bd)':v===2?'radial-gradient(#f4c69b,#c97c3d)':'radial-gradient(#ffe8a3,#f4a261)')+';border:3px solid rgba(0,0,0,.15);font-weight:900;font-size:'+(v>=5?20:17)+'px;color:#5a3d00">'+v+'</button>';
+function moneyRender(){const M=MO;const sum=M.tray.reduce((a,b)=>a+b,0);
+  let h='<h2>🪙 '+LZ('Coin Shop','硬币商店')+' <span style="font-size:14px">'+LZ('Level','第')+' '+M.lv+LZ('','关')+'</span><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="display:flex;align-items:center;justify-content:center;gap:14px;background:#fef3c7;border-radius:18px;padding:10px"><span style="font-size:70px">'+M.it[0]+'</span><div style="font-size:16px;font-weight:700">'+esc(LZ(M.it[1],M.it[2]))+'<br><span style="font-size:34px;color:#e76f51">🏷️ '+M.price+'</span></div></div>';
+  h+='<div class="lbl">'+LZ('Tray','盘子')+': <b style="font-size:22px;color:'+(sum===M.price?'#2ec4b6':sum>M.price?'#e63946':'#33304a')+'">'+sum+'</b> / '+M.price+' '+(sum>M.price?LZ('— too much! Tap a coin to take it back','— 太多了！点硬币拿回来'):'')+'</div>';
+  h+='<div style="min-height:64px;border:3px dashed #e9c46a;border-radius:16px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">'+M.tray.map((v,i)=>coinHTML(v,'mtr',i)).join('')+'</div>';
+  h+='<div class="lbl">'+LZ('My coins (tap to pay)','我的硬币（点一下付钱）')+'</div><div style="display:flex;gap:10px;justify-content:center">'+M.coins.map(v=>coinHTML(v,'mco')).join('')+'</div>';
+  h+='<div class="row" style="justify-content:center"><button class="btn g" id="mpay" style="font-size:18px">🛒 '+LZ('Buy!','买！')+'</button><button class="btn w" id="mclr">🗑️</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();
+  document.querySelectorAll('.mco').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;M.tray.push(v);snd(900+v*30,.08,'triangle',.1,1.3);const s=M.tray.reduce((a,b)=>a+b,0);sayName(String(s));moneyRender();});
+  document.querySelectorAll('.mtr').forEach(b=>b.onclick=()=>{M.tray.splice(+b.dataset.i,1);moneyRender();});
+  $('mclr').onclick=()=>{M.tray=[];moneyRender();};
+  $('mpay').onclick=()=>{const s=M.tray.reduce((a,b)=>a+b,0);if(s===M.price){chime();MOLV=Math.min(30,MOLV+1);try{LS.set('bpb_money',MOLV);}catch(e){}sayName(LZ('Thank you! Here is your '+M.it[1]+'!','谢谢！这是你的'+M.it[2]+'！'));
+      openModal('<h2>🛍️ '+LZ('You bought it!','买到了！')+'</h2><div style="text-align:center;font-size:90px">'+M.it[0]+'</div><p style="text-align:center;font-size:18px">'+M.tray.join(' + ')+' = <b>'+M.price+'</b></p><div class="row" style="justify-content:center"><button class="btn g" id="mnx" style="font-size:18px">➡️ '+LZ('Shop more','继续买')+'</button>'+backBtn()+'</div>');$('mnx').onclick=openMoney;bindBack();}
+    else if(s<M.price){snd(220,.2,'square',.08,.7);sayName(LZ('Not enough! We need '+(M.price-s)+' more.','不够！还需要'+(M.price-s)+'块。'));}
+    else{snd(220,.2,'square',.08,.7);sayName(LZ('Too much! Take '+(s-M.price)+' back.','太多了！拿回'+(s-M.price)+'块。'));}};}
+
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
 function cRoof(x,y,r,type,col,t,C,i){
@@ -3116,7 +3215,7 @@ function drawObjM0(o,t,rd,m){
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),tp(o.x+s,o.y+s)[0]-10,tp(o.x+s,o.y+s)[1]-22,20,20);}
 }
 document.getElementById('bQuest').onclick=()=>{if(document.body.classList.contains('questing'))endQuest();else startQuest();};
-document.getElementById('bBook').onclick=openBook;document.getElementById('bPass').onclick=openPassport;document.getElementById('bCode').onclick=openCode;document.getElementById('bCook').onclick=openKitchen;document.getElementById('bBody').onclick=()=>{BX.mode='learn';BX.sel=null;openBody();};document.getElementById('qClose').onclick=()=>{endQuest();sayName('Bye bye!');};document.getElementById('qHint').onclick=questHint;document.getElementById('qSpeak').onclick=()=>{if(quest)sayName(quest.q);};
+document.getElementById('bBook').onclick=openBook;document.getElementById('bLearn').onclick=openLearn;document.getElementById('qClose').onclick=()=>{endQuest();sayName('Bye bye!');};document.getElementById('qHint').onclick=questHint;document.getElementById('qSpeak').onclick=()=>{if(quest)sayName(quest.q);};
 
 // ---------- ANIMAL FRIENDS ----------
 let critList=[];const critState=new Map();
