@@ -445,6 +445,13 @@ SHOPS.forEach(([id,e,name,col])=>{const it={id,e,name,cat:'food',s:1,col,anim:'n
 const RGRP=[["thai", "🇹🇭 Thai", "🇹🇭 泰国菜"], ["japan", "🇯🇵 Japanese", "🇯🇵 日本料理"], ["china", "🇨🇳 Chinese", "🇨🇳 中国菜"], ["korea", "🇰🇷 Korean", "🇰🇷 韩国菜"], ["asia", "🍛 Asian", "🍛 亚洲美食"], ["west", "🍝 Western", "🍝 西餐"], ["world", "🌮 World", "🌮 世界美食"], ["cafe", "🧁 Cafés & Sweets", "🧁 咖啡和甜点"]];
 const RESTO=[["r_padthai", "🍜", "Pad Thai", "泰式炒河粉", "thai", "#e63946", "🇹🇭"], ["r_tomyum", "🍲", "Tom Yum Soup", "冬阴功汤", "thai", "#f4a261", "🇹🇭"], ["r_somtam", "🥗", "Som Tam Papaya Salad", "青木瓜沙拉", "thai", "#2a9d8f", "🇹🇭"], ["r_greencurry", "🍛", "Green Curry", "绿咖喱", "thai", "#e9c46a", "🇹🇭"], ["r_massaman", "🍛", "Massaman Curry", "马沙文咖喱", "thai", "#e63946", "🇹🇭"], ["r_mangorice", "🥭", "Mango Sticky Rice", "芒果糯米饭", "thai", "#f4a261", "🇹🇭"], ["r_khaomangai", "🍗", "Khao Man Gai Chicken Rice", "海南鸡饭", "thai", "#2a9d8f", "🇹🇭"], ["r_padkrapao", "🍳", "Pad Kra Pao", "打抛饭", "thai", "#e9c46a", "🇹🇭"], ["r_mooping", "🍢", "Moo Ping Grill", "烤猪肉串", "thai", "#e63946", "🇹🇭"], ["r_satay", "🍢", "Satay", "沙爹串", "thai", "#f4a261", "🇹🇭"], ["r_khaosoi", "🍜", "Khao Soi", "泰北咖喱面", "thai", "#2a9d8f", "🇹🇭"], ["r_boatnoodle", "🍜", "Boat Noodles", "船面", "thai", "#e9c46a", "🇹🇭"], ["r_tomkha", "🥥", "Tom Kha Gai", "椰汁鸡汤", "thai", "#e63946", "🇹🇭"], ["r_larb", "🥗", "Larb", "泰式肉末沙拉", "thai", "#f4a261", "🇹🇭"], ["r_khaopad", "🍚", "Thai Fried Rice", "泰式炒饭", "thai", "#2a9d8f", "🇹🇭"], ["r_mookata", "🥓", "Moo Kata BBQ", "泰式烤肉火锅", "thai", "#e9c46a", "🇹🇭"], ["r_thaitea", "🧋", "Thai Milk Tea", "泰式奶茶", "thai", "#e63946", "🇹🇭"], ["r_roti", "🫓", "Roti Stall", "泰式煎饼摊", "thai", "#f4a261", "🇹🇭"], ["r_khanomkrok", "🥞", "Khanom Krok", "椰奶小煎饼", "thai", "#2a9d8f", "🇹🇭"], ["r_thaiseafood", "🦐", "Thai Seafood", "泰式海鲜", "thai", "#e9c46a", "🇹🇭"], ["r_yentafo", "🍜", "Yen Ta Fo", "粉红汤面", "thai", "#e63946", "🇹🇭"], ["r_bualoy", "🥣", "Bua Loy", "椰奶汤圆", "thai", "#f4a261", "🇹🇭"], ["r_sushibar", "🍣", "Sushi Bar", "寿司吧", "japan", "#d62828", "🇯🇵"], ["r_ramen", "🍜", "Ramen Shop", "拉面店", "japan", "#f1faee", "🇯🇵"], ["r_tempura", "🍤", "Tempura House", "天妇罗屋", "japan", "#264653", "🇯🇵"], ["r_takoyaki", "🐙", "Takoyaki Stand", "章鱼烧摊", "japan", "#ffb4a2", "🇯🇵"], ["r_onigiri", "🍙", "Onigiri Shop", "饭团店", "japan", "#d62828", "🇯🇵"], ["r_bento", "🍱", "Bento Shop", "便当店", "japan", "#f1faee", "🇯🇵"], ["r_udon", "🍲", "Udon House", "乌冬面屋", "japan", "#264653", "🇯🇵"], ["r_yakitori", "🍢", "Yakitori Grill", "日式烤鸡串", "japan", "#ffb4a2", "🇯🇵"], ["r_katsucurry", "🍛", "Katsu Curry", "日式咖喱猪排", "japan", "#d62828", "🇯🇵"], ["r_okonomiyaki", "🥞", "Okonomiyaki", "大阪烧", "japan", "#f1faee", "🇯🇵"], ["r_gyoza", "🥟", "Gyoza House", "日式煎饺", "japan", "#264653", "🇯🇵"], ["r_mochi", "🍡", "Mochi Shop", "麻糬店", "japan", "#ffb4a2", "🇯🇵"], ["r_matcha", "🍵", "Matcha Café", "抹茶咖啡馆", "japan", "#d62828", "🇯🇵"], ["r_taiyaki", "🐟", "Taiyaki Stand", "鲷鱼烧摊", "japan", "#f1faee", "🇯🇵"], ["r_shabu", "🫕", "Shabu-Shabu", "涮涮锅", "japan", "#264653", "🇯🇵"], ["r_sukiyaki", "🥘", "Sukiyaki", "寿喜烧", "japan", "#ffb4a2", "🇯🇵"], ["r_kakigori", "🍧", "Kakigori Ice", "日式刨冰", "japan", "#d62828", "🇯🇵"], ["r_dorayaki", "🥮", "Dorayaki", "铜锣烧", "japan", "#f1faee", "🇯🇵"], ["r_kaiten", "🍣", "Conveyor Sushi", "回转寿司", "japan", "#264653", "🇯🇵"], ["r_yakiniku", "🥩", "Yakiniku BBQ", "日式烤肉", "japan", "#ffb4a2", "🇯🇵"], ["r_dimsum", "🥟", "Dim Sum", "点心", "china", "#c1121f", "🇨🇳"], ["r_hotpot", "🍲", "Hot Pot", "火锅", "china", "#ffb703", "🇨🇳"], ["r_pekingduck", "🦆", "Peking Duck", "北京烤鸭", "china", "#9b2226", "🇨🇳"], ["r_noodlehouse", "🍜", "Noodle House", "面馆", "china", "#c1121f", "🇨🇳"], ["r_baozi", "🥟", "Baozi Buns", "包子铺", "china", "#ffb703", "🇨🇳"], ["r_chfriedrice", "🍚", "Fried Rice House", "炒饭店", "china", "#9b2226", "🇨🇳"], ["r_mapo", "🌶️", "Mapo Tofu", "麻婆豆腐", "china", "#c1121f", "🇨🇳"], ["r_mooncakes", "🥮", "Mooncake Bakery", "月饼店", "china", "#ffb703", "🇨🇳"], ["r_bobatea", "🧋", "Bubble Tea Shop", "珍珠奶茶店", "china", "#9b2226", "🇨🇳"], ["r_fortune", "🥠", "Fortune Cookies", "幸运饼干店", "china", "#c1121f", "🇨🇳"], ["r_kbbq", "🥩", "Korean BBQ", "韩式烤肉", "korea", "#457b9d", "🇰🇷"], ["r_bibimbap", "🍲", "Bibimbap", "石锅拌饭", "korea", "#e63946", "🇰🇷"], ["r_kchicken", "🍗", "Korean Fried Chicken", "韩式炸鸡", "korea", "#f1faee", "🇰🇷"], ["r_tteok", "🌶️", "Tteokbokki", "炒年糕", "korea", "#457b9d", "🇰🇷"], ["r_kimchi", "🥬", "Kimchi House", "泡菜屋", "korea", "#e63946", "🇰🇷"], ["r_kimbap", "🍙", "Kimbap", "紫菜包饭", "korea", "#f1faee", "🇰🇷"], ["r_ramyeon", "🍜", "Ramyeon", "韩国拉面", "korea", "#457b9d", "🇰🇷"], ["r_bingsu", "🍧", "Bingsu", "韩式雪冰", "korea", "#e63946", "🇰🇷"], ["r_indiancurry", "🍛", "Indian Curry", "印度咖喱", "asia", "#ff7b00", "🌏"], ["r_naan", "🫓", "Naan Bakery", "馕饼店", "asia", "#06d6a0", "🌏"], ["r_pho", "🍜", "Pho", "越南河粉", "asia", "#ffd166", "🌏"], ["r_banhmi", "🥖", "Banh Mi", "越南法棍", "asia", "#ff7b00", "🌏"], ["r_springroll", "🥢", "Spring Rolls", "春卷", "asia", "#06d6a0", "🌏"], ["r_nasigoreng", "🍳", "Nasi Goreng", "印尼炒饭", "asia", "#ffd166", "🌏"], ["r_laksa", "🍜", "Laksa", "叻沙", "asia", "#ff7b00", "🌏"], ["r_biryani", "🍚", "Biryani", "印度香饭", "asia", "#06d6a0", "🌏"], ["r_kebab", "🥙", "Kebab", "烤肉卷", "asia", "#ffd166", "🌏"], ["r_samosa", "🥟", "Samosa", "咖喱角", "asia", "#ff7b00", "🌏"], ["r_steak", "🥩", "Steakhouse", "牛排馆", "west", "#8d5524", "🍽️"], ["r_pasta", "🍝", "Pasta House", "意面屋", "west", "#3a86ff", "🍽️"], ["r_ribs", "🍖", "BBQ Ribs", "烤肋排", "west", "#ef476f", "🍽️"], ["r_fishchips", "🐟", "Fish & Chips", "炸鱼薯条", "west", "#2b9348", "🍽️"], ["r_hotdogcart", "🌭", "Hot Dog Cart", "热狗车", "west", "#8d5524", "🍽️"], ["r_fries", "🍟", "French Fries", "薯条店", "west", "#3a86ff", "🍽️"], ["r_sandwichshop", "🥪", "Sandwich Shop", "三明治店", "west", "#ef476f", "🍽️"], ["r_pancakes", "🥞", "Pancake House", "松饼屋", "west", "#2b9348", "🍽️"], ["r_waffles", "🧇", "Waffle Stand", "华夫饼摊", "west", "#8d5524", "🍽️"], ["r_bagel", "🥯", "Bagel Shop", "百吉饼店", "west", "#3a86ff", "🍽️"], ["r_saladbar", "🥗", "Salad Bar", "沙拉吧", "west", "#ef476f", "🍽️"], ["r_friedchicken", "🍗", "Fried Chicken", "炸鸡店", "west", "#2b9348", "🍽️"], ["r_lobster", "🦞", "Lobster Shack", "龙虾小屋", "west", "#8d5524", "🍽️"], ["r_tacotruck", "🌮", "Taco Truck", "墨西哥卷饼车", "world", "#ff006e", "🌎"], ["r_burrito", "🌯", "Burrito Bar", "墨西哥卷店", "world", "#fb8500", "🌎"], ["r_paella", "🥘", "Paella", "西班牙海鲜饭", "world", "#8338ec", "🌎"], ["r_fondue", "🫕", "Fondue", "奶酪火锅", "world", "#ff006e", "🌎"], ["r_falafel", "🧆", "Falafel", "炸豆丸子", "world", "#fb8500", "🌎"], ["r_crepe", "🥞", "Crêpe Stand", "可丽饼摊", "world", "#8338ec", "🌎"], ["r_churros", "🥖", "Churros", "吉事果", "world", "#ff006e", "🌎"], ["r_pretzel", "🥨", "Pretzel Stand", "椒盐卷饼摊", "world", "#fb8500", "🌎"], ["r_cupcakecafe", "🧁", "Cupcake Café", "纸杯蛋糕店", "cafe", "#ffafcc", "☕"], ["r_bakery", "🥐", "Bakery", "面包店", "cafe", "#cdb4db", "☕"], ["r_chocoshop", "🍫", "Chocolate Shop", "巧克力店", "cafe", "#a2d2ff", "☕"], ["r_coffeehouse", "☕", "Coffee House", "咖啡馆", "cafe", "#bde0fe", "☕"], ["r_pieshop", "🥧", "Pie Shop", "派店", "cafe", "#ffafcc", "☕"], ["r_cakeshop", "🎂", "Cake Shop", "蛋糕店", "cafe", "#cdb4db", "☕"], ["r_smoothie", "🥤", "Smoothie Bar", "果昔吧", "cafe", "#a2d2ff", "☕"], ["r_fruitstand", "🍓", "Fruit Stand", "水果摊", "cafe", "#bde0fe", "☕"], ["r_cookieshop", "🍪", "Cookie Shop", "饼干店", "cafe", "#ffafcc", "☕"]];
 RESTO.forEach(([id,e,name,zh,grp,col,flag])=>{const it={id,e,name,cat:'eat',s:2,col,anim:'none',kind:'shop',resto:true,grp,flag,zh};ITEMS[id]=it;LIST.push(it);});
+RGRP.unshift(['buffet','🍱 Big Buffet','🍱 大自助餐']);
+const BUFFETS=[['buffet_world','🍱','Grand World Buffet','环球自助餐厅',['🍣','🍤','🍜','🍕','🍗','🥗','🍝','🥟','🍛','🥩','🌮','🍔'],['🍰','🍨','🍉','🍮','🧁','🍩','🍓','🧃'],'#ffb703','BUFFET'],
+ ['buffet_thai','🍛','Thai Buffet Hall','泰式自助餐厅',['🍛','🍜','🍲','🥘','🍤','🍗','🥗','🍚','🍢','🥟','🐟','🍳'],['🥭','🍧','🍌','🍮','🥥','🍉','🧋','🍡'],'#2a9d8f','THAI BUFFET'],
+ ['buffet_sushi','🍣','Sushi & Shabu Buffet','寿司火锅自助',['🍣','🍙','🍱','🍤','🍜','🥢','🍥','🦐','🐟','🍘','🥟','🍲'],['🍡','🍵','🍨','🍓','🍈','🍮','🧃','🍬'],'#e63946','SUSHI BUFFET'],
+ ['buffet_sweet','🍰','Dessert Wonderland','甜品自助乐园',['🍰','🧁','🍩','🍪','🍫','🥞','🧇','🍮','🍭','🍬','🎂','🥐'],['🍨','🍦','🍧','🍓','🍉','🍇','🥤','🧃'],'#ff8fab','SWEETS']];
+BUFFETS.forEach(([id,e,name,zh,hot,sweet,col,sign])=>{const it={id,e,name,zh,cat:'eat',grp:'buffet',s:8,kind:'buffet',col,anim:'none',hot,sweet,sign};ITEMS[id]=it;LIST.push(it);});
+
 const POOLS=[
  ['pool_mega','🏊','Mega Swimming Pool',4,{deck:['#f4f1ea','#e4ded0'],wall:'#4f9fd0',water:'#38b6ff',styles:['swim','float','play','dive','dive','slide','slide'],board:1,slide:1,lanes:1,cap:16}],
  ['pool_lagoon','🏝️','Tropical Lagoon Pool',4,{deck:['#f3dfa2','#ead08a'],wall:'#2fa89f',water:'#2ad4c4',styles:['swim','float','float','play','slide','slide'],slide:1,palms:1,cap:16}],
@@ -560,7 +567,7 @@ const THINGS=[
  ['science','🚀 Space & Science',[['🚀','Rocket'],['🛸','UFO'],['🛰️','Satellite'],['🪐','Planet'],['🌌','Galaxy'],['☄️','Comet'],['🌠','Shooting Star'],['🌑','New Moon'],['🌕','Full Moon'],['🌓','Half Moon'],['🧪','Test Tube'],['🧫','Petri Dish'],['🧬','DNA'],['⚗️','Lab Flask'],['⚛️','Atom'],['🦠','Microbe'],['🪫','Low Battery'],['🌏','Globe'],['🔮','Crystal Ball'],['🌋','Volcano']]],
  ['outdoor','☂️ Outdoors',[['☂️','Umbrella'],['🌂','Closed Umbrella'],['⛺','Tent'],['🧳','Suitcase'],['🎣','Fishing Rod'],['🪵','Wood'],['🚦','Traffic Light'],['🚧','Construction Sign'],['🛑','Stop Sign'],['⛽','Gas Pump'],['🚏','Bus Stop'],['📮','Mailbox'],['⚓','Anchor'],['🛞','Wheel'],['🎫','Ticket'],['📯','Post Horn'],['🔔','Bell'],['🪧','Sign'],['⚖️','Scale'],['🏺','Vase']]]
 ];
-let curSub='home',curRSub='thai',curTSub='cuddly',curFSub='fun',curWSub='map',curPSub='sci';
+let curSub='home',curRSub='buffet',curTSub='cuddly',curFSub='fun',curWSub='map',curPSub='sci';
 const LCOLS=[['red','#d01012'],['blue','#0055bf'],['yellow','#f2cd37'],['green','#237841'],['white','#f4f4f4'],['black','#2a3640'],['orange','#fe8a18'],['lime','#a5ca18'],['pink','#fc97ac'],['purple','#8320b7'],['brown','#6b4a2f'],['tan','#e4cd9e'],['gray','#a0a5a9'],['azure','#36aebf'],['dark gray','#6c6e68']];
 const LSHAPES=[['b11','1×1 Brick','one by one brick','brick',1,1,3],['b12','1×2 Brick','one by two brick','brick',1,2,3],['b14','1×4 Brick','one by four brick','brick',1,4,3],['b22','2×2 Brick','two by two brick','brick',2,2,3],['b24','2×4 Brick','two by four brick','brick',2,4,3],
  ['p11','1×1 Plate','one by one plate','plate',1,1,1],['p22','2×2 Plate','two by two plate','plate',2,2,1],['p24','2×4 Plate','two by four plate','plate',2,4,1],['p44','4×4 Base Plate','big base plate','plate',4,4,1],['t11','1×1 Tile','smooth tile','tile',1,1,1],
@@ -899,6 +906,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='school'){drawSchool(o,t,alpha,blocked,riders);return;}
   if(it.kind==='hospital'){drawHospital(o,t,alpha,blocked,riders);return;}
   if(it.kind==='dentist'){drawDentist(o,t,alpha,blocked,riders);return;}
+  if(it.kind==='buffet'){drawBuffet(o,t,alpha,blocked,riders);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
   if(it.palace){drawPalace(o,t,alpha,blocked);return;}
   if(it.fut){drawFuture(o,t,alpha,blocked,riders);return;}
@@ -2858,6 +2866,67 @@ Object.assign(SGEN,{fold:gFoldPunch,halves:gHalves,topview:gTopView,cubes2:gCube
 Object.assign(SDOM,{space2:['🧩','มิติสัมพันธ์ขั้นสูง'],read:['📖','ภาษาไทย-การอ่าน'],eng:['🔤','ภาษาอังกฤษ'],shape:['🎨','สีและรูปทรง'],sci:['🔬','วิทยาศาสตร์'],time:['⏰','เวลาและวัน'],money:['💰','เงินและการซื้อของ'],social:['❤️','อารมณ์และสังคม'],safe:['🚦','ความปลอดภัย-สุขอนามัย'],sound:['🎵','การฟังเสียง'],focus:['🔍','สมาธิและรายละเอียด']});
 Object.assign(SDOMGEN,{space2:['fold','halves','topview','cubes2'],read:['readword','samestart','sentence','thainum','thletter','thletter2'],eng:['engcolor','engnum','engword','engcase','english'],shape:['colorth','shapeth','corners','shapeobj','mixth'],sci:['sciq','sciq','sciq'],time:['daynext','whenth','beforeth','timeq','clock'],money:['coinrec','cheap','afford','changeq','coins'],social:['socq','socq','feel2'],safe:['safeq'],sound:['animalsnd','beeps','highlow','longshort'],focus:['oddgrid','countamong','arrow','rowmatch','same']});
 
+// ---------- BIG BUFFET ----------
+const BF_TABLES=[];[3.3,5.2,7.0].forEach(u=>[3.4,5.3,7.0].forEach(v=>BF_TABLES.push([u,v])));
+const BF_SEATS=[];BF_TABLES.forEach(([u,v],ti)=>[[-.55,0],[.55,0],[0,-.55],[0,.55]].forEach(([du,dv])=>BF_SEATS.push([u+du,v+dv,ti])));
+const BF_AISLE_U=[2.35,4.25,6.1,7.75],BF_STATIONS=[];for(let u=1.6;u<=7.1;u+=1.1)BF_STATIONS.push({u,v:1.95,c:'hot',cu:u,cv:1.15});for(let v=2.9;v<=6.9;v+=1)BF_STATIONS.push({u:1.95,v,c:'sweet',cu:1.15,cv:v});
+function bfNearAisle(u){let b=BF_AISLE_U[0];for(const a of BF_AISLE_U)if(Math.abs(a-u)<Math.abs(b-u))b=a;return b;}
+function bfRouteTo(g,tu,tv){const pts=[];const cu=g.bu,cv=g.bv;// go to aisle v=2.4 ring then across then down
+  if(Math.abs(cv-2.4)>.05&&!(Math.abs(cu-2.35)<.05)){const au=bfNearAisle(cu);if(Math.abs(cu-au)>.05)pts.push([au,cv]);pts.push([au,2.4]);}
+  if(tv<2.4||tu<2.35){// station
+    if(tv<2.4){pts.push([tu,2.4]);pts.push([tu,tv]);}else{pts.push([2.35,2.4]);pts.push([2.35,tv]);pts.push([tu,tv]);}}
+  else{const au=bfNearAisle(tu);pts.push([au,2.4]);pts.push([au,tv]);pts.push([tu,tv]);}
+  g.path=pts.filter((p,i)=>i===0?Math.hypot(p[0]-cu,p[1]-cv)>.02:true);}
+function bfStart(g,it){g.bu=4.25;g.bv=8.3;g.plate=[];g.trips=0;g.path=[[4.25,2.4]];g.bph='go';g.pickN=2+Math.floor(Math.random()*3);g.stn=Math.floor(Math.random()*6);bfNextStation(g,it,true);}
+function bfNextStation(g,it,first){const want=g.trips>0?'sweet':'hot';const cand=BF_STATIONS.map((s,i)=>[s,i]).filter(x=>x[0].c===want);const [s,i]=cand[Math.floor(Math.random()*cand.length)];g.st=i;
+  if(first){g.path=[[4.25,2.4],[s.u<2.35?2.35:s.u,2.4]];if(s.u<2.35){g.path.push([2.35,s.v]);g.path.push([s.u,s.v]);}else g.path.push([s.u,s.v]);}else bfRouteTo(g,s.u,s.v);g.bph='toStation';}
+function bfStep(g,it,o,dt){const sp=1.6;
+  const move=()=>{if(!g.path||!g.path.length)return true;const [tu,tv]=g.path[0],du=tu-g.bu,dv=tv-g.bv,d=Math.hypot(du,dv);if(d<.04){g.bu=tu;g.bv=tv;g.path.shift();return !g.path.length;}const k=Math.min(1,sp*dt/d);g.bu+=du*k;g.bv+=dv*k;g.face=(du+dv)>=0?1:-1;return false;};
+  if(g.bph==='toStation'){if(move()){g.bph='pick';g.pt=1.1+Math.random()*.8;}return false;}
+  if(g.bph==='pick'){g.pt-=dt;if(g.pt<=0){const S=g.trips>0?it.sweet:it.hot;g.plate.push(S[Math.floor(Math.random()*S.length)]);if(Math.random()<.5){const [x,y]=lpo(o,g.bu,g.bv);P({k:'emo',e:'✨',x,y:y-40,vx:0,vy:-30,g:0,life:.6,max:.6,s:12,rot:0,vr:0});}
+      if(g.plate.length>=g.pickN){const se=BF_SEATS[g.slot];g.bph='toSeat';bfRouteTo(g,se[0],se[1]);}else{bfNextStation(g,it,false);}}return false;}
+  if(g.bph==='toSeat'){if(move()){g.bph='eat';g.et=7+Math.random()*5;g.biteT=0;}return false;}
+  if(g.bph==='eat'){g.et-=dt;g.biteT-=dt;if(g.biteT<=0&&g.plate.length){g.biteT=g.et/(g.plate.length+.5);const f=g.plate.shift();const [x,y]=lpo(o,g.bu,g.bv);P({k:'emo',e:f,x,y:y-26,vx:0,vy:-25,g:0,life:.7,max:.7,s:14,rot:0,vr:0});if(Math.random()<.35)P({k:'emo',e:pick(['😋','😍','🤤','👍']),x,y:y-52,vx:0,vy:-30,g:0,life:1.1,max:1.1,s:16,rot:0,vr:0});}
+    if(g.et<=0){if(g.trips===0&&Math.random()<.6){g.trips=1;g.pickN=1+Math.floor(Math.random()*2);bfNextStation(g,it,false);}else{g.bph='leave';const au=bfNearAisle(g.bu);g.path=[[au,g.bv],[au,7.85],[4.25,7.85],[4.25,8.4]];}}return false;}
+  if(g.bph==='leave'){return move();}
+  return true;}
+function drawBuffet(o,t,alpha,blocked,list){const it=ITEMS[o.id],s=it.s,st=getRoom(o);ctx.globalAlpha=alpha;
+  roomFloor(o,s,(i,j)=>(i+j)&1?'#fdf0d5':'#fff8ec');ghostBox(o,s,blocked);
+  roomWalls(o,s,'#fff3e0','#ffe8cc',84);
+  // wall decor: menu banner and lamps
+  {const a=lpo(o,2,0),b=lpo(o,6,0);poly([[a[0],a[1]-40],[b[0],b[1]-40],[b[0],b[1]-72],[a[0],a[1]-72]]);ctx.fillStyle=it.col;ctx.fill();wallText(o,4,0,50,ZHM?it.zh:it.name,15,'#fff',false);}
+  for(const v of [2,4,6]){const [x,y]=lpo(o,0,v);ctx.drawImage(eimg(['🖼️','🪴','🕰️'][v/2-1]),x-12,y-70,24,24);}
+  // back counter (hot) along v=1.15, u 1..7.4
+  const ctr=(u0,v0,u1,v1,col,cap)=>{const h=16,a=lpo(o,u0,v0),b=lpo(o,u1,v1),c=lpo(o,u1+(v1-v0?.55:0),v1+(u1-u0?.55:0)),d=lpo(o,u0+(v1-v0?.55:0),v0+(u1-u0?.55:0));
+    poly([[a[0],a[1]-h],[b[0],b[1]-h],[c[0],c[1]-h],[d[0],d[1]-h]]);ctx.fillStyle='#f1f1f1';ctx.fill();ctx.strokeStyle='#adb5bd';ctx.lineWidth=1.5;ctx.stroke();
+    poly([[d[0],d[1]-h],[c[0],c[1]-h],[c[0],c[1]],[d[0],d[1]]]);ctx.fillStyle=col;ctx.fill();
+    if(u1-u0)poly([[b[0],b[1]-h],[c[0],c[1]-h],[c[0],c[1]],[b[0],b[1]]]);else poly([[d[0],d[1]-h],[a[0],a[1]-h],[a[0],a[1]],[d[0],d[1]]]);ctx.fillStyle=cap;ctx.fill();};
+  ctr(1.0,.85,7.4,.85,it.col,shade(it.col,-.2));ctr(.85,2.4,.85,7.4,shade(it.col,.25),shade(it.col,-.1));
+  BF_STATIONS.forEach((S,i)=>{const [x,y]=lpo(o,S.cu,S.cv);const food=(S.c==='hot'?it.hot:it.sweet)[i%(S.c==='hot'?it.hot.length:it.sweet.length)];
+    ctx.fillStyle='#ced4da';ctx.beginPath();ctx.ellipse(x,y-17,13,6,0,0,7);ctx.fill();ctx.drawImage(eimg(food),x-10,y-32,20,20);
+    if(S.c==='hot'&&alpha===1&&Math.random()<gdt*.8)P({k:'smoke',x:x+(Math.random()-.5)*8,y:y-30,vx:(Math.random()-.5)*10,vy:-20,g:0,life:1,max:1,r:3});});
+  // chefs behind counter
+  {const cu=2.2+((Math.sin(t*.35)+1)/2)*4.2,[x,y]=lpo(o,cu,.35);drawNPC(x,y,'🧑','#ffffff',t,{cap:'#ffffff',prop:'🍳'});}
+  {const [x,y]=lpo(o,.35,4.5+Math.sin(t*.5)*1.5);drawNPC(x,y,'👩','#ffffff',t,{cap:'#ffffff',prop:'🍰'});}
+  // drawables sorted by depth
+  const D=[];
+  BF_TABLES.forEach(([u,v],ti)=>D.push({d:u+v,f:()=>{const [x,y]=lpo(o,u,v);ctx.fillStyle='rgba(0,0,0,.12)';ctx.beginPath();ctx.ellipse(x,y+2,24,11,0,0,7);ctx.fill();ctx.fillStyle='#8d6e63';ctx.fillRect(x-2,y-14,4,14);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x,y-16,24,12,0,0,7);ctx.fill();ctx.strokeStyle=it.col;ctx.lineWidth=2;ctx.stroke();ctx.drawImage(eimg('🥤'),x-4,y-30,12,12);}}));
+  const occ={};for(const g of (list||[]))if(g.state==='buffet'&&g.bph==='eat')occ[g.slot]=1;
+  BF_SEATS.forEach(([u,v],i)=>{if(occ[i])return;D.push({d:u+v-.01,f:()=>{const [x,y]=lpo(o,u,v);ctx.fillStyle='#d4a373';ctx.beginPath();ctx.ellipse(x,y-6,7,4,0,0,7);ctx.fill();}});});
+  for(const g of (list||[])){if(g.state!=='buffet')continue;D.push({d:g.bu+g.bv+(g.bph==='eat'?-.02:0),f:()=>{const [x,y]=lpo(o,g.bu,g.bv);const walking=g.bph==='toStation'||g.bph==='toSeat'||g.bph==='leave',b=walking?Math.abs(Math.sin(t*9+g.ph))*2.5:g.bph==='eat'?Math.abs(Math.sin(t*6+g.ph))*1.2:0;
+      ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(x,y,7,3,0,0,7);ctx.fill();
+      if(g.bph==='eat'){ctx.fillStyle='#d4a373';ctx.beginPath();ctx.ellipse(x,y-6,7,4,0,0,7);ctx.fill();}
+      ctx.drawImage(eimg(g.e),x-11,y-(g.bph==='eat'?30:26)-b,22,22);
+      if(g.plate&&g.plate.length){const px=g.bph==='eat'?x+(lpo(o,BF_TABLES[BF_SEATS[g.slot][2]][0],BF_TABLES[BF_SEATS[g.slot][2]][1])[0]-x)*.45:x+9,py=g.bph==='eat'?y-14:y-14-b;
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(px,py,8,3.5,0,0,7);ctx.fill();ctx.strokeStyle='#adb5bd';ctx.lineWidth=1;ctx.stroke();g.plate.slice(0,3).forEach((f,k)=>ctx.drawImage(eimg(f),px-8+k*4,py-12-k*2,11,11));}
+      if(g.bph==='pick')ctx.drawImage(eimg('🥄'),x+6,y-36,12,12);}});}
+  // waiter
+  {const ph=(t*.08)%1,u=2.35+(Math.abs(ph*2-1))*5.4;D.push({d:u+4.35,f:()=>{const [x,y]=lpo(o,u,4.35);drawNPC(x,y,'🧑','#1d3557',t,{bob:1,prop:'🍹'});}});}
+  D.sort((a,b)=>a.d-b.d).forEach(x=>x.f());
+  {const [x,y]=lpo(o,4.25,s);ctx.drawImage(eimg('🚪'),x-14,y-34,28,28);}
+  const n=(list||[]).filter(g=>g.state==='buffet').length;
+  roomSign(o,s,it.sign+(n?' · '+n+' 🍽️':''),it.col);ctx.globalAlpha=1;}
+
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
 function cRoof(x,y,r,type,col,t,C,i){
@@ -3785,13 +3854,14 @@ const DESKS=[];for(const v of [1.75,2.75,3.75])for(const u of [1.55,2.6,3.65])DE
 const BEDS=[[.85,1.05],[.85,2.05],[.85,3.05]],DCHAIRS=[[1.45,1.05],[2.95,1.05]];
 const CATCH=[['🐟',50],['🐠',25],['🐡',10],['🦐',5],['🦀',4],['👢',3],['🦈',2],['💎',1]];
 const SCHOOL_ACTS=[{b:'A B C',i:'📖',say:'Read with me!'},{b:'1 + 2 = 3',i:'✋',say:'Who knows?'},{b:'ก ข ค ง',i:'✏️',say:'Write it!'},{b:'ART TIME',i:'🎨',say:'So colorful!'},{b:'♪ SING ♫',i:'🎵',say:'Sing along!'},{b:'SCIENCE!',i:'🧪',say:'Look! Boom!'},{b:'DANCE!',i:'💃',say:'Jump jump!'}];
-const ACT_STATES={fishing:1,crocfeed:1,school:1,patient:1,dental:1};
+const ACT_STATES={fishing:1,crocfeed:1,school:1,patient:1,dental:1,buffet:1};
 const ACT_KINDS={
   fish:{st:'fishing',n:8,d:[12,8],init:g=>{g.catchT=1.5+Math.random()*3;g.bite=0;g.fishShow=0;}},
   croc:{st:'crocfeed',n:6,d:[9,6],init:g=>{g.throwT=.6+Math.random()*1.5;}},
   school:{st:'school',n:9,d:[16,8],init:g=>{}},
   hospital:{st:'patient',n:3,d:[99,0],init:g=>{g.stage=0;g.timer=3.5;}},
-  dentist:{st:'dental',n:2,d:[99,0],init:g=>{g.stage=0;g.timer=3.5;g.pull=Math.random()<.6;g.popped=false;}}
+  dentist:{st:'dental',n:2,d:[99,0],init:g=>{g.stage=0;g.timer=3.5;g.pull=Math.random()<.6;g.popped=false;}},
+  buffet:{st:'buffet',n:36,d:[999,0],init:g=>{}}
 };
 function freeSlot(k,n){const used=new Set();for(const q of guests)if(q.room===k&&ACT_STATES[q.state])used.add(q.slot);for(let i=0;i<n;i++)if(!used.has(i))return i;return -1;}
 function fishGeom(o,sl){const [u,v]=FISH_SPOTS[sl],bu=u+(2-u)*.42,bv=v+(2-v)*.42,[gx,gy]=lpo(o,u,v),[bx,by]=lpo(o,bu,bv);return[gx,gy,bx,by];}
@@ -3810,6 +3880,7 @@ function stepAct(g,it,o,dt){
     if(g.throwT<=0){g.throwT=2.2+Math.random()*2;const st=getRoom(o),[su,sv]=FEED_SPOTS[g.slot],tu=.7+Math.random()*1.8,tv=.7+Math.random()*1.8,[x0,y0]=lpo(o,su,sv),[x1,y1]=lpo(o,tu,tv),tt=.9,fe=pick(['🍗','🐟','🥩','🍖']);
       P({k:'emo',e:fe,x:x0,y:y0-30,vx:(x1-x0)/tt,vy:(y1-(y0-30)-.5*700*tt*tt)/tt,g:700,life:tt,max:tt,s:22,rot:0,vr:6});(st.foods=st.foods||[]).push({u:tu,v:tv,t:tt,by:g});}
     g.timer-=dt;return g.timer<=0;}
+  if(g.state==='buffet')return bfStep(g,it,o,dt);
   if(g.state==='school'){g.timer-=dt;return g.timer<=0;}
   if(g.state==='patient'){g.timer-=dt;
     if(g.timer<=0){g.stage++;g.timer=3.5;const [x,y]=lpo(o,BEDS[g.slot][0],BEDS[g.slot][1]);
@@ -4670,7 +4741,7 @@ function tryVisit(g){
   if(it.kind==='garden'){startVisit(g,'wait',2.5);g.think=pick(['🌻','🍅','🌷','😍']);return true;}
   if(it.kind==='castle'){startVisit(g,'wait',2.5+Math.random()*2);g.think=pick(['😍','🤩','📸','👑','🏰']);return true;}
   if(it.kind==='volcano'){startVisit(g,'wait',3);g.think=pick(['😱','🤩','📸','🔥']);return true;}
-  if(ACT_KINDS[it.kind]){const A=ACT_KINDS[it.kind],sl=freeSlot(k,A.n);if(sl<0)return false;startVisit(g,A.st,A.d[0]+Math.random()*A.d[1]);g.room=k;g.slot=sl;g.carry=null;A.init(g);return true;}
+  if(ACT_KINDS[it.kind]){const A=ACT_KINDS[it.kind],sl=freeSlot(k,A.n);if(sl<0)return false;startVisit(g,A.st,A.d[0]+Math.random()*A.d[1]);g.room=k;g.slot=sl;g.carry=null;A.init(g);if(it.kind==='buffet')bfStart(g,it);return true;}
   if(it.kind==='mslide'){let n=0;for(const q of guests)if(q.state==='mslide'&&q.ms===k)n++;if(n>=14)return false;
     startVisit(g,'mslide',999);g.ms=k;g.msPhase='climb';g.mc=0;g.carry=null;const RR=['😆','🙌','😱','🤩'];g.react=RR[(Math.random()*4)|0];return true;}
   if(it.kind==='giant'){startVisit(g,'wait',2.5);g.think=['😍','😲','📸'][(Math.random()*3)|0];return true;}
@@ -4693,7 +4764,7 @@ function endVisit(g,e){
   if(e)emojiPop(g,e);
 }
 function updateGuests(dt){
-  if(dirty){walk=[];for(const g of ground.values())if(isWalk(g.x,g.y))walk.push(g);rideCount=0;shopCount=0;zooList=[];megaList=[];petList=[];critList=[];roads=[];for(const g of ground.values())if((g.g==='road'||g.g==='crosswalk')&&!occ.has(key(g.x,g.y)))roads.push(g);for(const o of objs.values()){const k=ITEMS[o.id].kind;if(k==='ride')rideCount++;else if(k==='shop')shopCount++;else if(k==='zoo'){zooList.push(o);rideCount+=2;}else if(k==='pool')rideCount+=4;else if(k==='mslide'){rideCount+=5;megaList.push(o);}else if(k==='giant'){rideCount+=2;megaList.push(o);}}for(const o of objs.values()){const kk=ITEMS[o.id].kind;if(kk==='pet')petList.push(o);else if(kk==='critter')critList.push(o);}for(const k of [...critState.keys()])if(!objs.has(k))critState.delete(k);for(const k of [...petState.keys()])if(!objs.has(k))petState.delete(k);for(const k of [...roomState.keys()])if(!objs.has(k))roomState.delete(k);for(const k of [...giantState.keys()])if(!objs.has(k))giantState.delete(k);for(const k of [...zooState.keys()])if(!objs.has(k)||ITEMS[objs.get(k).id].kind!=='zoo')zooState.delete(k);dirty=false;}
+  if(dirty){walk=[];for(const g of ground.values())if(isWalk(g.x,g.y))walk.push(g);rideCount=0;shopCount=0;zooList=[];megaList=[];petList=[];critList=[];roads=[];for(const g of ground.values())if((g.g==='road'||g.g==='crosswalk')&&!occ.has(key(g.x,g.y)))roads.push(g);for(const o of objs.values()){const k=ITEMS[o.id].kind;if(k==='ride')rideCount++;else if(k==='shop')shopCount++;else if(k==='buffet')shopCount+=14;else if(k==='zoo'){zooList.push(o);rideCount+=2;}else if(k==='pool')rideCount+=4;else if(k==='mslide'){rideCount+=5;megaList.push(o);}else if(k==='giant'){rideCount+=2;megaList.push(o);}}for(const o of objs.values()){const kk=ITEMS[o.id].kind;if(kk==='pet')petList.push(o);else if(kk==='critter')critList.push(o);}for(const k of [...critState.keys()])if(!objs.has(k))critState.delete(k);for(const k of [...petState.keys()])if(!objs.has(k))petState.delete(k);for(const k of [...roomState.keys()])if(!objs.has(k))roomState.delete(k);for(const k of [...giantState.keys()])if(!objs.has(k))giantState.delete(k);for(const k of [...zooState.keys()])if(!objs.has(k)||ITEMS[objs.get(k).id].kind!=='zoo')zooState.delete(k);dirty=false;}
   const target=walk.length?Math.min(220,4+rideCount*4+shopCount,walk.length*3):0;
   let normal=0;for(const q of guests)if(!q.job&&!q.keep&&!q.ani)normal++;
   if(normal<target&&Math.random()<dt*5){const w=walk[(Math.random()*walk.length)|0];guests.push({px:w.x,py:w.y,tx:w.x,ty:w.y,t:1,lx:null,ly:null,e:GUEST_E[(Math.random()*GUEST_E.length)|0],sp:.7+Math.random()*.8,ox:(Math.random()-.5)*18,oy:(Math.random()-.5)*8,ph:Math.random()*6,state:'walk',cool:1+Math.random()*3});}
@@ -4705,7 +4776,7 @@ function updateGuests(dt){
     if(g.carry){g.carry.left-=dt;if(g.state==='walk'&&Math.random()<dt*(g.carry.big?1.5:.6))iceDrip(g);if(g.carry.left<=0){g.carry=null;emojiPop(g,'😋');}}
     if(g.state!=='walk'){
       if(g.state==='ride'&&!objs.has(g.ride)){endVisit(g,null);continue;}
-      if(g.state==='pit'||g.state==='lego'||g.state==='salon'||ACT_STATES[g.state]){const ro=objs.get(g.room);if(!ro){endVisit(g,null);continue;}if(stepPlay(g,ITEMS[ro.id],ro,dt))endVisit(g,g.state==='salon'?'✨':g.state==='dental'?'😁':g.state==='patient'?'🍭':g.state==='school'?'⭐':'🤩');continue;}
+      if(g.state==='pit'||g.state==='lego'||g.state==='salon'||ACT_STATES[g.state]){const ro=objs.get(g.room);if(!ro){endVisit(g,null);continue;}if(stepPlay(g,ITEMS[ro.id],ro,dt))endVisit(g,g.state==='salon'?'✨':g.state==='dental'?'😁':g.state==='patient'?'🍭':g.state==='school'?'⭐':g.state==='buffet'?'😋':'🤩');continue;}
       if(g.state==='mslide'){if(!objs.has(g.ms)){endVisit(g,null);continue;}if(stepMs(g,dt))endVisit(g,'🤩');continue;}
       if(g.state==='swim'){const po=objs.get(g.pool);if(!po){endVisit(g,null);continue;}stepSwim(g,ITEMS[po.id],po,dt);}
       g.timer-=dt;
