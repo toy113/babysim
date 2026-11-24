@@ -612,7 +612,9 @@ ROOMS.push(
  {id:'crocfeed',e:'🐊',name:'Crocodile Feeding Zone',cat:'mega',s:4,kind:'croc',col:'#5e7f45',anim:'none'},
  {id:'school',e:'🏫',name:'School',cat:'town',s:5,kind:'school',col:'#e9c46a',anim:'none'},
  {id:'hospital',e:'🏥',name:'Hospital',cat:'town',s:4,kind:'hospital',col:'#a8dadc',anim:'none'},
- {id:'dentist',e:'🦷',name:'Happy Teeth Dental',cat:'town',s:4,kind:'dentist',col:'#90e0ef',anim:'none'});
+ {id:'dentist',e:'🦷',name:'Happy Teeth Dental',cat:'town',s:4,kind:'dentist',col:'#90e0ef',anim:'none'},
+ {id:'hedgemaze',e:'🌿',name:'Hedge Maze',zh:'树篱迷宫',cat:'town',s:6,kind:'hedgemaze',col:'#52b788',anim:'none'},
+ {id:'hedgemaze_big',e:'🌳',name:'Giant Hedge Maze',zh:'巨型树篱迷宫',cat:'town',s:9,kind:'hedgemaze',col:'#2d6a4f',anim:'none'});
 ROOMS.unshift({id:'volcano',e:'🌋',name:'MEGA Volcano',cat:'mega',s:5,kind:'volcano',H:290,col:'#5d4037',anim:'none'},{id:'minivolcano',e:'🌋',name:'Mini Volcano',cat:'mega',s:3,kind:'volcano',H:150,col:'#6d4c41',anim:'none'});
 ROOMS.slice().reverse().forEach(it=>{if(it.pit)it.balls=makeBalls(it);ITEMS[it.id]=it;LIST.unshift(it);});
 ITEMS.icepalace={id:'icepalace',e:'🍨',name:'Ice Cream Palace',cat:'food',s:3,col:'#ff8fab',kind:'shop',anim:'none',palace:true};LIST.unshift(ITEMS.icepalace);
@@ -683,7 +685,7 @@ function zhVO(v,ex){if(!ex)return[ZT(v),''];const e=ex.replace(/^the /,'');retur
 const ZNUM=['零','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
 function zq(n){return n===2?'两':(ZNUM[n]||String(n));}
 function zApply(){if(!ZHM)return;
-  for(const id in ITEMS){const it=ITEMS[id];it.en=it.name;it.name=ZT(it.name);if(typeof it.say==='string')it.say=ZT(it.say);if(it.breed&&!it.breed._z){it.breed._z=1;it.breed.name=ZT(it.breed.name);}}
+  for(const id in ITEMS){const it=ITEMS[id];it.en=it.name;it.name=it.zh||ZT(it.name);if(typeof it.say==='string')it.say=ZT(it.say);if(it.breed&&!it.breed._z){it.breed._z=1;it.breed.name=ZT(it.breed.name);}}
   for(const id in DRESS)DRESS[id].name=ZT(DRESS[id].name);DRESS_SLOTS.forEach(d=>d[2]=ZT(d[2]));
   for(const id in JOBI){JOBI[id].name=ZT(JOBI[id].name);JOBI[id].say=ZT(JOBI[id].say);}
   for(const id in LSH){LSH[id].name=ZT(LSH[id].name);LSH[id].say=ZT(LSH[id].say);}
@@ -907,6 +909,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='hospital'){drawHospital(o,t,alpha,blocked,riders);return;}
   if(it.kind==='dentist'){drawDentist(o,t,alpha,blocked,riders);return;}
   if(it.kind==='buffet'){drawBuffet(o,t,alpha,blocked,riders);return;}
+  if(it.kind==='hedgemaze'){drawHedgeMaze(o,t,alpha,blocked,riders);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
   if(it.palace){drawPalace(o,t,alpha,blocked);return;}
   if(it.fut){drawFuture(o,t,alpha,blocked,riders);return;}
@@ -1781,7 +1784,7 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
 
 // ---------- LEARNING HUB ----------
 const LTILES=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a']];
-const LHANDLERS=()=>({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:()=>openMaze(5),space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit});
+const LHANDLERS=()=>({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit});
 const LBOXES=[['satit','🏫','P.1 Exam Prep (Thai)','泰国小一入学准备','#fde68a',['satit']],['num','🔢','Numbers & Money','数字和钱','#ccf5f0',['math','money','share','lemon','time']],
  ['word','🔤','Words & Stories','文字和故事','#e0f2ff',['abc','story','opp','sounds','speak']],
  ['think','🧠','Puzzles','动脑筋','#ede7f6',['code','memory','maze','hidden','spot','bridge','tidy','laundry','gift']],
@@ -2927,6 +2930,71 @@ function drawBuffet(o,t,alpha,blocked,list){const it=ITEMS[o.id],s=it.s,st=getRo
   const n=(list||[]).filter(g=>g.state==='buffet').length;
   roomSign(o,s,it.sign+(n?' · '+n+' 🍽️':''),it.col);ctx.globalAlpha=1;}
 
+// ---------- MAZE ADVENTURE (30 levels) ----------
+const MZT=[{h:'🐰',g:'🥕',w:'#2d6a4f',f:'#d8f3dc',tr:'#b7e4c7',c:'⭐',n:['Forest','森林']},{h:'🤴',g:'👑',w:'#6c757d',f:'#f1f3f5',tr:'#dee2e6',c:'💎',n:['Castle','城堡']},{h:'🐠',g:'🐚',w:'#0077b6',f:'#caf0f8',tr:'#90e0ef',c:'🫧',n:['Sea','大海']},
+ {h:'🐻',g:'🍭',w:'#ff5d8f',f:'#fff0f6',tr:'#ffc2d4',c:'🍬',n:['Candy','糖果']},{h:'🚀',g:'🪐',w:'#9d4edd',f:'#240046',tr:'#3c096c',c:'⭐',n:['Space','太空']},{h:'🐔',g:'🥚',w:'#bc6c25',f:'#fefae0',tr:'#e9edc9',c:'🌽',n:['Farm','农场']}];
+let MZ2=null,MZP={lv:1,st:{}};try{MZP=Object.assign(MZP,JSON.parse(LS.get('bpb_maze2')||'{}'));}catch(e){}
+function mzGen(N,seed){let s=seed||Math.floor(Math.random()*1e9);const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};const W=[];for(let y=0;y<N;y++){W.push([]);for(let x=0;x<N;x++)W[y].push({n:1,e:1,s:1,w:1,v:0});}
+  const st=[[0,0]];W[0][0].v=1;while(st.length){const [x,y]=st[st.length-1];const nb=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].filter(([dx,dy])=>{const nx=x+dx,ny=y+dy;return nx>=0&&ny>=0&&nx<N&&ny<N&&!W[ny][nx].v;});if(!nb.length){st.pop();continue;}const [dx,dy,a,b]=nb[Math.floor(r()*nb.length)];W[y][x][a]=0;W[y+dy][x+dx][b]=0;W[y+dy][x+dx].v=1;st.push([x+dx,y+dy]);}
+  return W;}
+function mzBFS(W,N,sx,sy){const D={},q=[[sx,sy]];D[sx+','+sy]=0;const P={};while(q.length){const [x,y]=q.shift();for(const [d,dx,dy] of [['n',0,-1],['s',0,1],['e',1,0],['w',-1,0]]){if(W[y][x][d])continue;const nx=x+dx,ny=y+dy,k=nx+','+ny;if(k in D)continue;D[k]=D[x+','+y]+1;P[k]=[x,y];q.push([nx,ny]);}}return{D,P};}
+function openMazeHub(){let h='<h2>🧭 '+LZ('Maze Adventure','迷宫大冒险')+' <button class="x" id="mx">✕</button></h2><p style="margin:0 0 8px;font-size:13px">'+LZ('Drag your finger, swipe, or tap arrows! 🔑 levels: find the key first. 🔦 levels: it is dark!','用手指拖、滑动或点箭头！🔑关卡要先找钥匙。🔦关卡很黑！')+'</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">';
+  for(let lv=1;lv<=30;lv++){const ok=lv<=MZP.lv,st=MZP.st[lv]||0,T=MZT[(lv-1)%MZT.length],tag=lv%5===0?'🔑':lv%7===0?'🔦':'';h+='<button class="mzl" data-l="'+lv+'" style="border-radius:14px;padding:4px 0;font-weight:800;background:'+(ok?T.f:'#eee')+';color:'+(T.f==='#240046'&&ok?'#fff':'#333')+';border:2px solid '+(ok?T.w:'#ddd')+'">'+(ok?T.h:'🔒')+'<br>'+lv+tag+'<br><span style="font-size:10px">'+'⭐'.repeat(st)+'</span></button>';}
+  h+='</div><div class="row" style="justify-content:center">'+backBtn()+'</div>';openModal(h);$('mx').onclick=closeModal;bindBack();
+  document.querySelectorAll('.mzl').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l>MZP.lv){toast('🔒');return;}mz2Start(l);});}
+function mz2Start(lv){const N=Math.min(12,4+Math.floor((lv-1)/3)),T=MZT[(lv-1)%MZT.length],W=mzGen(N),key=lv%5===0,dark=lv%7===0;
+  const B=mzBFS(W,N,0,0);let path=[],k=(N-1)+','+(N-1);while(B.P[k]){path.unshift(k);const p=B.P[k];k=p[0]+','+p[1];}const onPath=new Set(path);onPath.add('0,0');
+  let keyC=null;if(key){// cells reachable without passing through the goal
+  const gk=(N-1)+','+(N-1),R={},q=[[0,0]];R['0,0']=0;while(q.length){const [x,y]=q.shift();for(const [d,dx,dy] of [['n',0,-1],['s',0,1],['e',1,0],['w',-1,0]]){if(W[y][x][d])continue;const nx=x+dx,ny=y+dy,kk=nx+','+ny;if(kk in R||kk===gk)continue;R[kk]=R[x+','+y]+1;q.push([nx,ny]);}}
+  let best=null,bd=-1;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const kk=x+','+y;if(onPath.has(kk)||!(kk in R))continue;const c=W[y][x];const walls=c.n+c.e+c.s+c.w;if(walls===3&&R[kk]>bd){bd=R[kk];best=[x,y];}}
+  if(!best){for(const kk in R)if(kk!=='0,0'&&R[kk]>bd){bd=R[kk];best=kk.split(',').map(Number);}}keyC=best;}
+  const coins=[];const pool=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const kk=x+','+y;if(kk!=='0,0'&&kk!==(N-1)+','+(N-1)&&!(keyC&&keyC[0]===x&&keyC[1]===y))pool.push([x,y]);}for(const c of SHUF(pool).slice(0,Math.floor(N/2)))coins.push(c);
+  const shortest=B.D[(N-1)+','+(N-1)]+(keyC?(B.D[keyC[0]+','+keyC[1]]*2):0);
+  MZ2={lv,N,T,W,x:0,y:0,trail:{'0,0':1},coins,got:0,key:keyC,hasKey:!key,dark,moves:0,shortest,done:false};mz2Render();
+  sayName(key?LZ('Find the key first, then go to the '+T.g+'!','先找钥匙，再去终点！'):dark?LZ('It is dark! Be brave!','好黑呀！勇敢一点！'):LZ('Help '+T.h+' get to the '+T.g+'!','帮小伙伴走到终点！'));}
+function mz2Render(){const M=MZ2,N=M.N,T=M.T,cs=Math.floor(Math.min(320,(window.innerWidth||360)-56)/N);
+  let g='<div id="mzb2" style="position:relative;width:'+(cs*N+8)+'px;height:'+(cs*N+8)+'px;margin:6px auto;background:'+T.f+';border:4px solid '+T.w+';border-radius:10px;touch-action:none;user-select:none">';
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=M.W[y][x],k=x+','+y;const vis=!M.dark||Math.hypot(x-M.x,y-M.y)<=1.6||M.done||M.trail[k];const b='4px solid '+(vis?T.w:'#2b2b2b');
+    let e='';if(M.x===x&&M.y===y)e=M.T.h;else if(x===N-1&&y===N-1)e=M.hasKey?T.g:'🔒';else if(M.key&&!M.hasKey&&M.key[0]===x&&M.key[1]===y)e='🔑';else if(M.coins.some(q=>q[0]===x&&q[1]===y))e=T.c;
+    g+='<div style="position:absolute;left:'+(x*cs)+'px;top:'+(y*cs)+'px;width:'+cs+'px;height:'+cs+'px;box-sizing:border-box;'+(c.n?'border-top:'+b+';':'')+(c.s?'border-bottom:'+b+';':'')+(c.w?'border-left:'+b+';':'')+(c.e?'border-right:'+b+';':'')+'background:'+(vis?(M.trail[k]?T.tr:'transparent'):'#111')+';display:flex;align-items:center;justify-content:center;font-size:'+Math.floor(cs*.62)+'px">'+(vis?e:'')+'</div>';}
+  g+='</div>';
+  let h='<h2>'+T.h+' '+LZ('Level','第')+' '+M.lv+LZ('','关')+(M.key?' 🔑':'')+(M.dark?' 🔦':'')+' <span style="font-size:13px">'+T.c+M.got+' · 👣'+M.moves+'</span><button class="x" id="mx">✕</button></h2>'+g;
+  if(M.done){const st=M.moves<=Math.ceil(M.shortest*1.3)?3:M.moves<=M.shortest*2?2:1;h+='<div style="text-align:center;font-size:22px;font-weight:800">🎉 '+'⭐'.repeat(st)+'</div><div class="row" style="justify-content:center">'+(M.lv<30?'<button class="btn g" id="mzn" style="font-size:18px">➡️ '+LZ('Next level','下一关')+'</button>':'')+'<button class="btn w" id="mzr">🔄</button><button class="btn w" id="mzm">🗺️</button>'+backBtn()+'</div>';}
+  else h+='<div style="display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,54px);gap:6px;justify-content:center;margin-top:4px"><span></span><button class="mzd2" data-d="n" style="font-size:30px;border-radius:16px;background:#e0f2ff">⬆️</button><span></span><button class="mzd2" data-d="w" style="font-size:30px;border-radius:16px;background:#e0f2ff">⬅️</button><button class="mzd2" data-d="s" style="font-size:30px;border-radius:16px;background:#e0f2ff">⬇️</button><button class="mzd2" data-d="e" style="font-size:30px;border-radius:16px;background:#e0f2ff">➡️</button></div><div class="row" style="justify-content:center"><button class="btn w" id="mzr">🔄</button><button class="btn w" id="mzm">🗺️</button>'+backBtn()+'</div>';
+  openModal(h);$('mx').onclick=closeModal;bindBack();$('mzr').onclick=()=>mz2Start(M.lv);$('mzm').onclick=openMazeHub;if($('mzn'))$('mzn').onclick=()=>mz2Start(M.lv+1);
+  document.querySelectorAll('.mzd2').forEach(b=>b.onclick=()=>mz2Move(b.dataset.d));
+  const bx=$('mzb2');let drag=false,sx0=0,sy0=0;const cellAt=e=>{const r=bx.getBoundingClientRect();return[Math.floor((e.clientX-r.left-4)/cs),Math.floor((e.clientY-r.top-4)/cs)];};
+  bx.onpointerdown=e=>{const [cx,cy]=cellAt(e);drag=(cx===M.x&&cy===M.y);sx0=e.clientX;sy0=e.clientY;try{bx.setPointerCapture(e.pointerId);}catch(_){}};
+  bx.onpointermove=e=>{if(!drag||M.done)return;const [cx,cy]=cellAt(e);const dx=cx-M.x,dy=cy-M.y;if(Math.abs(dx)+Math.abs(dy)===1)mz2Move(dx===1?'e':dx===-1?'w':dy===1?'s':'n',true);};
+  bx.onpointerup=e=>{if(!drag){const dx=e.clientX-sx0,dy=e.clientY-sy0;if(Math.max(Math.abs(dx),Math.abs(dy))>20)mz2Move(Math.abs(dx)>Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n'));}drag=false;};}
+function mz2Move(d,soft){const M=MZ2;if(!M||M.done)return;const c=M.W[M.y][M.x];if(c[d]){if(!soft)snd(160,.1,'square',.06,.8);return;}
+  const nx=M.x+(d==='e'?1:d==='w'?-1:0),ny=M.y+(d==='s'?1:d==='n'?-1:0);if(nx===M.N-1&&ny===M.N-1&&!M.hasKey){snd(200,.2,'square',.08,.7);sayName(LZ('Locked! Find the key 🔑','锁住了！先找钥匙🔑'));return;}
+  M.x=nx;M.y=ny;M.moves++;M.trail[nx+','+ny]=1;snd(520,.05,'triangle',.07,1.2);
+  const ci=M.coins.findIndex(q=>q[0]===nx&&q[1]===ny);if(ci>=0){M.coins.splice(ci,1);M.got++;snd(1000,.12,'triangle',.1,1.3);}
+  if(M.key&&!M.hasKey&&M.key[0]===nx&&M.key[1]===ny){M.hasKey=true;chime();sayName(LZ('You got the key!','拿到钥匙了！'));}
+  if(nx===M.N-1&&ny===M.N-1){M.done=true;const st=M.moves<=Math.ceil(M.shortest*1.3)?3:M.moves<=M.shortest*2?2:1;MZP.st[M.lv]=Math.max(MZP.st[M.lv]||0,st);MZP.lv=Math.max(MZP.lv,Math.min(30,M.lv+1));try{LS.set('bpb_maze2',JSON.stringify(MZP));}catch(e){}chime();sayName(LZ('You made it!','走出来啦！'));}
+  mz2Render();}
+
+// ---------- HEDGE MAZE (park attraction) ----------
+function hmGet(o){const st=getRoom(o);if(!st.hm){const N=ITEMS[o.id].s;const W=mzGen(N,(o.x*73856093^o.y*19349663)>>>0||7);W[0][0].w=0;W[N-1][N-1].e=0;
+    // right-hand wall follower route from (0,0) to (N-1,N-1)
+    const dirs=['n','e','s','w'],DX={n:0,e:1,s:0,w:-1},DY={n:-1,e:0,s:1,w:0};let x=0,y=0,h=1,route=[[0,0]];for(let i=0;i<N*N*4&&!(x===N-1&&y===N-1);i++){for(const t of [1,0,3,2]){const d=dirs[(h+t)%4];if(!W[y][x][d]&&x+DX[d]>=0&&y+DY[d]>=0&&x+DX[d]<N&&y+DY[d]<N){h=(h+t)%4;x+=DX[d];y+=DY[d];route.push([x,y]);break;}}}
+    st.hm={W,N,route};}return st.hm;}
+function hmStep(g,it,o,dt){const H=hmGet(o);g.hmT=(g.hmT||0)+dt*(1.1+g.sp*.3);const i=Math.floor(g.hmT);if(i>=H.route.length-1){return true;}return false;}
+function hmPos(H,g){const i=Math.min(H.route.length-1,Math.floor(g.hmT||0)),f=Math.min(1,(g.hmT||0)-i),a=H.route[i],b=H.route[Math.min(H.route.length-1,i+1)];return[a[0]+(b[0]-a[0])*f+.5,a[1]+(b[1]-a[1])*f+.5];}
+function drawHedgeMaze(o,t,alpha,blocked,list){const it=ITEMS[o.id],s=it.s,H=hmGet(o);ctx.globalAlpha=alpha;
+  roomFloor(o,s,(i,j)=>(i+j)&1?'#95d5b2':'#a7dbb8');ghostBox(o,s,blocked);
+  const D=[];const hedge=(u0,v0,u1,v1)=>{const hh=20,th=.14;const du=u1-u0,dv=v1-v0;const pu=dv?th:0,pv=du?th:0;const A=lpo(o,u0-pu,v0-pv),B=lpo(o,u1-pu,v1-pv),C=lpo(o,u1+pu,v1+pv),E=lpo(o,u0+pu,v0+pv);
+    D.push({d:(u0+u1)/2+(v0+v1)/2+.3,f:()=>{poly([[E[0],E[1]],[C[0],C[1]],[C[0],C[1]-hh],[E[0],E[1]-hh]]);ctx.fillStyle='#2d6a4f';ctx.fill();poly([[A[0],A[1]-hh],[B[0],B[1]-hh],[C[0],C[1]-hh],[E[0],E[1]-hh]]);ctx.fillStyle='#52b788';ctx.fill();
+      const cap=du?[B,C]:[E,C];poly([[cap[0][0],cap[0][1]],[cap[1][0],cap[1][1]],[cap[1][0],cap[1][1]-hh],[cap[0][0],cap[0][1]-hh]]);ctx.fillStyle='#40916c';ctx.fill();}});};
+  for(let y=0;y<H.N;y++)for(let x=0;x<H.N;x++){const c=H.W[y][x];if(c.n)hedge(x,y,x+1,y);if(c.w)hedge(x,y,x,y+1);if(y===H.N-1&&c.s)hedge(x,y+1,x+1,y+1);if(x===H.N-1&&c.e)hedge(x+1,y,x+1,y+1);}
+  for(const g of (list||[])){if(g.state!=='hmaze')continue;const [u,v]=hmPos(H,g);D.push({d:u+v,f:()=>{const [x,y]=lpo(o,u,v),b=Math.abs(Math.sin(t*9+g.ph))*2.5;ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(x,y,7,3,0,0,7);ctx.fill();ctx.drawImage(eimg(g.e),x-11,y-26-b,22,22);
+    if(Math.sin(t*1.3+g.ph)>.85)ctx.drawImage(eimg(pick(['🤔','😄','❓'])),x+6,y-44,13,13);}});}
+  {const [x,y]=lpo(o,s-.5,s-.5);D.push({d:2*s,f:()=>{ctx.drawImage(eimg('🏆'),x-14,y-40,28,28);}});}
+  {const [x,y]=lpo(o,.5,.5);D.push({d:1,f:()=>{ctx.drawImage(eimg('🚩'),x-12,y-34,24,24);}});}
+  D.sort((a,b)=>a.d-b.d).forEach(q=>q.f());
+  const n=(list||[]).filter(g=>g.state==='hmaze').length;roomSign(o,s,(ZHM?'迷宫':'HEDGE MAZE')+(n?' · '+n+' 🧑':''),'#2d6a4f');ctx.globalAlpha=1;}
+
 // ---------- CASTLES ----------
 function cPt(o,u,v,z){const p=lpo(o,u,v);return[p[0],p[1]-z];}
 function cRoof(x,y,r,type,col,t,C,i){
@@ -3854,14 +3922,15 @@ const DESKS=[];for(const v of [1.75,2.75,3.75])for(const u of [1.55,2.6,3.65])DE
 const BEDS=[[.85,1.05],[.85,2.05],[.85,3.05]],DCHAIRS=[[1.45,1.05],[2.95,1.05]];
 const CATCH=[['🐟',50],['🐠',25],['🐡',10],['🦐',5],['🦀',4],['👢',3],['🦈',2],['💎',1]];
 const SCHOOL_ACTS=[{b:'A B C',i:'📖',say:'Read with me!'},{b:'1 + 2 = 3',i:'✋',say:'Who knows?'},{b:'ก ข ค ง',i:'✏️',say:'Write it!'},{b:'ART TIME',i:'🎨',say:'So colorful!'},{b:'♪ SING ♫',i:'🎵',say:'Sing along!'},{b:'SCIENCE!',i:'🧪',say:'Look! Boom!'},{b:'DANCE!',i:'💃',say:'Jump jump!'}];
-const ACT_STATES={fishing:1,crocfeed:1,school:1,patient:1,dental:1,buffet:1};
+const ACT_STATES={fishing:1,crocfeed:1,school:1,patient:1,dental:1,buffet:1,hmaze:1};
 const ACT_KINDS={
   fish:{st:'fishing',n:8,d:[12,8],init:g=>{g.catchT=1.5+Math.random()*3;g.bite=0;g.fishShow=0;}},
   croc:{st:'crocfeed',n:6,d:[9,6],init:g=>{g.throwT=.6+Math.random()*1.5;}},
   school:{st:'school',n:9,d:[16,8],init:g=>{}},
   hospital:{st:'patient',n:3,d:[99,0],init:g=>{g.stage=0;g.timer=3.5;}},
   dentist:{st:'dental',n:2,d:[99,0],init:g=>{g.stage=0;g.timer=3.5;g.pull=Math.random()<.6;g.popped=false;}},
-  buffet:{st:'buffet',n:36,d:[999,0],init:g=>{}}
+  buffet:{st:'buffet',n:36,d:[999,0],init:g=>{}},
+  hedgemaze:{st:'hmaze',n:14,d:[999,0],init:g=>{g.hmT=0;}}
 };
 function freeSlot(k,n){const used=new Set();for(const q of guests)if(q.room===k&&ACT_STATES[q.state])used.add(q.slot);for(let i=0;i<n;i++)if(!used.has(i))return i;return -1;}
 function fishGeom(o,sl){const [u,v]=FISH_SPOTS[sl],bu=u+(2-u)*.42,bv=v+(2-v)*.42,[gx,gy]=lpo(o,u,v),[bx,by]=lpo(o,bu,bv);return[gx,gy,bx,by];}
@@ -3881,6 +3950,7 @@ function stepAct(g,it,o,dt){
       P({k:'emo',e:fe,x:x0,y:y0-30,vx:(x1-x0)/tt,vy:(y1-(y0-30)-.5*700*tt*tt)/tt,g:700,life:tt,max:tt,s:22,rot:0,vr:6});(st.foods=st.foods||[]).push({u:tu,v:tv,t:tt,by:g});}
     g.timer-=dt;return g.timer<=0;}
   if(g.state==='buffet')return bfStep(g,it,o,dt);
+  if(g.state==='hmaze')return hmStep(g,it,o,dt);
   if(g.state==='school'){g.timer-=dt;return g.timer<=0;}
   if(g.state==='patient'){g.timer-=dt;
     if(g.timer<=0){g.stage++;g.timer=3.5;const [x,y]=lpo(o,BEDS[g.slot][0],BEDS[g.slot][1]);
@@ -4764,7 +4834,7 @@ function endVisit(g,e){
   if(e)emojiPop(g,e);
 }
 function updateGuests(dt){
-  if(dirty){walk=[];for(const g of ground.values())if(isWalk(g.x,g.y))walk.push(g);rideCount=0;shopCount=0;zooList=[];megaList=[];petList=[];critList=[];roads=[];for(const g of ground.values())if((g.g==='road'||g.g==='crosswalk')&&!occ.has(key(g.x,g.y)))roads.push(g);for(const o of objs.values()){const k=ITEMS[o.id].kind;if(k==='ride')rideCount++;else if(k==='shop')shopCount++;else if(k==='buffet')shopCount+=14;else if(k==='zoo'){zooList.push(o);rideCount+=2;}else if(k==='pool')rideCount+=4;else if(k==='mslide'){rideCount+=5;megaList.push(o);}else if(k==='giant'){rideCount+=2;megaList.push(o);}}for(const o of objs.values()){const kk=ITEMS[o.id].kind;if(kk==='pet')petList.push(o);else if(kk==='critter')critList.push(o);}for(const k of [...critState.keys()])if(!objs.has(k))critState.delete(k);for(const k of [...petState.keys()])if(!objs.has(k))petState.delete(k);for(const k of [...roomState.keys()])if(!objs.has(k))roomState.delete(k);for(const k of [...giantState.keys()])if(!objs.has(k))giantState.delete(k);for(const k of [...zooState.keys()])if(!objs.has(k)||ITEMS[objs.get(k).id].kind!=='zoo')zooState.delete(k);dirty=false;}
+  if(dirty){walk=[];for(const g of ground.values())if(isWalk(g.x,g.y))walk.push(g);rideCount=0;shopCount=0;zooList=[];megaList=[];petList=[];critList=[];roads=[];for(const g of ground.values())if((g.g==='road'||g.g==='crosswalk')&&!occ.has(key(g.x,g.y)))roads.push(g);for(const o of objs.values()){const k=ITEMS[o.id].kind;if(k==='ride')rideCount++;else if(k==='shop')shopCount++;else if(k==='buffet')shopCount+=14;else if(k==='hedgemaze')shopCount+=8;else if(k==='zoo'){zooList.push(o);rideCount+=2;}else if(k==='pool')rideCount+=4;else if(k==='mslide'){rideCount+=5;megaList.push(o);}else if(k==='giant'){rideCount+=2;megaList.push(o);}}for(const o of objs.values()){const kk=ITEMS[o.id].kind;if(kk==='pet')petList.push(o);else if(kk==='critter')critList.push(o);}for(const k of [...critState.keys()])if(!objs.has(k))critState.delete(k);for(const k of [...petState.keys()])if(!objs.has(k))petState.delete(k);for(const k of [...roomState.keys()])if(!objs.has(k))roomState.delete(k);for(const k of [...giantState.keys()])if(!objs.has(k))giantState.delete(k);for(const k of [...zooState.keys()])if(!objs.has(k)||ITEMS[objs.get(k).id].kind!=='zoo')zooState.delete(k);dirty=false;}
   const target=walk.length?Math.min(220,4+rideCount*4+shopCount,walk.length*3):0;
   let normal=0;for(const q of guests)if(!q.job&&!q.keep&&!q.ani)normal++;
   if(normal<target&&Math.random()<dt*5){const w=walk[(Math.random()*walk.length)|0];guests.push({px:w.x,py:w.y,tx:w.x,ty:w.y,t:1,lx:null,ly:null,e:GUEST_E[(Math.random()*GUEST_E.length)|0],sp:.7+Math.random()*.8,ox:(Math.random()-.5)*18,oy:(Math.random()-.5)*8,ph:Math.random()*6,state:'walk',cool:1+Math.random()*3});}
@@ -4776,7 +4846,7 @@ function updateGuests(dt){
     if(g.carry){g.carry.left-=dt;if(g.state==='walk'&&Math.random()<dt*(g.carry.big?1.5:.6))iceDrip(g);if(g.carry.left<=0){g.carry=null;emojiPop(g,'😋');}}
     if(g.state!=='walk'){
       if(g.state==='ride'&&!objs.has(g.ride)){endVisit(g,null);continue;}
-      if(g.state==='pit'||g.state==='lego'||g.state==='salon'||ACT_STATES[g.state]){const ro=objs.get(g.room);if(!ro){endVisit(g,null);continue;}if(stepPlay(g,ITEMS[ro.id],ro,dt))endVisit(g,g.state==='salon'?'✨':g.state==='dental'?'😁':g.state==='patient'?'🍭':g.state==='school'?'⭐':g.state==='buffet'?'😋':'🤩');continue;}
+      if(g.state==='pit'||g.state==='lego'||g.state==='salon'||ACT_STATES[g.state]){const ro=objs.get(g.room);if(!ro){endVisit(g,null);continue;}if(stepPlay(g,ITEMS[ro.id],ro,dt))endVisit(g,g.state==='salon'?'✨':g.state==='dental'?'😁':g.state==='patient'?'🍭':g.state==='school'?'⭐':g.state==='buffet'?'😋':g.state==='hmaze'?'🏆':'🤩');continue;}
       if(g.state==='mslide'){if(!objs.has(g.ms)){endVisit(g,null);continue;}if(stepMs(g,dt))endVisit(g,'🤩');continue;}
       if(g.state==='swim'){const po=objs.get(g.pool);if(!po){endVisit(g,null);continue;}stepSwim(g,ITEMS[po.id],po,dt);}
       g.timer-=dt;
