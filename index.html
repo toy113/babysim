@@ -5350,7 +5350,8 @@ function kidSay(th,en,zh){let ok=true;try{const vs=window.speechSynthesis?speech
   if(ok)TH(th);else sayName(ZHM?zh:en);}
 function kidTap(g){const A=ANI[g.ani];const all=guests.filter(q=>q.ani&&ANI[q.ani]&&ANI[q.ani].kid&&(q===g||q.lead===g||g.lead===q||(g.lead&&q.lead===g.lead)));
   for(const q of all){q.sayOn=2.2;const [x,y]=guestWorld(q);P({k:'emo',e:'👋',x,y:y-62,vx:0,vy:-20,g:0,life:1.4,max:1.4,s:14,rot:0,vr:0});P({k:'emo',e:'💖',x:x+8,y:y-50,vx:10,vy:-40,g:0,life:1.2,max:1.2,s:10,rot:0,vr:1});}
-  snd(880,.15,'triangle',.12,1.4);toast('🎀 '+A.th+' 👋',2200);kidSay('สวัสดีค่ะ หนูชื่อ'+A.th,'Hello! I am '+A.name+'!','你好！我是'+A.zh+'！');}
+  snd(880,.15,'triangle',.12,1.4);if(A.kid==='book'){const T='หนูชื่อบุ๊ค บุญญิสา อยู่อนุบาลดวงใจค่ะ';toast('🎀 '+T,4200);kidSay(T,'My name is Book Boonyisa. I go to Duangjai Kindergarten!','我叫布克·文尼萨，我在端寨幼儿园上学！');return;}
+  toast('🎀 '+A.th+' 👋',2200);kidSay('สวัสดีค่ะ หนูชื่อ'+A.th,'Hello! I am '+A.name+'!','你好！我是'+A.zh+'！');}
 function kidAuto(){try{if(LS.get('bpb_kidtrio'))return;if(guests.some(g=>g.ani&&ANI[g.ani]&&ANI[g.ani].kid)){LS.set('bpb_kidtrio','1');return;}
   const c=s2t(W/2,H/2);let best=null,bd=1e9;for(const gr of ground.values()){if(!isWalk(gr.x,gr.y))continue;const d=Math.hypot(gr.x-c.x,gr.y-c.y);if(d<bd){bd=d;best=gr;}}
   if(best&&addTrio(best.x,best.y,true)){LS.set('bpb_kidtrio','1');saveSoon();}}catch(e){}}
