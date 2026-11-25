@@ -171,7 +171,65 @@ body.parent #bParent{background:#6c5ce7;color:#fff}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 .pop{animation:pop .3s}
 #toast{font-size:20px;padding:12px 20px;border-radius:22px;max-width:92vw;text-align:center}
-#tapstart{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#ffd23f,#ff9f1c 60%,#ff5a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}#tapstart button{width:170px;height:170px;border-radius:50%;background:#fff;font-size:80px;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:pop 1.6s ease-in-out infinite}#tapstart h1{margin:0;font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.15)}#tapstart p{margin:0;font-size:15px;font-weight:600;max-width:320px}</style>
+#tapstart{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#ffd23f,#ff9f1c 60%,#ff5a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px}#tapstart button{width:170px;height:170px;border-radius:50%;background:#fff;font-size:80px;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:pop 1.6s ease-in-out infinite}#tapstart h1{margin:0;font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.15)}#tapstart p{margin:0;font-size:15px;font-weight:600;max-width:320px}#camui{display:none;position:fixed;inset:0;pointer-events:none;z-index:8}
+body.cam #camui{display:block}
+body.cam #top,body.cam #bottom,body.cam #wcard{display:none!important}
+#camtop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 8px 0;display:flex;gap:6px;align-items:flex-start}
+#camtop button{pointer-events:auto}
+#camX,#camAlb{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18);position:relative}
+#camAlb b{position:absolute;right:-4px;top:-4px;background:#ff5a8a;color:#fff;font-size:12px;border-radius:10px;padding:2px 6px;min-width:20px}
+#camq{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:nowrap;min-width:0}
+.cq{pointer-events:auto;background:rgba(255,255,255,.95);border-radius:16px;padding:4px 4px;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.15);flex:1 1 0;min-width:0;max-width:104px;border:3px solid #ffd23f}
+.cq .ce{font-size:28px;line-height:1.1}
+.cq small{font-size:11px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.cq.ok{background:#c9f7d4;border-color:#2ec4b6}
+.cq.ok .ce::after{content:'✅';font-size:16px;position:relative;top:-12px;left:-4px}
+.cq.hint{animation:cqp .5s ease-in-out 2}
+@keyframes cqp{50%{transform:scale(1.15)}}
+#camtag{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);background:rgba(0,0,0,.5);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:12px;white-space:nowrap}
+#camvf{position:absolute;transition:left .16s,top .16s;box-shadow:0 0 0 9999px rgba(0,0,0,.18)}
+#camvf i{position:absolute;width:30px;height:30px;border:5px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#camvf i:nth-child(1){left:-3px;top:-3px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+#camvf i:nth-child(2){right:-3px;top:-3px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+#camvf i:nth-child(3){left:-3px;bottom:-3px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+#camvf i:nth-child(4){right:-3px;bottom:-3px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+#camvf span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:30px;font-weight:300;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#camvf.snap i{border-color:#ffd23f}
+#cambot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;align-items:center;gap:26px}
+#cambot button{pointer-events:auto}
+#camZo,#camZi{width:52px;height:52px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+#camShut{width:86px;height:86px;border-radius:50%;background:#fff;border:7px solid #ff5a8a;box-shadow:0 0 0 5px #fff,0 6px 10px rgba(0,0,0,.3);font-size:34px}
+#camShut:active{transform:scale(.92)}
+#camflash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:13}
+#camflash.go{animation:cflash .45s ease-out}
+@keyframes cflash{0%{opacity:.95}100%{opacity:0}}
+#phpop{position:fixed;inset:0;z-index:12;background:rgba(40,30,70,.55);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+#phpop.show{display:flex}
+#phpop .pol{background:#fff;padding:12px 12px 8px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.35);width:min(86vw,430px);animation:polpop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes polpop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(var(--rot,-3deg));opacity:1}}
+#phpop .pol{transform:rotate(var(--rot,-3deg))}
+#phpop canvas{position:static;inset:auto;width:100%;height:auto;aspect-ratio:4/3;display:block;border-radius:3px;background:#ddd;touch-action:none}
+#phpop .cap{font-size:22px;font-weight:800;text-align:center;margin-top:8px;color:#33304a}
+#phpop .dt{font-size:11px;color:#999;text-align:center}
+#phpop .got{text-align:center;font-weight:800;color:#2a9d8f;font-size:16px;min-height:0}
+#phpop .got:empty{display:none}
+#phpop .stk{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:430px}
+#phpop .stk button{width:46px;height:46px;border-radius:14px;background:#fff;font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+#phpop .stk button.on{background:#ffd23f}
+#phpop .act{display:flex;gap:12px}
+#phpop .act button{height:60px;padding:0 22px;border-radius:30px;font-size:20px;font-weight:800;background:#ff5a8a;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+#phpop .act button.alt{background:#fff;color:#33304a}
+.alg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:60vh;overflow:auto;padding:4px}
+.alg button{background:#fff;padding:4px 4px 2px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.2);min-width:0}
+.alg img{width:100%;display:block;border-radius:2px}
+.alg small{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alv img{width:100%;border-radius:6px;display:block}
+.alv .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.alv .row a,.alv .row button{height:48px;padding:0 16px;border-radius:24px;font-weight:800;font-size:16px;background:#eee;color:#33304a;display:inline-flex;align-items:center;text-decoration:none}
+.kbtn.photo{background:#ff5a8a;color:#fff}
+.kcol{display:flex;gap:5px;flex:none}
+@media (max-width:430px){.kcol{flex-direction:column;gap:4px}.kcol .kbtn.sm{width:38px;min-width:38px;height:29px;font-size:15px;margin-top:0;border-radius:12px}.kbtn{min-width:50px;padding:4px 6px}.kbtn.learn{min-width:54px}.kbtn.star{padding:0 8px}}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -180,10 +238,11 @@ body.parent #bParent{background:#6c5ce7;color:#fff}
   <button class="kbtn learn" id="bLearn"><span class="ki">🎓</span><small data-l="Learn|学习">Learn</small></button>
   <button class="kbtn quest qbtn" id="bQuest"><span class="ki">🎯</span><small data-l="Quest|任务">Quest</small></button>
   <button class="kbtn drive" id="bDrive"><span class="ki">🚗</span><small data-l="Drive|开车">Drive</small></button>
+  <button class="kbtn photo" id="bCam"><span class="ki">📷</span><small data-l="Photo|拍照">Photo</small></button>
   <button class="kbtn star" id="stCollect">⭐ 0/50</button>
   <div class="spacer"></div>
-  <button class="kbtn sm" id="bUndo" title="Undo">↶</button>
-  <button class="kbtn sm" id="bParent" title="Grown-ups">⚙️</button>
+  <div class="kcol"><button class="kbtn sm" id="bUndo" title="Undo">↶</button>
+  <button class="kbtn sm" id="bParent" title="Grown-ups">⚙️</button></div>
   <div id="pbar"><div class="plbl" data-l="👨‍👩‍👦 For grown-ups|👨‍👩‍👦 家长区">For grown-ups</div>
     <button class="pill" id="title">🎡 My Park</button>
     <div class="pill" id="stGuests">👥 0</div>
@@ -4985,6 +5044,7 @@ function paintAt(sx,sy){
 function commitPaint(){if(paint&&paint.changes.length){undoStack.push(paint.changes);changed();}paint=null;}
 
 function tap(sx,sy){
+  if(camOn){phTap(sx,sy);return;}
   const tt=s2t(sx,sy);
   if(mode==='wand'){wandTap(sx,sy);return;}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
@@ -5236,6 +5296,131 @@ function openCollection(){
   h+='</div><div class="note">Build each ride once to add it to your collection!</div>';
   openModal(h);$('mx').onclick=closeModal;
 }
+
+// ---------- PHOTO / CAMERA MODE ----------
+let camOn=false,camBusy=false,PHS=null,phQ=[],phCur=null,phStk=null;
+const ALB_MAX=30,PHW=360,PHH=270;
+const PH_STK=['⭐','❤️','😎','🎉','🌈','👑','🦋','🌸','✨','😂'];
+const PH_POSE=['✌️','😁','😄','🤩','👍','😆'];
+function phLoad(){if(PHS)return PHS;try{PHS=JSON.parse(localStorage.getItem('bpb_photo')||'null');}catch(_){}if(!PHS||typeof PHS!=='object')PHS={shots:0,quests:0};return PHS;}
+function phSave(){try{localStorage.setItem('bpb_photo',JSON.stringify(PHS));}catch(_){}}
+function albLoad(){try{const a=JSON.parse(localStorage.getItem('bpb_album')||'[]');return Array.isArray(a)?a:[];}catch(_){return[];}}
+function albSave(a){for(let i=0;i<10;i++){try{localStorage.setItem('bpb_album',JSON.stringify(a));return true;}catch(_){if(a.length<=1)return false;a.splice(0,Math.max(1,a.length>>2));}}return false;}
+function w2s(x,y){return[(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2];}
+function phNm(it){return String(it.name||'').replace(/\s*\(.*\)/,'').replace(/（.*）/,'');}
+function phRect(sx,sy){const w=Math.min(W*.8,H*.5*4/3,560),h=w*.75;let x=sx-w/2,y=sy-h/2;x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y));return{x,y,w,h};}
+function phVF(r){const v=$('camvf');v.style.left=r.x+'px';v.style.top=r.y+'px';v.style.width=r.w+'px';v.style.height=r.h+'px';}
+function phObjPt(o){const it=ITEMS[o.id],s=it.s||1,c=tp(o.x+s/2,o.y+s/2);return[c[0],c[1]-Math.min(objTopH(it),220)*.3];}
+function phScan(r){const S={objs:[],friends:0,animals:0,cars:0,famous:0,people:[]};
+  const inR=p=>p[0]>=r.x&&p[0]<=r.x+r.w&&p[1]>=r.y&&p[1]<=r.y+r.h;
+  for(const o of objs.values()){const it=ITEMS[o.id];if(!it)continue;const p=w2s(...phObjPt(o));if(inR(p)){S.objs.push({o,it,p});if(it.kind==='zoo'||it.kind==='pet'||it.kind==='critter')S.animals++;}}
+  for(const g of guests){let q;try{q=guestWorld(g);}catch(_){continue;}const p=w2s(q[0],q[1]-16);if(!inR(p))continue;S.people.push([g,q]);
+    if(g.ani){const A=ANI[g.ani];if(A&&A.famous)S.famous++;else S.animals++;}else S.friends++;}
+  for(const c of cars){const q=carPos(c);if(inR(w2s(q[0],q[1]-10)))S.cars++;}
+  return S;}
+function phMain(sx,sy,S,r){
+  const fm=residentAt(sx,sy,true);if(fm&&fm.ani&&ANI[fm.ani])return{e:ANI[fm.ani].e,n:phNm(ANI[fm.ani])};
+  if(fm&&fm.job&&JOBI[fm.job])return{e:JOBI[fm.job].head,n:JOBI[fm.job].name};
+  const cr=critAt(sx,sy);if(cr)return{e:cr[1].e,n:phNm(cr[1])};
+  const cc=carAt(sx,sy);if(cc){const it=RVE[cc.e];return{e:cc.e,n:it?phNm(it):LZ('Car','汽车')};}
+  const pg=personAt(sx,sy);if(pg)return{e:pg.e||'😀',n:LZ('My friend','好朋友')};
+  const tt=s2t(sx,sy),o=pickObjScreen(sx,sy)||objAt(tt.x,tt.y);if(o&&ITEMS[o.id])return{e:ITEMS[o.id].e,n:phNm(ITEMS[o.id])};
+  let best=null,bd=1e9;const cx=r.x+r.w/2,cy=r.y+r.h/2;for(const s of S.objs){const d=Math.hypot(s.p[0]-cx,s.p[1]-cy)/Math.max(1,s.it.s||1);if(d<bd){bd=d;best=s;}}
+  if(best)return{e:best.it.e,n:phNm(best.it)};
+  if(S.friends)return{e:'😀',n:LZ('Friends','朋友们')};
+  return{e:'🎡',n:LZ('My park','我的乐园')};}
+function phShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function phNewQuest(){const seen=new Set(),cand=[];
+  for(const o of objs.values()){const it=ITEMS[o.id];if(!it||seen.has(o.id))continue;const ok=(it.s||1)>=2||['ride','shop','zoo','pet','critter','landmark','castle','pool','giant','mslide'].includes(it.kind);if(!ok||it.kind==='ground')continue;seen.add(o.id);cand.push(o);}
+  phShuf(cand);const prev=new Set(phQ.map(q=>q.id));cand.sort((a,b)=>(prev.has(a.id)?1:0)-(prev.has(b.id)?1:0));
+  const T=cand.slice(0,2).map(o=>({t:'o',id:o.id,e:ITEMS[o.id].e,n:phNm(ITEMS[o.id])}));
+  const ex=[];if(guests.some(g=>!g.ani&&!g.job))ex.push({t:'friend',e:'😀',n:LZ('Friends','朋友们')});
+  if(guests.some(g=>g.ani&&ANI[g.ani]&&!ANI[g.ani].famous)||petList.length||critList.length||zooList.length)ex.push({t:'animal',e:'🐾',n:LZ('An animal','小动物')});
+  if(cars.length)ex.push({t:'car',e:'🚗',n:LZ('A car','汽车')});
+  if(guests.some(g=>g.ani&&ANI[g.ani]&&ANI[g.ani].famous))ex.push({t:'famous',e:'🌟',n:LZ('Famous person','名人')});
+  phShuf(ex);while(T.length<3&&ex.length)T.push(ex.shift());
+  while(T.length<3&&cand.length>T.length){const o=cand[T.length];T.push({t:'o',id:o.id,e:ITEMS[o.id].e,n:phNm(ITEMS[o.id])});}
+  phQ=T;phRenderQ();}
+function phRenderQ(){const q=$('camq');if(!q)return;
+  if(!phQ.length){q.innerHTML='<div class="cq"><span class="ce">🔨</span><small>'+LZ('Build first!','先盖点东西！')+'</small></div>';return;}
+  q.innerHTML=phQ.map((t,i)=>'<button class="cq'+(t.done?' ok':'')+'" data-i="'+i+'"><span class="ce">'+t.e+'</span><small>'+t.n+'</small></button>').join('');
+  q.querySelectorAll('.cq').forEach(b=>b.onclick=()=>phFind(+b.dataset.i));
+  const n=albLoad().length;$('camN').textContent=n;}
+function phTargetPt(t){let best=null,bd=1e9;const near=(x,y)=>{const d=Math.hypot(x-cam.x,y-cam.y);if(d<bd){bd=d;best=[x,y];}};
+  if(t.t==='o'){for(const o of objs.values())if(o.id===t.id){const p=phObjPt(o);near(p[0],p[1]);}}
+  else if(t.t==='car'){for(const c of cars){const p=carPos(c);near(p[0],p[1]-10);}}
+  else{for(const g of guests){const isA=g.ani&&ANI[g.ani],fam=isA&&ANI[g.ani].famous;if(t.t==='friend'&&(g.ani||g.job))continue;if(t.t==='animal'&&(!isA||fam))continue;if(t.t==='famous'&&!fam)continue;let q;try{q=guestWorld(g);}catch(_){continue;}near(q[0],q[1]-16);}
+    if(t.t==='animal'){for(const o of [...zooList,...petList,...critList]){const p=phObjPt(o);near(p[0],p[1]);}}}
+  return best;}
+function phFind(i){const t=phQ[i];if(!t)return;const p=phTargetPt(t);sayName(t.done?t.n:LZ('Take a photo of ','拍一张')+t.n+(ZHM?'的照片':''));
+  if(p){camGoal={x:p[0],y:p[1]};}else toast('🔍 '+t.n);
+  const b=$('camq').children[i];if(b){b.classList.remove('hint');void b.offsetWidth;b.classList.add('hint');}snd(700,.12,'triangle',.1,1.4);}
+function phMatch(S){const got=[];for(const t of phQ){if(t.done)continue;let ok=false;
+  if(t.t==='o')ok=S.objs.some(s=>s.o.id===t.id);else if(t.t==='friend')ok=S.friends>0;else if(t.t==='animal')ok=S.animals>0;else if(t.t==='car')ok=S.cars>0;else if(t.t==='famous')ok=S.famous>0;
+  if(ok){t.done=true;got.push(t);}}return got;}
+function camStart(){if(drv)stopDrive();if(quest)endQuest();closeModal();setMode('look');hover=null;camOn=true;camBusy=false;document.body.classList.add('cam');
+  phLoad();if(!phQ.length||phQ.every(t=>t.done))phNewQuest();else phRenderQ();phVF(phRect(W/2,H/2));$('camtag').textContent=LZ('Tap anything to snap! 📸','点一点就能拍照！📸');
+  sayName(LZ('Camera! Tap anything to take a photo.','照相机！点一点就能拍照。'));snd(900,.08,'square',.06,.6);}
+function camStop(){camOn=false;camBusy=false;document.body.classList.remove('cam');$('phpop').classList.remove('show');}
+function phPose(S){const L=S.people.slice(0,14);for(const [g,q] of L){if(g.sayOn!==undefined)g.sayOn=1.5;P({k:'emo',e:PH_POSE[Math.random()*PH_POSE.length|0],x:q[0]+(Math.random()-.5)*8,y:q[1]-44,vx:0,vy:-14,g:0,life:1.4,max:1.4,s:15,rot:0,vr:0});}}
+function phCapture(r){const c=document.createElement('canvas');c.width=PHW;c.height=PHH;const x=c.getContext('2d');x.fillStyle='#8fd16a';x.fillRect(0,0,PHW,PHH);
+  try{x.imageSmoothingQuality='high';x.drawImage(cv,r.x*dpr,r.y*dpr,r.w*dpr,r.h*dpr,0,0,PHW,PHH);}catch(_){}
+  const g=x.createRadialGradient(PHW/2,PHH/2,PHH*.45,PHW/2,PHH/2,PHW*.7);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.22)');x.fillStyle=g;x.fillRect(0,0,PHW,PHH);return c;}
+function phShoot(sx,sy){if(!camOn||camBusy)return;camBusy=true;const r=phRect(sx,sy),vf=$('camvf');phVF(r);vf.classList.add('snap');
+  const S0=phScan(r);phPose(S0);sayName(LZ('Cheese!','茄子！'));snd(1200,.06,'sine',.08,1.2);
+  setTimeout(()=>{vf.classList.remove('snap');if(!camOn){camBusy=false;return;}
+    const S=phScan(r),main=phMain(sx,sy,S,r),c=phCapture(r);
+    const f=$('camflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    snd(2400,.04,'square',.09,.4);setTimeout(()=>snd(900,.07,'square',.07,.5),60);
+    const k=.72,got=phMatch(phScan({x:r.x+r.w*(1-k)/2,y:r.y+r.h*(1-k)/2,w:r.w*k,h:r.h*k}));phLoad();PHS.shots=(PHS.shots||0)+1;let all=false;
+    if(got.length&&phQ.every(t=>t.done)){all=true;PHS.quests=(PHS.quests||0)+1;}phSave();
+    const a=albLoad();const ent={d:c.toDataURL('image/jpeg',.72),n:main.n,e:main.e,t:Date.now()};a.push(ent);while(a.length>ALB_MAX)a.shift();albSave(a);
+    phCur={c,base:c.toDataURL('image/png'),ts:ent.t};phPop(main,got,all);phRenderQ();},420);}
+function phPop(main,got,all){const pp=$('phpop'),pol=pp.querySelector('.pol');pol.style.setProperty('--rot',((Math.random()*8-4)|0)+'deg');
+  const pc=pp.querySelector('canvas');pc.width=PHW;pc.height=PHH;pc.getContext('2d').drawImage(phCur.c,0,0);
+  pp.querySelector('.cap').textContent=main.e+' '+main.n;
+  const d=new Date(phCur.ts);pp.querySelector('.dt').textContent='📸 #'+(PHS.shots||1)+' · '+d.toLocaleDateString()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  let gtxt='';if(got.length)gtxt='🎯 '+got.map(t=>t.e+'✅').join(' ')+'  +⭐';if(all)gtxt='🏆 '+LZ('Super photographer!','超级摄影师！')+' ('+PHS.quests+')';
+  pp.querySelector('.got').textContent=gtxt;phStk=null;pp.querySelectorAll('.stk button').forEach(b=>b.classList.remove('on'));
+  $('phAgT').textContent=LZ('Again','再拍');pp.classList.add('show');
+  let say=main.n+'!';if(all){say+=' '+LZ('Super photographer!','超级摄影师！');chime();setTimeout(chime,500);phConfetti();}else if(got.length){say+=' '+LZ('Great photo!','拍得真棒！');chime();}
+  setTimeout(()=>{if(camOn&&pp.classList.contains('show'))sayName(say);},250);}
+function phConfetti(){const cols=['#ff5a8a','#ffd23f','#6c5ce7','#2ec4b6','#ff9f1c'];for(let i=0;i<90;i++){const an=Math.random()*6.283,sp=150+Math.random()*400;P({x:cam.x,y:cam.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-250,life:1.5,c:cols[i%5],r:3});}}
+function phStamp(e,px,py){if(!phCur)return;const pc=$('phpop').querySelector('canvas'),x=pc.getContext('2d'),s=46+Math.random()*16;
+  if(px==null){px=30+Math.random()*(PHW-60);py=30+Math.random()*(PHH-60);}
+  x.save();x.translate(px,py);x.rotate((Math.random()-.5)*.7);x.drawImage(eimg(e),-s/2,-s/2,s,s);x.restore();
+  snd(600+Math.random()*500,.12,'triangle',.1,1.6);
+  const a=albLoad();const it=a.find(q=>q.t===phCur.ts);if(it){it.d=pc.toDataURL('image/jpeg',.72);albSave(a);}}
+function phClose(){$('phpop').classList.remove('show');camBusy=false;phVF(phRect(W/2,H/2));
+  if(phQ.length&&phQ.every(t=>t.done)){phNewQuest();setTimeout(()=>{if(camOn&&phQ.length)sayName(LZ('New photo mission!','新的拍照任务！'));},300);}}
+function phTap(sx,sy){if(camBusy)return;phShoot(sx,sy);}
+function openAlbum(sel){const a=albLoad();
+  if(sel!=null&&a[sel]){const p=a[sel],d=new Date(p.t);
+    openModal('<h2>'+p.e+' '+p.n+'</h2><div class="alv"><img src="'+p.d+'"><div style="text-align:center;font-size:12px;color:#888;margin-top:4px">'+d.toLocaleString()+'</div><div class="row"><button id="alBack">⬅️ '+LZ('Album','相册')+'</button><a id="alDl" download="park-photo-'+(sel+1)+'.jpg" href="'+p.d+'">💾 '+LZ('Save','保存')+'</a><button id="alDel">🗑️</button></div></div>');
+    $('alBack').onclick=()=>openAlbum();let arm=false;$('alDel').onclick=()=>{if(!arm){arm=true;$('alDel').textContent='🗑️ '+LZ('Tap again','再点一次');return;}const b=albLoad();b.splice(sel,1);albSave(b);openAlbum();phRenderQ();};return;}
+  phLoad();
+  openModal('<h2>🖼️ '+LZ('My Photo Album','我的相册')+'</h2><div style="text-align:center;font-weight:700;margin-bottom:6px">📸 '+(PHS.shots||0)+' · 🏆 '+(PHS.quests||0)+'</div>'+
+    (a.length?'<div class="alg">'+a.map((p,i)=>({p,i})).reverse().map(({p,i})=>'<button data-i="'+i+'"><img src="'+p.d+'"><small>'+p.e+' '+p.n+'</small></button>').join('')+'</div>':'<div style="text-align:center;font-size:60px;padding:20px">📷</div><p style="text-align:center">'+LZ('No photos yet — go take some!','还没有照片，去拍照吧！')+'</p>')+
+    '<div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="pill" id="alCam" style="background:#ff5a8a;color:#fff;font-size:18px;height:50px;padding:0 20px">📷 '+LZ('Take photos','去拍照')+'</button><button class="pill" id="alX" style="height:50px;padding:0 20px;font-size:18px">✖</button></div>');
+  $('mbox').querySelectorAll('.alg button').forEach(b=>b.onclick=()=>openAlbum(+b.dataset.i));
+  $('alX').onclick=closeModal;$('alCam').onclick=()=>{closeModal();if(!camOn)camStart();};}
+(function phInit(){
+  const u=document.createElement('div');u.id='camui';
+  u.innerHTML='<div id="camvf"><i></i><i></i><i></i><i></i><span>+</span></div><div id="camtop"><button id="camX">✖</button><div id="camq"></div><button id="camAlb">🖼️<b id="camN">0</b></button></div><div id="camtag"></div><div id="cambot"><button id="camZo">➖</button><button id="camShut">📷</button><button id="camZi">➕</button></div>';
+  document.body.appendChild(u);
+  const f=document.createElement('div');f.id='camflash';document.body.appendChild(f);
+  const pp=document.createElement('div');pp.id='phpop';
+  pp.innerHTML='<div class="pol"><canvas width="'+PHW+'" height="'+PHH+'"></canvas><div class="cap"></div><div class="dt"></div><div class="got"></div></div><div class="stk">'+PH_STK.map(e=>'<button data-e="'+e+'">'+e+'</button>').join('')+'</div><div class="act"><button id="phAgain">📷 '+'<span id="phAgT">Again</span></button><button class="alt" id="phAlb">🖼️</button></div>';
+  document.body.appendChild(pp);
+  $('camX').onclick=()=>{camStop();setMode('look');};$('camAlb').onclick=()=>openAlbum();
+  $('camShut').onclick=()=>phShoot(W/2,H/2);$('camZo').onclick=()=>zoomBy(1/1.25);$('camZi').onclick=()=>zoomBy(1.25);
+  $('phAgain').onclick=phClose;$('phAlb').onclick=()=>{phClose();openAlbum();};
+  pp.querySelectorAll('.stk button').forEach(b=>b.onclick=()=>{const on=b.classList.contains('on');pp.querySelectorAll('.stk button').forEach(q=>q.classList.remove('on'));if(!on){b.classList.add('on');phStk=b.dataset.e;}phStamp(b.dataset.e);});
+  const pc=pp.querySelector('canvas');pc.addEventListener('pointerdown',e=>{e.preventDefault();const r=pc.getBoundingClientRect(),e2=phStk||PH_STK[Math.random()*PH_STK.length|0];phStamp(e2,(e.clientX-r.left)/r.width*PHW,(e.clientY-r.top)/r.height*PHH);});
+  pp.addEventListener('pointerdown',e=>{if(e.target===pp)phClose();});
+  $('bCam').onclick=()=>{if(camOn)camStop();else camStart();};
+  addEventListener('resize',()=>{if(camOn&&!camBusy)phVF(phRect(W/2,H/2));});
+})();
 
 // ---------- INIT ----------
 zApply();
