@@ -5396,14 +5396,20 @@ function phClose(){$('phpop').classList.remove('show');camBusy=false;phVF(phRect
 function phTap(sx,sy){if(camBusy)return;phShoot(sx,sy);}
 function openAlbum(sel){const a=albLoad();
   if(sel!=null&&a[sel]){const p=a[sel],d=new Date(p.t);
-    openModal('<h2>'+p.e+' '+p.n+'</h2><div class="alv"><img src="'+p.d+'"><div style="text-align:center;font-size:12px;color:#888;margin-top:4px">'+d.toLocaleString()+'</div><div class="row"><button id="alBack">⬅️ '+LZ('Album','相册')+'</button><a id="alDl" download="park-photo-'+(sel+1)+'.jpg" href="'+p.d+'">💾 '+LZ('Save','保存')+'</a><button id="alDel">🗑️</button></div></div>');
-    $('alBack').onclick=()=>openAlbum();let arm=false;$('alDel').onclick=()=>{if(!arm){arm=true;$('alDel').textContent='🗑️ '+LZ('Tap again','再点一次');return;}const b=albLoad();b.splice(sel,1);albSave(b);openAlbum();phRenderQ();};return;}
+    openModal('<h2>'+p.e+' '+p.n+'</h2><div class="alv"><img src="'+p.d+'"><div style="text-align:center;font-size:12px;color:#888;margin-top:4px">'+d.toLocaleString()+'</div><div class="row"><button id="alBack">⬅️ '+LZ('Album','相册')+'</button><button id="alDl">💾 '+LZ('Save','保存')+'</button><button id="alDel">🗑️</button></div></div>');
+    $('alBack').onclick=()=>openAlbum();$('alDl').onclick=()=>phDownload(p.d,'park-photo-'+(sel+1)+'.jpg');let arm=false;$('alDel').onclick=()=>{if(!arm){arm=true;$('alDel').textContent='🗑️ '+LZ('Tap again','再点一次');return;}const b=albLoad();b.splice(sel,1);albSave(b);openAlbum();phRenderQ();};return;}
   phLoad();
   openModal('<h2>🖼️ '+LZ('My Photo Album','我的相册')+'</h2><div style="text-align:center;font-weight:700;margin-bottom:6px">📸 '+(PHS.shots||0)+' · 🏆 '+(PHS.quests||0)+'</div>'+
     (a.length?'<div class="alg">'+a.map((p,i)=>({p,i})).reverse().map(({p,i})=>'<button data-i="'+i+'"><img src="'+p.d+'"><small>'+p.e+' '+p.n+'</small></button>').join('')+'</div>':'<div style="text-align:center;font-size:60px;padding:20px">📷</div><p style="text-align:center">'+LZ('No photos yet — go take some!','还没有照片，去拍照吧！')+'</p>')+
     '<div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="pill" id="alCam" style="background:#ff5a8a;color:#fff;font-size:18px;height:50px;padding:0 20px">📷 '+LZ('Take photos','去拍照')+'</button><button class="pill" id="alX" style="height:50px;padding:0 20px;font-size:18px">✖</button></div>');
   $('mbox').querySelectorAll('.alg button').forEach(b=>b.onclick=()=>openAlbum(+b.dataset.i));
   $('alX').onclick=closeModal;$('alCam').onclick=()=>{closeModal();if(!camOn)camStart();};}
+let phDL=null;
+try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{phDL=x;}).catch(()=>{});}catch(_){}
+function phBytes(d){const b=atob(d.split(',')[1]||''),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function phDownload(d,fn){
+  if(phDL){try{await phDL.save({filename:fn,data:new Blob([phBytes(d)],{type:'image/jpeg'})});toast('💾 ✅');}catch(e){const c=e&&e.code;if(c==='host_unavailable'||c==='unavailable')toast(LZ('Open the game in a browser to save photos','请用浏览器打开游戏来保存照片'),2600);}return;}
+  const a=document.createElement('a');a.href=d;a.download=fn;document.body.appendChild(a);a.click();a.remove();}
 (function phInit(){
   const u=document.createElement('div');u.id='camui';
   u.innerHTML='<div id="camvf"><i></i><i></i><i></i><i></i><span>+</span></div><div id="camtop"><button id="camX">✖</button><div id="camq"></div><button id="camAlb">🖼️<b id="camN">0</b></button></div><div id="camtag"></div><div id="cambot"><button id="camZo">➖</button><button id="camShut">📷</button><button id="camZi">➕</button></div>';
