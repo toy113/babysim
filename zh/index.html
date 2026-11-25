@@ -5055,6 +5055,7 @@ function commitPaint(){if(paint&&paint.changes.length){undoStack.push(paint.chan
 
 function tap(sx,sy){
   if(camOn){phTap(sx,sy);return;}
+  if(mode!=='remove'&&mode!=='wand'){const kg=kidAt(sx,sy);if(kg){kidTap(kg);return;}}
   const tt=s2t(sx,sy);
   if(mode==='wand'){wandTap(sx,sy);return;}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
@@ -5326,7 +5327,7 @@ function addTrio(x,y,quiet){if(!isWalk(x,y)){if(!quiet){toast('Tap on a path �
   for(const k of KIDS.slice(1)){const g=spawnAni('pa_kid_'+k.id,x,y);g.lead=L;L['f'+k.slot]=g;gs.push(g);}
   if(!quiet){undoStack.push(gs.map(g=>({t:'p',g,add:true})));const [cx,cy]=guestWorld(L);
     for(let i=0;i<24;i++){const an=Math.random()*6.283,sp=60+Math.random()*140;P({k:'emo',e:i%3?'💖':'🎀',x:cx,y:cy-30,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-120,g:200,life:1.1,max:1.1,s:12,rot:0,vr:2});}
-    chime();setTimeout(()=>TH('น้องบุ๊ค มิเกล ต้องตา มาแล้วค่ะ'),300);changed();}
+    chime();setTimeout(()=>kidSay('น้องบุ๊ค มิเกล ต้องตา มาแล้วค่ะ','Nong Book, Miguel and Tongta are here!','小布克、米格尔和彤塔来啦！'),300);changed();}
   return gs;}
 function kidStep(g){// returns true when this follower was positioned by its leader
   const A=ANI[g.ani];if(!A||!A.kid)return false;
@@ -5341,9 +5342,15 @@ function kidStep(g){// returns true when this follower was positioned by its lea
   return true;}
 function kidTag(A,cx,cy,S){if(!A.th||cam.z<.55)return;ctx.font='bold 10px sans-serif';const w=ctx.measureText(A.th).width+10,y=A.slot===0?cy-S-14:cy+3;
   ctx.fillStyle='rgba(255,79,154,.92)';ctx.beginPath();ctx.roundRect(cx-w/2,y,w,15,7);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(A.th,cx,y+8);}
+function kidAt(sx,sy){const w=s2w(sx,sy),pad=Math.max(6,22/cam.z);let best=null,bd=1e9;
+  for(const g of guests){const A=g.ani&&ANI[g.ani];if(!A||!A.kid)continue;let q;try{q=guestWorld(g);}catch(_){continue;}const x=q[0],y=q[1]-(g.alt||0),S=A.sz;
+    if(Math.abs(w.x-x)<=S*.42+pad&&w.y>=y-S-18-pad&&w.y<=y+20+pad){const d=Math.hypot(w.x-x,w.y-(y-S*.5));if(d<bd){bd=d;best=g;}}}
+  return best;}
+function kidSay(th,en,zh){let ok=true;try{const vs=window.speechSynthesis?speechSynthesis.getVoices():[];if(vs.length)ok=vs.some(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('th'));}catch(_){}
+  if(ok)TH(th);else sayName(ZHM?zh:en);}
 function kidTap(g){const A=ANI[g.ani];const all=guests.filter(q=>q.ani&&ANI[q.ani]&&ANI[q.ani].kid&&(q===g||q.lead===g||g.lead===q||(g.lead&&q.lead===g.lead)));
   for(const q of all){q.sayOn=2.2;const [x,y]=guestWorld(q);P({k:'emo',e:'👋',x,y:y-62,vx:0,vy:-20,g:0,life:1.4,max:1.4,s:14,rot:0,vr:0});P({k:'emo',e:'💖',x:x+8,y:y-50,vx:10,vy:-40,g:0,life:1.2,max:1.2,s:10,rot:0,vr:1});}
-  snd(880,.15,'triangle',.12,1.4);toast('🎀 '+A.th+' 👋',2200);TH('สวัสดีค่ะ หนูชื่อ'+A.th);}
+  snd(880,.15,'triangle',.12,1.4);toast('🎀 '+A.th+' 👋',2200);kidSay('สวัสดีค่ะ หนูชื่อ'+A.th,'Hello! I am '+A.name+'!','你好！我是'+A.zh+'！');}
 function kidAuto(){try{if(LS.get('bpb_kidtrio'))return;if(guests.some(g=>g.ani&&ANI[g.ani]&&ANI[g.ani].kid)){LS.set('bpb_kidtrio','1');return;}
   const c=s2t(W/2,H/2);let best=null,bd=1e9;for(const gr of ground.values()){if(!isWalk(gr.x,gr.y))continue;const d=Math.hypot(gr.x-c.x,gr.y-c.y);if(d<bd){bd=d;best=gr;}}
   if(best&&addTrio(best.x,best.y,true)){LS.set('bpb_kidtrio','1');saveSoon();}}catch(e){}}
@@ -5435,7 +5442,7 @@ function phPop(main,got,all){const pp=$('phpop'),pol=pp.querySelector('.pol');po
   let gtxt='';if(got.length)gtxt='🎯 '+got.map(t=>t.e+'✅').join(' ')+'  +⭐';if(all)gtxt='🏆 '+LZ('Super photographer!','超级摄影师！')+' ('+PHS.quests+')';
   pp.querySelector('.got').textContent=gtxt;phStk=null;pp.querySelectorAll('.stk button').forEach(b=>b.classList.remove('on'));
   $('phAgT').textContent=LZ('Again','再拍');pp.classList.add('show');
-  let say=main.th?'':main.n+'!';if(main.th)setTimeout(()=>{if(camOn)TH(main.n+' ยิ้มสวยมากค่ะ');},250);if(all){say+=' '+LZ('Super photographer!','超级摄影师！');chime();setTimeout(chime,500);phConfetti();}else if(got.length){say+=' '+LZ('Great photo!','拍得真棒！');chime();}
+  let say=main.th?'':main.n+'!';if(main.th)setTimeout(()=>{if(camOn)kidSay(main.n+' ยิ้มสวยมากค่ะ','What a lovely smile!','笑得真好看！');},250);if(all){say+=' '+LZ('Super photographer!','超级摄影师！');chime();setTimeout(chime,500);phConfetti();}else if(got.length){say+=' '+LZ('Great photo!','拍得真棒！');chime();}
   setTimeout(()=>{if(camOn&&pp.classList.contains('show')&&say.trim())sayName(say.trim());},main.th?2200:250);}
 function phConfetti(){const cols=['#ff5a8a','#ffd23f','#6c5ce7','#2ec4b6','#ff9f1c'];for(let i=0;i<90;i++){const an=Math.random()*6.283,sp=150+Math.random()*400;P({x:cam.x,y:cam.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-250,life:1.5,c:cols[i%5],r:3});}}
 function phStamp(e,px,py){if(!phCur)return;const pc=$('phpop').querySelector('canvas'),x=pc.getContext('2d'),s=46+Math.random()*16;
