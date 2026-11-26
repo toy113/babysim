@@ -229,6 +229,118 @@ body.cam #top,body.cam #bottom,body.cam #wcard{display:none!important}
 .kbtn.photo{background:#ff5a8a;color:#fff}
 .kcol{display:flex;gap:5px;flex:none}
 @media (max-width:430px){.kcol{flex-direction:column;gap:4px}.kcol .kbtn.sm{width:38px;min-width:38px;height:29px;font-size:15px;margin-top:0;border-radius:12px}.kbtn{min-width:50px;padding:4px 6px}.kbtn.learn{min-width:54px}.kbtn.star{padding:0 8px}}
+.kmh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.kmh .t{flex:1;font-size:19px;font-weight:800;line-height:1.2;min-width:0}
+.k_lang{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.k_lang button{padding:6px 14px;border-radius:14px;background:#f1eefc;font-weight:800;font-size:15px}
+.k_lang button.on{background:#6c5ce7;color:#fff}
+.k_warn{background:#fff3cd;border-radius:12px;padding:6px 10px;font-size:13px;margin-bottom:8px;text-align:center}
+.k_ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k_op{border-radius:22px;padding:12px 6px;font-weight:800;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.1);color:#33304a}
+.k_op b{display:block;font-size:46px;line-height:1.15}
+.k_op small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.k_row{display:flex;gap:8px;margin-top:10px}
+.k_row button{flex:1;border-radius:18px;padding:10px 4px;font-weight:800;font-size:15px;line-height:1.3;color:#33304a;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.k_stat{text-align:center;font-size:14px;color:#777;margin-top:10px;font-weight:700}
+.k_hint2{font-size:13px;color:#666;background:#f8f6ff;border-radius:12px;padding:6px 10px;margin-bottom:8px;text-align:center}
+.k_lv{display:flex;align-items:center;gap:6px;background:#f8f6ff;border-radius:16px;padding:7px;margin-bottom:7px}
+.k_lv .k_n{width:30px;height:30px;border-radius:50%;background:#6c5ce7;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.k_lv .nm{flex:1;font-weight:800;font-size:15px;line-height:1.25;min-width:0}
+.k_lv .nm small{display:block;font-size:13px}
+.k_lv button{height:46px;padding:0 10px;border-radius:14px;font-weight:800;font-size:14px;flex:none}
+.k_lv .k_t{background:#fff3b0}.k_lv .k_g2{background:#2ec4b6;color:#fff}
+.k_dots,.k_sd{display:flex;gap:4px;flex:1;justify-content:center;align-items:center;flex-wrap:wrap}
+.k_dots i,.k_sd i{width:11px;height:11px;border-radius:50%;background:#e3defa;display:block}
+.k_dots i.ok,.k_sd i.ok{background:#2ec4b6}.k_dots i.no{background:#ff9f1c}.k_dots i.cur,.k_sd i.cur{background:#6c5ce7;transform:scale(1.35)}
+.k_sd{margin-top:8px}
+.k_fast{flex:1;text-align:center;font-size:20px;font-weight:800}
+.k_q{position:relative;overflow:hidden;background:#fffbea;border-radius:20px;padding:12px 8px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.k_eq{font-size:40px;font-weight:800;color:#33304a;line-height:1.2;font-variant-numeric:tabular-nums}
+.k_bx{display:inline-block;min-width:52px;padding:0 6px;border:3px dashed #6c5ce7;border-radius:12px;color:#6c5ce7;background:#fff}
+.k_bx.k_ok{border-style:solid;border-color:#2ec4b6;color:#1b8f84;background:#e6fbf3;animation:kmpop .45s both}
+.k_st{font-size:19px;font-weight:700;line-height:1.5;color:#33304a;padding:0 4px}
+.k_se{font-size:34px;display:block;line-height:1.1}
+.k_ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.k_ans.c3{grid-template-columns:1fr 1fr 1fr}
+.k_ans button{min-height:72px;border-radius:20px;background:#fff;border:3px solid #e3defa;font-size:32px;font-weight:800;color:#33304a;box-shadow:0 4px 0 #e3defa;line-height:1.1;padding:4px}
+.k_ans button small{display:block;font-size:13px;font-weight:700;color:#777}
+.k_ans button.ok{background:#c9f7d4;border-color:#2ec4b6;box-shadow:0 4px 0 #2ec4b6}
+.k_ans button.no{background:#ffe0e0;border-color:#ff9b9b;box-shadow:none;opacity:.6;animation:kmshake .4s}
+.k_hint{margin-top:10px;width:100%;height:52px;border-radius:16px;background:#fff3b0;font-weight:800;font-size:17px;color:#33304a}
+.k_pulse{animation:kmpulse 1s ease-in-out 3}
+@keyframes kmpulse{50%{transform:scale(1.05);background:#ffd23f}}
+@keyframes kmshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes kmpop{0%{transform:scale(0)}70%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes kmfade{to{opacity:.3;filter:grayscale(1)}}
+@keyframes kmgray{to{background:#d5d5d5}}
+@keyframes kmfly{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.2);opacity:0}}
+.k_boom{position:absolute;font-size:26px;pointer-events:none;animation:kmfly 1.1s ease-out both}
+.k_vis{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.k_v{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;font-size:32px;line-height:1.1;max-width:100%}
+.k_p{display:inline-block;position:relative;animation:kmpop .45s var(--d,0s) both}
+.k_c.k_on{background:#ffe66d;border-radius:10px}
+.k_bd{position:absolute;top:-9px;right:-9px;background:#6c5ce7;color:#fff;font-size:12px;font-weight:800;border-radius:9px;padding:1px 5px;line-height:1.3;font-family:sans-serif}
+.k_xw::after{content:'';position:absolute;inset:8%;background:linear-gradient(45deg,transparent 42%,#e63946 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#e63946 42% 58%,transparent 58%);animation:kmpop .35s var(--x,0s) both}
+.k_xi{display:inline-block;animation:kmfade .35s var(--x,0s) both}
+.k_plus{font-size:32px;font-weight:800;color:#6c5ce7;margin:0 4px}
+.k_tfs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.k_tf{display:grid;grid-template-columns:repeat(5,30px);gap:3px;background:#33304a;padding:3px;border-radius:8px}
+.k_tf>span{width:30px;height:30px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.k_tf i{width:22px;height:22px;border-radius:50%;display:block;position:relative}
+.k_tf i.a{background:#e63946}.k_tf i.b{background:#1d6fe0}
+.k_tf i.x{background:#e63946;animation:kmpop .45s var(--d,0s) both,kmgray .3s var(--x,0s) both}
+.k_tf i.x::after{content:'';position:absolute;inset:-3px;background:linear-gradient(45deg,transparent 42%,#e63946 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#e63946 42% 58%,transparent 58%);animation:kmpop .35s var(--x,0s) both}
+.k_tf i.k_on{box-shadow:0 0 0 3px #ffd23f}
+.k_tf i .k_bd{top:-8px;right:-10px;font-style:normal}
+.k_nl{width:100%;max-width:460px;display:block}
+.k_hop{transition:opacity .25s}
+.k_blk{display:flex;gap:12px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.k_num{display:flex;flex-direction:column;align-items:center;gap:2px}
+.k_num b{font-size:24px}.k_num small{font-size:11px;color:#777}
+.k_grp{display:flex;gap:3px;align-items:flex-end;min-height:100px}
+.k_rod{display:inline-block;width:13px;height:100px;background:repeating-linear-gradient(#3aa55a 0 9px,#1b6b33 9px 10px);border-radius:3px}
+.k_ones{display:grid;grid-template-columns:repeat(3,13px);gap:2px;align-content:end}
+.k_one{display:block;width:13px;height:13px;background:#ffb703;border:1px solid #c98a00;border-radius:2px}
+.k_ten{display:grid;grid-template-columns:repeat(2,13px);gap:2px;padding:4px;border:3px dashed #e63946;border-radius:8px}
+.k_cl{display:inline-grid;grid-template-columns:repeat(3,46px);font-size:36px;font-weight:800;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums;background:#fff;border-radius:12px;padding:4px 8px}
+.k_cl>div{min-height:22px}
+.k_cl .k_hl{background:#fff3b0}
+.k_cy{font-size:18px;color:#e63946}
+.k_cl s{color:#aaa}
+.k_ln{grid-column:1/-1;border-top:4px solid #33304a;margin:3px 0}
+.k_gs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.k_g{position:relative;background:#fff;border:3px solid #ffd166;border-radius:50%;width:74px;height:74px;display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:center;font-size:19px;line-height:1}
+.k_g.k_on{border-color:#6c5ce7;background:#f3efff}
+.k_g .k_bd{top:-10px;right:auto;left:50%;transform:translateX(-50%);font-size:14px}
+.k_ar{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.k_arow{display:flex;gap:6px;align-items:center}
+.k_arow span{display:flex;gap:3px}
+.k_arow i{width:14px;height:14px;border-radius:50%;background:#6c5ce7;display:block}
+.k_arow.k_on i{background:#ff8fab}
+.k_arow b{min-width:30px;font-size:15px;color:#6c5ce7}
+.k_share{display:flex;flex-direction:column;align-items:center;gap:10px}
+.k_pile{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;font-size:24px;min-height:32px;max-width:300px;padding:4px 8px;border-radius:14px}
+.k_pile.k_left{background:#ffe0e0;outline:2px dashed #e63946}
+.k_kids{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.k_kid{display:flex;flex-direction:column;align-items:center}
+.k_kid>span{font-size:34px}
+.k_plate{min-width:58px;min-height:40px;background:#fff;border:3px solid #95d5b2;border-radius:30px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1px;padding:3px;font-size:18px;max-width:86px}
+.k_les{background:#eef6ff;border-radius:20px;padding:12px 8px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.k_lt{font-size:19px;font-weight:800;text-align:center;line-height:1.45;color:#33304a}
+.k_tip{font-size:20px;font-weight:800;color:#6c5ce7;background:#fff;border-radius:12px;padding:4px 12px}
+.k_big{font-size:44px;font-weight:800;color:#33304a;line-height:1.15}
+.k_nav{display:flex;gap:8px;margin-top:10px}
+.k_nav button{flex:1;min-height:56px;border-radius:18px;font-size:17px;font-weight:800;color:#33304a}
+.k_nav #kmPv{flex:0 0 64px}
+.k_res{text-align:center;padding:10px 0}
+.k_res .stars{font-size:54px;letter-spacing:4px}
+.k_tt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k_tt button{height:60px;border-radius:16px;font-size:22px;font-weight:800;background:#fff3b0;color:#33304a}
+.k_tl{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:21px;font-weight:700}
+.k_tl div{padding:6px 10px;border-radius:12px;background:#f8f6ff;cursor:pointer}
+.k_tl div.k_on{background:#ffd23f}
+.k_tl b{color:#6c5ce7}
+@media (max-width:380px){.k_eq{font-size:34px}.k_big{font-size:38px}.k_cl{font-size:30px;grid-template-columns:repeat(3,40px)}.k_tf{grid-template-columns:repeat(5,26px)}.k_tf>span{width:26px;height:26px}.k_tf i{width:19px;height:19px}}
 </style>
 </head>
 <body>
@@ -1855,9 +1967,9 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-const LTILES=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a']];
-const LHANDLERS=()=>({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit});
-const LBOXES=[['satit','🏫','P.1 Exam Prep (Thai)','泰国小一入学准备','#fde68a',['satit']],['num','🔢','Numbers & Money','数字和钱','#ccf5f0',['math','money','share','lemon','time']],
+const LTILES=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a'],['kmath','🧮','Math School + − × ÷','数学学校 + − × ÷','#ffe8cc']];
+const LHANDLERS=()=>({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit,kmath:kmMenu});
+const LBOXES=[['satit','🏫','P.1 Exam Prep (Thai)','泰国小一入学准备','#fde68a',['satit']],['num','🔢','Numbers & Money','数字和钱','#ccf5f0',['kmath','math','money','share','lemon','time']],
  ['word','🔤','Words & Stories','文字和故事','#e0f2ff',['abc','story','opp','sounds','speak']],
  ['think','🧠','Puzzles','动脑筋','#ede7f6',['code','memory','maze','hidden','spot','bridge','tidy','laundry','gift']],
  ['sci','🔬','Science & World','科学和世界','#e9f5db',['lab','space','homes','recycle','flags','daily','pass']],
@@ -5389,6 +5501,314 @@ function kidTap(g){const A=ANI[g.ani];const all=guests.filter(q=>q.ani&&ANI[q.an
 function kidAuto(){try{if(LS.get('bpb_kidtrio'))return;if(guests.some(g=>g.ani&&ANI[g.ani]&&ANI[g.ani].kid)){LS.set('bpb_kidtrio','1');return;}
   const c=s2t(W/2,H/2);let best=null,bd=1e9;for(const gr of ground.values()){if(!isWalk(gr.x,gr.y))continue;const d=Math.hypot(gr.x-c.x,gr.y-c.y);if(d<bd){bd=d;best=gr;}}
   if(best&&addTrio(best.x,best.y,true)){LS.set('bpb_kidtrio','1');saveSoon();}}catch(e){}}
+
+// ---------- MATH SCHOOL: teach + practice (+ − × ÷) ----------
+const KMD=(()=>{let d=null;try{d=JSON.parse(LS.get('bpb_kmath')||'null');}catch(e){}d=d&&typeof d==='object'?d:{};d.st=d.st||{};d.n=d.n||0;d.lang=d.lang||'th';d.fast=d.fast||0;return d;})();
+const kmSave=()=>{try{LS.set('bpb_kmath',JSON.stringify(KMD));}catch(e){}};
+const K3=(th,en,zh)=>KMD.lang==='th'?th:KMD.lang==='zh'?zh:en;
+const kmR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kmPk=a=>a[Math.floor(Math.random()*a.length)];
+const kmSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function kmSay(t){if(!t)return;sayLang(String(t).replace(/[✓✗·]/g,' '),KMD.lang==='th'?'th-TH':KMD.lang==='zh'?'zh-CN':'en-US');}
+function kmDur(t){const n=String(t||'').length;return Math.min(6500,Math.max(1100,n*(KMD.lang==='zh'?240:KMD.lang==='th'?85:62)));}
+function kmOpen(h){MSEQ++;$('mbox').innerHTML=h;$('modal').classList.add('show');$('mbox').scrollTop=0;}
+const KOP={add:{s:'+',i:'➕',th:'บวก',en:'plus',zh:'加',c:'#ffd6e0',n:['การบวก','Adding','加法']},
+  sub:{s:'−',i:'➖',th:'ลบ',en:'minus',zh:'减',c:'#d6ecff',n:['การลบ','Subtracting','减法']},
+  mul:{s:'×',i:'✖️',th:'คูณ',en:'times',zh:'乘',c:'#fff1c2',n:['การคูณ','Multiplying','乘法']},
+  div:{s:'÷',i:'➗',th:'หาร',en:'divided by',zh:'除以',c:'#d8f3dc',n:['การหาร','Dividing','除法']}};
+// [id, th, en, zh, visual, generator, flag]
+const KLV={
+add:[['a1','บวกไม่เกิน 5','Add up to 5','5以内加法','obj',()=>{const a=kmR(1,4);return[a,kmR(1,5-a)];}],
+ ['a2','บวกไม่เกิน 10','Add up to 10','10以内加法','frame',()=>{const a=kmR(1,9);return[a,kmR(1,10-a)];}],
+ ['a3','เพื่อนสิบ (เติมให้ครบ 10)','Make 10','凑十','frame',()=>{const a=kmR(1,9);return[a,10-a];},'miss'],
+ ['a4','บวกไม่เกิน 20','Add up to 20','20以内加法','frame2',()=>{const a=kmR(3,14);return[a,kmR(Math.max(1,11-a),20-a)];}],
+ ['a5','บวกเลข 2 หลัก (ไม่มีทด)','2-digit, no carrying','两位数加法（不进位）','blocks',()=>{const ta=kmR(1,7),tb=kmR(1,8-ta),oa=kmR(0,8),ob=kmR(0,9-oa);return[ta*10+oa,tb*10+ob];}],
+ ['a6','บวกเลข 2 หลัก (มีทด)','2-digit, with carrying','两位数加法（进位）','blocks',()=>{const oa=kmR(2,9),ob=kmR(10-oa,9),ta=kmR(1,7),tb=kmR(1,8-ta);return[ta*10+oa,tb*10+ob];}]],
+sub:[['s1','ลบไม่เกิน 5','Subtract within 5','5以内减法','obj',()=>{const a=kmR(2,5);return[a,kmR(1,a-1)];}],
+ ['s2','ลบไม่เกิน 10','Subtract within 10','10以内减法','frame',()=>{const a=kmR(3,10);return[a,kmR(1,a-1)];}],
+ ['s3','ลบออกจาก 10','Take away from 10','10减几','frame',()=>[10,kmR(1,9)]],
+ ['s4','ลบไม่เกิน 20 (เส้นจำนวน)','Subtract within 20','20以内减法','line',()=>{const a=kmR(11,20);return[a,kmR(2,Math.min(9,a-1))];}],
+ ['s5','ลบเลข 2 หลัก (ไม่มีกระจาย)','2-digit, no borrowing','两位数减法（不退位）','blocks',()=>{const ta=kmR(2,9),tb=kmR(1,ta-1),oa=kmR(1,9),ob=kmR(0,oa);return[ta*10+oa,tb*10+ob];}],
+ ['s6','ลบเลข 2 หลัก (มีกระจาย)','2-digit, with borrowing','两位数减法（退位）','blocks',()=>{const oa=kmR(0,8),ob=kmR(oa+1,9),ta=kmR(2,9),tb=kmR(1,ta-1);return[ta*10+oa,tb*10+ob];}]],
+mul:[['m1','สูตรคูณแม่ 2','2 times table','2的乘法','groups',()=>[2,kmR(1,10)]],
+ ['m2','สูตรคูณแม่ 5','5 times table','5的乘法','groups',()=>[5,kmR(1,10)]],
+ ['m3','สูตรคูณแม่ 10','10 times table','10的乘法','array',()=>[10,kmR(1,10)]],
+ ['m4','แม่ 3 และแม่ 4','3 and 4 times tables','3和4的乘法','groups',()=>[kmR(3,4),kmR(1,10)]],
+ ['m5','แม่ 2 ถึงแม่ 5','Tables 2 to 5','2到5的乘法','groups',()=>[kmR(2,5),kmR(1,10)]],
+ ['m6','แม่ 6 ถึงแม่ 9','Tables 6 to 9','6到9的乘法','array',()=>[kmR(6,9),kmR(1,10)]],
+ ['m7','แม่ 2 ถึงแม่ 12','Tables 2 to 12','2到12的乘法','array',()=>[kmR(2,12),kmR(1,12)]]],
+div:[['d1','แบ่งให้ 2 คนเท่าๆ กัน','Share between 2','平均分给2人','share',()=>[2*kmR(1,5),2]],
+ ['d2','แบ่งให้ 3–5 คน','Share among 3–5','平均分给3到5人','share',()=>{const k=kmR(3,5);return[k*kmR(1,4),k];}],
+ ['d3','หารด้วย 2, 5, 10','Divide by 2, 5, 10','除以2、5、10','divarr',()=>{const k=kmPk([2,5,10]);return[k*kmR(1,10),k];}],
+ ['d4','หารด้วย 2–5','Divide by 2–5','除以2到5','divarr',()=>{const k=kmR(2,5);return[k*kmR(1,10),k];}],
+ ['d5','หารด้วย 6–9','Divide by 6–9','除以6到9','divarr',()=>{const k=kmR(6,9);return[k*kmR(1,10),k];}],
+ ['d6','หารแบบมีเศษ','Division with remainders','有余数的除法','share',()=>{const k=kmR(2,5),q=kmR(1,4);return[k*q+kmR(1,k-1),k];},'rem']]};
+const KN=[['🍎','แอปเปิ้ล','ลูก','apple','apples','苹果','个'],['🍪','คุกกี้','ชิ้น','cookie','cookies','饼干','块'],['🎈','ลูกโป่ง','ลูก','balloon','balloons','气球','个'],
+ ['🚗','รถของเล่น','คัน','toy car','toy cars','玩具车','辆'],['🐟','ปลา','ตัว','fish','fish','鱼','条'],['⭐','สติกเกอร์ดาว','ดวง','star sticker','star stickers','星星贴纸','张'],
+ ['🍬','ลูกอม','เม็ด','candy','candies','糖果','颗'],['🖍️','สีเทียน','แท่ง','crayon','crayons','蜡笔','支'],['🐤','ลูกเจี๊ยบ','ตัว','chick','chicks','小鸡','只'],
+ ['🍌','กล้วย','ลูก','banana','bananas','香蕉','根'],['🌸','ดอกไม้','ดอก','flower','flowers','花','朵'],['🥚','ไข่','ฟอง','egg','eggs','鸡蛋','个'],
+ ['📚','หนังสือ','เล่ม','book','books','书','本'],['🍓','สตรอว์เบอร์รี','ลูก','strawberry','strawberries','草莓','颗'],['🧸','ตุ๊กตาหมี','ตัว','teddy bear','teddy bears','小熊','只']];
+const KPP=[['น้องบุ๊ค','Book','小布克'],['มิเกล','Miguel','米格尔'],['ต้องตา','Tongta','彤塔'],['อั่งเปา','Angpao','红包'],['คุณแม่','Mom','妈妈'],['คุณพ่อ','Dad','爸爸']];
+const KKID=['👧','👦','🧒','👱','🧑'];
+const KPRAISE=[['เก่งมาก!','ถูกต้อง!','สุดยอดเลย!','เยี่ยมมาก!','เก่งจังเลย!'],['Great job!','Correct!','Awesome!','Super!','Well done!'],['真棒！','答对了！','太厉害了！','好极了！','做得好！']];
+const kmPraise=()=>kmPk(KPRAISE[KMD.lang==='th'?0:KMD.lang==='zh'?2:1]);
+function kmNoun(P,n){const N=P.nn;return K3(`${N[1]} ${n} ${N[2]}`,`${n} ${n===1?N[3]:N[4]}`,`${n}${N[6]}${N[5]}`);}
+function kmRemTxt(q,m){return K3(`${q} เศษ ${m}`,`${q} R ${m}`,`${q} 余 ${m}`);}
+function kmRemSay(q,m){return K3(`${q} เศษ ${m}`,`${q} remainder ${m}`,`${q}余${m}`);}
+function kmAnsTxt(P){return P.rem?kmRemTxt(P.r,P.m):String(P.r);}
+function kmEqTxt(P){return `${P.a} ${KOP[P.op].s} ${P.b} = ${kmAnsTxt(P)}`;}
+function kmEqSay(P){const O=KOP[P.op],r=P.rem?kmRemSay(P.r,P.m):P.r;return K3(`${P.a} ${O.th} ${P.b} เท่ากับ ${r}`,`${P.a} ${O.en} ${P.b} equals ${r}`,`${P.a}${O.zh}${P.b}等于${r}`);}
+
+// ---------- visuals ----------
+function kmIt(e,n,cls,d0,dd){let h='';for(let i=0;i<n;i++)h+=`<span class="k_p ${cls||''}" style="--d:${((d0||0)+i*(dd==null?.1:dd)).toFixed(2)}s">${e}</span>`;return h;}
+function kmObjs(e,n,cross,xd){let h='';for(let i=0;i<n;i++){const x=i>=n-cross;h+=x?`<span class="k_p k_xw" style="--d:${(i*.08).toFixed(2)}s;--x:${((xd||0)+(i-(n-cross))*.35).toFixed(2)}s"><span class="k_xi">${e}</span></span>`:`<span class="k_p k_c" style="--d:${(i*.08).toFixed(2)}s">${e}</span>`;}return `<div class="k_v">${h}</div>`;}
+function kmFrames(a,b,mode,o){o=o||{};const n=mode==='add'?a+b:a,F=Math.max(1,Math.ceil(n/10));let h='';
+  for(let f=0;f<F;f++){h+='<div class="k_tf">';for(let j=0;j<10;j++){const i=f*10+j;let c='';if(mode==='add'){if(i<a)c='a';else if(i<a+b)c='b';}else if(i<a)c=i>=a-b?'x':'a';
+    const d=c==='b'?(o.bd||0)+(i-a)*.15:i*.04;h+='<span>'+(c?`<i class="k_p ${c}${c==='x'?'':' k_c'}" style="--d:${d.toFixed(2)}s;--x:${((o.xd||0)+(i-(a-b))*.3).toFixed(2)}s"></i>`:'')+'</span>';}
+    h+='</div>';}
+  return `<div class="k_tfs">${h}</div>`;}
+function kmLine(from,n,dir,o){o=o||{};const W=440,X=v=>16+v*(W-32)/20,to=from+dir*n;let s=`<svg class="k_nl" viewBox="0 0 ${W} 96">`;
+  s+=`<line x1="${X(0)}" y1="64" x2="${X(20)}" y2="64" stroke="#33304a" stroke-width="3"/>`;
+  for(let v=0;v<=20;v++){const hl=v===from||(o.fend&&v===to);s+=`<line x1="${X(v)}" y1="58" x2="${X(v)}" y2="70" stroke="#33304a" stroke-width="2"/><text x="${X(v)}" y="89" font-size="${hl?17:14}" text-anchor="middle" font-weight="${hl?800:500}" fill="${hl?'#e63946':'#33304a'}">${v}</text>`;}
+  for(let i=0;i<n;i++){const p=from+dir*i,q=p+dir,xm=(X(p)+X(q))/2;s+=`<g class="k_hop" data-i="${i}" style="opacity:${o.all?1:0}"><path d="M${X(p)} 60 Q${xm} 28 ${X(q)} 60" fill="none" stroke="${dir>0?'#2b9348':'#e63946'}" stroke-width="2.5"/><text x="${xm}" y="36" font-size="13" text-anchor="middle" fill="#555" font-weight="700">${i+1}</text></g>`;}
+  if(o.q)s+=`<circle cx="${X(to)}" cy="64" r="12" fill="#ffd23f" stroke="#33304a" stroke-width="2"/><text x="${X(to)}" y="69" font-size="15" text-anchor="middle" font-weight="800">?</text>`;
+  s+=`<text id="kfrog" x="${X(o.fend?to:from)}" y="56" font-size="26" text-anchor="middle">🐸</text></svg>`;return s;}
+function kmNumRaw(t,u,lbl){let r='';for(let i=0;i<t;i++)r+=`<span class="k_rod k_p" style="--d:${(i*.07).toFixed(2)}s"></span>`;let c='';for(let i=0;i<u;i++)c+=`<span class="k_one k_p" style="--d:${(t*.07+i*.04).toFixed(2)}s"></span>`;
+  return `<div class="k_num"><div class="k_grp">${r}<div class="k_ones">${c}</div></div><b>${lbl==null?t*10+u:lbl}</b><small>${K3(`${t} สิบ ${u} หน่วย`,`${t} tens ${u} ones`,`${t}个十 ${u}个一`)}</small></div>`;}
+const kmNum=n=>kmNumRaw(Math.floor(n/10),n%10);
+function kmCol(P,st,hl,bw){const a=P.a,b=P.b,op=P.op,ta=Math.floor(a/10),oa=a%10,tb=Math.floor(b/10),ob=b%10,r=P.r,rt=Math.floor(r/10),ro=r%10;
+  const carry=op==='add'&&oa+ob>=10,cell=(x,col)=>`<div class="${hl===col?'k_hl':''}">${x}</div>`;
+  let h='';
+  h+=cell('','s')+cell(op==='add'&&carry&&st>=1?'<span class="k_cy">1</span>':op==='sub'&&bw?`<span class="k_cy">${ta-1}</span>`:'','t')+cell(op==='sub'&&bw?`<span class="k_cy">${oa+10}</span>`:'','o');
+  h+=cell('','s')+cell(op==='sub'&&bw?`<s>${ta}</s>`:ta,'t')+cell(op==='sub'&&bw?`<s>${oa}</s>`:oa,'o');
+  h+=cell(KOP[op].s,'s')+cell(tb,'t')+cell(ob,'o');
+  h+='<div class="k_ln"></div>';
+  h+=cell('','s')+cell(st>=2&&rt?rt:'','t')+cell(st>=1?ro:'','o');
+  return `<div class="k_cl">${h}</div>`;}
+function kmGroups(a,b,e){let h='';for(let g=0;g<b;g++){let it='';for(let i=0;i<a;i++)it+=`<span class="k_p" style="--d:${(g*.22+i*.05).toFixed(2)}s">${e}</span>`;h+=`<div class="k_g">${it}</div>`;}return `<div class="k_gs">${h}</div>`;}
+function kmArr(a,b,lab){let h='';for(let r=0;r<b;r++){let d='';for(let i=0;i<a;i++)d+='<i></i>';h+=`<div class="k_arow k_p" style="--d:${(r*.08).toFixed(2)}s"><span>${d}</span><b>${lab?(r+1)*a:''}</b></div>`;}return `<div class="k_ar">${h}</div>`;}
+function kmShare(t,k,e,dealt){const q=Math.floor(t/k),m=t%k;let p='';for(let i=0;i<(dealt?m:t);i++)p+=`<span>${e}</span>`;let kd='';
+  for(let j=0;j<k;j++){let pl='';if(dealt)for(let i=0;i<q;i++)pl+=`<span>${e}</span>`;kd+=`<div class="k_kid"><span>${KKID[j%5]}</span><div class="k_plate" id="kpl${j}">${pl}</div></div>`;}
+  return `<div class="k_share"><div class="k_pile${dealt&&m?' k_left':''}" id="kpile">${p}</div><div class="k_kids">${kd}</div></div>`;}
+function kmPic(P){const e=P.nn[0],a=P.a,b=P.b;switch(P.vis){
+  case 'obj':return P.op==='add'?`<div class="k_v">${kmIt(e,a)}<span class="k_plus">+</span>${kmIt(e,b,'',a*.1)}</div>`:kmObjs(e,a,b,0);
+  case 'frame':case 'frame2':return kmFrames(a,b,P.op==='add'?'add':'sub');
+  case 'line':return kmLine(a,b,P.op==='add'?1:-1,{all:1,q:1});
+  case 'blocks':return `<div class="k_blk">${kmNum(a)}<span class="k_plus">${KOP[P.op].s}</span>${kmNum(b)}</div>`;
+  case 'groups':return kmGroups(a,b,e);
+  case 'array':return kmArr(a,b);
+  case 'share':return kmShare(a,b,e);
+  case 'divarr':return kmArr(b,P.r);}return '';}
+
+// ---------- problem maker ----------
+function kmVis(P){let v=P.L[4];if(v==='groups'&&P.a*P.b>30)v='array';if(v==='share'&&P.a>24)v='divarr';if(v==='frame'&&P.op==='add'&&P.r>10)v='frame2';return v;}
+function kmPicOK(P){const v=P.vis;if(v==='array')return P.a*P.b<=60;if(v==='divarr')return P.a<=60;return true;}
+function kmFmt(P,fast){if(fast)return Math.random()<.75?'eq':(P.rem?'eq':'miss');const li=KLV[P.op]?KLV[P.op].indexOf(P.L):3,hi=li>=3;
+  const w={eq:3,pic:kmPicOK(P)?(hi?2:4):0,word:3,miss:P.rem?0:(hi?3:2),cmp:P.rem||P.op==='div'?0:(hi?2:1),tf:hi?2:1};
+  if(P.L[6]==='miss')w.miss=7;let s=0;for(const k in w)s+=w[k];let x=Math.random()*s;for(const k in w){x-=w[k];if(x<0)return k;}return 'eq';}
+function kmNumCh(P,v,cnt,min){const c=[],push=x=>{x=Math.round(x);if(x>=min&&x!==v&&!c.includes(x))c.push(x);};const smart=[];
+  if(!P.mv){const ta=Math.floor(P.a/10),oa=P.a%10,tb=Math.floor(P.b/10),ob=P.b%10;
+    if(P.op==='add'){if(oa+ob>=10&&P.a>=10)smart.push(v-10);if(P.a>=10)smart.push(v+10);}
+    if(P.op==='sub'){smart.push(P.a+P.b);if(P.a>=20&&oa<ob)smart.push((ta-tb)*10+(ob-oa));}
+    if(P.op==='mul'){smart.push(P.a*(P.b+1),P.a*(P.b-1),P.a+P.b);}
+    if(P.op==='div'){smart.push(P.b);}}
+  const pool=kmSh(smart).slice(0,1).concat(kmSh([v+1,v-1,v+2,v-2]),kmSh([v+3,v-3,v+10,v-10,v+5]));
+  for(const x of pool){if(c.length>=cnt-1)break;push(x);}let k=4;while(c.length<cnt-1)push(v+k++);
+  return kmSh([v,...c]).map(String);}
+function kmMake(op,L,fast){const [a,b]=L[5](),A=kmPk(KPP.slice(0,4)),B=kmPk(KPP.filter(p=>p!==A));
+  const P={op,L,a,b,nn:kmPk(KN),who:[A,B],rem:L[6]==='rem'};
+  P.r=op==='add'?a+b:op==='sub'?a-b:op==='mul'?a*b:Math.floor(a/b);P.m=op==='div'?a%b:0;
+  P.vis=kmVis(P);P.fmt=kmFmt(P,fast);if(P.fmt==='word'&&op==='mul'&&b<2)P.fmt='eq';
+  const O=KOP[op],X='<span class="k_bx" id="kmX">?</span>',small=KLV[op]&&KLV[op].indexOf(L)===0,cnt=small?3:4,R=kmAnsTxt(P);
+  let eq=`${a} ${O.s} ${b} = ${X}`,say=K3(`${a} ${O.th} ${b} เท่ากับเท่าไร`,`What is ${a} ${O.en} ${b}?`,`${a}${O.zh}${b}等于几？`),top='';
+  if(P.fmt==='miss'){P.mv=op==='sub'?(Math.random()<.75?'b':'a'):(Math.random()<.5?'a':'b');P.tg=String(P.mv==='a'?a:b);
+    eq=P.mv==='a'?`${X} ${O.s} ${b} = ${R}`:`${a} ${O.s} ${X} = ${R}`;
+    say=P.mv==='a'?K3(`เลขอะไร ${O.th} ${b} แล้วเท่ากับ ${R}`,`What number ${O.en} ${b} equals ${R}?`,`几${O.zh}${b}等于${R}？`):K3(`${a} ${O.th} เลขอะไร แล้วเท่ากับ ${R}`,`${a} ${O.en} what number equals ${R}?`,`${a}${O.zh}几等于${R}？`);
+    P.ch=kmNumCh(P,+P.tg,cnt,op==='mul'||op==='div'?1:0);}
+  else if(P.fmt==='cmp'){let c=P.r+kmPk([-2,-1,0,0,1,2]);if(c<0)c=P.r;P.c=c;P.tg=P.r>c?'>':P.r<c?'<':'=';P.ch=['>','<','='];
+    eq=`${a} ${O.s} ${b} ${X} ${c}`;say=K3(`${a} ${O.th} ${b} มากกว่า น้อยกว่า หรือเท่ากับ ${c}`,`Is ${a} ${O.en} ${b} more than, less than, or equal to ${c}?`,`${a}${O.zh}${b}比${c}大、比${c}小，还是相等？`);}
+  else if(P.fmt==='tf'){let c=P.r;if(Math.random()<.5){c=P.r+kmPk(P.r>=10?[-10,10,-1,1,2]:[-1,1,2,-2]);if(c<0)c=P.r+1;}P.c=c;P.tg=c===P.r?'✓':'✗';P.ch=['✓','✗'];
+    const ct=P.rem?kmRemTxt(c,P.m):c;eq=`${a} ${O.s} ${b} = ${ct} ${X}`;say=K3(`${a} ${O.th} ${b} เท่ากับ ${ct} ถูกหรือผิด`,`${a} ${O.en} ${b} equals ${ct}. True or false?`,`${a}${O.zh}${b}等于${ct}，对还是错？`);}
+  else{if(P.rem){P.tg=P.r+'|'+P.m;const k=b,q=P.r,m=P.m,c=[[q,m]];for(const [x,y] of kmSh([[q+1,m],[q,m===1?2:m-1],[q>1?q-1:q+2,m],[q+1,0],[q,0]]))if(c.length<cnt&&x>=0&&y>=0&&y<=k&&!c.some(z=>z[0]===x&&z[1]===y))c.push([x,y]);P.ch=kmSh(c.map(z=>z[0]+'|'+z[1]));}
+    else{P.tg=String(P.r);P.ch=kmNumCh(P,P.r,cnt,0);}}
+  if(P.fmt==='pic')top=`<div class="k_vis">${kmPic(P)}</div>`;
+  if(P.fmt==='word'){const s=kmWord(P);say=s;top=`<div class="k_st"><span class="k_se">${P.nn[0]}</span>${s}</div>`;eq=`<span id="kmEqW" style="display:none">${a} ${O.s} ${b} = ${X}</span>`;}
+  P.qh=top+`<div class="k_eq">${eq}</div>`;P.say=say;return P;}
+function kmWord(P){const N=P.nn,[A,B]=P.who,a=P.a,b=P.b,tn=N[1],tc=N[2],zn=N[5],zc=N[6],ep=N[4],en=n=>n===1?N[3]:ep,TN=n=>`${tn} ${n} ${tc}`,ZN=n=>`${n}${zc}${zn}`,L=KMD.lang==='th'?0:KMD.lang==='zh'?2:1;
+  let T;
+  if(P.op==='add')T=kmPk([[`${A[0]}มี${TN(a)} ${B[0]}ให้อีก ${b} ${tc} ตอนนี้${A[0]}มี${tn}กี่${tc}`,`${A[1]} has ${a} ${en(a)}. ${B[1]} gives ${A[1]} ${b} more. How many ${ep} does ${A[1]} have now?`,`${A[2]}有${ZN(a)}，${B[2]}又给了${b}${zc}。${A[2]}现在有几${zc}${zn}？`],
+    [`ในตะกร้ามี${TN(a)} ${A[0]}ใส่เพิ่มอีก ${b} ${tc} ในตะกร้ามี${tn}ทั้งหมดกี่${tc}`,`There ${a===1?'is':'are'} ${a} ${en(a)} in a basket. ${A[1]} puts in ${b} more. How many ${ep} are in the basket now?`,`篮子里有${ZN(a)}，${A[2]}又放进去${b}${zc}。篮子里一共有几${zc}${zn}？`],
+    [`${A[0]}มี${TN(a)} ${B[0]}มี${TN(b)} รวมกันมี${tn}กี่${tc}`,`${A[1]} has ${a} ${en(a)}. ${B[1]} has ${b} ${en(b)}. How many ${ep} do they have together?`,`${A[2]}有${ZN(a)}，${B[2]}有${ZN(b)}。他们一共有几${zc}${zn}？`]]);
+  else if(P.op==='sub')T=kmPk([[`${A[0]}มี${TN(a)} ให้${B[0]}ไป ${b} ${tc} ${A[0]}เหลือ${tn}กี่${tc}`,`${A[1]} has ${a} ${en(a)} and gives ${b} to ${B[1]}. How many ${ep} does ${A[1]} have left?`,`${A[2]}有${ZN(a)}，给了${B[2]}${b}${zc}。${A[2]}还剩几${zc}${zn}？`],
+    [`บนโต๊ะมี${TN(a)} ${A[0]}หยิบไป ${b} ${tc} เหลือบนโต๊ะกี่${tc}`,`There are ${a} ${en(a)} on the table. ${A[1]} takes ${b}. How many are left?`,`桌子上有${ZN(a)}，${A[2]}拿走了${b}${zc}。还剩几${zc}？`],
+    [`${A[0]}มี${TN(a)} ${B[0]}มี${TN(b)} ${A[0]}มีมากกว่า${B[0]}กี่${tc}`,`${A[1]} has ${a} ${en(a)}. ${B[1]} has ${b} ${en(b)}. How many more does ${A[1]} have?`,`${A[2]}有${ZN(a)}，${B[2]}有${ZN(b)}。${A[2]}比${B[2]}多几${zc}？`]]);
+  else if(P.op==='mul')T=kmPk([[`มีจาน ${b} ใบ แต่ละจานมี${TN(a)} มี${tn}ทั้งหมดกี่${tc}`,`There are ${b} plates. Each plate has ${a} ${en(a)}. How many ${ep} are there in all?`,`有${b}个盘子，每个盘子里有${ZN(a)}。一共有几${zc}${zn}？`],
+    [`${A[0]}ซื้อ${tn} ${b} ถุง ถุงละ ${a} ${tc} ${A[0]}ได้${tn}ทั้งหมดกี่${tc}`,`${A[1]} buys ${b} bags of ${ep}. Each bag has ${a}. How many ${ep} in all?`,`${A[2]}买了${b}袋${zn}，每袋${a}${zc}。一共有几${zc}？`],
+    [`เด็ก ${b} คน มี${tn}คนละ ${a} ${tc} รวมทั้งหมดกี่${tc}`,`${b} children each have ${a} ${en(a)}. How many ${ep} altogether?`,`${b}个小朋友，每人有${ZN(a)}。一共有几${zc}${zn}？`]]);
+  else if(P.rem)T=[`${A[0]}มี${TN(a)} แบ่งให้เพื่อน ${b} คนเท่าๆ กัน ได้คนละกี่${tc} และเหลือกี่${tc}`,`${A[1]} shares ${a} ${en(a)} equally among ${b} friends. How many does each get, and how many are left over?`,`${A[2]}把${ZN(a)}平均分给${b}个小朋友。每人分到几${zc}？还剩几${zc}？`];
+  else T=kmPk([[`${A[0]}มี${TN(a)} แบ่งให้เพื่อน ${b} คนเท่าๆ กัน เพื่อนได้คนละกี่${tc}`,`${A[1]} has ${a} ${en(a)} to share equally among ${b} friends. How many does each friend get?`,`${A[2]}有${ZN(a)}，平均分给${b}个小朋友。每人分到几${zc}？`],
+    [`มี${TN(a)} ใส่กล่องละ ${b} ${tc} ได้กี่กล่อง`,`There are ${a} ${en(a)}. Put ${b} in each box. How many boxes do we need?`,`有${ZN(a)}，每盒装${b}${zc}。可以装几盒？`]]);
+  return T[L];}
+
+// ---------- lesson steps ----------
+function kmSteps(P){const O=KOP[P.op],e=P.nn[0],a=P.a,b=P.b,r=P.r,N=n=>kmNoun(P,n),tc=K3(P.nn[2],'',P.nn[6]),st=[];
+  const add=(h,t,s,fx)=>st.push({h,t,s:s||t,fx});const big=x=>`<div class="k_big">${x==null?kmEqTxt(P):x}</div>`;
+  const cnt=sel=>(d)=>kmCount(sel,d),eqS=kmEqSay(P);
+  switch(P.vis){
+  case 'obj':case 'frame':
+    if(P.op==='add'){const F=P.vis==='frame',V=(bb,bd)=>F?kmFrames(a,bb,'add',{bd}):`<div class="k_v">${kmIt(e,a,'k_c',0,0)}${bb?'<span class="k_plus">+</span>'+kmIt(e,bb,'k_c',bd,.3):''}</div>`;
+      add(V(0,0),K3(`มี${N(a)}`,`Here ${a===1?'is':'are'} ${N(a)}.`,`这里有${N(a)}。`)+(F?K3(' (จุดสีแดง)',' (red dots)','（红点）'):''));
+      add(V(b,.5),K3(`มาเพิ่มอีก ${b} ${tc}`,`${b} more ${b===1?'comes':'come'}!`,`又来了${b}${P.nn[6]}！`)+(F?K3(' (จุดสีฟ้า)',' (blue dots)','（蓝点）'):''));
+      add(V(b,0),K3('มานับรวมกันนะ','Let’s count them all!','我们一起数一数！'),null,cnt('.k_c'));
+      add(V(b,0)+big(),kmEqTxt(P)+(P.L[0]==='a3'?K3(` · ${a} กับ ${b} เป็นเพื่อนสิบกัน`,` · ${a} and ${b} make 10!`,` · ${a}和${b}凑成十！`):''),eqS+(P.L[0]==='a3'?K3(` ${a} กับ ${b} เป็นเพื่อนสิบกัน`,`. ${a} and ${b} make ten!`,`。${a}和${b}凑成十！`):''));}
+    else{const F=P.vis==='frame',V=(x,xd)=>F?kmFrames(a,x,'sub',{xd}):kmObjs(e,a,x,xd);
+      add(V(0,0),K3(`มี${N(a)}`,`Here ${a===1?'is':'are'} ${N(a)}.`,`这里有${N(a)}。`));
+      add(V(b,.5),K3(`เอาออกไป ${b} ${tc}`,`Take away ${b}.`,`拿走${b}${P.nn[6]}。`));
+      add(V(b,0),K3('นับที่เหลืออยู่นะ','Count what is left.','数一数还剩几个。'),null,cnt('.k_c'));
+      add(V(b,0)+big(),kmEqTxt(P),eqS);}
+    break;
+  case 'frame2':{const V=bd=>kmFrames(a,b,'add',{bd});
+    add(kmFrames(a,0,'add'),K3(`เริ่มจาก ${a} (จุดสีแดง)`,`Start with ${a} (red dots).`,`先放${a}个（红点）。`));
+    add(V(.5),K3(`เพิ่มอีก ${b} (จุดสีฟ้า) เติมกรอบแรกให้เต็มก่อน`,`Add ${b} more (blue dots). Fill the first frame first.`,`再加${b}个（蓝点），先把第一个框填满。`));
+    if(a<10){const nd=10-a,rs=b-nd;add(V(0)+`<div class="k_tip">${a} + ${nd} = 10 → 10 + ${rs} = ${r}</div>`,K3(`${a} ขาดอีก ${nd} จะครบ 10 · แบ่ง ${b} เป็น ${nd} กับ ${rs} · 10 กับ ${rs} ได้ ${r}`,`${a} needs ${nd} more to make 10. Split ${b} into ${nd} and ${rs}. 10 and ${rs} make ${r}.`,`${a}还差${nd}凑成10，把${b}分成${nd}和${rs}。10和${rs}合起来是${r}。`));}
+    else{const x=a-10;add(V(0)+`<div class="k_tip">10 + ${x} + ${b} = 10 + ${x+b} = ${r}</div>`,K3(`${a} คือ 10 กับ ${x} · ${x} บวก ${b} ได้ ${x+b} · 10 กับ ${x+b} ได้ ${r}`,`${a} is 10 and ${x}. ${x} plus ${b} is ${x+b}. 10 and ${x+b} make ${r}.`,`${a}是10和${x}，${x}加${b}得${x+b}，10和${x+b}合起来是${r}。`));}
+    add(V(0)+big(),kmEqTxt(P),eqS);break;}
+  case 'line':{const dir=P.op==='add'?1:-1;
+    add(kmLine(a,b,dir),K3(`เริ่มที่ ${a} บนเส้นจำนวน`,`Start at ${a} on the number line.`,`从数轴上的${a}开始。`));
+    add(kmLine(a,b,dir),dir<0?K3(`ลบ ${b} คือ กระโดดถอยหลัง ${b} ครั้ง`,`Minus ${b} means ${b} hops back.`,`减${b}就是往回跳${b}下。`):K3(`บวก ${b} คือ กระโดดไปข้างหน้า ${b} ครั้ง`,`Plus ${b} means ${b} hops forward.`,`加${b}就是往前跳${b}下。`),null,d=>kmHop(a,b,dir,d));
+    add(kmLine(a,b,dir,{all:1,fend:1}),K3(`กบหยุดที่ ${r}`,`The frog lands on ${r}.`,`青蛙停在${r}。`));
+    add(kmLine(a,b,dir,{all:1,fend:1})+big(),kmEqTxt(P),eqS);break;}
+  case 'blocks':{const ta=Math.floor(a/10),oa=a%10,tb=Math.floor(b/10),ob=b%10,rt=Math.floor(r/10),ro=r%10;
+    if(P.op==='add'){const so=oa+ob,cy=so>=10;
+      add(`<div class="k_blk">${kmNum(a)}<span class="k_plus">+</span>${kmNum(b)}</div>`,K3(`${a} คือ ${ta} สิบ ${oa} หน่วย · ${b} คือ ${tb} สิบ ${ob} หน่วย`,`${a} is ${ta} tens and ${oa} ones. ${b} is ${tb} tens and ${ob} ones.`,`${a}是${ta}个十和${oa}个一，${b}是${tb}个十和${ob}个一。`));
+      add(kmCol(P,0,'o'),K3('ตั้งหลักให้ตรงกัน แล้วบวกหลักหน่วยก่อน','Line up the columns. Add the ones first.','数位对齐，先算个位。'));
+      add(kmCol(P,1,'o'),cy?K3(`${oa} + ${ob} = ${so} · เขียน ${ro} ทด 1 ไปหลักสิบ`,`${oa} + ${ob} = ${so}. Write ${ro}, carry 1 to the tens.`,`${oa}+${ob}=${so}，写${ro}，向十位进1。`):`${oa} + ${ob} = ${so}`,
+        cy?K3(`${oa} บวก ${ob} ได้ ${so} เขียน ${ro} ทด 1 ไปหลักสิบ`,`${oa} plus ${ob} is ${so}. Write ${ro} and carry 1.`,`${oa}加${ob}得${so}，写${ro}，进1。`):K3(`${oa} บวก ${ob} ได้ ${so}`,`${oa} plus ${ob} is ${so}`,`${oa}加${ob}得${so}`));
+      if(cy)add(`<div class="k_blk"><div class="k_ten">${'<span class="k_one"></span>'.repeat(10)}</div><span class="k_plus">→</span><span class="k_rod k_p"></span>${ro?'<div class="k_ones">'+'<span class="k_one"></span>'.repeat(ro)+'</div>':''}</div>`,K3('หน่วยครบ 10 ก้อน มัดรวมเป็น 1 สิบ','10 ones make 1 ten!','10个一捆成1个十！'));
+      add(kmCol(P,2,'t'),K3(`หลักสิบ: ${ta} + ${tb}${cy?' + 1 (ที่ทดมา)':''} = ${rt}`,`Tens: ${ta} + ${tb}${cy?' + 1 carried':''} = ${rt}`,`十位：${ta}+${tb}${cy?'+进位的1':''}=${rt}`),
+        K3(`หลักสิบ ${ta} บวก ${tb}${cy?' บวก 1 ที่ทดมา':''} ได้ ${rt}`,`Tens: ${ta} plus ${tb}${cy?' plus 1 carried':''} is ${rt}`,`十位${ta}加${tb}${cy?'再加进位的1':''}得${rt}`));
+      add(`<div class="k_blk">${kmCol(P,2)}${kmNum(r)}</div>`,kmEqTxt(P),eqS);}
+    else{const bw=oa<ob,oa2=bw?oa+10:oa,ta2=bw?ta-1:ta;
+      add(`<div class="k_blk">${kmNum(a)}</div>`,K3(`${a} คือ ${ta} สิบ ${oa} หน่วย · ต้องเอาออก ${b}`,`${a} is ${ta} tens and ${oa} ones. We take away ${b}.`,`${a}是${ta}个十和${oa}个一，要减去${b}。`));
+      add(kmCol(P,0,'o'),bw?K3(`หลักหน่วย: ${oa} ลบ ${ob} ไม่พอ ต้องขอยืม 1 สิบ`,`Ones: ${oa} take away ${ob}? Not enough! Borrow 1 ten.`,`个位：${oa}减${ob}不够，要从十位借1。`):K3('ตั้งหลักให้ตรงกัน แล้วลบหลักหน่วยก่อน','Line up the columns. Subtract the ones first.','数位对齐，先算个位。'));
+      if(bw)add(`<div class="k_blk">${kmNumRaw(ta2,oa2,' ')}${kmCol(P,0,'o',1)}</div>`,K3(`1 สิบ แตกเป็น 10 หน่วย · หลักสิบเหลือ ${ta2} หลักหน่วยกลายเป็น ${oa2}`,`1 ten becomes 10 ones. Now ${ta2} tens and ${oa2} ones.`,`1个十变成10个一。十位剩${ta2}，个位变成${oa2}。`));
+      add(kmCol(P,1,'o',bw),`${oa2} − ${ob} = ${ro}`,K3(`${oa2} ลบ ${ob} ได้ ${ro}`,`${oa2} minus ${ob} is ${ro}`,`${oa2}减${ob}得${ro}`));
+      add(kmCol(P,2,'t',bw),K3(`หลักสิบ: ${ta2} − ${tb} = ${rt}`,`Tens: ${ta2} − ${tb} = ${rt}`,`十位：${ta2}−${tb}=${rt}`),K3(`หลักสิบ ${ta2} ลบ ${tb} ได้ ${rt}`,`Tens: ${ta2} minus ${tb} is ${rt}`,`十位${ta2}减${tb}得${rt}`));
+      add(`<div class="k_blk">${kmCol(P,2,null,bw)}${kmNum(r)}</div>`,kmEqTxt(P),eqS);}
+    break;}
+  case 'groups':case 'array':{const G=P.vis==='groups',V=l=>G?kmGroups(a,b,e):kmArr(a,b,l);
+    add(V(0),K3(`${a} × ${b} คือ ${a} จำนวน ${b} กลุ่ม`,`${a} × ${b} means ${b} groups of ${a}.`,`${a}×${b}表示${b}组${a}。`),K3(`${a} คูณ ${b} คือ มี ${a} อยู่ ${b} กลุ่ม`,`${a} times ${b} means ${b} groups of ${a}.`,`${a}乘${b}，就是${b}组${a}。`));
+    add(V(0),K3(`นับเพิ่มทีละ ${a}`,`Count by ${a}s!`,`${a}个${a}个地数！`),null,d=>kmSkip(G?'.k_g':'.k_arow',a,d));
+    const rep=b<=6?`${Array(b).fill(a).join(' + ')} = ${r}`:K3(`บวก ${a} ซ้ำกัน ${b} ครั้ง = ${r}`,`${a} added ${b} times = ${r}`,`${b}个${a}相加 = ${r}`);
+    add((G?kmGroups(a,b,e):kmArr(a,b,1))+`<div class="k_tip">${rep}</div>`,K3('การคูณ คือ การบวกจำนวนเดิมซ้ำๆ','Multiplying is adding the same number again and again!','乘法就是把同一个数重复相加！'),K3(`${a} บวกกัน ${b} ครั้ง ได้ ${r}`,`${a} added ${b} times makes ${r}`,`${b}个${a}相加得${r}`));
+    add(big(),kmEqTxt(P),eqS);break;}
+  case 'share':{const k=b,q=r,m=P.m;
+    add(kmShare(a,k,e),K3(`มี${N(a)} แบ่งให้ ${k} คนเท่าๆ กัน`,`We have ${N(a)} to share equally with ${k} friends.`,`有${N(a)}，平均分给${k}个小朋友。`));
+    add(kmShare(a,k,e),K3('แจกทีละชิ้น วนไปทีละคนจนครบ','Give one at a time, round and round.','一个一个地轮流分。'),null,d=>kmDeal(k*q,k,d));
+    add(kmShare(a,k,e,1),m?K3(`ได้คนละ ${q} ${tc} · เหลือ ${m} ${tc} แบ่งต่อไม่ได้แล้ว เรียกว่า "เศษ"`,`Each gets ${q}. ${m} left over can’t be shared — that is the remainder.`,`每人${q}${P.nn[6]}，还剩${m}${P.nn[6]}分不了，这叫"余数"。`):K3(`ได้คนละ ${q} ${tc} เท่ากันพอดี`,`Each friend gets ${q}. Fair share!`,`每人分到${q}${P.nn[6]}，一样多！`));
+    const ck=K3(`ตรวจคำตอบ: ${k} × ${q}${m?' + '+m:''} = ${a}`,`Check: ${k} × ${q}${m?' + '+m:''} = ${a}`,`验算：${k}×${q}${m?'+'+m:''}=${a}`);
+    add(kmShare(a,k,e,1)+big()+`<div class="k_tip">${ck}</div>`,kmEqTxt(P),eqS);break;}
+  case 'divarr':{const k=b,q=r;
+    add(kmArr(k,q),K3(`${a} ÷ ${k} ถามว่า ใน ${a} มี ${k} อยู่กี่กลุ่ม`,`${a} ÷ ${k} asks: how many groups of ${k} are in ${a}?`,`${a}÷${k}问的是：${a}里有几个${k}？`),K3(`${a} หาร ${k} ถามว่า ใน ${a} มี ${k} อยู่กี่กลุ่ม`,`${a} divided by ${k} asks: how many groups of ${k} are in ${a}?`,`${a}除以${k}，就是问${a}里有几个${k}。`));
+    add(kmArr(k,q),K3(`จัดแถวละ ${k} แล้วนับเพิ่มทีละ ${k} จนถึง ${a}`,`Make rows of ${k} and count by ${k}s up to ${a}.`,`每行${k}个，${k}个${k}个地数到${a}。`),null,d=>kmSkip('.k_arow',k,d));
+    add(kmArr(k,q,1),K3(`ได้ ${q} แถว เพราะ ${k} × ${q} = ${a}`,`${q} rows, because ${k} × ${q} = ${a}.`,`一共${q}行，因为${k}×${q}=${a}。`),K3(`ได้ ${q} แถว เพราะ ${k} คูณ ${q} เท่ากับ ${a}`,`${q} rows, because ${k} times ${q} is ${a}`,`一共${q}行，因为${k}乘${q}等于${a}`));
+    add(big(),kmEqTxt(P),eqS);break;}}
+  return st;}
+function kmCount(sel,d){const T=[...$('mbox').querySelectorAll(sel)];T.forEach((el,i)=>stay(()=>{el.classList.add('k_on');el.insertAdjacentHTML('beforeend',`<span class="k_bd">${i+1}</span>`);kmSay(i+1);snd(500+i*50,.08,'triangle',.08,1.2);},d+i*720));}
+function kmSkip(sel,a,d){const T=[...$('mbox').querySelectorAll(sel)];T.forEach((el,i)=>stay(()=>{el.classList.add('k_on');const v=(i+1)*a;if(el.classList.contains('k_arow'))el.querySelector('b').textContent=v;else el.insertAdjacentHTML('beforeend',`<span class="k_bd">${v}</span>`);kmSay(v);snd(500+i*40,.08,'triangle',.08,1.2);},d+i*1000));}
+function kmDeal(n,k,d){for(let i=0;i<n;i++)stay(()=>{const pile=$('kpile'),pl=$('kpl'+(i%k));if(!pile||!pl)return;const f=pile.querySelector('span');if(f){pl.appendChild(f);snd(600+(i%k)*120,.07,'triangle',.08,1.3);}if(i===n-1&&pile.children.length)pile.classList.add('k_left');},d+i*480);}
+function kmHop(a,n,dir,d){const W=440,X=v=>16+v*(W-32)/20;for(let i=0;i<n;i++)stay(()=>{const g=$('mbox').querySelector(`.k_hop[data-i="${i}"]`),f=$('kfrog');if(g)g.style.opacity=1;if(f)f.setAttribute('x',X(a+dir*(i+1)));kmSay(a+dir*(i+1));snd(400+i*60,.1,'sine',.09,1.6);},d+i*850);}
+
+// ---------- screens ----------
+let KS=null,KLS=null,kmTI=null;
+function kmHead(back,title,extra){return `<div class="kmh"><button class="x" id="kmB">⬅️</button><div class="t">${title}</div>${extra||''}<button class="x" id="mx">✕</button></div>`;}
+function kmBind(back){$('kmB').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}back();};$('mx').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}closeModal();};}
+function kmNoVoice(){try{const v=speechSynthesis.getVoices();if(!v.length)return false;const L=KMD.lang==='th'?'th':KMD.lang==='zh'?'zh':'en';return !v.some(x=>(x.lang||'').toLowerCase().startsWith(L));}catch(e){return false;}}
+function kmStars(n){return '⭐'.repeat(n||0)+'<span style="opacity:.25">'+'⭐'.repeat(3-(n||0))+'</span>';}
+function kmOpStars(op){let s=0;for(const L of KLV[op])s+=KMD.st[L[0]]||0;return [s,KLV[op].length*3];}
+function kmMenu(){KS=null;clearInterval(kmTI);
+  const ops=Object.keys(KOP).map(op=>{const O=KOP[op],[s,m]=kmOpStars(op);return `<button class="k_op" data-op="${op}" style="background:${O.c}"><b>${O.i}</b>${K3(...O.n)}<small>⭐ ${s}/${m}</small></button>`;}).join('');
+  kmOpen(kmHead(0,'🧮 '+K3('โรงเรียนคณิต','Math School','数学学校'))+
+    `<div class="k_lang">${[['th','ไทย'],['en','EN'],['zh','中文']].map(([k,l])=>`<button data-l="${k}" class="${KMD.lang===k?'on':''}">${l}</button>`).join('')}</div>`+
+    (kmNoVoice()?`<div class="k_warn">🔇 ${K3('เครื่องนี้ไม่มีเสียงภาษาไทย ตัวหนังสือยังใช้ได้','This device has no voice for this language.','此设备没有该语言的语音。')}</div>`:'')+
+    `<div class="k_ops">${ops}</div><div class="k_row"><button id="kmMix" style="background:#ede7f6">🎲<br>${K3('รวมทุกแบบ','Mixed','综合练习')}</button><button id="kmFast" style="background:#ffe5d9">⚡<br>${K3('แข่ง 60 วิ','60-sec race','60秒挑战')}</button><button id="kmTT" style="background:#fff3b0">📜<br>${K3('สูตรคูณ','Times tables','乘法表')}</button></div>`+
+    `<div class="k_stat">✅ ${K3('ทำโจทย์ไปแล้ว','Solved','已做')} ${KMD.n} ${K3('ข้อ','','题')}${KMD.fast?` · ⚡ ${K3('สถิติ','Best','最佳')} ${KMD.fast}`:''}</div>`);
+  kmBind(()=>{openLearn();});
+  $('mbox').querySelectorAll('.k_lang button').forEach(b=>b.onclick=()=>{KMD.lang=b.dataset.l;kmSave();kmMenu();kmSay(K3('ภาษาไทย','English','中文'));});
+  $('mbox').querySelectorAll('.k_op').forEach(b=>b.onclick=()=>{const O=KOP[b.dataset.op];kmSay(K3(...O.n));kmOpMenu(b.dataset.op);});
+  $('kmMix').onclick=()=>kmStart({mode:'mix',back:kmMenu});$('kmFast').onclick=kmFast;$('kmTT').onclick=()=>kmTT(0);}
+function kmOpMenu(op){const O=KOP[op];
+  const rows=KLV[op].map((L,i)=>`<div class="k_lv"><span class="k_n">${i+1}</span><div class="nm">${K3(L[1],L[2],L[3])}<small>${kmStars(KMD.st[L[0]])}</small></div><button class="k_t" data-i="${i}">📖 ${K3('สอน','Learn','学')}</button><button class="k_g2" data-i="${i}">✏️ ${K3('ฝึก','Go','练')}</button></div>`).join('');
+  kmOpen(kmHead(0,O.i+' '+K3(...O.n))+`<div class="k_hint2">${K3('กด 📖 สอน เพื่อดูวิธีคิดทีละขั้น แล้วกด ✏️ ฝึก ทำโจทย์ 10 ข้อ','Tap 📖 to learn step by step, then ✏️ for 10 questions.','点📖一步一步学，再点✏️做10道题。')}</div>`+rows);
+  kmBind(kmMenu);
+  $('mbox').querySelectorAll('.k_t').forEach(b=>b.onclick=()=>{const L=KLV[op][+b.dataset.i];kmLesson(kmEx(op,L),()=>kmOpMenu(op),{L,op});});
+  $('mbox').querySelectorAll('.k_g2').forEach(b=>b.onclick=()=>kmStart({mode:'lv',op,L:KLV[op][+b.dataset.i],back:()=>kmOpMenu(op)}));}
+function kmPool(){const p=[];for(const op in KLV)KLV[op].forEach((L,i)=>{if(i===0||(KMD.st[L[0]]||0)>=1)p.push([op,L]);});return p;}
+function kmStart(o){KS=Object.assign({i:0,n:10,res:[],mis:0,score:0},o);if(KS.mode!=='lv')KS.pool=kmPool();kmQ();}
+function kmGen(){const S=KS;if(S.mode==='lv')return kmMake(S.op,S.L);const [op,L]=kmPk(S.pool);return kmMake(op,L,S.mode==='fast');}
+function kmQ(){KS.P=kmGen();kmShowQ();if(KS.mode!=='fast')kmSay(KS.P.say);}
+function kmShowQ(){const S=KS,P=S.P,F=S.mode==='fast';
+  const mid=F?`<div class="k_fast">⏱ <b id="kmT">${Math.max(0,Math.ceil((S.end-Date.now())/1000))}</b> · ⭐ ${S.score}</div>`:`<div class="k_dots">${Array.from({length:S.n},(_,i)=>`<i class="${S.res[i]||(i===S.i?'cur':'')}"></i>`).join('')}</div>`;
+  const lab=v=>P.fmt==='cmp'?`${v}<small>${v==='>'?K3('มากกว่า','more','大于'):v==='<'?K3('น้อยกว่า','less','小于'):K3('เท่ากับ','equal','等于')}</small>`:P.fmt==='tf'?`${v}<small>${v==='✓'?K3('ถูก','true','对'):K3('ผิด','false','错')}</small>`:P.rem&&P.fmt!=='miss'?`<span style="font-size:24px">${kmRemTxt(...v.split('|'))}</span>`:v;
+  const cls=P.ch.length===3?'c3':P.ch.length===2?'c2':'';
+  kmOpen(`<div class="kmh"><button class="x" id="kmB">⬅️</button>${mid}<button class="x" id="kmSp">🔊</button></div><div class="k_q" id="kmQ">${P.qh}</div>`+
+    `<div class="k_ans ${cls}">${P.ch.map((c,i)=>`<button data-i="${i}"${P.bad&&P.bad.includes(i)?' class="no" disabled':''}>${lab(c)}</button>`).join('')}</div>`+
+    (F?'':`<button class="k_hint" id="kmH">💡 ${K3('ดูวิธีทำ','Show me how','看看怎么做')}</button>`));
+  $('kmB').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}clearInterval(kmTI);const b=S.back;KS=null;b();};
+  $('kmSp').onclick=()=>kmSay(P.say);
+  if(!F)$('kmH').onclick=()=>{P.help=1;kmLesson(P,kmShowQ,null);};
+  $('mbox').querySelectorAll('.k_ans button').forEach(b=>b.onclick=()=>kmPick(+b.dataset.i,b));}
+function kmFill(P){const x=$('kmX');if(!x)return;const w=$('kmEqW');if(w)w.style.display='';
+  x.textContent=P.fmt==='miss'?P.tg:P.fmt==='cmp'?P.tg:P.fmt==='tf'?P.tg+(P.tg==='✗'?' → '+kmAnsTxt(P):''):kmAnsTxt(P);x.classList.add('k_ok');}
+function kmBoom(){const q=$('kmQ');if(!q)return;for(let i=0;i<10;i++)q.insertAdjacentHTML('beforeend',`<span class="k_boom" style="left:${kmR(5,90)}%;top:${kmR(30,80)}%;animation-delay:${(i*.05).toFixed(2)}s">${i%2?'⭐':'🎉'}</span>`);}
+function kmPick(i,btn){const S=KS,P=S&&S.P;if(!P||P.done)return;const v=P.ch[i],F=S.mode==='fast';
+  if(v===P.tg){P.done=1;btn.classList.add('ok');kmFill(P);KMD.n++;kmSave();
+    if(F){S.score++;snd(880,.08,'triangle',.1,1.5);stay(kmQ,450);return;}
+    S.res[S.i]=P.wr?'no':'ok';if(P.wr)S.mis++;chime();kmBoom();
+    const O=KOP[P.op];let s=kmEqSay(P);if(P.fmt==='cmp')s=K3(`${P.a} ${O.th} ${P.b} ได้ ${P.r} ซึ่ง${P.tg==='>'?'มากกว่า':P.tg==='<'?'น้อยกว่า':'เท่ากับ'} ${P.c}`,`${P.a} ${O.en} ${P.b} is ${P.r}, ${P.tg==='>'?'more than':P.tg==='<'?'less than':'equal to'} ${P.c}`,`${P.a}${O.zh}${P.b}得${P.r}，${P.tg==='>'?'大于':P.tg==='<'?'小于':'等于'}${P.c}`);
+    const say=kmPraise()+' '+s;kmSay(say);stay(()=>{S.i++;if(S.i>=S.n)kmEnd();else kmQ();},kmDur(say)+700);}
+  else{btn.classList.add('no');btn.disabled=true;P.bad=(P.bad||[]).concat(i);P.wr=(P.wr||0)+1;snd(200,.2,'square',.07,.7);
+    if(F){P.done=1;const k=P.ch.indexOf(P.tg),b2=$('mbox').querySelectorAll('.k_ans button')[k];if(b2)b2.classList.add('ok');kmFill(P);stay(kmQ,900);return;}
+    if(P.wr>=2&&!P.help){kmSay(K3('มาดูวิธีทำด้วยกันนะ','Let’s learn how together!','我们一起来看看怎么做！'));stay(()=>{P.help=1;kmLesson(P,kmShowQ,null);},1500);}
+    else{kmSay(K3('ยังไม่ใช่ ลองใหม่นะ','Not quite. Try again!','不对哦，再试一次！'));const h=$('kmH');if(h)h.classList.add('k_pulse');}}}
+function kmEnd(){const S=KS;clearInterval(kmTI);let h;
+  if(S.mode==='fast'){const best=S.score>(KMD.fast||0);if(best){KMD.fast=S.score;kmSave();}
+    h=`<div class="k_res"><div class="k_big">⚡ ${S.score}</div><div class="k_lt">${K3(`ตอบถูก ${S.score} ข้อใน 60 วินาที`,`${S.score} right in 60 seconds`,`60秒答对${S.score}题`)}${best?'<br>🏆 '+K3('สถิติใหม่!','New record!','新纪录！'):''}</div></div>`;
+    kmSay(K3(`หมดเวลา ตอบถูก ${S.score} ข้อ`,`Time is up! You got ${S.score} right.`,`时间到！答对了${S.score}题。`)+(best?' '+K3('สถิติใหม่','New record!','新纪录！'):''));}
+  else{const ok=S.res.filter(x=>x==='ok').length,stars=S.mis===0?3:S.mis<=2?2:1;if(S.mode==='lv'&&S.L){KMD.st[S.L[0]]=Math.max(KMD.st[S.L[0]]||0,stars);kmSave();}
+    h=`<div class="k_res"><div class="stars">${kmStars(stars)}</div><div class="k_lt">${K3(`ถูกตั้งแต่ครั้งแรก ${ok} จาก ${S.n} ข้อ`,`${ok} of ${S.n} right on the first try`,`${S.n}题里第一次就答对${ok}题`)}</div></div>`;
+    kmSay(K3(`เก่งมาก ได้ ${stars} ดาว`,`Great work! ${stars} stars!`,`真棒！得到${stars}颗星！`));}
+  chime();const li=S.mode==='lv'&&S.op?KLV[S.op].indexOf(S.L):-1,nx=li>=0?KLV[S.op][li+1]:null;
+  kmOpen(kmHead(0,'🎉 '+K3('เสร็จแล้ว!','Finished!','完成了！'))+h+`<div class="k_row"><button id="kmAg" style="background:#ede7f6">🔁<br>${K3('อีกครั้ง','Again','再来')}</button>${nx?`<button id="kmNx" style="background:#c9f7d4">▶<br>${K3('ด่านต่อไป','Next level','下一关')}</button>`:''}<button id="kmMn" style="background:#fff3b0">🏠<br>${K3('เมนู','Menu','菜单')}</button></div>`);
+  kmBind(S.back);$('kmMn').onclick=kmMenu;$('kmAg').onclick=()=>S.mode==='fast'?kmFast():kmStart({mode:S.mode,op:S.op,L:S.L,back:S.back});
+  if(nx)$('kmNx').onclick=()=>kmStart({mode:'lv',op:S.op,L:nx,back:S.back});}
+function kmFast(){kmStart({mode:'fast',n:1e9,end:Date.now()+60000,back:kmMenu});clearInterval(kmTI);
+  kmTI=setInterval(()=>{const el=$('kmT');if(!el||!KS||KS.mode!=='fast'){clearInterval(kmTI);return;}const left=Math.max(0,Math.ceil((KS.end-Date.now())/1000));el.textContent=left;if(left<=0){clearInterval(kmTI);kmEnd();}},250);}
+function kmEx(op,L){let P;for(let i=0;i<12;i++){P=kmMake(op,L);if((op!=='mul'||P.b>=3)&&(op!=='div'||P.r>=2))break;}return P;}
+function kmLesson(P,back,o){KLS={P,st:kmSteps(P),i:0,back,o};kmStep();}
+function kmStep(){const L=KLS,s=L.st[L.i],last=L.i===L.st.length-1,O=KOP[L.P.op];
+  const ttl=L.o?K3(L.o.L[1],L.o.L[2],L.o.L[3]):K3('วิธีทำ','How to solve','解题方法');
+  let nav=L.i>0?`<button id="kmPv" style="background:#f1eefc">◀</button>`:'';
+  if(!last)nav+=`<button id="kmNx" style="background:#6c5ce7;color:#fff">${K3('ต่อไป','Next','下一步')} ▶</button>`;
+  else if(L.o)nav+=`<button id="kmAgL" style="background:#fff3b0">🔄 ${K3('ตัวอย่างใหม่','New example','换一题')}</button><button id="kmGo" style="background:#2ec4b6;color:#fff">✏️ ${K3('ฝึกเลย','Practice','去练习')}</button>`;
+  else nav+=`<button id="kmBk" style="background:#2ec4b6;color:#fff">✓ ${K3('เข้าใจแล้ว ไปตอบ','Got it!','明白了')}</button>`;
+  kmOpen(`<div class="kmh"><button class="x" id="kmB">⬅️</button><div class="t">📖 ${O.i} ${ttl}</div><button class="x" id="kmSp">🔊</button></div>`+
+    `<div class="k_les"><div class="k_vis">${s.h}</div><div class="k_lt">${s.t}</div></div><div class="k_sd">${L.st.map((_,i)=>`<i class="${i===L.i?'cur':i<L.i?'ok':''}"></i>`).join('')}</div><div class="k_nav">${nav}</div>`);
+  $('kmB').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}L.back();};$('kmSp').onclick=()=>{kmSay(s.s);};
+  if($('kmPv'))$('kmPv').onclick=()=>{L.i--;kmStep();};if($('kmNx'))$('kmNx').onclick=()=>{L.i++;kmStep();};
+  if($('kmBk'))$('kmBk').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}L.back();};
+  if($('kmAgL'))$('kmAgL').onclick=()=>kmLesson(kmEx(L.o.op,L.o.L),L.back,L.o);
+  if($('kmGo'))$('kmGo').onclick=()=>kmStart({mode:'lv',op:L.o.op,L:L.o.L,back:L.back});
+  kmSay(s.s);if(s.fx)s.fx(kmDur(s.s)+250);}
+function kmTT(n){if(!n){kmOpen(kmHead(0,'📜 '+K3('ตารางสูตรคูณ','Times tables','乘法表'))+`<div class="k_tt">${Array.from({length:11},(_,i)=>`<button data-n="${i+2}">${K3('แม่','×','')}${i+2}</button>`).join('')}</div>`);
+    kmBind(kmMenu);$('mbox').querySelectorAll('.k_tt button').forEach(b=>b.onclick=()=>kmTT(+b.dataset.n));return;}
+  const say=i=>K3(`${n} คูณ ${i} เท่ากับ ${n*i}`,`${n} times ${i} equals ${n*i}`,`${n}乘${i}等于${n*i}`);
+  kmOpen(kmHead(0,'📜 '+K3(`สูตรคูณแม่ ${n}`,`${n} times table`,`${n}的乘法表`))+`<div class="k_tl">${Array.from({length:12},(_,i)=>`<div data-i="${i+1}">${n} × ${i+1} = <b>${n*(i+1)}</b></div>`).join('')}</div>`+
+    `<div class="k_row"><button id="kmRd" style="background:#c9f7d4">🔊<br>${K3('ท่องทั้งหมด','Read all','全部朗读')}</button><button id="kmPr" style="background:#fff3b0">✏️<br>${K3('ฝึกแม่นี้','Practice','练习')}</button></div>`);
+  kmBind(()=>kmTT(0));const rows=[...$('mbox').querySelectorAll('.k_tl div')];
+  rows.forEach(r=>r.onclick=()=>{rows.forEach(x=>x.classList.remove('k_on'));r.classList.add('k_on');kmSay(say(+r.dataset.i));});
+  $('kmRd').onclick=()=>{MSEQ++;rows.forEach((r,i)=>stay(()=>{rows.forEach(x=>x.classList.remove('k_on'));r.classList.add('k_on');r.scrollIntoView({block:'nearest'});kmSay(say(i+1));},i*(KMD.lang==='en'?2100:2400)));};
+  $('kmPr').onclick=()=>kmStart({mode:'lv',op:'mul',L:['t'+n,`สูตรคูณแม่ ${n}`,`${n} times table`,`${n}的乘法`,n<=3?'groups':'array',()=>[n,kmR(1,12)]],back:()=>kmTT(n)});}
 
 // ---------- PHOTO / CAMERA MODE ----------
 let camOn=false,camBusy=false,PHS=null,phQ=[],phCur=null,phStk=null;
