@@ -5329,6 +5329,31 @@ KIDS.forEach(k=>{const key='§kid_'+k.id;try{ecache.set(key,kidThumb([k.P]));}ca
   let th='';try{const c=kidThumb([P]);ecache.set('§kid_angpao',c);th=c.toDataURL();}catch(e){}
   const it={id:'pa_kid_angpao',e:'§kid_angpao',name:'Angpao',zh:'红包',th:'อั่งเปา',kid:'angpao',slot:0,solo:1,cat:'chars',s:1,kind:'pathani',sz:54,col:'#fff',anim:'none',thumb:th,adj:'cute'};ITEMS[it.id]=it;ANI[it.id]=it;
   const fi=LIST.findIndex(q=>q.id==='pa_kidtrio');LIST.splice(fi>=0?fi+1:LIST.length,0,it);}
+{const P={skin:'#f2c49b',hair:'bob',hairCol:'#1b1b1b',suit:'#ff8a1f',chubby:1,shorts:1};
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.lineJoin='round';x.lineCap='round';
+  const wheel=(cx,cy,r)=>{x.fillStyle='#2b2b2b';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#8d99ae';x.beginPath();x.arc(cx,cy,r*.5,0,7);x.fill();x.fillStyle='#2b2b2b';x.beginPath();x.arc(cx,cy,r*.15,0,7);x.fill();};
+  // shadow + rear wheel
+  x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(64,121,50,6,0,0,7);x.fill();
+  wheel(92,102,19);
+  // character in cab
+  x.save();x.translate(90,42);x.scale(.56,.56);x.translate(-64,-60);drawChar(x,P);x.restore();
+  // body
+  x.fillStyle='#ffc300';x.beginPath();x.roundRect(46,68,72,30,8);x.fill();x.fillStyle='#e0a800';x.fillRect(46,92,72,6);
+  x.fillStyle='#2b2b2b';for(let i=0;i<4;i++)x.fillRect(100+i*3,72,2,16);
+  // cab frame + roof
+  x.strokeStyle='#e0a800';x.lineWidth=4;x.beginPath();x.moveTo(70,68);x.lineTo(70,16);x.lineTo(112,16);x.lineTo(112,68);x.stroke();
+  x.fillStyle='#ffc300';x.beginPath();x.roundRect(66,10,50,9,4);x.fill();
+  x.fillStyle='rgba(160,225,255,.28)';x.fillRect(72,19,38,49);
+  // front wheel
+  wheel(58,106,14);
+  // arm + bucket
+  x.strokeStyle='#e0a800';x.lineWidth=7;x.beginPath();x.moveTo(52,80);x.lineTo(24,86);x.stroke();
+  x.fillStyle='#8d99ae';x.beginPath();x.moveTo(6,78);x.lineTo(26,80);x.lineTo(30,106);x.lineTo(4,108);x.closePath();x.fill();
+  x.fillStyle='#d4a373';x.beginPath();x.moveTo(8,82);x.quadraticCurveTo(16,70,26,82);x.lineTo(24,86);x.lineTo(8,86);x.closePath();x.fill();
+  x.strokeStyle='#6c757d';x.lineWidth=2;x.beginPath();x.moveTo(6,78);x.lineTo(26,80);x.lineTo(30,106);x.lineTo(4,108);x.closePath();x.stroke();
+  let th='';try{ecache.set('§kid_angpao2',c);th=c.toDataURL();}catch(e){}
+  const it={id:'pa_kid_angpao2',e:'§kid_angpao2',name:'Angpao on Loader',zh:'红包开铲车',th:'อั่งเปา',kid:'angpao',slot:0,solo:1,cat:'chars',s:1,kind:'pathani',sz:70,col:'#fff',anim:'none',thumb:th,adj:'cute'};ITEMS[it.id]=it;ANI[it.id]=it;
+  const fi=LIST.findIndex(q=>q.id==='pa_kid_angpao');LIST.splice(fi>=0?fi+1:LIST.length,0,it);}
 function kidLeader(g){return g&&g.ani==='pa_kid_book';}
 function addTrio(x,y,quiet){if(!isWalk(x,y)){if(!quiet){toast('Tap on a path 🛤️');snd(180,.15,'square',.06,.8);}return null;}
   const L=spawnAni('pa_kid_book',x,y);L.sp=.5;const gs=[L];
@@ -5358,7 +5383,7 @@ function kidSay(th,en,zh,pitch){let ok=true;try{const vs=window.speechSynthesis?
   if(ok)sayLang(th,'th-TH',pitch);else sayName(ZHM?zh:en);}
 function kidTap(g){const A=ANI[g.ani];const all=guests.filter(q=>q.ani&&ANI[q.ani]&&ANI[q.ani].kid&&(q===g||q.lead===g||g.lead===q||(g.lead&&q.lead===g.lead)));
   for(const q of all){q.sayOn=2.2;const [x,y]=guestWorld(q);P({k:'emo',e:'👋',x,y:y-62,vx:0,vy:-20,g:0,life:1.4,max:1.4,s:14,rot:0,vr:0});P({k:'emo',e:'💖',x:x+8,y:y-50,vx:10,vy:-40,g:0,life:1.2,max:1.2,s:10,rot:0,vr:1});}
-  snd(880,.15,'triangle',.12,1.4);if(A.kid==='angpao'){const T='ผมชื่ออั่งเปาครับ';toast('🧧 '+T,3200);kidSay(T,'My name is Angpao!','我叫红包！',.75);return;}
+  snd(880,.15,'triangle',.12,1.4);if(A.kid==='angpao'){if(A.id==='pa_kid_angpao2'){const T='ผมหล่อไหมครับ';toast('🚜 '+T,3200);kidSay(T,'Am I handsome?','我帅不帅？',.75);snd(300,.2,'square',.07,1.5);return;}const T='ผมชื่ออั่งเปาครับ';toast('🧧 '+T,3200);kidSay(T,'My name is Angpao!','我叫红包！',.75);return;}
   if(A.kid==='book'){const T='หนูชื่อบุ๊ค บุญญิสา อยู่อนุบาลดวงใจค่ะ';toast('🎀 '+T,4200);kidSay(T,'My name is Book Boonyisa. I go to Duangjai Kindergarten!','我叫布克·文尼萨，我在端寨幼儿园上学！');return;}
   toast('🎀 '+A.th+' 👋',2200);kidSay('สวัสดีค่ะ หนูชื่อ'+A.th,'Hello! I am '+A.name+'!','你好！我是'+A.zh+'！');}
 function kidAuto(){try{if(LS.get('bpb_kidtrio'))return;if(guests.some(g=>g.ani&&ANI[g.ani]&&ANI[g.ani].kid)){LS.set('bpb_kidtrio','1');return;}
