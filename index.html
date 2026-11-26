@@ -6269,11 +6269,12 @@ const MSONGS=[
  ['jingle','Jingle Bells','铃儿响叮当','E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2','Jin- gle bells, jin- gle bells, jin- gle all the way. Oh what fun it is to ride in a one horse o- pen sleigh, hey!',.3],
  ['bday','Happy Birthday','生日快乐','G4:.75 G4:.25 A4 G4 C5 B4:2 G4:.75 G4:.25 A4 G4 D5 C5:2 G4:.75 G4:.25 G5 E5 C5 B4 A4:2 F5:.75 F5:.25 E5 C5 D5 C5:3','Hap- py birth- day to you, hap- py birth- day to you, hap- py birth- day dear Book- ie, hap- py birth- day to you!',.4],
  ['ode','Ode to Joy (la la)','欢乐颂（啦啦）','E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2','La la la la la la la la la la la la la la la, la la la la la la la la la la la la la la la!',.38],
- ['buns','Hot Cross Buns','热十字面包','E4 D4 C4:2 E4 D4 C4:2 C4:.5 C4:.5 C4:.5 C4:.5 D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 C4:2','Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns!',.4]];
+ ['buns','Hot Cross Buns','热十字面包','E4 D4 C4:2 E4 D4 C4:2 C4:.5 C4:.5 C4:.5 C4:.5 D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 C4:2','Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns!',.4],
+ ['changnoi','ช้างน้อยตึงตัง (Little Elephant)','小象咚咚（泰语歌）','C4:.5 G3:.5 C4:.5 G3:.5 E4 F4 G4:2 G4:2 A4 A4 G4 E4 A4:.5 A4:.5 G4 E4:2 F4 F4 E4 D4 E4:.5 F4:.5 G4 C4:2 G4 G4 C5:.5 C5:.5 B4 A4 B4 C5:2 E4 G4 C5:2 A4 G4 E4:.5 D4:.5 E4 C4:.5 G3:.5 C4:.5 G3:.5 E4 D4 G3 C4:3','ตึง- ตัง ตึง- ตัง ช้าง- น้อย มา- แล้ว, หู- ใหญ่ โบก- ไป โบก- มา ลม- เย็น, งวง- ยาว หยิบ- กล้วย ส่ง- เข้า- ปาก งั่ม! พ่น- น้ำ ซ่า- ซ่า เย็น- ฉ่ำ ทั้ง- วัน, ช้าง- ไทย ใจ- ดี เป็น- เพื่อน ของ- เรา, ตึง- ตัง ตึง- ตัง เดิน- ไป ด้วย- กัน!',.34]];
 const MSG={};MSONGS.forEach(s=>{const n=s[3].split(' ').map(x=>{const [a,b]=x.split(':');return[msHz(a),b?+b:1];}),l=s[4].split(' ');MSG[s[0]]={id:s[0],en:s[1],zh:s[2],n,l,bt:s[5]};});
 // voices: wave, pitch multiplier, formant scale, vibrato depth, special
 const MSV={child:['sawtooth',1,1.32,.012],girl:['sawtooth',1,1.25,.015],boy:['sawtooth',1,1.18,.012],woman:['sawtooth',1,1.12,.02],soprano:['sawtooth',2,1.12,.045],man:['sawtooth',.5,1,.015],deep:['sawtooth',.5,.92,.02],
- robot:['square',1,1.05,0,'robot'],meow:['sawtooth',1,1.3,.01,'meow'],ribbit:['square',.5,1.1,0,'ribbit']};
+ robot:['square',1,1.05,0,'robot'],ele:['sawtooth',.5,1.08,.025],meow:['sawtooth',1,1.3,.01,'meow'],ribbit:['square',.5,1.1,0,'ribbit']};
 const MSVOW={a:[730,1090,2440],e:[530,1840,2480],i:[300,2200,3000],o:[570,840,2410],u:[320,870,2240]};
 // [id, en, zh, look, voice, band, songs]
 const MUSICIANS=[
@@ -6293,6 +6294,25 @@ const MUSICIANS=[
  ['angpaodrum','Angpao the Drummer','鼓手红包',{skin:'#f2c49b',hair:'bob',hairCol:'#1b1b1b',suit:'#e63946',chubby:1,shorts:1,prop:'🥁'},'boy','drums',['oldmac','row','buns']]];
 MUSICIANS.forEach(([id,en,zh,P,voice,band,songs])=>{const k='§mu_'+id;let th='';try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.translate(64,64);x.scale(.9,.9);x.translate(-64,-60);drawChar(x,Object.assign({},P));ecache.set(k,c);th=c.toDataURL();}catch(e){}
   const it={id:'mu_'+id,e:k,name:en,zh,cat:'music',s:1,kind:'musician',col:'#ffd23f',anim:'none',thumb:th,mus:{voice,band,songs}};ITEMS[it.id]=it;LIST.push(it);});
+{const k='§mu_elephant',c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),G='#9aa5b1',Gd='#7d8896';
+ const el=(cx,cy,rx,ry,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();};
+ el(64,121,26,5,'rgba(0,0,0,.18)');
+ x.fillStyle=Gd;x.beginPath();x.roundRect(48,96,12,24,5);x.roundRect(68,96,12,24,5);x.fill();x.fillStyle='#e9ecef';[[54,119],[74,119]].forEach(([a,b])=>{x.beginPath();x.ellipse(a,b,5,2.2,0,0,7);x.fill();});
+ el(64,90,25,21,G);
+ x.fillStyle='#e63946';x.beginPath();x.moveTo(42,84);x.quadraticCurveTo(64,74,86,84);x.lineTo(83,104);x.quadraticCurveTo(64,111,45,104);x.closePath();x.fill();
+ x.strokeStyle='#ffd23f';x.lineWidth=3;x.beginPath();x.moveTo(45,104);x.quadraticCurveTo(64,111,83,104);x.stroke();x.fillStyle='#ffd23f';[50,58,64,70,78].forEach(a=>{x.beginPath();x.arc(a,a===64?110:108,2,0,7);x.fill();});
+ el(33,50,19,23,G);el(95,50,19,23,G);el(35,51,12,16,'#f4a6b8');el(93,51,12,16,'#f4a6b8');
+ el(64,52,24,23,G);
+ x.fillStyle='#e63946';x.beginPath();x.moveTo(46,40);x.quadraticCurveTo(64,22,82,40);x.lineTo(76,48);x.quadraticCurveTo(64,42,52,48);x.closePath();x.fill();x.strokeStyle='#ffd23f';x.lineWidth=2.5;x.stroke();
+ x.fillStyle='#ffd23f';x.beginPath();x.moveTo(64,24);x.lineTo(59,36);x.lineTo(69,36);x.closePath();x.fill();el(64,39,3.2,3.2,'#2ec4b6');
+ el(55,53,3.6,4.4,'#1b1b1b');el(73,53,3.6,4.4,'#1b1b1b');el(56.3,51.5,1.3,1.3,'#fff');el(74.3,51.5,1.3,1.3,'#fff');el(49,62,5,3,'rgba(255,120,150,.55)');el(79,62,5,3,'rgba(255,120,150,.55)');
+ x.strokeStyle='#fff';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(56,68);x.quadraticCurveTo(53,73,50,72);x.moveTo(72,68);x.quadraticCurveTo(75,73,78,72);x.stroke();
+ x.strokeStyle=G;x.lineWidth=11;x.beginPath();x.moveTo(64,62);x.bezierCurveTo(64,80,76,86,86,76);x.quadraticCurveTo(92,68,92,60);x.stroke();
+ x.strokeStyle=Gd;x.lineWidth=1.2;[[66,70],[68,76],[72,81]].forEach(([a,b])=>{x.beginPath();x.moveTo(a-4,b);x.lineTo(a+4,b-1);x.stroke();});
+ x.fillStyle='#444';x.beginPath();x.roundRect(89,52,6,13,2);x.fill();el(92,49,6.5,6.5,'#6c757d');x.strokeStyle='#adb5bd';x.lineWidth=1;for(let i=-4;i<=4;i+=2.5){x.beginPath();x.moveTo(87,49+i);x.lineTo(97,49+i);x.stroke();}
+ ecache.set(k,c);const it={id:'mu_elephant',e:k,name:'Elephant Singer',zh:'小象歌手',cat:'music',s:1,kind:'musician',col:'#ffd23f',anim:'none',thumb:c.toDataURL(),mus:{voice:'ele',band:'thai',songs:['changnoi','oldmac','row'],toot:1}};
+ ITEMS[it.id]=it;const bi=LIST.findIndex(i=>i.id==='mu_booksing');LIST.splice(bi>=0?bi:LIST.length,0,it);
+ if(ITEMS.mu_booksing)ITEMS.mu_booksing.mus.songs=['bday','changnoi','twinkle','mary'];}
 CATS.splice(Math.max(0,CATS.findIndex(c=>c.id==='people')),0,{id:'music',name:LZ('Musicians','音乐家'),icon:'🎤'});
 let SING=null;
 function msOut(){fxT();if(!SING||!SING.g){const g=AC.createGain();g.gain.value=.9;g.connect(AC.destination);return g;}return SING.g;}
@@ -6301,13 +6321,13 @@ function msTone(out,type,f,t0,d,v,o){o=o||{};const os=AC.createOscillator(),g=AC
   let n=os;if(o.lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;n.connect(fl);n=fl;}
   g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(v,t0+(o.a||.005));g.gain.exponentialRampToValueAtTime(0.0001,t0+d);n.connect(g);g.connect(out);os.start(t0);os.stop(t0+d+.05);}
 function msNoise(out,t0,d,v,f,type){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=fxNoiseBuf();fl.type=type||'highpass';fl.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);s.connect(fl);fl.connect(g);g.connect(out);s.start(t0,Math.random());s.stop(t0+d+.05);}
-function msVowel(syl){const m=/[aeiouy]/i.exec(syl||'a');let c=m?m[0].toLowerCase():'a';if(c==='y')c='i';return c;}
+function msVowel(syl){if(/[\u0E00-\u0E7F]/.test(syl||'')){const t=syl;return /[ุู]/.test(t)?'u':/[ิีึื]/.test(t)?'i':/[เแ]/.test(t)?'e':/โ/.test(t)?'o':/[ัาะไใำ]/.test(t)?'a':'o';}const m=/[aeiouy]/i.exec(syl||'a');let c=m?m[0].toLowerCase():'a';if(c==='y')c='i';return c;}
 function msSingNote(out,V,f,t0,d,syl){const [wave,oct,fs,vib,sp]=MSV[V];const F=f*oct,os=AC.createOscillator(),env=AC.createGain();os.type=wave;
   if(sp==='meow'){os.frequency.setValueAtTime(F*.8,t0);os.frequency.linearRampToValueAtTime(F*1.12,t0+d*.35);os.frequency.linearRampToValueAtTime(F*.9,t0+d);}
   else{os.frequency.setValueAtTime(F*(sp==='robot'?1:.97),t0);os.frequency.linearRampToValueAtTime(F,t0+.04);}
   if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.6;lg.gain.setValueAtTime(0,t0);lg.gain.linearRampToValueAtTime(F*vib,t0+Math.min(.35,d*.6));l.connect(lg);lg.connect(os.frequency);l.start(t0);l.stop(t0+d+.1);}
   const vw=sp==='meow'?'e':sp==='ribbit'?'i':msVowel(syl),fm=MSVOW[vw];
-  [1,.5,.22].forEach((gn,k)=>{const bp=AC.createBiquadFilter(),g=AC.createGain();bp.type='bandpass';const f0=fm[k]*fs;bp.frequency.setValueAtTime(k===0&&/^[lmnr]/i.test(syl||'')?f0*.55:f0,t0);bp.frequency.linearRampToValueAtTime(f0,t0+.06);if(sp==='meow'&&k<2){bp.frequency.linearRampToValueAtTime(MSVOW.a[k]*fs,t0+d*.4);bp.frequency.linearRampToValueAtTime(MSVOW.o[k]*fs,t0+d);}bp.Q.value=k===0?9:12;g.gain.value=gn*(sp==='robot'?1.6:2.4);os.connect(bp);bp.connect(g);g.connect(env);});
+  [1,.5,.22].forEach((gn,k)=>{const bp=AC.createBiquadFilter(),g=AC.createGain();bp.type='bandpass';const f0=fm[k]*fs;bp.frequency.setValueAtTime(k===0&&/^[lmnr]|^[เแโไใ]?[มนงลรญณยว]/i.test(syl||'')?f0*.55:f0,t0);bp.frequency.linearRampToValueAtTime(f0,t0+.06);if(sp==='meow'&&k<2){bp.frequency.linearRampToValueAtTime(MSVOW.a[k]*fs,t0+d*.4);bp.frequency.linearRampToValueAtTime(MSVOW.o[k]*fs,t0+d);}bp.Q.value=k===0?9:12;g.gain.value=gn*(sp==='robot'?1.6:2.4);os.connect(bp);bp.connect(g);g.connect(env);});
   let last=env;if(sp==='ribbit'){const am=AC.createGain();am.gain.value=.5;const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=38;lg.gain.value=.5;l.connect(lg);lg.connect(am.gain);l.start(t0);l.stop(t0+d+.1);env.connect(am);last=am;}
   const v=sp==='robot'?.22:.3;env.gain.setValueAtTime(0.0001,t0);env.gain.linearRampToValueAtTime(v,t0+.035);env.gain.setValueAtTime(v,t0+Math.max(.04,d-.08));env.gain.exponentialRampToValueAtTime(0.0001,t0+d+.02);last.connect(out);os.start(t0);os.stop(t0+d+.1);}
 function msChord(f){const pc=((Math.round(12*Math.log2(f/261.63))%12)+12)%12,r=[261.63,349.23,392][[0,0,2,0,0,1,1,2,2,1,1,2][pc]];return[r,r*1.26,r*1.5];}
@@ -6322,6 +6342,9 @@ function msBand(out,band,notes,t0,bt){let t=t0,beat=0;const tot=notes.reduce((a,
     if(band==='synth')[0,.25,.5,.75].forEach((o,i)=>msTone(out,'square',ch[i%3]*2,tb+o*bt,.1,.025,{lp:3000}));
     if(band==='harp')[0,.25,.5,.75].forEach((o,i)=>msTone(out,'triangle',[ch[0],ch[1],ch[2],ch[0]*2][i]*2,tb+o*bt,.6,.05));
     if(band==='bells'){[0,.5].forEach(o=>msNoise(out,tb+o*bt,.08,.12,8000));if(b%2===0)ch.forEach(f=>msTone(out,'sine',f*4,tb,.6,.03));msTone(out,'triangle',root,tb,.3,.1);}
+    if(band==='thai'){const mel=cur*2;[0,.25,.5,.75].forEach((o,i)=>msTone(out,'triangle',mel*(i%2?1:1.003),tb+o*bt,.16,i?.035:.06));
+      if(b%2===0){msTone(out,'sine',2650,tb,.7,.045,{a:.002});msTone(out,'sine',4020,tb,.5,.02,{a:.002});}else msNoise(out,tb,.06,.22,3500,'bandpass');
+      if(b%4===0)msTone(out,'sine',120,tb,.35,.45,{f2:70});if(b%4===2)msTone(out,'sine',180,tb,.2,.3,{f2:120});}
     if(band==='jazz'){msTone(out,'triangle',[root,root*1.26,root*1.5,root*1.68][b%4],tb,bt*.9,.14);msNoise(out,tb+bt*.66,.1,.08,5000);}}
   if(band==='violin'){let tt=t0;for(const n of notes){msTone(out,'sawtooth',n[0]*2,tt,n[1]*bt,.035,{lp:2200,a:.06});tt+=n[1]*bt;}}
   if(band==='jazz'){let tt=t0;for(const n of notes){msTone(out,'square',n[0],tt,n[1]*bt*.9,.03,{lp:1600,a:.03});tt+=n[1]*bt;}}}
@@ -6332,7 +6355,8 @@ function msSing(o,it,preview){if(!soundOn){toast('🔇 '+LZ('Turn the sound on t
   let t=t0;const tl=[];notes.forEach((n,i)=>{const d=n[1]*bt;msSingNote(g,M.voice,n[0],t,d*.95,lyr[i]);tl.push([t,t+d,i]);t+=d;});SING.tl=tl;SING.end=t;
   {const ph=[];let a=0;lyr.forEach((w,i)=>{if(/[,.!?]$/.test(w)||i===lyr.length-1){for(let j=a;j<=i;j++)ph[j]=[a,i];a=i+1;}});SING.ph=ph;}
   msBand(g,M.band,notes,t0,bt);const dur=t-t0;g.gain.setValueAtTime(.9,t0+dur);g.gain.linearRampToValueAtTime(0,t0+dur+.6);
-  toast('🎵 '+LZ(S.en,S.zh)+(preview?'':' — '+(it.name)),2600);if(o){o.bn=1;}}
+  toast('🎵 '+LZ(S.en,S.zh)+(preview?'':' — '+(it.name)),2600);if(o){o.bn=1;}
+  if(M.toot&&!preview){const gg=g;setTimeout(()=>{if(SING&&SING.g===gg&&soundOn)FX.trumpet();},Math.max(0,(t-AC.currentTime)*1000+150));}}
 function msLyric(){if(!SING||!AC)return -1;const n=AC.currentTime;if(n>SING.end+.3){SING=null;return -1;}for(const r of SING.tl)if(n>=r[0]&&n<r[1])return r[2];return -1;}
 function drawMusician(o,t,alpha,blocked){const it=ITEMS[o.id],c=lpo(o,.5,.5),sing=SING&&SING.k===key(o.x,o.y)&&AC&&AC.currentTime<SING.end+.2;ctx.globalAlpha=alpha;ghostBox(o,1,blocked);
   ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(c[0],c[1]+2,26,12,0,0,7);ctx.fill();
