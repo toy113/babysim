@@ -359,7 +359,24 @@ body.trk #trkui{display:block}body.trk #bottom{display:none!important}
 .fmmap button span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-45deg) scaleY(1.613);pointer-events:none}
 .fmmap b{font-size:38px;line-height:1}.fmmap small{font-size:12px;font-weight:800;white-space:nowrap;color:#33304a}.fmmap i{font-style:normal;font-size:11px;color:#5a5470;white-space:nowrap}
 @media (max-width:440px){.fmmap{grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,76px)}.fmmapw{height:250px}.fmmap b{font-size:24px}}
-.fmcv{position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2/1.3;border-radius:16px;display:block;touch-action:manipulation;margin:4px 0}.fmcv.aq{aspect-ratio:2/.9}.fmplf{text-align:center;font-weight:800;color:#33304a;margin-top:6px;min-height:52px}.fmplf small{font-weight:700;color:#6a4c93}
+.fmcv{position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2/1.3;border-radius:16px;display:block;touch-action:manipulation;margin:4px 0}.fmcv.aq{aspect-ratio:2/.9}
+.fmcv.kr{aspect-ratio:2/1}
+.fmcal{display:flex;align-items:center;gap:8px;background:#f8f6ff;border:2px solid #e6e0fa;border-radius:16px;padding:6px 10px;position:relative}
+.fmcal.on{background:#fff3c4;border-color:#ffb703;box-shadow:0 3px 0 rgba(255,183,3,.35)}
+.fmcal>b{flex:none;width:64px;font-size:14px;line-height:1.1}
+.fmcal>b small{display:block;font-size:11px;color:#7a6a99;font-weight:700}
+.fmcal>span{font-size:30px;flex:none}
+.fmcal>div{flex:1;min-width:0;line-height:1.15}
+.fmcal>div strong{font-size:15px;display:block}
+.fmcal>div small{font-size:11.5px;color:#6a5a88;font-weight:600}
+.fmcal em{position:absolute;top:-8px;right:8px;background:#ff5a8a;color:#fff;font-style:normal;font-weight:800;font-size:11px;border-radius:9px;padding:1px 8px}
+.fmsea{background:linear-gradient(90deg,#e0f7ff,#fff0f6);border-radius:16px;padding:8px 12px;font-size:20px;text-align:center;margin-bottom:6px}
+.fmsea b{font-size:18px}
+.fmsea small{display:block;font-size:12.5px;color:#6a5a88;font-weight:700;margin-top:2px}
+.fmbtn{height:52px;padding:0 18px;border-radius:18px;background:#80b918;color:#fff;font-size:17px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.fmbtn.b{background:#ff9f1c}
+.fmbtn:disabled{background:#d8d4e6;box-shadow:none}
+.fmkr{margin:4px 0 8px}.fmplf{text-align:center;font-weight:800;color:#33304a;margin-top:6px;min-height:52px}.fmplf small{font-weight:700;color:#6a4c93}
 #farm{display:none;position:fixed;inset:0;z-index:15;background:#8fd16a;touch-action:none;user-select:none;-webkit-user-select:none}
 body.fmon #farm{display:block}body.fmon #toast{z-index:40}
 #fmCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -6710,7 +6727,7 @@ function fmOpen(){if(drv)stopDrive();if(camOn)camStop();if(typeof DG!=='undefine
     setTimeout(()=>fmTalk(c.c||c.a?'ยินดีต้อนรับกลับมา ผักโตแล้วนะ':'ยินดีต้อนรับสู่ฟาร์มของบุ๊ค','Welcome to Book’s farm!','欢迎来到小布克的农场！'),500);}
   if(fmRain())setTimeout(()=>toast('🌧️ '+LZ('Rainy day — the rain waters your plants!','下雨天——雨水帮你浇水！'),3200),2000);
   if(S.lv>=5)setTimeout(()=>fmRobot(false),2600);if(fmSunday())setTimeout(()=>toast('🎉 '+LZ('Sunday festival — Panpan gives double!','周日集市——盼盼给双倍！'),3200),4200);
-  if(S.tut>=4&&!S.w9){S.w9=1;fmSaveSoon();setTimeout(()=>{fmBan('🗺️ '+LZ('The farm is 9× bigger! Drag to explore or tap 🗺️','农场变大9倍！拖动探索或点 🗺️')+'<small>ฟาร์มใหญ่ขึ้น 9 เท่า! ลากจอไปสำรวจ หรือกด 🗺️</small>',6000);fmTalk('ฟาร์มใหญ่ขึ้นเก้าเท่า ไปสำรวจกันเลย','The farm is nine times bigger! Let’s explore!','农场变大九倍！去探索吧！');},4600);}}
+  if(S.tut>=4&&!S.w9){S.w9=1;fmSaveSoon();setTimeout(()=>{fmBan('🗺️ '+LZ('The farm is 9× bigger! Drag to explore or tap 🗺️','农场变大9倍！拖动探索或点 🗺️')+'<small>ฟาร์มใหญ่ขึ้น 9 เท่า! ลากจอไปสำรวจ หรือกด 🗺️</small>',6000);fmTalk('ฟาร์มใหญ่ขึ้นเก้าเท่า ไปสำรวจกันเลย','The farm is nine times bigger! Let’s explore!','农场变大九倍！去探索吧！');},4600);}fmHMOpen();}
 function fmClose(){if(!FM)return;fmSave();FM.on=false;cancelAnimationFrame(fmRAF);document.body.classList.remove('fmon');fmMClose(true);try{speechSynthesis.cancel();}catch(e){}fmBadge();if(!window.__manual)requestAnimationFrame(frame);}
 function fmResize(){const c=FM.cv,r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);FM.dpr=dpr;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);FM.W=r.width;FM.H=r.height;
   const top=62,bot=($('fmSeeds').getBoundingClientRect().height||90)+6,avail=r.height-top-bot;FM.sc0=Math.max(.8,Math.min(1.7,r.width/800,avail/545));FM.sc=FM.sc0*(FM.zf||1);FM.top=top;FM.avail=avail;fmClamp();if(FM.cx&&FM.t)try{fmDraw();}catch(e){}}
@@ -6718,7 +6735,7 @@ function fmClamp(){const hw=FM.W/2/FM.sc,hh=FM.avail/2/FM.sc,B=FM.space?[-330,33
 function fmL(e){const r=FM.cv.getBoundingClientRect();return{x:(e.clientX-r.left-FM.ox)/FM.sc,y:(e.clientY-r.top-FM.oy)/FM.sc};}
 function fmUV(L){return{u:(L.y/16+L.x/32)/2,v:(L.y/16-L.x/32)/2};}
 // ---------- HUD ----------
-function fmHud(){if(!FM||!$('fmLv'))return;const S=FM.S,a=fmNeed(S.lv),b=fmNeed(S.lv+1);$('fmLv').querySelector('b').textContent='⭐ '+LZ('Lv ','等级')+S.lv;$('fmLv').querySelector('s').style.width=Math.max(4,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
+function fmHud(){if(!FM||!$('fmLv'))return;const S=FM.S,a=fmNeed(S.lv),b=fmNeed(S.lv+1);$('fmLv').querySelector('b').textContent=fmSeason()[1]+' ⭐ '+LZ('Lv ','等级')+S.lv;$('fmLv').querySelector('s').style.width=Math.max(4,Math.min(100,(S.xp-a)/(b-a)*100))+'%';
   const n=Object.values(S.inv).reduce((x,y)=>x+y,0);$('fmBasket').querySelector('em').textContent=n||'';$('fmBot').classList.toggle('hid',S.lv<5);}
 function fmBan(t,ms){const b=$('fmBan');b.innerHTML=t;b.classList.add('on');clearTimeout(FM.banT);FM.banT=setTimeout(()=>b.classList.remove('on'),ms||2500);}
 function fmSeedsUI(){if(!FM)return;if(FM.space){fmSpaceSeeds();return;}const S=FM.S,box=$('fmSeeds');let h='';const crops=Object.values(FMI).filter(i=>i.type==='crop'&&!i.x.magic);
@@ -6779,16 +6796,16 @@ function fmNight(){const h=new Date().getHours();return h>=19||h<6;}
 function fmFish(w){if(FM.fsh){if(FM.fsh.st==='bite')fmCatch();return;}if(w==='lake'){FM.fsh={st:'walk',t:0,lake:1,bu:18.6+Math.random()*.8,bv:19.0+Math.random()*.8};fmWalk(17.3,19.6);}else{FM.fsh={st:'walk',t:0,bu:7.5+Math.random()*.8,bv:5.6+Math.random()*.6};fmWalk(6.7,7.0);}}
 function fmFishStep(dt){const F=FM.fsh;if(!F)return;F.t+=dt;const B=FM.bk;
   if(F.st==='walk'){if(Math.hypot(B.u-B.tu,B.v-B.tv)<.05){F.st='cast';F.t=0;B.face=-1;fxNz({d:.25,f:[800,3000],ft:'bandpass',v:.2});}}
-  else if(F.st==='cast'&&F.t>.45){F.st='wait';F.t=0;F.wait=1.2+Math.random()*2;fxTone({f:[500,300],d:.1,v:.12});}
+  else if(F.st==='cast'&&F.t>.45){F.st='wait';F.t=0;F.wait=(1.2+Math.random()*2)*(1-.35*Math.min(2,(FM.S.tools||{}).rod||0));fxTone({f:[500,300],d:.1,v:.12});}
   else if(F.st==='wait'&&F.t>F.wait){F.st='bite';F.t=0;F.bt=0;}
   else if(F.st==='bite'){F.bt-=dt;if(F.bt<=0){F.bt=1.1;FX.splash?FX.splash():0;if(!F.said){F.said=1;sayName(LZ('A fish! Tap!','有鱼！快点！'));}}}
   else if(F.st==='catch'&&F.t>.9)FM.fsh=null;}
-function fmCatch(){const F=FM.fsh,r=Math.random(),id=F.lake?(r<.3?'fish':r<.5?'tropfish':r<.68?'puffer':r<.8?'squid':r<.9?'shrimp':'crab'):(r<.6?'fish':r<.8?'tropfish':r<.92?'shrimp':'crab');F.st='catch';F.t=0;F.id=id;fmAdd(id,1);fmXP(2);
+function fmCatch(){const F=FM.fsh,r=Math.min(.999,Math.random()+((FM.S.tools||{}).rod>=2?.18:0)),id=F.lake?(r<.3?'fish':r<.5?'tropfish':r<.68?'puffer':r<.8?'squid':r<.9?'shrimp':'crab'):(r<.6?'fish':r<.8?'tropfish':r<.92?'shrimp':'crab');F.st='catch';F.t=0;F.id=id;fmAdd(id,1);fmXP(2);
   const [x,y]=fmIso(F.bu,F.bv,10);FM.ps.push({k:'fly',e:FMI[id].e,x,y,x0:x,y0:y-60,t:0,dur:.9,s:36});for(let k=0;k<10;k++)FM.ps.push({k:'drop',x,y,vx:(Math.random()-.5)*120,vy:-120-Math.random()*60,g:400,life:.6,max:.6});
   FX.splash?FX.splash():0;chime();setTimeout(()=>fmSay(id),250);fmSaveSoon();}
 // ---------- tap routing ----------
 function fmTap(L){if(FM.modal)return;const S=FM.S;if(FM.launch||(FM.tr&&FM.tr.ride))return;if(FM.bal){fmBalTap(L);return;}if(FM.space){fmSpaceTap(L);return;}
-  if(FM.play){const B=FM.bk;FM.play=null;B.z=0;B.sw=0;if(fmWaterAt(B.u,B.v)){B.u=17.3;B.v=19.6;}B.tu=B.u;B.tv=B.v;}
+  if(FM.play){const B=FM.bk;if(FM.play.k==='onsen'){B.u=-6.7;B.v=2.3;}FM.play=null;B.z=0;B.sw=0;if(fmWaterAt(B.u,B.v)){B.u=17.3;B.v=19.6;}B.tu=B.u;B.tv=B.v;}
   if(FM.fsh){if(FM.fsh.st==='bite'){fmCatch();return;}const {u,v}=fmUV(L);if(fmWaterAt(u,v)){toast('🎣 '+LZ('Wait for the splash…','等鱼儿咬钩……'),1200);return;}FM.fsh=null;}
   const pi=fmPlotAt(L);if(pi>=0){fmPlotTap(pi);return;}
   const H=FM.hits.slice().sort((a,b)=>b.d-a.d);for(const h of H){const r=h.r;if(L.x>=r[0]&&L.x<=r[2]&&L.y>=r[1]&&L.y<=r[3]){h.fn();return;}}
@@ -6868,7 +6885,7 @@ function fmPhoto(){try{const c=document.createElement('canvas');c.width=360;c.he
 function fmLoop(now){if(!FM||!FM.on)return;const dt=Math.max(0,Math.min(.05,(now-(FM.last||now))/1000));FM.last=now;FM.t+=dt;const B=FM.bk;
   const du=B.tu-B.u,dv=B.tv-B.v,d=Math.hypot(du,dv);if(d>.02&&!(FM.play&&!FM.play.w)&&!FM.bal&&!FM.launch&&!(FM.tr&&FM.tr.ride)){const sp=Math.min(d,dt*(FM.ride!=null?11:5));B.u+=du/d*sp;B.v+=dv/d*sp;B.w+=dt*14;if(Math.abs(du-dv)>.01)B.face=(du-dv)>0?-1:1;}else B.w=0;B.act=Math.max(0,B.act-dt);
   if(FM.S.deco.dog){const D=FM.dog,tu=B.u-.55,tv=B.v+.25,ddu=tu-D.u,ddv=tv-D.v,dd=Math.hypot(ddu,ddv);if(dd>.4){const sp=Math.min(dd-.38,dt*5.5);D.u+=ddu/dd*sp;D.v+=ddv/dd*sp;D.w=(D.w||0)+dt*16;if(Math.abs(ddu-ddv)>.01)D.face=(ddu-ddv)>0?-1:1;}else D.w=0;}
-  if(!FM.space){fmAnStep(dt);fmRobotStep(dt);fmFishStep(dt);fmWorldStep(dt);}fmMoreStep(dt);fmCamStep(dt);
+  if(!FM.space){fmAnStep(dt);fmRobotStep(dt);fmFishStep(dt);fmWorldStep(dt);}fmMoreStep(dt);fmHMStep(dt);fmCamStep(dt);
   FM.leave=FM.leave.filter(L=>{L.t+=dt;L.u+=dt*1.6;L.v+=dt*.6;return L.t<2.2;});
   FM.chk=(FM.chk||0)+dt;if(FM.chk>20){FM.chk=0;fmReqTick();}
   if(FM.S.tut>=1&&FM.S.tut<=3&&Date.now()-(FM.tutT||0)>16000&&!FM.modal){fmTut(FM.S.tut);}
@@ -6959,11 +6976,12 @@ function fmDraw(){const c=FM.cx,S=FM.S,W=FM.W,H=FM.H,dpr=FM.dpr,t=FM.t,now=Date.
       if(e>=1){FM.bump=.3;fxTone({f:[1200,1500],d:.05,v:.05});return false;}return true;}
     p.life-=1/60;if(p.life<=0)return false;const a=p.life/p.max;p.vy+=(p.g||0)/60;p.x+=(p.vx||0)/60;p.y+=(p.vy||0)/60;c.globalAlpha=Math.min(1,a*1.5);
     if(p.k==='dot'){c.fillStyle=p.c;c.fillRect(p.x-2,p.y-2,4,4);}else if(p.k==='drop'){c.fillStyle='#4cc9f0';c.beginPath();c.ellipse(p.x,p.y,2,3.5,0,0,7);c.fill();}
-    else if(p.k==='e'){c.drawImage(eimg(p.e),p.x-p.s/2,p.y-p.s/2,p.s,p.s);}else if(p.k==='spark'){c.drawImage(eimg('✨'),p.x-8,p.y-8,16,16);}else if(p.k==='txt'){c.fillStyle=p.c;c.strokeStyle='#fff';c.lineWidth=4;c.font='800 22px Fredoka,sans-serif';c.textAlign='center';c.strokeText(p.txt,p.x,p.y);c.fillText(p.txt,p.x,p.y);}
+    else if(p.k==='e'){c.drawImage(eimg(p.e),p.x-p.s/2,p.y-p.s/2,p.s,p.s);}else if(p.k==='spark'){c.drawImage(eimg('✨'),p.x-8,p.y-8,16,16);}else if(p.k==='txt'){c.fillStyle=p.c;c.strokeStyle='#fff';c.lineWidth=4;c.font='800 22px Fredoka,sans-serif';c.textAlign='center';c.strokeText(p.txt,p.x,p.y);c.fillText(p.txt,p.x,p.y);}else if(p.k==='cd'){c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r||3,0,7);c.fill();}
     c.globalAlpha=1;return true;});
   if(FM.bump>0){FM.bump-=1/60;$('fmBasket').style.transform='scale('+(1+FM.bump)+')';}else $('fmBasket').style.transform='';
   // weather/night overlays
   c.setTransform(dpr,0,0,dpr,0,0);
+  if(!FM.space){fmSeasonFX(c,W,H,t);fmWetFX(c,W,H);}
   if(fmRain()&&!FM.space){c.strokeStyle='rgba(220,235,255,.55)';c.lineWidth=1.2;c.beginPath();for(let i=0;i<70;i++){const x=(i*53.7+t*60)%W,y=(i*97.3+t*520)%H;c.moveTo(x,y);c.lineTo(x-4,y+12);}c.stroke();}
   if(night&&!FM.space){c.fillStyle='rgba(15,25,70,.32)';c.fillRect(0,0,W,H);c.fillStyle='#fff58a';for(let i=0;i<14;i++){const x=(Math.sin(t*.3+i*2.1)*.5+.5)*W,y=H*.35+(Math.sin(t*.5+i*1.3)*.5+.5)*H*.5;c.globalAlpha=.5+.5*Math.sin(t*3+i);c.beginPath();c.arc(x,y,2.4,0,7);c.fill();}c.globalAlpha=1;}}
 function fmDrawCrop(i,p,u,v,now,t){const c=FM.cx,it=FMI[p.c],g=fmGrow(p,now),[x,y]=fmIso(u,v,5),gi=p.g&&g>=.85;
@@ -7068,7 +7086,7 @@ function fmWorldGround(c,t,night){const S=FM.S;fmQ([[-12,-12],[24,-12],[24,24],[
     const ip=[];for(let i=0;i<20;i++){const a=i/20*Math.PI*2;ip.push([21+Math.cos(a)*.85,20.6+Math.sin(a)*.75]);}fmQ(ip,'#f3dfa6');}
   if(fmVis(6,18,200)){fmQ([[8.6,19.2],[11.9,19.2],[11.9,21.6],[8.6,21.6]],'rgba(255,255,255,.2)');}
   const path='#e9d5a1',R=(u0,v0,u1,v1)=>fmQ([[u0,v0],[u1,v0],[u1,v1],[u0,v1]],path);
-  R(-12,9.05,24,9.95);R(-12,-1.4,24,-.6);R(9.95,-12,10.55,9.1);R(-1.4,-12,-.6,9.1);R(7.62,9.9,8.28,24);R(-12,17.6,13.4,18.4);R(1.55,2.6,2.2,9.1);R(10.45,9.9,11.15,10.45);fmRails();}
+  R(-12,9.05,24,9.95);R(-12,-1.4,24,-.6);R(9.95,-12,10.55,9.1);R(-1.4,-12,-.6,9.1);R(7.62,9.9,8.28,24);R(-12,17.6,13.4,18.4);R(1.55,2.6,2.2,9.1);R(10.45,9.9,11.15,10.45);fmRails();fmSeasonGround();}
 // ---------- world drawables ----------
 function fmWorldDraw(add,t,now,night){const c=FM.cx,S=FM.S;
   // mountains
@@ -7099,7 +7117,7 @@ function fmWorldDraw(add,t,now,night){const c=FM.cx,S=FM.S;
   {const Bf=FM.buf;if(fmVis(Bf.u,Bf.v,50)){add(Bf.u+Bf.v,()=>{fmShadow(Bf.u,Bf.v,20);fmE('🐃',Bf.u,Bf.v,Math.abs(Math.sin(t*3))*1.5,54,Bf.face<0);});const [x,y]=fmIso(Bf.u,Bf.v);fmHit([x-30,y-50,x+30,y+6],Bf.u+Bf.v+.3,()=>{FX.moo&&FX.moo();sayName(LZ('Water buffalo','水牛'));fmTalk('ควาย','Water buffalo!','水牛！');fmHeart(Bf.u,Bf.v,50);});}}
   FM.birds.forEach((b,i)=>{if(!fmVis(b.u,b.v,b.z+30))return;add(b.u+b.v+.5,()=>{const fl=b.fly>0;fmE('🐦',b.u,b.v,b.z+(fl?0:Math.abs(Math.sin(t*8+i))*2),22,b.face<0);});if(!b.fly){const [x,y]=fmIso(b.u,b.v,b.z);fmHit([x-16,y-26,x+16,y+4],b.u+b.v+.8,()=>{b.fly=1;FX.tweet&&FX.tweet();fmXP(1);fmHeart(b.u,b.v,30);});}});
   // forest trees + forage + animals
-  if(fmVis(-6,6,300)){const R=fmRng(11);for(let k=0;k<52;k++){const u=-11.6+R()*11,v=.3+R()*11.4,e=R()<.55?'🌲':'🌳',s=58+R()*24;if(Math.abs(v-9.5)<.9||Math.abs(u+1)<.9||u<-10.8)continue;if(FMFG.some(f=>Math.hypot(f[0]-u,f[1]-v)<1.1)||FMWA.some(a=>Math.hypot(a[2]-u,a[3]-v)<1.2))continue;if(!fmVis(u,v,s))continue;add(u+v,()=>{fmShadow(u,v,s*.3);fmE(e,u,v,0,s);});}}
+  if(fmVis(-6,6,300)){const R=fmRng(11);for(let k=0;k<52;k++){const u=-11.6+R()*11,v=.3+R()*11.4,e=R()<.55?'🌲':'🌳',s=58+R()*24;if(Math.abs(v-9.5)<.9||Math.abs(u+1)<.9||u<-10.8)continue;if((u>-10.2&&u<-5&&v<5.4)||FMFG.some(f=>Math.hypot(f[0]-u,f[1]-v)<1.1)||FMWA.some(a=>Math.hypot(a[2]-u,a[3]-v)<1.2))continue;if(!fmVis(u,v,s))continue;add(u+v,()=>{fmShadow(u,v,s*.3);fmE(e,u,v,0,s);});}}
   FMFG.forEach(([u,v,k],i)=>{if(!fmVis(u,v,40)||!fmReady(S.fg[i],360))return;add(u+v,()=>{const b=Math.abs(Math.sin(t*3+i))*2;fmE(FMI[k].e,u,v,b,26);if(Math.sin(t*3+i*2)>.5){const [x,y]=fmIso(u,v,28);c.drawImage(eimg('✨'),x+6,y-6,12,12);}});const [x,y]=fmIso(u,v);fmHit([x-20,y-32,x+20,y+6],u+v+.3,()=>fmPick('fg',i,u,v,k,360));});
   FMWA.forEach((a,i)=>{const P=FM.wa[i];if(!fmVis(P.u,P.v,a[4]))return;const sleep=a[0]==='owl'?!night:false;add(P.u+P.v,()=>{fmShadow(P.u,P.v,a[4]*.3);fmE(a[1],P.u,P.v,a[0]==='owl'?36:Math.abs(Math.sin(t*5+i))*(P.mv?3:0),a[4],P.face<0);if(sleep){const [x,y]=fmIso(P.u,P.v,a[4]+36);c.fillStyle='#fff';c.font='700 12px sans-serif';c.fillText('💤',x+6,y+Math.sin(t*2)*3);}});
     const [x,y]=fmIso(P.u,P.v,a[0]==='owl'?36:0);fmHit([x-a[4]*.55,y-a[4],x+a[4]*.55,y+6],P.u+P.v+.4,()=>{FX[a[5]]&&FX[a[5]]();sayName(LZ(a[6],a[7]));fmHeart(P.u,P.v,a[4]);fmXP(1);});});
@@ -7142,7 +7160,7 @@ function fmWorldDraw(add,t,now,night){const c=FM.cx,S=FM.S;
   if(S.deco.koi&&fmVis(3.4,3.0,120))add(3.4+3.0,()=>{fmPost(3.4,3.0,0,96,'#bbb',3);const [x,y]=fmIso(3.4,3.0,96);[0,1,2].forEach(k=>{c.save();c.translate(x+4,y+6+k*18);c.rotate(Math.sin(t*3+k)*.15);c.drawImage(eimg('🎏'),0,-10,36,36);c.restore();});});
   // critters
   FM.bugs.forEach((b,i)=>{if(!fmVis(b.u,b.v,b.z+30))return;const it=FMI[b.id];add(b.u+b.v+.6,()=>{const a=Math.min(1,b.life/1.2,(b.age||0)*2);if(b.id==='firefly'){const [x,y]=fmIso(b.u,b.v,b.z);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a*(.6+.4*Math.sin(t*6+i));c.fillStyle='#fff58a';c.beginPath();c.arc(x,y,4,0,7);c.fill();c.fillStyle='rgba(255,245,138,.3)';c.beginPath();c.arc(x,y,11,0,7);c.fill();c.restore();return;}
-    fmE(it.e,b.u,b.v,b.z,it.x.fly?22:20,b.vx>0,a);});const [x,y]=fmIso(b.u,b.v,b.z);fmHit([x-20,y-30,x+20,y+10],b.u+b.v+5,()=>fmCatchBug(b));});fmMoreDraw(add,t,now,night);}
+    fmE(it.e,b.u,b.v,b.z,it.x.fly?22:20,b.vx>0,a);});const [x,y]=fmIso(b.u,b.v,b.z);fmHit([x-20,y-30,x+20,y+10],b.u+b.v+5,()=>fmCatchBug(b));});fmMoreDraw(add,t,now,night);fmHMDraw(add,t,now,night);}
 function fmHeart(u,v,z){const [x,y]=fmIso(u,v,z||30);FM.ps.push({k:'e',e:'❤️',x,y,vx:(Math.random()-.5)*30,vy:-50,g:-10,life:1,max:1,s:20});}
 function fmDrawPaddy(i,u,v,p,t){const c=FM.cx,now=Date.now();if(!p){const [x,y]=fmIso(u+1.15,v+1.15);c.globalAlpha=.55+.25*Math.sin(t*2+i);c.drawImage(eimg('🌱'),x-9,y-16,18,18);c.globalAlpha=1;return;}
   const g=Math.min(1,(now-p.pt)/210000),rd=g>=1;for(let a=0;a<5;a++)for(let b=0;b<5;b++){const uu=u+.3+a*.42,vv=v+.3+b*.42,h=6+g*22,[x,y]=fmIso(uu,vv),sw=Math.sin(t*2+a+b)*2*g;c.strokeStyle=rd?'#e9c46a':g>.6?'#52b788':'#74c69d';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x-3+sw,y-h);c.moveTo(x,y);c.lineTo(x+3+sw,y-h*.9);c.stroke();
@@ -7182,10 +7200,10 @@ function fmPaddyTap(i){const S=FM.S,p=S.paddy[i],[u,v]=FMPAD[i];fmWalk(u+1.2,v+2
   S.paddy[i]=null;fmAdd('rice',3);fmXP(3);const [x,y]=fmIso(u+1.15,v+1.15,20);for(let k=0;k<3;k++)FM.ps.push({k:'fly',e:'🌾',x,y,x0:x+(k-1)*16,y0:y,t:-k*.12,dur:.8,s:28});chime();setTimeout(()=>fmSay('rice'),300);fmSaveSoon();}
 function fmPick(kind,i,u,v,id,sec){const S=FM.S;fmWalk(u+.3,v+.5);if(!fmReady(S[kind][i],sec))return;S[kind][i]=Date.now();fmAdd(id,1);fmXP(1);const [x,y]=fmIso(u,v,14);FM.ps.push({k:'fly',e:FMI[id].e,x,y,x0:x,y0:y,t:0,dur:.75,s:28});
   fxTone({f:[700,1100],d:.12,v:.12});setTimeout(()=>fmSay(id),200);fmSaveSoon();}
-function fmRock(i){const S=FM.S,[u,v]=FMRK[i];fmWalk(u+.4,v+.6);FM.bk.act=.35;const R=S.rk[i]||{hp:3,t:0};if(R.hp<=0)return;R.hp--;S.rk[i]=R;FM.rkS=FM.rkS||{};FM.rkS[i]=FM.t+.25;
+function fmRock(i){const S=FM.S,[u,v]=FMRK[i];fmWalk(u+.4,v+.6);FM.bk.act=.35;const R=S.rk[i]||{hp:3,t:0};if(R.hp<=0)return;R.hp=Math.max(0,R.hp-1-Math.min(2,(S.tools||{}).ham||0));S.rk[i]=R;FM.rkS=FM.rkS||{};FM.rkS[i]=FM.t+.25;
   const [x,y]=fmIso(u,v,16);for(let k=0;k<6;k++)FM.ps.push({k:'dot',x,y,vx:(Math.random()-.5)*90,vy:-80-Math.random()*60,g:300,life:.5,max:.5,c:'#8d99ae'});FX.clink?FX.clink():fxTone({f:[1200,900],d:.08,v:.15});
   if(R.hp>0){sayName(LZ(['One!','Two!','Three!'][2-R.hp]||'Tap!',['一！','二！','三！'][2-R.hp]||'敲！'));fmSaveSoon();return;}
-  R.t=Date.now();const r=Math.random(),id=r<.42?'stone':r<.62?'gold':r<.77?'crystal':r<.9?'fossil':'diamond',n=id==='stone'?2:1;fmAdd(id,n);fmXP(id==='diamond'?6:3);
+  R.t=Date.now();const r=Math.random(),id=r<.42?'stone':r<.62?'gold':r<.77?'crystal':r<.9?'fossil':'diamond',n=(id==='stone'?2:1)*((S.tools||{}).ham>=2?2:1);fmAdd(id,n);fmXP(id==='diamond'?6:3);
   for(let k=0;k<n;k++)FM.ps.push({k:'fly',e:FMI[id].e,x,y,x0:x,y0:y-20,t:-k*.12,dur:.85,s:32});if(id==='diamond'){FX.fanfare();fmBan('💎 '+LZ('A diamond!','钻石！')+'<small>เจอเพชรด้วย!</small>',2400);}else chime();setTimeout(()=>fmSay(id),250);fmSaveSoon();}
 function fmCastle(){const S=FM.S;fmWalk(14.4,19.2);if(S.castle.st>=5){FX.cheer&&FX.cheer();fmTalk('ปราสาททรายสวยมาก','What a beautiful sandcastle!','好漂亮的沙堡！');return;}S.castle.st++;const [x,y]=fmIso(14.0,18.6,10);
   for(let k=0;k<8;k++)FM.ps.push({k:'dot',x,y,vx:(Math.random()-.5)*80,vy:-70-Math.random()*40,g:300,life:.5,max:.5,c:'#d9b46a'});fxNz({d:.2,f:900,v:.2});
@@ -7447,6 +7465,172 @@ function fmMoreStep(dt){fmLaunchStep(dt);fmBalStep(dt);fmTrainStep(dt);if(FM.mod
   if(FM.space){FM.ssT=(FM.ssT||0)-dt;if(FM.ssT<=0&&FM.ss.length<2){FM.ssT=3+Math.random()*3;const r=FM.cv.getBoundingClientRect(),x0=(-FM.ox+r.width*.1)/FM.sc,y0=(-FM.oy+FM.top+40)/FM.sc;FM.ss.push({x:x0+Math.random()*r.width*.5/FM.sc,y:y0,vx:120+Math.random()*60,vy:70+Math.random()*30,life:5});}
     FM.ss=FM.ss.filter(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt;return s.life>0;});}}
 
+// ---------- HARVEST-MOON LIFE: seasons, weekly festivals (egg hunt, animal show, veggie contest, Songkran, Loy Krathong, fireworks), helper friends, blacksmith tools, hot spring, snowman ----------
+fmDef('goods',[['ribbon','🎀','Prize Ribbon','奖丝带','ริบบิ้นรางวัล'],['medal','🏅','Medal','奖牌','เหรียญรางวัล'],['garland','💮','Flower Garland','花环','พวงมาลัย'],['chocolate','🍫','Chocolate Egg','巧克力蛋','ไข่ช็อกโกแลต']]);
+const FMSEA=[['spring','🌸','Spring','春天','ฤดูใบไม้ผลิ'],['summer','☀️','Summer','夏天','ฤดูร้อน'],['fall','🍁','Autumn','秋天','ฤดูใบไม้ร่วง'],['winter','⛄','Winter','冬天','ฤดูหนาว']];
+function fmSeason(){return FMSEA[window.__fmSea!=null?window.__fmSea:Math.floor(fmDayIdx()/2)%4];}
+const FMFEST=[['market','🛍️','Market Day','集市日','วันตลาดนัด','Panpan gives double at the market!','盼盼的市场交换双倍！','ตลาดปันปันแลกได้ 2 เท่า'],
+ ['egg','🥚','Egg Hunt','找彩蛋','ล่าไข่สี','Find 10 painted eggs around the farm!','在农场里找到10个彩蛋！','ตามหาไข่สี 10 ใบทั่วฟาร์ม'],
+ ['show','🎀','Animal Show','动物秀','ประกวดสัตว์น่ารัก','Show your animals on the Ranch stage!','带动物到牧场舞台表演！','พาสัตว์ขึ้นเวทีประกวดที่ฟาร์มม้า'],
+ ['contest','🏅','Veggie Contest','蔬果大赛','ประกวดผักผลไม้','Bring your best crop to the village table!','把最棒的蔬果带到村庄比赛！','เอาผักผลไม้ไปประกวดที่หมู่บ้าน'],
+ ['songkran','💦','Songkran Water Fun','泼水节','สงกรานต์','Splash water with friends and bless Grandma!','和朋友泼水，给奶奶浇水祈福！','สาดน้ำกับเพื่อน รดน้ำดำหัวคุณยาย'],
+ ['krathong','🪷','Loy Krathong','水灯节','ลอยกระทง','Float a krathong on the lake!','在湖上放水灯！','ทำกระทงไปลอยที่ทะเลสาบ'],
+ ['fireworks','🎆','Fireworks Night','烟花之夜','คืนดอกไม้ไฟ','Launch fireworks by the beach!','在海边放烟花！','จุดพลุที่ริมชายหาด']];
+function fmFest(){return FMFEST[window.__fmFest!=null?window.__fmFest:new Date().getDay()];}
+const FMEGG=[[3.2,-5.6],[-4.4,4.2],[-8,20],[6.6,14.6],[15.2,3.2],[20.4,15.0],[16.4,-3.2],[-6.8,-4.2],[6.4,8.4],[11.0,21.8]];
+const FMTOOL={can:['💧','Watering Can','喷壶','บัวรดน้ำ',[['Basic','普通','ธรรมดา','Waters 1 plot','浇1块地','รดน้ำ 1 แปลง'],['Copper','铜','ทองแดง','Also waters the plots next door','也浇旁边的地','รดแปลงข้างๆ ด้วย'],['Gold','金','ทองคำ','Waters the whole row and column','浇整排整列','รดทั้งแถวทั้งคอลัมน์'],['Rainbow','彩虹','สายรุ้ง','Waters every plot at once!','一次浇全部！','รดทุกแปลงในทีเดียว!']],[{stone:4,gold:1},{gold:3,crystal:1},{diamond:1,crystal:2,gold:2}]],
+ sickle:['🧺','Harvest Basket','收获篮','ตะกร้าเก็บผัก',[['Basic','普通','ธรรมดา','Picks 1 plot','收1块地','เก็บ 1 แปลง'],['Big','大','ใหญ่','Also picks ready plots next door','也收旁边成熟的','เก็บแปลงข้างๆ ที่สุกด้วย'],['Magic','魔法','วิเศษ','Picks every ready plot!','收全部成熟的！','เก็บทุกแปลงที่สุก!']],[{stone:4,shell:2},{gold:3,diamond:1}]],
+ rod:['🎣','Fishing Rod','钓竿','คันเบ็ด',[['Basic','普通','ธรรมดา','',' ',''],['Fast','快','เร็ว','Fish bite faster','鱼上钩更快','ปลากินเบ็ดเร็วขึ้น'],['Lucky','幸运','นำโชค','More rare fish','更多稀有鱼','ได้ปลาหายากบ่อยขึ้น']],[{stone:3,shell:2},{gold:2,coral:2}]],
+ ham:['🔨','Hammer','锤子','ค้อน',[['Basic','普通','ธรรมดา','3 taps per rock','每块石头敲3下','เคาะหิน 3 ที'],['Strong','强','แข็งแรง','2 taps per rock','每块石头敲2下','เคาะหิน 2 ที'],['Super','超级','สุดยอด','1 tap and double treasure!','敲1下，宝物加倍！','เคาะทีเดียว ได้สมบัติ 2 เท่า!']],[{stone:5},{gold:2,crystal:1}]]};
+const FMSNACK=['cookie','donut','cupcake','icecream','croissant','shavedice','chocolate'];
+{const N2=fmNew;fmNew=function(){const S=N2();Object.assign(S,{tools:{can:0,sickle:0,rod:0,ham:0},help:{f:null,until:0},fest:{d:-1},snow:{d:-1,st:0}});return S;};}
+function fmFestState(){const S=FM.S,d=fmDayIdx();if(!S.fest||S.fest.d!==d)S.fest={d,eggs:{},shows:0,contest:0,kr:[],lan:0,splash:0,bless:0,fw:0,egg:0};return S.fest;}
+// ---------- seasons ----------
+function fmSeasonGround(){const c=FM.cx,s=fmSeason()[0];if(s==='winter'){fmQ([[-12,-12],[24,-12],[24,24],[-12,24]],'rgba(255,255,255,.55)');}else if(s==='fall'){fmQ([[-12,-12],[24,-12],[24,24],[-12,24]],'rgba(235,130,40,.14)');}
+  if(s!=='summer'){const R=fmRng(33),col=s==='spring'?['#ffb3c6','#ffc8dd']:s==='fall'?['#e76f51','#f4a261','#bc6c25']:['#fff','#e9f5ff'];for(let k=0;k<160;k++){const u=-11.8+R()*35.6,v=-11.8+R()*35.6;if(!fmVis(u,v,4))continue;const [x,y]=fmIso(u,v);c.fillStyle=col[k%col.length];c.beginPath();c.ellipse(x,y,s==='winter'?5:3,s==='winter'?2.5:1.8,k,0,7);c.fill();}}}
+function fmSeasonFX(c,W,H,t){const s=fmSeason()[0];FM.sfx=FM.sfx||[];if(FM.sfx.length<(s==='winter'?70:s==='summer'?0:22)&&Math.random()<.6)FM.sfx.push({x:Math.random()*W,y:-10,vx:(Math.random()-.5)*30+(s==='winter'?0:20),vy:s==='winter'?30+Math.random()*30:25+Math.random()*25,r:Math.random()*6,k:s});
+  FM.sfx=FM.sfx.filter(p=>{p.x+=(p.vx+Math.sin(t*2+p.r)*15)/60;p.y+=p.vy/60;if(p.k==='winter'){c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(p.x,p.y,1.5+p.r*.4,0,7);c.fill();}
+    else if(p.k==='spring'){c.fillStyle='#ffafcc';c.save();c.translate(p.x,p.y);c.rotate(t*2+p.r);c.beginPath();c.ellipse(0,0,4,2.4,0,0,7);c.fill();c.restore();}else if(p.k==='fall'){c.save();c.translate(p.x,p.y);c.rotate(t*1.5+p.r);c.drawImage(eimg(p.r>3?'🍁':'🍂'),-8,-8,16,16);c.restore();}
+    return p.y<H+10&&p.k===s;});}
+// ---------- drawing for HM extras ----------
+function fmHMDraw(add,t,now,night){const c=FM.cx,S=FM.S,F=fmFestState(),fe=fmFest()[0],sea=fmSeason()[0];
+  // calendar board
+  if(fmVis(6.75,12.45,80)){add(6.75+12.45,()=>{fmPost(6.5,12.45,0,40,'#8d5524',3);fmPost(7.0,12.45,0,40,'#8d5524',3);const [x,y]=fmIso(6.75,12.45,46);c.fillStyle='#fff8e1';c.strokeStyle='#8d5524';c.lineWidth=2;c.beginPath();c.roundRect(x-26,y-20,52,34,6);c.fill();c.stroke();
+    c.drawImage(eimg('📅'),x-24,y-18,20,20);c.drawImage(eimg(fmFest()[1]),x+2,y-18,22,22);c.drawImage(eimg(fmSeason()[1]),x-10,y-1,14,14);});fmHit([fmIso(6.75,12.45)[0]-30,fmIso(6.75,12.45)[1]-70,fmIso(6.75,12.45)[0]+30,fmIso(6.75,12.45)[1]+6],19.6,fmCalendar);}
+  // blacksmith
+  if(fmVis(-4.6,-2.2,110)){add(-4.6-2.2+.6,()=>{fmBox(-5.4,-2.9,-3.8,-1.6,34,null,0,'#a47148','#c08552');fmQ([[-5.6,-3.1,34],[-3.6,-3.1,34],[-3.6,-1.4,34],[-5.6,-1.4,34]],'#9d0208');fmBox(-5.1,-2.7,-4.7,-2.3,30,'#6c757d',34);
+      fmQ([[-5.0,-1.6,0],[-4.3,-1.6,0],[-4.3,-1.6,24],[-5.0,-1.6,24]],'#3d2c1e');const g=fmIso(-4.65,-1.6,12);c.fillStyle=`rgba(255,${120+Math.sin(t*8)*40|0},40,.8)`;c.beginPath();c.arc(g[0],g[1],6,0,7);c.fill();
+      fmE('🦫',-3.4,-1.2,0,34);const [ax,ay]=fmIso(-3.3,-0.9,0);c.fillStyle='#343a40';c.fillRect(ax+14,ay-12,16,6);c.fillRect(ax+19,ay-8,6,8);if(Math.sin(t*6)>.8){c.drawImage(eimg('✨'),ax+14,ay-26,14,14);}
+      const [sx,sy]=fmIso(-4.6,-1.6,52);c.fillStyle='#fff';c.beginPath();c.arc(sx,sy,13,0,7);c.fill();c.drawImage(eimg('⚒️'),sx-9,sy-9,18,18);if(Math.random()<.08){const [cx,cy]=fmIso(-4.9,-2.5,66);FM.ps.push({k:'e',e:'💨',x:cx,y:cy,vx:4,vy:-24,g:-4,life:1.5,max:1.5,s:14});}});
+    fmHit(fmRect(-5.4,-2.9,-3.0,-.8,70),-6.2,fmSmithy);}
+  // hot spring
+  if(fmVis(-7.8,1.2,60)){add(-7.8+1.2,()=>{const pts=[];for(let i=0;i<26;i++){const a=i/26*Math.PI*2;pts.push([-7.8+Math.cos(a)*1.35,1.2+Math.sin(a)*1.1]);}fmQ(pts,'#868e96');fmQ(pts.map(([u,v])=>[-7.8+(u+7.8)*.84,1.2+(v-1.2)*.84]),night?'#3d8f8a':'#7fd1c9');
+      pts.forEach(([u,v],i)=>{if(i%2)return;const [x,y]=fmIso(u,v);c.fillStyle=i%4?'#adb5bd':'#6c757d';c.beginPath();c.ellipse(x,y-2,9,5,0,0,7);c.fill();});
+      for(let k=0;k<2;k++){const [x,y]=fmIso(-8.7+k*1.6,1.0-k*.5);c.drawImage(eimg('🐒'),x-13,y-16+Math.sin(t*2+k)*1.5,26,26);}if(Math.random()<.25){const [x,y]=fmIso(-7.8+(Math.random()-.5)*1.2,1.2+(Math.random()-.5)*.8,6);FM.ps.push({k:'e',e:'💨',x,y,vx:(Math.random()-.5)*8,vy:-18,g:-3,life:1.8,max:1.8,s:16});}
+      const [sx,sy]=fmIso(-6.3,.2,0);fmPost(-6.3,.2,0,30,'#8d5524',3);c.fillStyle='#fff8e1';c.beginPath();c.roundRect(sx-14,sy-50,28,24,6);c.fill();c.drawImage(eimg('♨️'),sx-11,sy-49,22,22);});fmHit(fmRect(-9.2,.1,-6.2,2.4,40),-6.4,()=>fmPlay('onsen'));}
+  // helper signboard
+  if(fmVis(9.0,11.2,60)){add(9.0+11.2,()=>{fmPost(9.0,11.2,0,34,'#8d5524',3);const [x,y]=fmIso(9.0,11.2,40);c.fillStyle='#fff8e1';c.strokeStyle='#8d5524';c.lineWidth=2;c.beginPath();c.roundRect(x-20,y-16,40,26,6);c.fill();c.stroke();c.drawImage(eimg('🤝'),x-11,y-14,22,22);
+    if(S.help&&S.help.until>Date.now()){c.fillStyle='#80b918';c.beginPath();c.arc(x+18,y-14,5,0,7);c.fill();}});const [x,y]=fmIso(9.0,11.2);fmHit([x-24,y-62,x+24,y+6],21,fmHelperUI);}
+  // helper friend at work
+  if(FM.hp){const H=FM.hp,f=FMF.find(q=>q.id===H.f);if(f&&fmVis(H.u,H.v,70)){add(H.u+H.v+.02,()=>{fmShadow(H.u,H.v,12);const sp=ecache.get(f.img),b=Math.abs(Math.sin(H.w))*3,[x,y]=fmIso(H.u,H.v,b);if(sp){c.save();c.translate(x,y);if(H.face<0)c.scale(-1,1);c.drawImage(sp,-28,-56,56,56);c.restore();}
+      if(H.icon&&H.iconT>FM.t)c.drawImage(eimg(H.icon),x+8,y-72,20,20);});}}
+  // winter snowman
+  if(sea==='winter'&&fmVis(4.9,1.6,70)){const d=fmDayIdx();if(!S.snow||S.snow.d!==d)S.snow={d,st:0};const st=S.snow.st;add(4.9+1.6,()=>{const [x,y]=fmIso(4.9,1.6);if(st>=5){fmShadow(4.9,1.6,16);c.drawImage(eimg('⛄'),x-28,y-58,56,56);}else{c.fillStyle='#fff';for(let k=0;k<=st;k++){c.beginPath();c.ellipse(x,y-k*7,18-k*2,8-k,0,0,7);c.fill();}c.strokeStyle='#cfe8ff';c.lineWidth=1.5;c.stroke();if(!st)c.drawImage(eimg('❄️'),x-9,y-30,18,18);}});
+    const [x,y]=fmIso(4.9,1.6);fmHit([x-28,y-60,x+28,y+8],6.9,fmSnowman);}
+  // ----- festivals -----
+  if(fe==='egg'){FMEGG.forEach(([u,v],i)=>{if(F.eggs[i]||!fmVis(u,v,30))return;add(u+v,()=>fmDrawEgg(u,v,i,t));const [x,y]=fmIso(u,v);fmHit([x-18,y-30,x+18,y+6],u+v+.6,()=>fmEggFind(i));});}
+  if(fe==='show'&&fmVis(18.6,11,90)){add(18.6+11.0,()=>{fmBox(17.6,10.4,19.6,11.6,10,'#ffccd5');fmQ([[17.5,10.3,10],[19.7,10.3,10],[19.7,11.7,10],[17.5,11.7,10]],null,'#ff5a8a',2);for(let k=0;k<6;k++){const [x,y]=fmIso(17.7+k*.36,10.35,40);c.fillStyle=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff924c'][k];c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.lineTo(x,y+9);c.fill();}
+      fmPost(17.6,10.4,10,30,'#ff5a8a',3);fmPost(19.6,10.4,10,30,'#ff5a8a',3);fmE('🐼',17.4,11.9,0,32);fmE('🐻',19.8,11.9,0,32);const [sx,sy]=fmIso(18.6,10.4,58);c.drawImage(eimg('🎀'),sx-14,sy-14,28,28);
+      if(FM.show&&FM.show.t<4){const A=FMA[FM.show.k];fmE(A.e,18.6,11.0,10+Math.abs(Math.sin(FM.t*6))*8,A.sz*1.2,Math.sin(FM.t*2)>0);}});fmHit(fmRect(17.4,10.3,19.8,11.8,70),30,fmShowUI);}
+  if(fe==='contest'&&fmVis(13.9,14.4,70)){add(13.9+14.4,()=>{fmBox(13.2,14.1,14.6,14.7,14,'#f8f9fa',0,'#dee2e6','#e9ecef');fmQ([[13.2,14.7,14],[14.6,14.7,14],[14.6,14.7,4],[13.2,14.7,4]],'#e63946');for(let k=0;k<3;k++)fmE(['🥇','🥈','🥉'][k],13.45+k*.45,14.4,14,18);
+      fmE('🐼',15.1,13.9,0,34);const [sx,sy]=fmIso(13.9,14.1,50);c.fillStyle='#fff';c.beginPath();c.arc(sx,sy,14,0,7);c.fill();c.drawImage(eimg('🏆'),sx-10,sy-10,20,20);if(FM.cont&&FM.cont.t<3){const [x,y]=fmIso(13.9,14.4,30+Math.abs(Math.sin(FM.t*5))*6);c.drawImage(eimg(FMI[FM.cont.k].e),x-24,y-24,48,48);}});
+    fmHit(fmRect(13.2,13.8,15.4,14.8,60),28.3,fmContestUI);}
+  if(fe==='songkran'){FM.sk.forEach((k,i)=>{if(!fmVis(k.u,k.v,70))return;const f=FMF.find(q=>q.id===k.f);add(k.u+k.v,()=>{fmShadow(k.u,k.v,12);const sp=ecache.get(f.img),[x,y]=fmIso(k.u,k.v,Math.abs(Math.sin(k.w))*3);if(sp){c.save();c.translate(x,y);if(k.face<0)c.scale(-1,1);c.drawImage(sp,-28,-56,56,56);c.drawImage(eimg('🔫'),6,-34,22,22);c.restore();}if(k.wet>FM.t)c.drawImage(eimg('💦'),x-12,y-76,24,24);});
+      const [x,y]=fmIso(k.u,k.v);fmHit([x-26,y-60,x+26,y+6],k.u+k.v+.5,()=>fmSplash(k));});
+    if(fmVis(9.0,16.6,60)){add(9.0+16.6,()=>{fmShadow(9.0,16.6,14);fmE('👵',9.0,16.6,0,40);fmE('🪷',9.5,16.8,0,20);fmE('🫗',8.6,16.9,0,18);});const [x,y]=fmIso(9.0,16.6);fmHit([x-24,y-44,x+24,y+6],26,fmBless);}}
+  if(fe==='krathong'){if(fmVis(14.8,17.3,70)){add(14.8+17.3,()=>{fmBox(14.4,17.0,15.3,17.6,12,'#d4a373');fmDrawKrathong(c,...fmIso(14.85,17.3,14),.8,t,night);fmE('🏮',15.4,17.0,26,22);});const [x,y]=fmIso(14.8,17.3);fmHit([x-34,y-50,x+34,y+8],33,fmKrathongUI);}
+    F.kr.forEach((k,i)=>{const a=FM.t*.05+k.a,u=FMLAKE[0]+Math.cos(a)*k.r*FMLAKE[2],v=FMLAKE[1]+Math.sin(a)*k.r*FMLAKE[3];if(!fmVis(u,v,40))return;add(u+v,()=>{const [x,y]=fmIso(u,v,Math.sin(FM.t*2+i)*1.5);if(night){c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,190,90,.25)';c.beginPath();c.ellipse(x,y,26,12,0,0,7);c.fill();c.restore();}fmDrawKrathong(c,x,y,.62,FM.t+i,night,k.f);});});}
+  (FM.lant||[]).forEach(L=>{add(99,()=>{const [x,y]=fmIso(L.u,L.v,L.z);c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,170,60,.35)';c.beginPath();c.arc(x+Math.sin(FM.t+L.ph)*8,y-10,16,0,7);c.fill();c.restore();c.drawImage(eimg('🏮'),x-11+Math.sin(FM.t+L.ph)*8,y-22,22,22);});});
+  if(fe==='fireworks'&&fmVis(12.3,20.4,60)){add(12.3+20.4,()=>{fmBox(12.0,20.1,12.6,20.7,10,'#343a40');[[-.15,0],[.15,.1],[0,.2]].forEach(([du,dv],k)=>{fmPost(12.3+du,20.4+dv,10,24,['#e63946','#ffd23f','#3a86ff'][k],4);});const [x,y]=fmIso(12.3,20.4,52);c.drawImage(eimg('🎆'),x-14,y-14,28,28);});const [x,y]=fmIso(12.3,20.4);fmHit([x-28,y-64,x+28,y+8],33.5,fmFirework);}
+  (FM.fw||[]).forEach(R=>{add(99,()=>{const [x,y]=fmIso(R.u,R.v,R.z);c.strokeStyle=R.col;c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+18);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(x,y,3,0,7);c.fill();});});}
+function fmDrawEgg(u,v,i,t){const c=FM.cx,[x,y]=fmIso(u,v,Math.abs(Math.sin(t*3+i))*2),cols=[['#ff8fab','#ffd166'],['#90e0ef','#c77dff'],['#b5e48c','#ff8fab'],['#ffd166','#4cc9f0']][i%4];fmShadow(u,v,9);c.save();c.translate(x,y-12);c.fillStyle=cols[0];c.beginPath();c.ellipse(0,0,9,12,0,0,7);c.fill();c.strokeStyle=cols[1];c.lineWidth=3;
+  c.beginPath();c.moveTo(-8,-2);c.quadraticCurveTo(-4,-6,0,-2);c.quadraticCurveTo(4,2,8,-2);c.stroke();c.fillStyle=cols[1];[[-4,5],[3,6],[0,-8]].forEach(([a,b])=>{c.beginPath();c.arc(a,b,1.8,0,7);c.fill();});c.restore();if(Math.sin(t*4+i)>.5)c.drawImage(eimg('✨'),x+6,y-30,12,12);}
+function fmDrawKrathong(c,x,y,s,t,night,flw){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#2d6a4f';c.beginPath();c.ellipse(0,0,30,12,0,0,7);c.fill();c.fillStyle='#52b788';c.beginPath();c.ellipse(0,-4,26,10,0,0,7);c.fill();
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2;c.fillStyle=k%2?'#fff':'#ffc8dd';c.beginPath();c.ellipse(Math.cos(a)*18,-8+Math.sin(a)*7,6,3.5,a,0,7);c.fill();}
+  (flw||['🌸','🌼','🌺']).forEach((e,k)=>c.drawImage(eimg(e),-20+k*12,-24,16,16));c.fillStyle='#fff3b0';c.fillRect(-2,-36,4,14);c.strokeStyle='#8d5524';c.lineWidth=1;c.beginPath();c.moveTo(6,-22);c.lineTo(9,-38);c.moveTo(9,-22);c.lineTo(13,-37);c.stroke();
+  const fl=Math.sin(t*12)*1.5;if(night){c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,200,90,.45)';c.beginPath();c.arc(0,-40,12,0,7);c.fill();c.restore();}c.fillStyle='#ffb703';c.beginPath();c.ellipse(fl*.3,-40,3,6,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(0,-39,1.2,2.5,0,0,7);c.fill();c.restore();}
+// ---------- seasons & snowman ----------
+function fmSnowman(){const S=FM.S;fmWalk(5.2,2.2);if(S.snow.st>=5){FX.cheer&&FX.cheer();fmTalk('ตุ๊กตาหิมะน่ารักจัง','What a cute snowman!','好可爱的雪人！');return;}S.snow.st++;const [x,y]=fmIso(4.9,1.6,10);
+  for(let k=0;k<8;k++)FM.ps.push({k:'cd',x,y,vx:(Math.random()-.5)*90,vy:-70-Math.random()*40,g:300,life:.6,max:.6,c:'#fff',r:3});FX.squish?FX.squish():0;
+  if(S.snow.st>=5){FX.fanfare();fmXP(5);fmBan('⛄ '+LZ('Snowman done!','雪人做好了！')+'<small>ปั้นตุ๊กตาหิมะเสร็จแล้ว!</small>',2600);fmTalk('เย้ ตุ๊กตาหิมะเสร็จแล้ว','Yay! The snowman is done!','耶！雪人做好了！');}else sayName(LZ(['One','Two','Three','Four'][S.snow.st-1],['一','二','三','四'][S.snow.st-1]));fmSaveSoon();}
+// ---------- calendar ----------
+function fmCalendar(){fmWalk(7.0,13.1);const today=window.__fmFest!=null?window.__fmFest:new Date().getDay(),sea=fmSeason(),dn=[['Sun','日','อาทิตย์'],['Mon','一','จันทร์'],['Tue','二','อังคาร'],['Wed','三','พุธ'],['Thu','四','พฤหัสฯ'],['Fri','五','ศุกร์'],['Sat','六','เสาร์']];
+  const rows=[1,2,3,4,5,6,0].map(d=>{const f=FMFEST[d];return`<div class="fmcal ${d===today?'on':''}"><b>${LZ(dn[d][0],'星期'+dn[d][1])}<small>${dn[d][2]}</small></b><span>${f[1]}</span><div><strong>${LZ(f[2],f[3])}</strong><small>${f[4]} · ${LZ(f[5],f[6])}</small></div>${d===today?`<em>${LZ('TODAY','今天')}</em>`:''}</div>`;}).join('');
+  const si=FMSEA.indexOf(sea),left=2-fmDayIdx()%2;
+  fmM(`<h3>📅 ${LZ('Farm Calendar','农场日历')}</h3><div class="fmsea">${sea[1]} <b>${LZ(sea[2],sea[3])}</b> · ${sea[4]}<small>${LZ('Next season in ','下个季节还有')}${left}${LZ(left>1?' days':' day','天')} → ${FMSEA[(si+1)%4][1]} ${FMSEA[(si+1)%4][4]}</small></div>
+    <p class="fmsub">${LZ('A different festival every day!','每天都有不同的节日！')} · ทุกวันมีเทศกาลไม่ซ้ำกัน</p><div class="fmlist">${rows}</div>`);
+  fmTalk('วันนี้มีเทศกาล'+fmFest()[4],'Today is '+fmFest()[2]+'!','今天是'+fmFest()[3]+'！');}
+// ---------- festivals ----------
+function fmEggFind(i){const F=fmFestState(),[u,v]=FMEGG[i];fmWalk(u+.3,v+.5);if(F.eggs[i])return;F.eggs[i]=1;const n=Object.keys(F.eggs).length,[x,y]=fmIso(u,v,14);FM.ps.push({k:'fly',e:'🥚',x,y,x0:x,y0:y,t:0,dur:.8,s:28});chime();fmXP(2);
+  fmBan('🥚 '+n+' / 10<small>'+LZ('Painted eggs found!','找到的彩蛋！')+' · เจอไข่สีแล้ว '+n+' ใบ</small>',1800);sayName(LZ(['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n-1],['一','二','三','四','五','六','七','八','九','十'][n-1]));
+  if(n>=10&&!F.egg){F.egg=1;fmAdd('chocolate',3);FM.S.seeds.magic=(FM.S.seeds.magic||0)+2;fmSeedsUI();fmXP(15);FX.fanfare();setTimeout(()=>fmM(`<div class="fmdone"><div class="fmbig">🧺</div><h3>${LZ('All 10 eggs found!','10个彩蛋全找到了！')}</h3><p>เก่งมาก เจอไข่สีครบ 10 ใบแล้ว!</p><div class="fmgift">🍫 ×3 · 🌈 ×2</div><button id="fmOk">🎉 ${LZ('Hooray!','太棒了！')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose()),900);}
+  fmSaveSoon();}
+function fmShowUI(){const S=FM.S,F=fmFestState();fmWalk(18.6,12.0);if(F.shows>=3){toast('🎀 '+LZ('The show is over for today — come back next Tuesday!','今天的表演结束了，下周二再来！'),2400);return;}
+  const kinds=[...new Set(S.an.map(a=>a.k))];
+  fmM(`<h3>🎀 ${LZ('Animal Show','动物秀')}</h3><p class="fmsub">${LZ('Who will go on stage? (','谁要上台？（')}${3-F.shows}${LZ(' left today)',' 次）')} · เลือกสัตว์ขึ้นเวที</p><div class="fmgrid">${kinds.map(k=>`<button data-a="${k}"><span>${FMA[k].e}</span><small>${LZ(FMA[k].en,FMA[k].zh)}</small><i>${FMA[k].th}</i></button>`).join('')}</div>`,m=>m.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{fmMClose(true);fmShowGo(b.dataset.a);}));}
+function fmShowGo(k){const S=FM.S,F=fmFestState();F.shows++;FM.show={k,t:0};FX.fanfare();const A=FMA[k];fmTalk(A.th+'ขึ้นเวทีแล้ว','Here comes '+A.en+'!',A.zh+'上台啦！');
+  setTimeout(()=>{FX.cheer&&FX.cheer();FX.clap&&FX.clap();const [x,y]=fmIso(18.6,11,60);for(let i=0;i<24;i++)FM.ps.push({k:'cd',x:x+(Math.random()-.5)*60,y,vx:(Math.random()-.5)*160,vy:-120-Math.random()*80,g:260,life:1.4,max:1.4,c:['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'][i%5],r:4});},1200);
+  setTimeout(()=>{const T=[['Cutest','最可爱','น่ารักที่สุด'],['Fluffiest','最毛茸茸','ขนฟูที่สุด'],['Happiest','最开心','อารมณ์ดีที่สุด'],['Best Friend','最佳好友','เพื่อนรักที่สุด'],['Shiniest','最闪亮','เงาวับที่สุด']][Math.random()*5|0];
+    S.an.filter(a=>a.k===k).forEach(a=>{a.h=Math.min(5,(a.h||0)+1);});fmAdd('ribbon',1);fmXP(8);fmSaveSoon();
+    fmM(`<div class="fmdone"><div class="fmbig">${A.e}</div><h3>🎀 ${LZ(T[0]+' '+A.en+'!',T[1]+'的'+A.zh+'！')}</h3><p>${A.th}${T[2]}! ได้ริบบิ้นรางวัล</p><div class="fmgift">🎀 ×1 · ❤️ +1</div><button id="fmOk">🎉 ${LZ('Yay!','耶！')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());},3800);}
+function fmContestUI(){const S=FM.S,F=fmFestState();fmWalk(14.0,15.4);if(F.contest>=3){toast('🏅 '+LZ('Contest is over for today — see you next Wednesday!','今天的比赛结束了，下周三见！'),2400);return;}
+  const ks=Object.keys(S.inv).filter(k=>S.inv[k]>0&&FMI[k]&&['crop','fruit','space'].includes(FMI[k].type));
+  fmM(`<h3>🏅 ${LZ('Veggie Contest','蔬果大赛')}</h3><p class="fmsub">${LZ('Pick your best one! (','选出你最棒的！（')}${3-F.contest}${LZ(' left today)',' 次）')} · เลือกผักผลไม้ไปประกวด</p>${ks.length?`<div class="fmgrid">${ks.map(k=>`<button data-k="${k}"><span>${FMI[k].e}</span><b>${S.inv[k]}</b><small>${fmN(k)}</small><i>${FMI[k].th}</i></button>`).join('')}</div>`:`<p class="fmempty">${LZ('Harvest some veggies or fruit first! 🥕🍎','先去收获蔬菜或水果吧！🥕🍎')}</p>`}`,
+    m=>m.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;fmMClose(true);fmTake({[k]:1});F.contest++;FM.cont={k,t:0};FX.drumroll?FX.drumroll():fxTone({f:[300,600],d:.8,v:.1});fmTalk('กรรมการกำลังดู','The judges are looking…','评委在看……');
+      setTimeout(()=>{const T=[['Biggest','最大','ใหญ่ที่สุด'],['Shiniest','最亮','เงาที่สุด'],['Yummiest','最好吃','อร่อยที่สุด'],['Prettiest','最漂亮','สวยที่สุด'],['Juiciest','最多汁','ฉ่ำที่สุด']][Math.random()*5|0];fmAdd('medal',1);fmXP(8);FX.fanfare();fmSaveSoon();
+        fmM(`<div class="fmdone"><div class="fmbig">🥇</div><h3>${LZ(T[0]+' '+FMI[k].en+'!',T[1]+'的'+FMI[k].zh+'！')}</h3><p>${FMI[k].e} ${FMI[k].th}${T[2]}! ได้เหรียญทอง</p><div class="fmgift">🏅 ×1</div><button id="fmOk">🎉 ${LZ('Yay!','耶！')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());fmTalk('ได้เหรียญทอง เก่งมาก','Gold medal! Great job!','金牌！太棒了！');},2600);}));}
+function fmSplash(k){const F=fmFestState(),B=FM.bk;fmWalk(k.u-.6,k.v+.6);const [bx,by]=fmIso(B.u,B.v,36),[kx,ky]=fmIso(k.u,k.v,36);for(let i=0;i<14;i++){const f=i/14;FM.ps.push({k:'drop',x:bx+(kx-bx)*f,y:by+(ky-by)*f-Math.sin(f*Math.PI)*40,vx:(Math.random()-.5)*30,vy:-20,g:300,life:.5+f*.3,max:.8});}
+  FX.splash?FX.splash():0;k.wet=FM.t+1.5;k.tu=k.u+(Math.random()-.5)*2;k.tv=k.v+(Math.random()-.5)*2;const f=FMF.find(q=>q.id===k.f);setTimeout(()=>fmTalk(f.boy?'ว้าย เย็นจังเลยครับ':'ว้าย เย็นจังเลย','Eek! So cold!','哇！好凉！',f.boy?.85:1.3),250);
+  setTimeout(()=>{FM.wet=FM.t+1.6;FX.splash?FX.splash():0;},900);if(F.splash<20){F.splash++;fmXP(1);}fmSaveSoon();}
+function fmBless(){const F=fmFestState();fmWalk(8.6,17.2);const [x,y]=fmIso(9.0,16.6,30);for(let i=0;i<10;i++)FM.ps.push({k:'drop',x:x+(Math.random()-.5)*10,y,vx:(Math.random()-.5)*20,vy:20,g:200,life:.6,max:.6});FX.drizzle?FX.drizzle():0;
+  setTimeout(()=>fmTalk('ขอให้หนูบุ๊คมีความสุข แข็งแรงนะลูก','Bless you, Book! Be happy and healthy!','祝小布克快乐健康！',.9),500);
+  if(!F.bless){F.bless=1;setTimeout(()=>{fmAdd('garland',1);FM.S.seeds.magic=(FM.S.seeds.magic||0)+2;fmSeedsUI();fmXP(8);fmBan('💮 '+LZ('Grandma gave you a flower garland!','奶奶送你一个花环！')+'<small>คุณยายให้พวงมาลัย + เมล็ดวิเศษ 2 เม็ด</small>',2600);chime();fmSaveSoon();},1600);}}
+function fmKrathongUI(){const F=fmFestState();fmWalk(15.2,18.0);FM.krSel=[];const opts=['🌸','🌼','🌺','🌷','🌹','💮'];
+  fmM(`<h3>🪷 ${LZ('Make a Krathong','做水灯')}</h3><p class="fmsub">${LZ('Pick 3 flowers, then float it on the lake!','选3朵花，然后放到湖上！')} · เลือกดอกไม้ 3 ดอก แล้วไปลอยกระทง</p>
+    <div class="fmkr"><canvas id="fmKrC" class="fmcv kr"></canvas></div><div class="fmgrid">${opts.map(e=>`<button data-f="${e}"><span>${e}</span></button>`).join('')}</div>
+    <div class="row" style="justify-content:center;display:flex;gap:8px;margin-top:10px"><button id="fmKrGo" class="fmbtn" disabled>🪷 ${LZ('Float it!','放水灯！')}</button><button id="fmLan" class="fmbtn b">🏮 ${LZ('Sky lantern','放天灯')}</button></div><p class="fmsub" style="text-align:center">${LZ('Floated today: ','今天放了：')}${F.kr.length}</p>`,m=>{
+    const draw=()=>{const cv=$('fmKrC');if(!cv)return;cv.width=Math.max(300,cv.clientWidth*2);cv.height=cv.width/2;const c=cv.getContext('2d');c.fillStyle='#14213d';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#1d3557';c.fillRect(0,cv.height*.6,cv.width,cv.height*.4);fmDrawKrathong(c,cv.width/2,cv.height*.78,cv.width/260,FM.t,true,FM.krSel.length?FM.krSel:['🌿']);};draw();
+    m.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{if(FM.krSel.length>=3)FM.krSel.shift();FM.krSel.push(b.dataset.f);fxTone({f:[700+FM.krSel.length*120],d:.1,v:.1});draw();$('fmKrGo').disabled=FM.krSel.length<3;});
+    $('fmKrGo').onclick=()=>{if(F.kr.length>=6){toast(LZ('The lake is full of krathongs today!','今天湖上放满了水灯！'),2000);return;}F.kr.push({f:FM.krSel.slice(),a:Math.random()*6,r:.25+Math.random()*.55});fmMClose(true);FX.splash?FX.splash():0;fmXP(5);fmSaveSoon();
+      fmTalk('ขอให้ทุกคนมีความสุข','I wish everyone is happy!','祝大家都幸福！');fmBan('🪷 '+LZ('Your krathong is floating!','你的水灯漂起来了！')+'<small>กระทงลอยไปแล้ว ขอให้มีความสุข</small>',2600);};
+    $('fmLan').onclick=()=>{fmMClose(true);const B=FM.bk;FM.lant=FM.lant||[];if(FM.lant.length<8)FM.lant.push({u:B.u+.4,v:B.v,z:30,ph:Math.random()*6});F.lan++;if(F.lan<=5)fmXP(3);FX.whoosh?FX.whoosh():0;fmTalk('ปล่อยโคมลอย','Up goes the lantern!','天灯飞上去啦！');fmSaveSoon();};});}
+function fmFirework(){const F=fmFestState();fmWalk(12.9,21.0);for(let k=0;k<3;k++)setTimeout(()=>{FM.fw=FM.fw||[];FM.fw.push({u:12.3+(Math.random()-.5)*4,v:20.4+(Math.random()-.5)*4,z:20,vz:300+Math.random()*120,col:['#ff595e','#ffca3a','#8ac926','#4cc9f0','#c77dff'][Math.random()*5|0]});FX.whoosh?FX.whoosh():0;},k*350);
+  if(F.fw<15){F.fw++;fmXP(1);}if(!FM.fwSaid){FM.fwSaid=1;fmTalk('ดอกไม้ไฟสวยจัง','Ooh! Fireworks!','哇！烟花！');}fmSaveSoon();}
+function fmFwStep(dt){FM.fw=FM.fw||[];FM.fw=FM.fw.filter(R=>{R.z+=R.vz*dt;R.vz-=200*dt;if(R.vz<=40){const [x,y]=fmIso(R.u,R.v,R.z);for(let i=0;i<36;i++){const a=i/36*Math.PI*2,sp=90+Math.random()*60;FM.ps.push({k:'cd',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:40,life:1.4,max:1.4,c:i%3?R.col:'#fff',r:2.6});}FX.boom?FX.boom():0;return false;}return true;});
+  if(fmFest()[0]==='fireworks'&&fmNight()&&!FM.space){FM.fwT=(FM.fwT||0)-dt;if(FM.fwT<=0){FM.fwT=2.5+Math.random()*3;FM.fw.push({u:5+Math.random()*10,v:15+Math.random()*6,z:20,vz:320+Math.random()*100,col:['#ff595e','#ffca3a','#8ac926','#4cc9f0','#c77dff'][Math.random()*5|0]});}}}
+// ---------- helper friends (Harvest-Moon "sprites") ----------
+function fmHelperUI(){const S=FM.S,now=Date.now();fmWalk(9.4,11.6);const snacks=FMSNACK.filter(k=>(S.inv[k]||0)>0);
+  if(S.help&&S.help.until>now){const f=FMF.find(q=>q.id===S.help.f),left=Math.ceil((S.help.until-now)/1000);fmM(`<div class="fmdone">${fmFriendHTML(f,1)}<h3>${LZ(f.en+' is helping!',f.zh+'正在帮忙！')}</h3><p>${f.th}กำลังช่วยทำฟาร์ม · ⏳ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</p><button id="fmOk">👍 OK</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());return;}
+  fmM(`<h3>🤝 ${LZ('Farm Helpers','农场小帮手')}</h3><p class="fmsub">${LZ('Give a friend 1 snack and they help for 10 minutes — watering, picking and planting!','给朋友1份零食，他们帮忙10分钟——浇水、收菜、种菜！')}<br>ให้ขนม 1 ชิ้น เพื่อนจะมาช่วยรดน้ำ เก็บผัก ปลูกผัก 10 นาที</p>
+    <div class="fmgrid">${FMF.filter(f=>f.kid).map(f=>`<button data-h="${f.id}" ${snacks.length?'':'disabled'}>${fmFriendHTML(f)}<small>${LZ(f.en,f.zh)}</small><i>${f.th}</i></button>`).join('')}</div>
+    <p class="fmsub" style="text-align:center">${snacks.length?LZ('Snack: ','零食：')+FMI[snacks[0]].e+' '+fmN(snacks[0]):'🥐 '+LZ('No snacks — get some at Bear’s Bakery or Penguin’s Ice Cream!','没有零食——去小熊面包店或企鹅冰淇淋买吧！')+'<br>ยังไม่มีขนม ไปแลกที่ร้านขนมหมีน้อยหรือไอศกรีมเพนกวินนะ'}</p>`,m=>m.querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>{const k=snacks[0];if(!k)return;fmTake({[k]:1});S.help={f:b.dataset.h,until:Date.now()+600000};fmMClose(true);fmHelperStart();
+      const f=FMF.find(q=>q.id===b.dataset.h);fmTalk(f.boy?'ขอบคุณครับ เดี๋ยวช่วยทำฟาร์มนะ':'ขอบคุณค่ะ เดี๋ยวช่วยทำฟาร์มนะ','Thanks! I’ll help on the farm!','谢谢！我来帮忙种地！',f.boy?.85:1.3);fmSaveSoon();}));}
+function fmHelperStart(){const S=FM.S;if(!S.help||S.help.until<=Date.now()){FM.hp=null;return;}if(!FM.hp||FM.hp.f!==S.help.f)FM.hp={f:S.help.f,u:7.95,v:11.5,tu:5,tv:9.6,w:0,face:1,idle:0,job:null,icon:null,iconT:0};}
+function fmHelperStep(dt){const S=FM.S,H=FM.hp;if(!H)return;const now=Date.now();if(!S.help||S.help.until<=now){if(!H.bye){H.bye=1;fmBan('👋 '+LZ('Your helper went home. Thank you!','小帮手回家了，谢谢！')+'<small>เพื่อนกลับบ้านแล้ว ขอบคุณนะ</small>',2400);}H.tu=7.95;H.tv=12.5;}
+  const du=H.tu-H.u,dv=H.tv-H.v,d=Math.hypot(du,dv);if(d>.05){const sp=Math.min(d,dt*3.4);H.u+=du/d*sp;H.v+=dv/d*sp;H.w+=dt*14;if(Math.abs(du-dv)>.01)H.face=(du-dv)>0?-1:1;return;}
+  if(H.bye){FM.hp=null;return;}H.w=0;if(H.job!=null){const i=H.job,p=S.plots[i],pn=fmPlotsN(S.lv);H.job=null;if(i<pn){if(!p){let c=S.sel;if(c==='magic'||!FMI[c]||FMI[c].type!=='crop')c='lettuce';S.plots[i]={c,pt:now,wt:0,g:0};H.icon='🌱';}
+      else if(fmGrow(p,now)>=1){const n=2;S.plots[i]=null;fmAdd(p.c,n);fmXP(n);H.icon='🧺';const [x,y]=fmIso(FMPL[i][0]+.48,FMPL[i][1]+.48,20);FM.ps.push({k:'fly',e:FMI[p.c].e,x,y,x0:x,y0:y,t:0,dur:.8,s:26});}
+      else if(!p.wt){p.wt=now;H.icon='💧';const [x,y]=fmIso(FMPL[i][0]+.48,FMPL[i][1]+.48,30);for(let k=0;k<6;k++)FM.ps.push({k:'drop',x:x+(Math.random()-.5)*20,y,vx:0,vy:60,g:300,life:.4,max:.4});}H.iconT=FM.t+1.2;fxTone({f:[900,1200],d:.06,v:.05});fmSaveSoon();}H.idle=.7;}
+  H.idle-=dt;if(H.idle>0)return;const pn=fmPlotsN(S.lv);let best=-1,bs=-1;for(let i=0;i<pn;i++){const p=S.plots[i],sc=!p?1:fmGrow(p,now)>=1?3:!p.wt?2:0;if(sc>bs||(sc===bs&&sc>0&&Math.random()<.3)){bs=sc;best=i;}}
+  if(bs>0){H.job=best;H.tu=FMPL[best][0]+.85;H.tv=FMPL[best][1]+.9;}else{H.tu=1.5+Math.random()*4;H.tv=8.8+Math.random()*.4;H.idle=2;}}
+// ---------- blacksmith ----------
+function fmSmithy(){const S=FM.S;fmWalk(-3.8,-.9);S.tools=S.tools||{can:0,sickle:0,rod:0,ham:0};
+  const rows=Object.entries(FMTOOL).map(([k,T])=>{const lv=S.tools[k]||0,max=T[4].length-1,cur=T[4][lv],nx=T[4][lv+1],cost=T[5][lv];return`<div class="fmtr ${nx&&fmHas(cost)?'ok':''}"><span class="fmget"><span>${T[0]}</span><small>${LZ(T[1],T[2])}</small></span>
+    <div style="flex:1;min-width:0"><b>${LZ(cur[0],cur[1])}${'⭐'.repeat(lv)}</b>${nx?`<br><small>→ ${LZ(nx[0]+': '+nx[3],nx[1]+'：'+nx[4])}<br>${nx[5]}</small>`:`<br><small>${LZ('Max level!','已满级！')} · สุดยอดแล้ว</small>`}</div>${nx?`<div class="fmgv" style="flex:none">${fmChip(cost)}</div><button data-u="${k}" ${fmHas(cost)?'':'disabled'}>${LZ('Upgrade','升级')}</button>`:'<span style="font-size:26px">🏆</span>'}</div>`;}).join('');
+  fmM(`<h3>⚒️ ${LZ('Beaver’s Blacksmith','河狸铁匠铺')}</h3><p class="fmsub">${LZ('Bring treasures from the mine to make your tools better!','把矿洞里的宝物拿来，升级你的工具！')} · เอาของจากเหมืองมาอัปเกรดเครื่องมือ</p><div class="fmlist">${rows}</div>`,m=>m.querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{const k=b.dataset.u,T=FMTOOL[k],lv=S.tools[k]||0,cost=T[5][lv];if(!cost||!fmHas(cost))return;fmTake(cost);S.tools[k]=lv+1;
+    [0,250,500].forEach(ms=>setTimeout(()=>{FX.clink?FX.clink():0;const [x,y]=fmIso(-3.3,-.9,10);for(let i=0;i<8;i++)FM.ps.push({k:'cd',x,y,vx:(Math.random()-.5)*120,vy:-80-Math.random()*60,g:300,life:.5,max:.5,c:'#ffd166',r:2.5});},ms));
+    setTimeout(()=>{FX.fanfare();const nx=T[4][lv+1];fmBan(T[0]+' '+LZ(nx[0]+' '+T[1]+'!',nx[1]+T[2]+'！')+'<small>'+T[3]+' '+nx[2]+' · '+nx[5]+'</small>',3000);},800);fmXP(10);fmSaveSoon();fmSmithy();}));
+  if(!FM.smSaid){FM.smSaid=1;fmTalk('ช่างบีเวอร์ช่วยอัปเกรดเครื่องมือได้นะ','Beaver can make your tools better!','河狸可以帮你升级工具！');}}
+function fmToolSpread(i,what){const S=FM.S,lv=(S.tools||{})[what==='water'?'can':'sickle']||0;if(!lv||FM.spreading)return;const pn=fmPlotsN(S.lv),r=Math.floor(i/4),c=i%4,now=Date.now();let L=[];
+  if(what==='water'){if(lv>=3)L=[...Array(pn).keys()];else if(lv>=2)L=[...Array(pn).keys()].filter(j=>Math.floor(j/4)===r||j%4===c);else L=[i-4,i+4,c>0?i-1:-1,c<3?i+1:-1];}
+  else{if(lv>=2)L=[...Array(pn).keys()];else L=[i-4,i+4,c>0?i-1:-1,c<3?i+1:-1];}
+  FM.spreading=1;try{L.forEach(j=>{if(j<0||j>=pn||j===i)return;const p=S.plots[j];if(!p)return;if(what==='water'&&!p.wt&&fmGrow(p,now)<1){p.wt=now;const [x,y]=fmIso(FMPL[j][0]+.48,FMPL[j][1]+.48,30);for(let k=0;k<5;k++)FM.ps.push({k:'drop',x:x+(Math.random()-.5)*20,y,vx:0,vy:70,g:300,life:.4,max:.4});}
+    else if(what==='harvest'&&fmGrow(p,now)>=1)fmPlotTap(j,true);});}finally{FM.spreading=0;}}
+// ---------- onsen (extends play) ----------
+{const PL1=fmPlay;fmPlay=function(k){if(k==='onsen'){if(FM.play)return;FM.ride=null;fmWalk(-7.0,2.2);FM.play={k,t:0,w:1};}else PL1(k);};
+ const PS1=fmPlayStep;fmPlayStep=function(dt){const P=FM.play;if(!P||P.k!=='onsen')return PS1(dt);const B=FM.bk;if(P.w){if(Math.hypot(B.u-B.tu,B.v-B.tv)<.05){P.w=0;P.t=0;FX.splash?FX.splash():0;fmTalk('อาบน้ำแร่ อุ่นสบายจัง','Ahh, the hot spring is so warm!','啊，温泉好暖和！');}return;}
+  P.t+=dt;B.u=-7.6;B.v=1.4;B.z=-10;if(Math.random()<.1){const [x,y]=fmIso(B.u,B.v,20);FM.ps.push({k:'e',e:Math.random()<.5?'❤️':'💨',x:x+(Math.random()-.5)*30,y,vx:0,vy:-25,g:-4,life:1.4,max:1.4,s:14});}
+  if(P.t>5){B.z=0;B.u=B.tu=-6.7;B.v=B.tv=2.3;FM.play=null;fmXP(2);fmHeart(B.u,B.v,50);}};}
+// ---------- per-frame + festival runtime ----------
+function fmHMStep(dt){if(FM.space)return;fmFwStep(dt);fmHelperStep(dt);if(FM.show){FM.show.t+=dt;if(FM.show.t>4.5)FM.show=null;}if(FM.cont){FM.cont.t+=dt;if(FM.cont.t>3.2)FM.cont=null;}
+  if(FM.lant)FM.lant=FM.lant.filter(L=>{L.z+=dt*28;L.u-=dt*.15;return L.z<900;});
+  if(fmFest()[0]==='songkran'){if(!FM.sk||!FM.sk.length)FM.sk=[['miguel',3.2,15.0],['tongta',6.2,17.2],['angpao',8.8,14.8]].map(([f,u,v])=>({f,u,v,tu:u,tv:v,w:0,face:1,wt:0,wet:0}));
+    FM.sk.forEach(k=>{k.wt-=dt;if(k.wt<=0){k.wt=2+Math.random()*3;k.tu=1+Math.random()*10;k.tv=14.8+Math.random()*2.4;}const du=k.tu-k.u,dv=k.tv-k.v,d=Math.hypot(du,dv);if(d>.05){const sp=Math.min(d,dt*1.4);k.u+=du/d*sp;k.v+=dv/d*sp;k.w+=dt*12;if(Math.abs(du-dv)>.01)k.face=(du-dv)>0?-1:1;}
+      if(Math.random()<dt*.35&&!FM.modal){const [x,y]=fmIso(k.u,k.v,30);for(let i=0;i<8;i++)FM.ps.push({k:'drop',x,y,vx:(k.face<0?1:-1)*(80+Math.random()*60),vy:-60-Math.random()*40,g:300,life:.6,max:.6});}});}else FM.sk=[];}
+function fmWetFX(c,W,H){if(!FM.wet||FM.wet<FM.t)return;const a=Math.min(1,(FM.wet-FM.t)/1.6);c.fillStyle=`rgba(120,200,255,${.18*a})`;c.fillRect(0,0,W,H);const R=fmRng(Math.floor(FM.wet*10));for(let i=0;i<26;i++){const x=R()*W,y=R()*H,r=6+R()*16;c.fillStyle=`rgba(255,255,255,${.35*a})`;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=`rgba(80,170,230,${.5*a})`;c.lineWidth=2;c.stroke();}}
+function fmHMOpen(){const S=FM.S,f=fmFest(),sea=fmSeason();fmHelperStart();if((S.tut||0)<4)return;setTimeout(()=>{if(!FM||!FM.on||FM.modal)return;fmBan(f[1]+' '+LZ('Today: '+f[2],'今天：'+f[3])+'<small>'+f[4]+' · '+f[7]+' · '+sea[1]+' '+sea[4]+'</small>',4200);fmTalk('วันนี้มีเทศกาล'+f[4]+' ไปเล่นกันเลย','Today is '+f[2]+'!','今天是'+f[3]+'！');},5200);}
+
+{const PT=fmPlotTap;fmPlotTap=function(i,quiet){const act=fmPlotAct(i);PT(i,quiet);if(!FM.spreading&&(act==='water'||act==='harvest')){const B=FM.bk,tu=B.tu,tv=B.tv;fmToolSpread(i,act);B.tu=tu;B.tv=tv;}};}
 // ---------- SAVE ANYWHERE: whole-game backup code + short cloud code ----------
 const SVX=/^bpb_(album|photo|lang|sound|cloud|cloudt|cloudh|svmsg)$/;
 let SVDB=null,svP=null,svBusy=false,svArm=0;
