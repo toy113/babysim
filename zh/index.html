@@ -416,6 +416,12 @@ body.trk #trkui{display:block}body.trk #bottom{display:none!important}
 .fqmap button em{font-style:normal;font-size:30px}.fqmap button b{font-size:13px}.fqmap button small{font-size:10.5px;color:#6a5a88;font-weight:700;line-height:1.15}.fqmap button i{font-style:normal;font-size:12px;color:#f4a300}
 .fqmap button.next{border-color:#ffb703;background:#fff3c4;animation:fqpulse 1.4s infinite}
 .fqmap button:disabled{opacity:.5}
+.fqage{display:flex;gap:6px;margin:6px 0 2px}
+.fqage button{flex:1;border-radius:16px;padding:5px 4px;background:#f1f3f5;border:3px solid #e9ecef;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.fqage button span{font-size:24px}.fqage button b{font-size:14px}.fqage button small{font-size:10.5px;color:#6a5a88;font-weight:700}
+.fqage button.on{background:#e7f5ff;border-color:#3a86ff}
+.fqsc.left .fqa{left:10px;top:92px}.fqsc.right .fqa{left:166px;top:92px}
+.ktage button{font-size:13px}.ktmode.ktage button.on{background:#e3fcef;border-color:#2ec4b6}
 @media (max-width:420px){.fqq{font-size:18px}.fqo button{min-height:84px}.fqo button.em{font-size:46px}.fqpic{font-size:36px}}
 #kart{display:none;position:fixed;inset:0;z-index:15;background:#5ab8f5;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 body.kton #kart{display:block}
@@ -7847,7 +7853,7 @@ function ktStart(ti,demo){const K=KT,T=KTS[ti];K.ti=ti;K.T=T;K.segs=ktBuild(ti);
   K.racers=[];const slots=[[0,-.35],[0,.35],[1,-.35],[1,.35],[2,.35],[2,-.35]];
   roster.forEach((c,i)=>K.racers.push({c,d:-(slots[i][0]+1)*460,x:slots[i][1],v:0,ai:1,sk:T.ai*(.97+R()*.06)+(prank&&c===bci?.03:0),boss:c===bci,prT:c===bci?5+R()*3:9+R()*8,say:null,tx:slots[i][1],tw:R()*4,bub:0,spin:0,bst:0,itT:5+R()*6,fin:0,lean:0,ph:R()*6}));
   const P={c:pc,d:-3*460,x:slots[5][1],v:0,ai:demo?1:0,sk:T.ai,tx:slots[5][1],tw:0,bub:0,spin:0,bst:0,itT:99,fin:0,lean:0,ph:0,me:1};K.racers.push(P);K.P=P;
-  K.racers.forEach(r=>r.z=ktMod(r.d,K.L));Object.assign(K,{demo:!!demo,state:demo?'go':'count',cd:3.6,beep:4,item:null,roul:0,boostT:0,starT:0,magT:0,flyT:0,slowT:0,airT:0,wob:0,coins:0,bgOff:0,shots:[],ps:[],wx:[],rt:0,lapShown:1,place:6,lastPlace:6,ovT:0,lastSeg:0,steer:0,doneT:0,res:null,bumpT:0,prank,boss:K.racers.find(r=>r.boss)||null,drops:[],eshots:[],bubT:0,spinT:0,hitT:0,shieldT:0,splat:[],warn:0,pity:0,tauntT:0,beatBoss:false,given:0,rings:[],cheerT:0,qon:!demo&&K.S.quiz!==false,qg:K.segs.filter(q=>q.quiz).map(q=>q.i),qcur:null,qdone:{},qok:0,qn:0,qsub:{},qused:{}});kqBanner(null);
+  K.racers.forEach(r=>r.z=ktMod(r.d,K.L));Object.assign(K,{demo:!!demo,state:demo?'go':'count',cd:3.6,beep:4,item:null,roul:0,boostT:0,starT:0,magT:0,flyT:0,slowT:0,airT:0,wob:0,coins:0,bgOff:0,shots:[],ps:[],wx:[],rt:0,lapShown:1,place:6,lastPlace:6,ovT:0,lastSeg:0,steer:0,doneT:0,res:null,bumpT:0,prank,boss:K.racers.find(r=>r.boss)||null,drops:[],eshots:[],bubT:0,spinT:0,hitT:0,shieldT:0,splat:[],warn:0,pity:0,tauntT:0,beatBoss:false,given:0,rings:[],cheerT:0,qon:!demo&&K.S.quiz!==false,qg:K.segs.filter(q=>q.quiz).map(q=>q.i),qcur:null,qdone:{},qok:0,qn:0,qsub:{},qused:{},qused2:{}});kqBanner(null);
   K.scr=demo?'menu':'race';K.keyL=K.keyR=0;K.steer=0;if(!demo){ktHudShow(true);try{const tb=$('ktTop').getBoundingClientRect(),cr=K.cv.getBoundingClientRect();K.barY=tb.bottom-cr.top+20;}catch(e){}ktEngine(true);ktMusic(true);setTimeout(()=>{if(!KT||!KT.on||KT.state!=='count')return;if(KT.boss){const bn=ktBossN(KTC[KT.boss.c]);ktSay('ระวัง'+bn.th+'นะ ชอบแกล้ง','Watch out for '+bn.en+'!','小心'+bn.zh+'！');KT.boss.say={t:'😈 จับฉันให้ได้สิ!',T:3};}else ktSay('พร้อมไหม','Ready?','准备好了吗？');},300);}else{ktHudShow(false);}
   ktHud(true);}
 // ---------- update ----------
@@ -8158,10 +8164,11 @@ function ktMenuChar(fromRace){const K=KT;K.scr='menu';K.res=null;if(fromRace||!K
 function ktMenuTrack(){const K=KT,S=K.S,m=$('ktMenu'),ch=KTC.find(c=>c[0]===S.ch)||KTC[0];m.className='on';
   m.innerHTML=`<div class="ktpan"><div class="kthead"><button id="ktBack">◀</button><div class="ktme">${ktCharHTML(ch,1)}<div><b>${LZ(ch[2],ch[3])}</b><small>${ch[4]}</small></div></div><div class="ktbank">🪙 ${S.coins||0}</div></div>
    <div class="ktmode"><button data-m="nice" class="${S.mode==='nice'?'on':''}">😊 ${LZ('Friendly rivals','友好对手')}<small>คู่แข่งใจดี</small></button><button data-m="prank" class="${S.mode!=='nice'?'on':''}">😈 ${LZ('Tricky rivals','调皮对手')}<small>คู่แข่งขี้แกล้ง</small></button></div>
-   <div class="ktmode"><button data-q="1" class="${S.quiz!==false?'on':''}">📚 ${LZ('Quiz gates','答题门')}<small>ตอบคำถาม ป.1 ระหว่างแข่ง</small></button><button data-q="0" class="${S.quiz===false?'on':''}">🏁 ${LZ('Just race','只比赛')}<small>แข่งอย่างเดียว</small></button></div>${S.quiz!==false?`<div class="ktlearn"><b>📚 ${LZ('My knowledge book','我的知识本')} · สมุดความรู้</b>${Object.keys(KQSUB).map(k=>`<span title="${KQSUB[k][1]}">${KQSUB[k][0]} ${S.learn&&S.learn[k]?S.learn[k][0]:0}</span>`).join('')}</div>`:''}
+   <div class="ktmode"><button data-q="1" class="${S.quiz!==false?'on':''}">📚 ${LZ('Quiz gates','答题门')}<small>ตอบคำถาม ป.1 ระหว่างแข่ง</small></button><button data-q="0" class="${S.quiz===false?'on':''}">🏁 ${LZ('Just race','只比赛')}<small>แข่งอย่างเดียว</small></button></div>${S.quiz!==false?`<div class="ktmode ktage">${['4','6','7'].map(a=>`<button data-qa="${a}" class="${(S.qage||'7')===a?'on':''}">${FQAGEN[a][0]} ${LZ(FQAGEN[a][2],FQAGEN[a][3])}<small>${FQAGEN[a][1]}</small></button>`).join('')}</div>`:''}${S.quiz!==false?`<div class="ktlearn"><b>📚 ${LZ('My knowledge book','我的知识本')} · สมุดความรู้</b>${Object.keys(KQSUB).map(k=>`<span title="${KQSUB[k][1]}">${KQSUB[k][0]} ${S.learn&&S.learn[k]?S.learn[k][0]:0}</span>`).join('')}</div>`:''}
    <p class="ktsub">${LZ('Pick a race track!','选一条赛道！')} · เลือกสนามแข่ง</p><div class="kttr">${KTS.map((T,i)=>{const lock=i>=(S.unl||1),st=S.st[T.id]||0,cup=S.cup[T.id];return`<button data-t="${i}" ${lock?'disabled':''} style="--a:${T.sky[0]};--b:${T.gr[0]}">
     <span class="kte">${lock?'🔒':T.e}</span><b>${i+1}. ${LZ(T.en,T.zh)}</b><i>${T.th}</i><em>${'⭐'.repeat(st)}${'<s>☆</s>'.repeat(3-st)}</em>${cup?`<u>${cup}</u>`:''}${S.mode!=='nice'&&!lock?`<small class="ktbs">${(S.boss||{})[T.id]?'😵':'😈'} ${ktBossN(KTC.find(c=>c[0]===T.boss)).th}</small>`:''}</button>`;}).join('')}</div>
    <p class="ktsub">${LZ('Finish a track to open the next one!','完成一条赛道就能打开下一条！')} · แข่งจบ 1 สนาม จะเปิดสนามต่อไป</p></div>`;
+  m.querySelectorAll('button[data-qa]').forEach(b=>b.onclick=()=>{S.qage=b.dataset.qa;ktSave();const A=FQAGEN[S.qage];ktSay('คำถามสำหรับเด็ก '+A[1],A[2]+' questions',A[3]+'的题目');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   m.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{S.quiz=b.dataset.q==='1';ktSave();ktSay(S.quiz?'เปิดประตูคำถาม ขับเข้าประตูที่ถูกนะ':'แข่งอย่างเดียว',S.quiz?'Quiz gates on!':'Just racing!',S.quiz?'答题门开启！':'只比赛！');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   m.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ktSave();if(S.mode==='nice')ktSay('คู่แข่งใจดี','Friendly rivals','友好对手');else ktSay('คู่แข่งขี้แกล้ง ระวังเปลือกกล้วยนะ','Tricky rivals! Watch out!','调皮对手！小心！');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   $('ktBack').onclick=()=>ktMenuChar();m.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;const T=KTS[i];m.className='';K.scr='race';ktSay(T.th,T.en,T.zh);ktStart(i,false);});}
@@ -8380,7 +8387,7 @@ function kqGen(s,lv){const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
   if(s==='hi'){const i=Math.floor(R()*7),D=KQDAY;const t=pk(['next','prev','color']);if(t==='color'){const w=kqPick(D,2,[D[i]]);return{s,th:`สีประจำวัน${D[i][0]} คือสีอะไร?`,en:`What is the Thai colour of ${D[i][1]}?`,zh:`${D[i][2]}的泰国代表色是？`,pic:'',o:[D[i][3],w[0][3],w[1][3]]};}
     const j=t==='next'?(i+1)%7:(i+6)%7,w=kqPick(D,2,[D[j],D[i]]);return{s,th:t==='next'?`วันนี้วัน${D[i][0]} พรุ่งนี้วันอะไร?`:`วันนี้วัน${D[i][0]} เมื่อวานวันอะไร?`,en:t==='next'?`Today is ${D[i][1]}. Tomorrow is…?`:`Today is ${D[i][1]}. Yesterday was…?`,zh:t==='next'?`今天${D[i][2]}，明天是？`:`今天${D[i][2]}，昨天是？`,pic:'📅',o:[D[j][0],w[0][0],w[1][0]]};}
   return null;}
-function kqNext(ti){const K=KT,T=KTS[ti],foc=T.subj||['ma','th','sc'],all=Object.keys(KQSUB);K.qused=K.qused||{};const rec=K.S.qrec||(K.S.qrec=[]);
+function kqNext(ti){const K=KT;{const age=K.S.qage||'7';if(age!=='7'){K.qused2=K.qused2||{};for(let g=0;g<20;g++){const q=fqQuestion(age==='4'?'mix':'mix6',K.qused2,true);if(q){q.s=fqToKs(q.c);return q;}}}}const T=KTS[ti],foc=T.subj||['ma','th','sc'],all=Object.keys(KQSUB);K.qused=K.qused||{};const rec=K.S.qrec||(K.S.qrec=[]);
   for(let g=0;g<30;g++){const s=Math.random()<.65?foc[Math.floor(Math.random()*foc.length)]:all[Math.floor(Math.random()*all.length)];let q=null;
     const bank=KQB.filter(b=>b.s===s&&!rec.includes(b.id)&&!K.qused[b.id]);const gen=['ma','th','en','hi'].includes(s);if(bank.length&&(!gen||Math.random()<.45))q=Object.assign({},bank[Math.floor(Math.random()*bank.length)]);else if(gen)q=kqGen(s,ti);if(!q)continue;
     if(q.id){K.qused[q.id]=1;rec.push(q.id);if(rec.length>60)rec.shift();}
@@ -8521,11 +8528,6 @@ function fqGen(c){const R=Math.random;
   if(c==='en'){const T=KQEN.slice(0,12),L=fqPk(T),w=kqPick(T,2,[L]);if(R()<.5)return{c,th:`รูปไหนขึ้นต้นด้วย ${L[0]}?`,en:`Which starts with ${L[0]}?`,zh:`哪个以${L[0]}开头？`,pic:L[0],o:[L[2],w[0][2],w[1][2]],x:L[0]+' for '+L[1]};return{c,th:`${L[1]} ขึ้นต้นด้วยตัวอะไร?`,en:`“${L[1]}” starts with…?`,zh:`“${L[1]}”以哪个字母开头？`,pic:L[2],o:[L[0],w[0][0],w[1][0]],x:L[0]+' for '+L[1]};}
   if(c==='add'){const a=1+Math.floor(R()*3),b=1+Math.floor(R()*(5-a)),e=fqPk(FQPIC);return{c,th:`${e} ${a} บวก ${b} ได้เท่าไร?`,en:`${a} + ${b} = ?`,zh:`${a} + ${b} = ?`,pic:e.repeat(a)+' ➕ '+e.repeat(b),o:[String(a+b),...kqNear(a+b,1,8)]};}
   return null;}
-function fqQuestion(c,used){const cats=c==='mix'?Object.keys(FQC).filter(k=>k!=='mix').concat(['num1','num2']):[c];
-  for(let g=0;g<40;g++){let k=fqPk(cats);if(k==='num')k=Math.random()<.5?'num1':'num2';const base=k.replace(/[12]$/,'');const bank=FQB.filter(q=>q.c===base&&!used[q.id]);let q=null;
-    if(bank.length&&(Math.random()<.5||!['num1','num2','col','add','pos','pair','th','en'].includes(k)))q=Object.assign({},fqPk(bank));if(!q)q=fqGen(k);if(!q&&bank.length)q=Object.assign({},fqPk(bank));if(!q)continue;
-    const key=q.id||(q.th+q.o[0]);if(used[key])continue;used[key]=1;q.c=q.c||base;const op=q.o.map((v,i)=>({v,ok:!i}));for(let i=op.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[op[i],op[j]]=[op[j],op[i]];}q.opts=op.map(x=>x.v);q.a=op.findIndex(x=>x.ok);return q;}
-  return null;}
 {const N3=fmNew;fmNew=function(){const S=N3();S.school={st:{},unl:1};S.qsign={d:-1,done:{}};return S;};}
 const FQSPOTS=[[2.6,-5.6],[-7.6,8.8],[9.1,8.4],[16.6,9.3],[-6.2,19.0],[6.3,22.6],[15.0,15.6],[-4.4,-5.0],[17.4,-3.0],[21.0,12.8],[-9.8,16.6],[11.4,-6.0]];
 function fqSpots(){const d=fmDayIdx(),R=fmRng(d*7+3),a=FQSPOTS.map((p,i)=>[R(),i]).sort((x,y)=>x[0]-y[0]).slice(0,5).map(x=>x[1]);return a;}
@@ -8543,22 +8545,6 @@ function fqDraw(add,t,now,night){const c=FM.cx,S=FM.S;
     fmHit(fmRect(FQSU-.2,FQSV-.2,FQSU1+.7,FQSV1+.7,95),FQSU1+FQSV1+.5,()=>{fmWalk(-1.4,16.9);fqSchoolUI();});}
   const st=fqSignState();fqSpots().forEach(i=>{if(st.done[i])return;const [u,v]=FQSPOTS[i];if(!fmVis(u,v,60))return;add(u+v+.1,()=>{fmShadow(u,v,10);fmPost(u,v,0,30,'#8d5524',3);const b=Math.abs(Math.sin(t*3+i))*3,[x,y]=fmIso(u,v,30+b);c.fillStyle='#fff';c.strokeStyle='#ff9f1c';c.lineWidth=3;c.beginPath();c.roundRect(x-16,y-26,32,28,8);c.fill();c.stroke();c.fillStyle='#ff6b35';c.font='900 22px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',x,y-11);c.textBaseline='alphabetic';if(Math.sin(t*4+i)>.6)c.drawImage(eimg('✨'),x+10,y-34,14,14);});
     const [x,y]=fmIso(u,v);fmHit([x-22,y-64,x+22,y+6],u+v+.6,()=>fqSign(i));});}
-function fqSign(i){const st=fqSignState();if(st.done[i])return;const [u,v]=FQSPOTS[i];fmWalk(u+.4,v+.5);const unl=FM.S.school&&FM.S.school.unl||1,cats=FQS.slice(0,Math.max(3,Math.min(FQS.length-1,unl+1)));const q=fqQuestion(fqPk(cats),{});if(!q)return;
-  fqRun([q],{title:'❓ '+LZ('Question sign','问题牌')+' · ป้ายคำถาม',sign:1},(firstOk)=>{st.done[i]=1;const left=fqSpots().filter(k=>!st.done[k]).length;const gift=fqPk(['carrot','corn','strawberry','apple','tomato','banana']);if(FMI[gift])fmAdd(gift,2);fmXP(4);
-    let bonus='';if(!left){FM.S.seeds.magic=(FM.S.seeds.magic||0)+2;fmSeedsUI();bonus=`<div class="fmgift">🌈 ×2 · ${LZ('All 5 signs today!','今天5个问题牌都完成了！')}<br><small>ตอบป้ายคำถามครบ 5 ป้ายแล้ว!</small></div>`;FX.fanfare&&FX.fanfare();}
-    fmM(`<div class="fmdone"><div class="fmbig">🦉</div><h3>${LZ('Great thinking!','想得真好！')}</h3><p>เก่งมาก! ได้ของรางวัล · ${LZ('signs left today: ','今天还剩：')}${left}</p><div class="fmgift">${FMI[gift]?FMI[gift].e+' ×2 · ':''}⭐ XP +4</div>${bonus}<button id="fmOk">👍 ${LZ('OK','好')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());fmSaveSoon();});}
-function fqSchoolUI(){const S=FM.S;S.school=S.school||{st:{},unl:1};const sc=S.school,tot=Object.values(sc.st).reduce((a,b)=>a+b,0);
-  fmM(`<h3>🏫 ${LZ('Teacher Owl’s School','猫头鹰老师的学校')}</h3><p class="fmsub">🦉 ${LZ('Pick a stage! Every stage has 5 questions.','选一关！每关5道题。')} · เลือกด่าน ด่านละ 5 ข้อ · ⭐ ${tot}/${FQS.length*3}</p>
-   <div class="fqmap">${FQS.map((k,i)=>{const n=i+1,lock=n>sc.unl,st=sc.st[n]||0,C=FQC[k.replace(/[12]$/,'')];return`<button data-s="${n}" ${lock?'disabled':''} class="${n===sc.unl&&!st?'next':''}"><em>${lock?'🔒':C[0]}</em><b>${LZ('Stage','第')} ${n}${LZ('','关')}</b><small>${C[1]}</small><i>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</i></button>`;}).join('')}</div>
-   ${sc.unl>FQS.length?`<button class="fmbtn" id="fqEnd" style="display:block;margin:10px auto 0">🎲 ${LZ('Bonus stage (mixed)','奖励关（综合）')} · ด่านพิเศษ</button>`:''}`,m=>{m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>fqStage(+b.dataset.s));if($('fqEnd'))$('fqEnd').onclick=()=>fqStage(FQS.length+1);});
-  if(!FM.fqSaid){FM.fqSaid=1;fmTalk('ครูฮูกมีด่านความรู้ เลือกด่านเลยนะ','Teacher Owl has quiz stages! Pick one!','猫头鹰老师有闯关题！选一关吧！');}}
-function fqStage(n){const k=n>FQS.length?'mix':FQS[n-1],used={},qs=[];for(let i=0;i<5;i++){const q=fqQuestion(k,used);if(q)qs.push(q);}const C=FQC[k.replace(/[12]$/,'')];
-  fqRun(qs,{title:`${C[0]} ${LZ('Stage','第')} ${Math.min(n,FQS.length+1)}${LZ('','关')} · ${C[1]}`},(ok)=>{const S=FM.S,sc=S.school,stars=ok>=5?3:ok>=3?2:1,first=!sc.st[n];const better=stars>(sc.st[n]||0);if(n<=FQS.length){sc.st[n]=Math.max(sc.st[n]||0,stars);if(n>=sc.unl)sc.unl=n+1;}
-    let gift='';if(first&&n<=FQS.length){S.seeds.magic=(S.seeds.magic||0)+1;fmSeedsUI();fmAdd('medal',1);fmXP(10);gift='🌈 ×1 · 🏅 ×1 · ⭐ XP +10';}else{fmXP(better?6:3);gift='⭐ XP +'+(better?6:3);}fmSaveSoon();FX.fanfare&&FX.fanfare();
-    const nx=n+1;fmM(`<div class="fmdone fqdone"><div class="fmbig">🦉</div><h3>${LZ('Stage clear!','过关啦！')} <small>ผ่านด่านแล้ว!</small></h3><div class="fqstars">${'⭐'.repeat(stars)}${'<s>☆</s>'.repeat(3-stars)}</div>
-      <p>${LZ(`First try: ${ok}/5`,`一次答对：${ok}/5`)} · ตอบถูกครั้งแรก ${ok} ข้อ</p><div class="fmgift">${gift}</div>
-      <div class="fqbtns">${nx<=FQS.length+1&&(nx<=FQS.length||sc.unl>FQS.length)?`<button id="fqNext" class="fmbtn">▶️ ${LZ('Next stage','下一关')}</button>`:''}<button id="fqMap" class="fmbtn b">🏫 ${LZ('Stages','关卡')}</button></div></div>`,()=>{if($('fqNext'))$('fqNext').onclick=()=>fqStage(nx);$('fqMap').onclick=fqSchoolUI;});
-    fmTalk(stars===3?'สุดยอด ได้สามดาว เก่งมาก':'ผ่านด่านแล้ว เก่งมาก',stars===3?'Amazing! Three stars!':'Stage clear! Great job!',stars===3?'太棒了！三颗星！':'过关啦！真棒！');});}
 function fqScene(sc){const A=`<span class="fqa">${sc.a}</span>`;if(sc.p==='in')return`<div class="fqsc in"><div class="fqbox">${A}<div class="fqlip"></div></div></div>`;
   return`<div class="fqsc ${sc.p}"><span class="fqb">${sc.b}</span>${A}</div>`;}
 function fqRun(qs,opt,done){let i=0,firstOk=0;const show=()=>{const q=qs[i];let miss=0;const dots=qs.length>1?qs.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join(''):'';
@@ -8571,6 +8557,121 @@ function fqRun(qs,opt,done){let i=0,firstOk=0;const show=()=>{const q=qs[i];let 
         setTimeout(()=>{i++;if(i<qs.length)show();else done(firstOk);},q.x?2100:1300);}
       else{miss++;b.classList.add('no');b.disabled=true;fxTone({f:[420,330],d:.2,v:.06,type:'triangle'});if(miss>=2){const r=m.querySelector(`button[data-k="${q.a}"]`);r.classList.add('hint');fmTalk('คำตอบคือข้อนี้นะ','It’s this one!','是这个哦！');}else fmTalk('ลองใหม่นะ','Try again!','再试一次！');}});});};show();}
 function fqOpen(){if(!$('fmSchool')&&$('farm')){const b=document.createElement('button');b.id='fmSchool';b.innerHTML='<span>🦉</span><small>ด่านความรู้</small>';b.onclick=()=>{if(FM&&!FM.modal)fqSchoolUI();};$('farm').appendChild(b);}}
+
+// ---------- SCHOOL LEVELS: ages 4–5, 6 and 7 (P.1) ----------
+Object.assign(FQC,{n20:['🔢','นับเลข 1–20','Numbers to 20','数到20'],add10:['➕','บวกเลขไม่เกิน 10','Adding to 10','10以内加法'],sub10:['➖','ลบเลขไม่เกิน 10','Taking Away','10以内减法'],cmp:['⚖️','มากกว่า น้อยกว่า','More or Less','比大小'],
+ ord:['🥇','ลำดับที่','Which Place?','第几个'],coin:['🪙','เงินเหรียญ','Thai Coins','泰铢硬币'],th44:['🐔','พยัญชนะ ก–ฮ','Thai Consonants','泰语辅音'],vow:['🔤','สระ','Vowels','元音'],opp:['↔️','คำตรงข้าม','Opposites','反义词'],
+ abc:['🔠','A–Z','A to Z','字母A–Z'],enw:['💬','คำศัพท์อังกฤษ','English Words','英语单词'],body:['👀','ร่างกายของเรา','My Body','我的身体'],life:['🌳','สิ่งมีชีวิต','Living Things','生物'],ani6:['🐣','โลกของสัตว์','Animal World','动物世界'],
+ ana:['🔗','อะไรคู่กับอะไร','What Goes Together','类比'],lr:['👈','ซ้าย ขวา','Left & Right','左和右'],safe6:['🛡️','สุขภาพ ปลอดภัย มารยาท','Healthy & Safe','健康安全'],mix6:['🏆','รวมทุกเรื่อง 6 ขวบ','Age 6 Challenge','6岁综合'],
+ n100:['💯','ตัวเลขถึง 100','Numbers to 100','100以内的数'],add20:['➕','บวกเลขไม่เกิน 20','Adding to 20','20以内加法'],sub20:['➖','ลบเลขไม่เกิน 20','Subtracting','20以内减法'],word:['📝','โจทย์ปัญหา','Story Sums','应用题'],
+ money:['💰','เงินและการซื้อของ','Money & Shopping','钱和购物'],clock:['🕒','ดูนาฬิกา','Telling Time','看钟表'],tone:['✍️','วรรณยุกต์','Tone Marks','声调符号'],rhyme:['🎵','คำคล้องจอง','Rhyming Words','押韵词'],
+ 'k:th':['📖','ภาษาไทย ป.1','Thai (P.1)','泰语'],spell:['🔡','สะกดคำอังกฤษ','Spelling','拼写'],'k:sc':['🔬','วิทยาศาสตร์','Science','科学'],'k:so':['🌏','สังคมศึกษา','Social Studies','社会'],'k:hi':['📅','วัน เดือน เวลา','Days & Months','日期'],
+ 'k:he':['💪','สุขศึกษา','Health','健康'],'k:ar':['🎨','ศิลปะ ดนตรี','Arts & Music','艺术音乐'],'k:wo':['🧹','งานบ้านและเทคโนโลยี','Life Skills & Tech','生活与科技'],'k:iq':['🧠','เชาวน์ปัญญา','Thinking','思维'],mix7:['🏆','รวมทุกเรื่อง ป.1','P.1 Challenge','一年级综合']});
+const FQS6=['n20','add10','sub10','cmp','ord','coin','th44','vow','opp','abc','enw','body','life','ani6','ana','lr','safe6','mix6'];
+const FQS7=['n100','add20','sub20','word','money','clock','tone','rhyme','k:th','spell','k:sc','k:so','k:hi','k:he','k:ar','k:wo','k:iq','mix7'];
+const FQAGE={4:FQS,6:FQS6,7:FQS7},FQAGEN={4:['🐣','4–5 ขวบ','Age 4–5','4–5岁'],6:['🐥','6 ขวบ','Age 6','6岁'],7:['🦅','7 ขวบ (ป.1)','Age 7 (P.1)','7岁（一年级）']};
+const FQB2=`body|ส่วนไหนของร่างกายใช้มองเห็น?|Which part do we see with?|我们用哪个部位看？|👁️|👂|👃
+body|ส่วนไหนของร่างกายใช้ฟังเสียง?|Which part do we hear with?|我们用哪个部位听？|👂|👁️|✋
+body|ส่วนไหนของร่างกายใช้ดมกลิ่น?|Which part do we smell with?|我们用哪个部位闻？|👃|👂|🦶
+body|ส่วนไหนของร่างกายใช้รับรส?|Which part tastes food?|哪个部位尝味道？|👅|👁️|👂
+body|ส่วนไหนของร่างกายใช้เดิน?|Which part do we walk with?|我们用哪个部位走路？|🦶|✋|👂
+body|ส่วนไหนของร่างกายใช้เคี้ยวอาหาร?|Which part chews food?|哪个部位嚼食物？|🦷|👂|🦶
+body|คนเรามีนิ้วมือทั้งหมดกี่นิ้ว?|How many fingers do we have?|我们一共有几根手指？|10|5|20|มือ 2 ข้าง ข้างละ 5 นิ้ว รวม 10 นิ้ว|✋✋
+body|ประสาทสัมผัสมีกี่อย่าง?|How many senses do we have?|我们有几种感官？|5|3|10|ตา หู จมูก ลิ้น ผิวหนัง|
+ani6|นกทำรังอยู่ที่ไหน?|Where do birds build nests?|鸟在哪里筑巢？|🌳|🌊|🏜️||🐦
+ani6|สัตว์ไหนกินพืช?|Which animal eats plants?|哪种动物吃植物？|🐄|🦁|🐊|วัวกินหญ้า|
+ani6|สัตว์ไหนกินเนื้อ?|Which animal eats meat?|哪种动物吃肉？|🦁|🐄|🐰|สิงโตกินเนื้อ|
+ani6|สัตว์ไหนมีปีก?|Which animal has wings?|哪种动物有翅膀？|🦅|🐍|🐟||
+ani6|สัตว์ไหนมีครีบ?|Which animal has fins?|哪种动物有鳍？|🐟|🐔|🐶||
+ani6|สัตว์ไหนนอนตอนกลางวัน ตื่นตอนกลางคืน?|Which animal is awake at night?|哪种动物晚上醒着？|🦉|🐔|🐝|นกฮูกออกหากินตอนกลางคืน|
+ani6|ลูกของไก่เรียกว่าอะไร?|A baby hen is called a…?|小鸡叫什么？|🐥|🐛|🐸||🐔
+ani6|ผีเสื้อตอนเป็นเด็กคืออะไร?|A baby butterfly is a…?|蝴蝶小时候是？|🐛|🐜|🐞||🦋
+money|ธนบัตร 20 บาท สีอะไร?|What colour is the 20-baht note?|20泰铢纸币是什么颜色？|🟢|🔴|🟣|แบงก์ยี่สิบสีเขียว|💵
+money|ธนบัตร 100 บาท สีอะไร?|What colour is the 100-baht note?|100泰铢纸币是什么颜色？|🔴|🟢|🔵|แบงก์ร้อยสีแดง|💵
+money|ธนบัตร 50 บาท สีอะไร?|What colour is the 50-baht note?|50泰铢纸币是什么颜色？|🔵|🔴|🟢|แบงก์ห้าสิบสีฟ้า|💵
+money|ใช้อะไรวัดความยาว?|What measures length?|用什么量长度？|📏|⚖️|⏰||
+money|ใช้อะไรชั่งน้ำหนัก?|What measures weight?|用什么称重量？|⚖️|📏|🥄||
+clock|1 วันมีกี่ชั่วโมง?|How many hours in a day?|一天有几个小时？|24|12|60||🕐
+clock|1 ชั่วโมงมีกี่นาที?|How many minutes in an hour?|一小时有几分钟？|60|10|24||⏰
+clock|เข็มสั้นของนาฬิกาบอกอะไร?|The short hand shows the…?|钟表的短针表示？|ชั่วโมง|นาที|วัน||🕒`.split('\n').map((l,i)=>{const f=l.split('|');return{id:'g'+i,c:f[0],th:f[1],en:f[2],zh:f[3],o:[f[4],f[5],f[6]],x:f[7]||'',pic:f[8]||''};});
+FQB.push(...FQB2);
+function fqThNum(n){const d=['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];if(n===0)return'ศูนย์';if(n===100)return'หนึ่งร้อย';const t=Math.floor(n/10),u=n%10;let s=t===1?'สิบ':t===2?'ยี่สิบ':t>2?d[t]+'สิบ':'';s+=u===1&&t>0?'เอ็ด':d[u];return s;}
+const FQBODY=[['👁️','ตา','eye','眼睛'],['👂','หู','ear','耳朵'],['👃','จมูก','nose','鼻子'],['👄','ปาก','mouth','嘴'],['✋','มือ','hand','手'],['🦶','เท้า','foot','脚'],['🦷','ฟัน','tooth','牙齿'],['👅','ลิ้น','tongue','舌头']];
+const FQLIVE=['🐶','🐱','🌳','🌻','🐟','🐦','🐛','👶','🐄','🌵'],FQDEAD=['🪨','🚗','🧸','⚽','📱','🪑','✏️','🏠','🎈','🥄'];
+const FQEGG=['🐔','🐢','🐍','🐊','🐦','🦆','🐸'],FQLIVEB=['🐄','🐶','🐱','🐘','🐷','🐴','🐒','🐰'];
+const FQOPP=[['ใหญ่','เล็ก'],['สูง','เตี้ย'],['ร้อน','เย็น'],['เร็ว','ช้า'],['ยาว','สั้น'],['หนัก','เบา'],['มืด','สว่าง'],['เปียก','แห้ง'],['ขึ้น','ลง'],['เปิด','ปิด'],['ใกล้','ไกล'],['อ้วน','ผอม'],['ดีใจ','เสียใจ'],['ซ้าย','ขวา'],['หน้า','หลัง'],['มาก','น้อย'],['ใหม่','เก่า'],['สะอาด','สกปรก']];
+const FQVOW=[['มา','อา'],['ตา','อา'],['ขา','อา'],['ยา','อา'],['ปู','อู'],['ดู','อู'],['หู','อู'],['งู','อู'],['ปี','อี'],['มี','อี'],['ดี','อี'],['สี','อี']];
+const FQTONE=[['ไก่','ไม้เอก'],['ไข่','ไม้เอก'],['เต่า','ไม้เอก'],['พ่อ','ไม้เอก'],['แม่','ไม้เอก'],['ม้า','ไม้โท'],['บ้าน','ไม้โท'],['ช้าง','ไม้โท'],['น้ำ','ไม้โท'],['ไม้','ไม้โท'],['โต๊ะ','ไม้ตรี'],['ก๋วยเตี๋ยว','ไม้จัตวา'],['ปู','ไม่มี'],['ตา','ไม่มี'],['ปลา','ไม่มี'],['มือ','ไม่มี']];
+const FQRHY=[['มา','ตา','ปลา','หมา','ขา','ยา'],['ปู','ดู','หู','งู','ครู'],['ดี','มี','ปี','สี'],['กิน','ดิน','บิน','หิน'],['นอน','ช้อน','ก้อน','สอน'],['บ้าน','จาน','หวาน','งาน'],['แมว','แก้ว','แถว'],['ไก่','ไข่','ใบ']];
+const FQSPELL=[['cat','🐱'],['dog','🐶'],['sun','☀️'],['pig','🐷'],['hat','🎩'],['bed','🛏️'],['cup','☕'],['fish','🐟'],['egg','🥚'],['bus','🚌'],['box','📦'],['fox','🦊'],['ant','🐜'],['owl','🦉'],['bee','🐝'],['cow','🐮']];
+const FQCLOCK=['🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛'];
+const FQGENK=['num1','num2','col','add','pos','pair','th','en','n20','add10','sub10','cmp','ord','coin','th44','vow','opp','abc','enw','life','ana','lr','n100','add20','sub20','word','money','clock','tone','rhyme','spell'];
+function fqGen2(c){const R=Math.random,pk=fqPk,num=(v)=>String(v);
+  if(c==='n20'){const t=pk(['count','read','next']);if(t==='count'){const n=11+Math.floor(R()*10),e=pk(FQPIC);let p='';for(let i=0;i<n;i++)p+=e+((i+1)%5===0?' ':'');return{c,th:`มี${e}ทั้งหมดกี่อัน? (นับทีละ 5)`,en:`How many ${e}? (count in fives)`,zh:`一共有几个${e}？（五个五个数）`,pic:p.trim(),o:[num(n),...kqNear(n,8,22)]};}
+    if(t==='read'){const n=11+Math.floor(R()*9),rv=(n%10)*10+Math.floor(n/10);return{c,th:`เลข ${n} อ่านว่าอะไร?`,en:`How do we say ${n} in Thai?`,zh:`${n}用泰语怎么读？`,pic:String(n),o:[fqThNum(n),fqThNum(rv===n?n+1:rv),fqThNum(n+1)].filter((v,i,A)=>A.indexOf(v)===i).concat([fqThNum(n-1)]).slice(0,3)};}
+    const n=2+Math.floor(R()*17),nx=R()<.5;return{c,th:nx?`เลขถัดจาก ${n} คือ?`:`เลขที่อยู่ก่อน ${n} คือ?`,en:nx?`What comes after ${n}?`:`What comes before ${n}?`,zh:nx?`${n}后面是几？`:`${n}前面是几？`,o:[num(nx?n+1:n-1),...kqNear(nx?n+1:n-1,0,21)]};}
+  if(c==='add10'||c==='add20'){const m=c==='add10'?10:20,a=1+Math.floor(R()*(m-2)),b=1+Math.floor(R()*(m-a-1)),e=pk(FQPIC);return{c,th:`${a} บวก ${b} ได้เท่าไร?`,en:`${a} + ${b} = ?`,zh:`${a} + ${b} = ?`,pic:a<=5&&b<=5?e.repeat(a)+' ➕ '+e.repeat(b):`${a} + ${b} = ?`,o:[num(a+b),...kqNear(a+b,1,m+3)]};}
+  if(c==='sub10'||c==='sub20'){const m=c==='sub10'?10:20,a=3+Math.floor(R()*(m-2)),b=1+Math.floor(R()*(Math.min(a,10)-1)),e=pk(FQPIC);return{c,th:`${a} ลบ ${b} เหลือเท่าไร?`,en:`${a} − ${b} = ?`,zh:`${a} − ${b} = ?`,pic:a<=8?e.repeat(a)+' ➖ '+b:`${a} − ${b} = ?`,o:[num(a-b),...kqNear(a-b,0,m)]};}
+  if(c==='cmp'){if(R()<.5){let a=Math.floor(R()*20),b=Math.floor(R()*20);if(R()<.2)b=a;const ans=a>b?'>':a<b?'<':'=';return{c,th:`${a} ◻ ${b} ใช้เครื่องหมายอะไร?`,en:`${a} ◻ ${b} — which sign?`,zh:`${a} ◻ ${b} 用哪个符号？`,pic:`${a} ◻ ${b}`,o:[ans,...['>','<','='].filter(x=>x!==ans)],x:ans==='>'?'มากกว่า':ans==='<'?'น้อยกว่า':'เท่ากับ'};}
+    const v=kqPick([...Array(20).keys()].map(i=>i+1),3),big=R()<.5,ans=big?Math.max(...v):Math.min(...v);return{c,th:big?'เลขไหนมากที่สุด?':'เลขไหนน้อยที่สุด?',en:big?'Which is the biggest number?':'Which is the smallest number?',zh:big?'哪个数最大？':'哪个数最小？',o:[num(ans),...v.filter(x=>x!==ans).map(num)]};}
+  if(c==='ord'){const row=kqPick(['🐶','🐱','🐰','🐸','🐵','🐷','🐔','🦊','🐼'],5),n=1+Math.floor(R()*5),ans=row[n-1],w=kqPick(row.filter(x=>x!==ans),2);return{c,th:`นับจากซ้าย ตัวที่ ${n} คือตัวไหน?`,en:`Counting from the left, which is number ${n}?`,zh:`从左数第${n}个是哪个？`,pic:row.join(' '),o:[ans,...w]};}
+  if(c==='coin'){const cs=[1,2,5,10],k=2+Math.floor(R()*2),pick=[...Array(k)].map(()=>pk(cs)),tot=pick.reduce((a,b)=>a+b,0);return{c,th:`เหรียญ ${pick.join(' บาท กับ ')} บาท รวมกี่บาท?`,en:`${pick.join(' + ')} baht = ?`,zh:`${pick.join('泰铢+')}泰铢一共多少？`,pic:pick.map(v=>'🪙'+v).join(' ＋ '),o:[num(tot),...kqNear(tot,1,40)]};}
+  if(c==='th44'){const L=pk(KQTH),w=kqPick(KQTH,2,[L]);if(R()<.5)return{c,th:`ตัว ${L[0]} คือ ${L[0]} อะไร?`,en:`Thai letter ${L[0]} goes with…?`,zh:`泰文字母${L[0]}配哪张图？`,pic:L[0],o:[L[2],w[0][2],w[1][2]],x:L[0]+' '+L[1]};return{c,th:`ตัวไหนคือ “_ ${L[1]}”?`,en:`Which letter goes with ${L[2]}?`,zh:`${L[2]}对应哪个字母？`,pic:L[2],o:[L[0],w[0][0],w[1][0]],x:L[0]+' '+L[1]};}
+  if(c==='vow'){const V=pk(FQVOW),all=['อา','อี','อู'];return{c,th:`คำว่า “${V[0]}” มีสระอะไร?`,en:`Which vowel is in “${V[0]}”?`,zh:`“${V[0]}”里有哪个元音？`,pic:V[0],o:[V[1],...all.filter(x=>x!==V[1])]};}
+  if(c==='opp'){const P=pk(FQOPP),i=R()<.5?0:1,w=kqPick(FQOPP.filter(x=>x!==P).map(x=>x[Math.floor(R()*2)]),2);return{c,th:`คำตรงข้ามของ “${P[i]}” คือ?`,en:`Opposite of “${P[i]}”?`,zh:`“${P[i]}”的反义词是？`,pic:P[i],o:[P[1-i],...w]};}
+  if(c==='abc'||c==='enw'||c==='spell'){if(c==='abc')return kqGen('en',6);
+    if(c==='spell'){const W=pk(FQSPELL),pos=Math.floor(R()*W[0].length),ch=W[0][pos],letters='abcdefghijklmnopqrstuvwxyz'.split('').filter(x=>x!==ch);const w=kqPick(letters,2);return{c,th:`เติมตัวอักษรที่หายไป`,en:`Fill in the missing letter`,zh:`填上缺少的字母`,pic:W[1]+' '+W[0].split('').map((x,i)=>i===pos?'_':x).join(' '),o:[ch,...w],x:W[0]};}
+    const t=pk(['ani','col','num']);if(t==='ani'){const a=pk(FQAN),w=kqPick(FQAN,2,[a]);return{c,th:`ภาษาอังกฤษ “${a[2]}” คือตัวไหน?`,en:`Which one is “${a[2]}”?`,zh:`哪个是“${a[2]}”？`,o:[a[0],w[0][0],w[1][0]],x:a[2]};}return kqGen('en',6);}
+  if(c==='life'){const live=R()<.5;const a=pk(live?FQLIVE:FQDEAD),w=kqPick(live?FQDEAD:FQLIVE,2);return{c,th:live?'อะไรเป็นสิ่งมีชีวิต?':'อะไรไม่มีชีวิต?',en:live?'Which one is alive?':'Which one is NOT alive?',zh:live?'哪个是有生命的？':'哪个没有生命？',o:[a,...w]};}
+  if(c==='ani6'&&R()<.45){const egg=R()<.5,a=pk(egg?FQEGG:FQLIVEB),w=kqPick(egg?FQLIVEB:FQEGG,2);return{c,th:egg?'สัตว์ไหนออกลูกเป็นไข่?':'สัตว์ไหนออกลูกเป็นตัว?',en:egg?'Which animal lays eggs?':'Which animal gives birth to babies?',zh:egg?'哪种动物下蛋？':'哪种动物生小宝宝？',o:[a,...w]};}
+  if(c==='body'&&R()<.5){const b=pk(FQBODY),w=kqPick(FQBODY,2,[b]);return{c,th:`ส่วนไหนคือ “${b[1]}”?`,en:`Which one is the ${b[2]}?`,zh:`哪个是${b[3]}？`,o:[b[0],w[0][0],w[1][0]]};}
+  if(c==='ana'){const P=pk(FQPAIR),Q=pk(FQPAIR.filter(x=>x!==P)),w=kqPick(FQPAIR.filter(x=>x!==P&&x!==Q).map(x=>x[1]),2);return{c,th:`${P[0]} คู่กับ ${P[1]} แล้ว ${Q[0]} คู่กับอะไร?`,en:`${P[0]} goes with ${P[1]}. ${Q[0]} goes with…?`,zh:`${P[0]}配${P[1]}，${Q[0]}配什么？`,pic:`${P[0]}➜${P[1]}   ${Q[0]}➜❓`,o:[Q[1],...w]};}
+  if(c==='lr'){const a=pk(FQPOSA),b=pk([['📦','กล่อง','box','盒子'],['🌳','ต้นไม้','tree','树'],['🏠','บ้าน','house','房子']]),p=R()<.5?'left':'right';return{c,th:`${a[1]}อยู่ทางไหนของ${b[1]}? (มองจากหนู)`,en:`Is the ${a[2]} on the left or right of the ${b[2]}?`,zh:`${a[3]}在${b[3]}的左边还是右边？`,scene:{a:a[0],b:b[0],p},o:[p==='left'?'ซ้าย':'ขวา',p==='left'?'ขวา':'ซ้าย','บน'],x:a[1]+'อยู่ทาง'+(p==='left'?'ซ้าย':'ขวา')};}
+  if(c==='n100'){const t=pk(['tens','read','big','next']);if(t==='tens')return Object.assign(kqGenT('tens'),{c});if(t==='read'){const n=21+Math.floor(R()*78),rv=(n%10)*10+Math.floor(n/10);return{c,th:`เลข ${n} อ่านว่าอะไร?`,en:`How do we say ${n} in Thai?`,zh:`${n}用泰语怎么读？`,pic:String(n),o:[...new Set([fqThNum(n),fqThNum(rv>0&&rv!==n?rv:n+10>99?n-10:n+10),fqThNum(n+1>99?n-1:n+1)])]};}
+    if(t==='big'){const v=kqPick([...Array(99).keys()].map(i=>i+1),3),big=R()<.5,ans=big?Math.max(...v):Math.min(...v);return{c,th:big?'เลขไหนมากที่สุด?':'เลขไหนน้อยที่สุด?',en:big?'Which is the biggest?':'Which is the smallest?',zh:big?'哪个数最大？':'哪个数最小？',o:[num(ans),...v.filter(x=>x!==ans).map(num)]};}
+    const n=10+Math.floor(R()*89);return{c,th:`เลขถัดจาก ${n} คือ?`,en:`What comes after ${n}?`,zh:`${n}后面是几？`,o:[num(n+1),...kqNear(n+1,1,100)]};}
+  if(c==='word'){const T=pk([['ไข่','ฟอง','eggs','个鸡蛋','🥚',1],['ลูกโป่ง','ลูก','balloons','个气球','🎈',-1],['ขนม','ชิ้น','cookies','块饼干','🍪',-1],['ไก่','ตัว','hens','只鸡','🐔',1],['แครอท','หัว','carrots','根胡萝卜','🥕',-1]]),add=T[5]>0?R()<.7:R()<.3,a=add?2+Math.floor(R()*9):6+Math.floor(R()*12),b=add?1+Math.floor(R()*(20-a)):1+Math.floor(R()*(a-1));
+    const th=add?`บุ๊คมี${T[0]} ${a} ${T[1]} ได้มาอีก ${b} ${T[1]} รวมเป็นกี่${T[1]}?`:`บุ๊คมี${T[0]} ${a} ${T[1]} ${T[0]==='ลูกโป่ง'?'แตกไป':'ให้เพื่อนไป'} ${b} ${T[1]} เหลือกี่${T[1]}?`;const ans=add?a+b:a-b;
+    return{c,th,en:add?`Book has ${a} ${T[2]} and gets ${b} more. How many now?`:`Book has ${a} ${T[2]} and ${b} go away. How many are left?`,zh:add?`小布克有${a}${T[3]}，又得到${b}个，一共几个？`:`小布克有${a}${T[3]}，少了${b}个，还剩几个？`,pic:T[4],o:[num(ans),...kqNear(ans,0,25)]};}
+  if(c==='money'&&R()<.65){const t=pk(['change','total']);if(t==='change'){const have=pk([10,20]),cost=1+Math.floor(R()*(have-1));return{c,th:`มีเงิน ${have} บาท ซื้อขนม ${cost} บาท เหลือเงินกี่บาท?`,en:`You have ${have} baht. A snack costs ${cost}. How much is left?`,zh:`有${have}泰铢，买零食花${cost}泰铢，还剩多少？`,pic:'🪙 🍬',o:[num(have-cost),...kqNear(have-cost,0,20)]};}
+    const a=1+Math.floor(R()*9),b=1+Math.floor(R()*9);return{c,th:`ดินสอ ${a} บาท ยางลบ ${b} บาท รวมกี่บาท?`,en:`Pencil ${a} baht + eraser ${b} baht = ?`,zh:`铅笔${a}泰铢，橡皮${b}泰铢，一共多少？`,pic:'✏️ ➕ 🧽',o:[num(a+b),...kqNear(a+b,1,20)]};}
+  if(c==='clock'&&R()<.7){const h=1+Math.floor(R()*12),w=kqPick([...Array(12).keys()].map(i=>i+1).filter(x=>x!==h),2);return{c,th:'นาฬิกาบอกเวลากี่โมง?',en:'What time does the clock show?',zh:'钟表显示几点？',pic:FQCLOCK[h-1],o:[h+':00',w[0]+':00',w[1]+':00']};}
+  if(c==='tone'){const W=pk(FQTONE),opts=['ไม้เอก','ไม้โท','ไม่มี','ไม้ตรี','ไม้จัตวา'].filter(x=>x!==W[1]);if(R()<.55)return{c,th:`คำว่า “${W[0]}” มีวรรณยุกต์อะไร?`,en:`Which tone mark is in “${W[0]}”?`,zh:`“${W[0]}”有什么声调符号？`,pic:W[0],o:[W[1],...kqPick(opts.slice(0,3),2)]};
+    const mk=pk(['ไม้เอก','ไม้โท']),yes=pk(FQTONE.filter(x=>x[1]===mk)),no=kqPick(FQTONE.filter(x=>x[1]!==mk),2);return{c,th:`คำไหนมี${mk}?`,en:`Which word has ${mk==='ไม้เอก'?'mai ek ( ่ )':'mai tho ( ้ )'}?`,zh:`哪个词有${mk}？`,o:[yes[0],no[0][0],no[1][0]]};}
+  if(c==='rhyme'){const G=pk(FQRHY),w=kqPick(G,2),others=kqPick(FQRHY.filter(x=>x!==G).map(x=>pk(x)),2);return{c,th:`คำไหนคล้องจองกับ “${w[0]}”?`,en:`Which word rhymes with “${w[0]}”?`,zh:`哪个词和“${w[0]}”押韵？`,pic:w[0],o:[w[1],...others]};}
+  return null;}
+function kqGenT(t){for(let g=0;g<40;g++){const q=kqGen('ma',7);if(q&&q.th.includes(t==='tens'?'สิบ กับ':''))return q;}return kqGen('ma',7);}
+function kqAgeQ(s){const subs=s==='wo'?['wo','te']:[s];const bank=KQB.filter(b=>subs.includes(b.s));const gen=['ma','th','en','hi'].includes(s);let q=null;if(bank.length&&(!gen||Math.random()<.5))q=Object.assign({},fqPk(bank));else if(gen)q=kqGen(s,6);if(!q)return null;q.c='k:'+s;return q;}
+function fqAge(){return(FM&&FM.S&&FM.S.schoolAge)||'4';}
+function fqProg(a){const S=FM.S;a=a||fqAge();if(a==='4'){S.school=S.school||{st:{},unl:1};return S.school;}const k='school'+a;S[k]=S[k]||{st:{},unl:1};return S[k];}
+function fqMixList(a){return FQAGE[a].filter(k=>!/^mix/.test(k));}
+function fqQuestion(c,used,noScene){let cats=c==='mix'?fqMixList('4'):/^mix\d/.test(c)?fqMixList(c.slice(3)):c==='safe6'?['health','safe','feel','k:he']:[c];cats=cats.flatMap(k=>k==='safe6'?['health','safe','feel','k:he']:[k]);if(noScene)cats=cats.filter(k=>k!=='pos'&&k!=='lr');if(!cats.length)cats=['odd'];
+  for(let g=0;g<40;g++){let k=fqPk(cats),q=null;if(k==='num')k=Math.random()<.5?'num1':'num2';
+    if(k.startsWith('k:'))q=kqAgeQ(k.slice(2));
+    else{const base=k.replace(/[12]$/,'');const bank=FQB.filter(b=>b.c===base&&!used[b.id]);if(bank.length&&(Math.random()<.5||!FQGENK.includes(k)))q=Object.assign({},fqPk(bank));if(!q)q=fqGen(k)||fqGen2(k);if(!q&&bank.length)q=Object.assign({},fqPk(bank));if(q)q.c=q.c||base;}
+    if(!q||!q.o||q.o.length<3)continue;const key=q.id||(q.th+q.o[0]);if(used[key])continue;used[key]=1;const op=q.o.slice(0,3).map((v,i)=>({v,ok:!i}));if(new Set(op.map(x=>x.v)).size<3)continue;for(let i=op.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[op[i],op[j]]=[op[j],op[i]];}q.opts=op.map(x=>x.v);q.a=op.findIndex(x=>x.ok);return q;}
+  return null;}
+function fqToKs(c){c=String(c||'');if(c.startsWith('k:'))return c.slice(2);return({num:'ma',num1:'ma',num2:'ma',add:'ma',n20:'ma',add10:'ma',sub10:'ma',cmp:'ma',ord:'ma',coin:'ma',n100:'ma',add20:'ma',sub20:'ma',word:'ma',money:'ma',clock:'hi',col:'ar',ani:'sc',veg:'sc',give:'sc',grow:'sc',body:'sc',life:'sc',ani6:'sc',
+  th:'th',th44:'th',vow:'th',opp:'th',tone:'th',rhyme:'th',en:'en',abc:'en',enw:'en',spell:'en',feel:'so',health:'he',safe:'he',time:'hi',odd:'iq',pair:'iq',ana:'iq',size:'iq',pos:'iq',lr:'iq'})[c]||'iq';}
+function fqSign(i){const st=fqSignState();if(st.done[i])return;const [u,v]=FQSPOTS[i];fmWalk(u+.4,v+.5);const age=fqAge(),L=FQAGE[age],pr=fqProg(age),cats=L.slice(0,Math.max(3,Math.min(L.length-1,pr.unl+1)));const q=fqQuestion(fqPk(cats),{});if(!q)return;
+  fqRun([q],{title:'❓ '+LZ('Question sign','问题牌')+' · ป้ายคำถาม · '+FQAGEN[age][1]},()=>{st.done[i]=1;const left=fqSpots().filter(k=>!st.done[k]).length;const gift=fqPk(['carrot','corn','strawberry','apple','tomato','banana']);if(FMI[gift])fmAdd(gift,2);fmXP(4);
+    let bonus='';if(!left){FM.S.seeds.magic=(FM.S.seeds.magic||0)+2;fmSeedsUI();bonus=`<div class="fmgift">🌈 ×2 · ${LZ('All 5 signs today!','今天5个问题牌都完成了！')}<br><small>ตอบป้ายคำถามครบ 5 ป้ายแล้ว!</small></div>`;FX.fanfare&&FX.fanfare();}
+    fmM(`<div class="fmdone"><div class="fmbig">🦉</div><h3>${LZ('Great thinking!','想得真好！')}</h3><p>เก่งมาก! ได้ของรางวัล · ${LZ('signs left today: ','今天还剩：')}${left}</p><div class="fmgift">${FMI[gift]?FMI[gift].e+' ×2 · ':''}⭐ XP +4</div>${bonus}<button id="fmOk">👍 ${LZ('OK','好')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());fmSaveSoon();});}
+function fqSchoolUI(){const S=FM.S,age=fqAge(),L=FQAGE[age],sc=fqProg(age),tot=Object.values(sc.st).reduce((a,b)=>a+b,0);
+  fmM(`<h3>🏫 ${LZ('Teacher Owl’s School','猫头鹰老师的学校')}</h3><div class="fqage">${['4','6','7'].map(a=>{const p=fqProg(a),n=Object.values(p.st).reduce((x,y)=>x+y,0);return`<button data-age="${a}" class="${a===age?'on':''}"><span>${FQAGEN[a][0]}</span><b>${FQAGEN[a][1]}</b><small>${LZ(FQAGEN[a][2],FQAGEN[a][3])} · ⭐${n}</small></button>`;}).join('')}</div>
+   <p class="fmsub">🦉 ${LZ('Pick a stage! 5 questions each.','选一关！每关5道题。')} · เลือกด่าน ด่านละ 5 ข้อ · ⭐ ${tot}/${L.length*3}</p>
+   <div class="fqmap">${L.map((k,i)=>{const n=i+1,lock=n>sc.unl,st=sc.st[n]||0,C=FQC[k.replace(/[12]$/,'')]||FQC.mix;return`<button data-s="${n}" ${lock?'disabled':''} class="${n===sc.unl&&!st?'next':''}"><em>${lock?'🔒':C[0]}</em><b>${LZ('Stage','第')} ${n}${LZ('','关')}</b><small>${C[1]}</small><i>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</i></button>`;}).join('')}</div>
+   ${sc.unl>L.length?`<button class="fmbtn" id="fqEnd" style="display:block;margin:10px auto 0">🎲 ${LZ('Bonus stage (mixed)','奖励关（综合）')} · ด่านพิเศษ</button>`:''}`,m=>{
+    m.querySelectorAll('button[data-age]').forEach(b=>b.onclick=()=>{S.schoolAge=b.dataset.age;fmSaveSoon();fxTone({f:[500,800],d:.15,v:.08});const A=FQAGEN[S.schoolAge];fmTalk('ด่านความรู้สำหรับเด็ก '+A[1],A[2]+' stages',A[3]+'的关卡');fqSchoolUI();});
+    m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>fqStage(+b.dataset.s));if($('fqEnd'))$('fqEnd').onclick=()=>fqStage(L.length+1);});
+  if(!FM.fqSaid){FM.fqSaid=1;fmTalk('ครูฮูกมีด่านความรู้ เลือกด่านเลยนะ','Teacher Owl has quiz stages! Pick one!','猫头鹰老师有闯关题！选一关吧！');}}
+function fqStage(n){const age=fqAge(),L=FQAGE[age],mixK=age==='4'?'mix':'mix'+age,k=n>L.length?mixK:L[n-1],used={},qs=[];for(let i=0;i<5;i++){const q=fqQuestion(k,used);if(q)qs.push(q);}const C=FQC[k.replace(/[12]$/,'')]||FQC.mix;
+  fqRun(qs,{title:`${FQAGEN[age][0]} ${C[0]} ${LZ('Stage','第')} ${Math.min(n,L.length+1)}${LZ('','关')} · ${C[1]}`},(ok)=>{const S=FM.S,sc=fqProg(age),stars=ok>=5?3:ok>=3?2:1,first=!sc.st[n],better=stars>(sc.st[n]||0);if(n<=L.length){sc.st[n]=Math.max(sc.st[n]||0,stars);if(n>=sc.unl)sc.unl=n+1;}
+    let gift='';if(first&&n<=L.length){S.seeds.magic=(S.seeds.magic||0)+1;fmSeedsUI();fmAdd('medal',1);fmXP(10);gift='🌈 ×1 · 🏅 ×1 · ⭐ XP +10';}else{fmXP(better?6:3);gift='⭐ XP +'+(better?6:3);}fmSaveSoon();FX.fanfare&&FX.fanfare();
+    const nx=n+1;fmM(`<div class="fmdone fqdone"><div class="fmbig">🦉</div><h3>${LZ('Stage clear!','过关啦！')} <small>ผ่านด่านแล้ว!</small></h3><div class="fqstars">${'⭐'.repeat(stars)}${'<s>☆</s>'.repeat(3-stars)}</div>
+      <p>${LZ(`First try: ${ok}/5`,`一次答对：${ok}/5`)} · ตอบถูกครั้งแรก ${ok} ข้อ</p><div class="fmgift">${gift}</div>
+      <div class="fqbtns">${nx<=L.length||sc.unl>L.length?`<button id="fqNext" class="fmbtn">▶️ ${LZ('Next stage','下一关')}</button>`:''}<button id="fqMap" class="fmbtn b">🏫 ${LZ('Stages','关卡')}</button></div></div>`,()=>{if($('fqNext'))$('fqNext').onclick=()=>fqStage(Math.min(nx,L.length+1));$('fqMap').onclick=fqSchoolUI;});
+    fmTalk(stars===3?'สุดยอด ได้สามดาว เก่งมาก':'ผ่านด่านแล้ว เก่งมาก',stars===3?'Amazing! Three stars!':'Stage clear! Great job!',stars===3?'太棒了！三颗星！':'过关啦！真棒！');});}
 
 // ---------- SAVE ANYWHERE: whole-game backup code + short cloud code ----------
 const SVX=/^bpb_(album|photo|lang|sound|cloud|cloudt|cloudh|svmsg)$/;
