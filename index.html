@@ -377,6 +377,46 @@ body.trk #trkui{display:block}body.trk #bottom{display:none!important}
 .fmbtn.b{background:#ff9f1c}
 .fmbtn:disabled{background:#d8d4e6;box-shadow:none}
 .fmkr{margin:4px 0 8px}
+#fmSchool{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 64px);width:66px;height:70px;border-radius:20px;background:linear-gradient(180deg,#3a86ff,#1d4ed8);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4;border:3px solid #fff;padding:0}
+#fmSchool span{font-size:30px;line-height:1}#fmSchool small{font-size:9.5px;font-weight:800;white-space:nowrap}
+.fq{text-align:center}
+.fqh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#6a4c93;gap:6px;padding-right:34px}
+.fqdots{display:flex;gap:4px}.fqdots i{width:11px;height:11px;border-radius:50%;background:#e9ecef}.fqdots i.d{background:#80b918}.fqdots i.c{background:#ffb703}
+.fqrow{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+.fqowl{font-size:40px;flex:none;animation:fqbob 1.6s ease-in-out infinite}
+@keyframes fqbob{50%{transform:translateY(-4px)}}
+.fqqb{flex:1;text-align:left;background:#f8f6ff;border-radius:16px;padding:6px 10px;min-width:0}
+.fqq{display:block;font-size:21px;font-family:Mali,Fredoka,sans-serif;line-height:1.3}
+.fqqb small{color:#6a5a88;font-weight:700;font-size:12px}
+.fqsay{width:50px;height:50px;border-radius:50%;background:#ffd60a;font-size:22px;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.fqpic{font-size:44px;line-height:1.15;margin:6px 0;word-break:break-all;font-family:Mali,Fredoka,sans-serif}
+.fqo{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.fqo button{min-height:96px;padding:6px 8px;border-radius:22px;background:#fff;border:4px solid #e6e0fa;font-size:26px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.12);font-family:Mali,Fredoka,sans-serif;flex:1;max-width:170px;min-width:0;word-break:break-word}
+.fqo button.em{font-size:54px;line-height:1}
+.fqo button.lg{font-size:17px}
+.fqo button.ok{background:#d8f5a2;border-color:#80b918;animation:fqpop .5s}
+.fqo button.no{opacity:.35;animation:fqshake .4s}
+.fqo button.hint{border-color:#ffb703;background:#fff3c4;animation:fqpulse 1s infinite}
+@keyframes fqpop{50%{transform:scale(1.15)}}@keyframes fqshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes fqpulse{50%{transform:scale(1.06)}}
+.fqsc{position:relative;width:220px;height:150px;margin:6px auto;background:#f1f8e9;border-radius:18px}
+.fqsc .fqb{position:absolute;left:70px;top:58px;font-size:80px;line-height:1}
+.fqsc .fqa{position:absolute;font-size:44px;line-height:1}
+.fqsc.on .fqa{left:88px;top:16px}
+.fqsc.under .fqb{top:14px}.fqsc.under .fqa{left:88px;top:100px}
+.fqsc.beside .fqa{left:160px;top:92px}
+.fqsc.in{display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;box-sizing:border-box}
+.fqbox{position:relative;width:110px;height:70px;display:flex;align-items:flex-start;justify-content:center}
+.fqbox .fqa{position:relative;top:-14px}
+.fqbox .fqlip{position:absolute;left:0;right:0;bottom:0;height:54px;background:#c08552;border-radius:4px 4px 14px 14px;border:5px solid #8d5524}
+.fqstars{font-size:44px}.fqstars s{text-decoration:none;color:#ced4da}
+.fqdone h3 small{display:block;font-size:14px;color:#6a4c93}
+.fqbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.fqmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.fqmap button{background:#f8f6ff;border:3px solid #e6e0fa;border-radius:18px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:104px}
+.fqmap button em{font-style:normal;font-size:30px}.fqmap button b{font-size:13px}.fqmap button small{font-size:10.5px;color:#6a5a88;font-weight:700;line-height:1.15}.fqmap button i{font-style:normal;font-size:12px;color:#f4a300}
+.fqmap button.next{border-color:#ffb703;background:#fff3c4;animation:fqpulse 1.4s infinite}
+.fqmap button:disabled{opacity:.5}
+@media (max-width:420px){.fqq{font-size:18px}.fqo button{min-height:84px}.fqo button.em{font-size:46px}.fqpic{font-size:36px}}
 #kart{display:none;position:fixed;inset:0;z-index:15;background:#5ab8f5;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 body.kton #kart{display:block}
 body.kton #toast{z-index:40}
@@ -6822,7 +6862,7 @@ function fmOpen(){if(drv)stopDrive();if(camOn)camStop();if(typeof DG!=='undefine
     setTimeout(()=>fmTalk(c.c||c.a?'ยินดีต้อนรับกลับมา ผักโตแล้วนะ':'ยินดีต้อนรับสู่ฟาร์มของบุ๊ค','Welcome to Book’s farm!','欢迎来到小布克的农场！'),500);}
   if(fmRain())setTimeout(()=>toast('🌧️ '+LZ('Rainy day — the rain waters your plants!','下雨天——雨水帮你浇水！'),3200),2000);
   if(S.lv>=5)setTimeout(()=>fmRobot(false),2600);if(fmSunday())setTimeout(()=>toast('🎉 '+LZ('Sunday festival — Panpan gives double!','周日集市——盼盼给双倍！'),3200),4200);
-  if(S.tut>=4&&!S.w9){S.w9=1;fmSaveSoon();setTimeout(()=>{fmBan('🗺️ '+LZ('The farm is 9× bigger! Drag to explore or tap 🗺️','农场变大9倍！拖动探索或点 🗺️')+'<small>ฟาร์มใหญ่ขึ้น 9 เท่า! ลากจอไปสำรวจ หรือกด 🗺️</small>',6000);fmTalk('ฟาร์มใหญ่ขึ้นเก้าเท่า ไปสำรวจกันเลย','The farm is nine times bigger! Let’s explore!','农场变大九倍！去探索吧！');},4600);}fmHMOpen();}
+  if(S.tut>=4&&!S.w9){S.w9=1;fmSaveSoon();setTimeout(()=>{fmBan('🗺️ '+LZ('The farm is 9× bigger! Drag to explore or tap 🗺️','农场变大9倍！拖动探索或点 🗺️')+'<small>ฟาร์มใหญ่ขึ้น 9 เท่า! ลากจอไปสำรวจ หรือกด 🗺️</small>',6000);fmTalk('ฟาร์มใหญ่ขึ้นเก้าเท่า ไปสำรวจกันเลย','The farm is nine times bigger! Let’s explore!','农场变大九倍！去探索吧！');},4600);}fmHMOpen();fqOpen();}
 function fmClose(){if(!FM)return;fmSave();FM.on=false;cancelAnimationFrame(fmRAF);document.body.classList.remove('fmon');fmMClose(true);try{speechSynthesis.cancel();}catch(e){}fmBadge();if(!window.__manual)requestAnimationFrame(frame);}
 function fmResize(){const c=FM.cv,r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);FM.dpr=dpr;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);FM.W=r.width;FM.H=r.height;
   const top=62,bot=($('fmSeeds').getBoundingClientRect().height||90)+6,avail=r.height-top-bot;FM.sc0=Math.max(.8,Math.min(1.7,r.width/800,avail/545));FM.sc=FM.sc0*(FM.zf||1);FM.top=top;FM.avail=avail;fmClamp();if(FM.cx&&FM.t)try{fmDraw();}catch(e){}}
@@ -7255,7 +7295,7 @@ function fmWorldDraw(add,t,now,night){const c=FM.cx,S=FM.S;
   if(S.deco.koi&&fmVis(3.4,3.0,120))add(3.4+3.0,()=>{fmPost(3.4,3.0,0,96,'#bbb',3);const [x,y]=fmIso(3.4,3.0,96);[0,1,2].forEach(k=>{c.save();c.translate(x+4,y+6+k*18);c.rotate(Math.sin(t*3+k)*.15);c.drawImage(eimg('🎏'),0,-10,36,36);c.restore();});});
   // critters
   FM.bugs.forEach((b,i)=>{if(!fmVis(b.u,b.v,b.z+30))return;const it=FMI[b.id];add(b.u+b.v+.6,()=>{const a=Math.min(1,b.life/1.2,(b.age||0)*2);if(b.id==='firefly'){const [x,y]=fmIso(b.u,b.v,b.z);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a*(.6+.4*Math.sin(t*6+i));c.fillStyle='#fff58a';c.beginPath();c.arc(x,y,4,0,7);c.fill();c.fillStyle='rgba(255,245,138,.3)';c.beginPath();c.arc(x,y,11,0,7);c.fill();c.restore();return;}
-    fmE(it.e,b.u,b.v,b.z,it.x.fly?22:20,b.vx>0,a);});const [x,y]=fmIso(b.u,b.v,b.z);fmHit([x-20,y-30,x+20,y+10],b.u+b.v+5,()=>fmCatchBug(b));});fmMoreDraw(add,t,now,night);fmHMDraw(add,t,now,night);}
+    fmE(it.e,b.u,b.v,b.z,it.x.fly?22:20,b.vx>0,a);});const [x,y]=fmIso(b.u,b.v,b.z);fmHit([x-20,y-30,x+20,y+10],b.u+b.v+5,()=>fmCatchBug(b));});fmMoreDraw(add,t,now,night);fmHMDraw(add,t,now,night);fqDraw(add,t,now,night);}
 function fmHeart(u,v,z){const [x,y]=fmIso(u,v,z||30);FM.ps.push({k:'e',e:'❤️',x,y,vx:(Math.random()-.5)*30,vy:-50,g:-10,life:1,max:1,s:20});}
 function fmDrawPaddy(i,u,v,p,t){const c=FM.cx,now=Date.now();if(!p){const [x,y]=fmIso(u+1.15,v+1.15);c.globalAlpha=.55+.25*Math.sin(t*2+i);c.drawImage(eimg('🌱'),x-9,y-16,18,18);c.globalAlpha=1;return;}
   const g=Math.min(1,(now-p.pt)/210000),rd=g>=1;for(let a=0;a<5;a++)for(let b=0;b<5;b++){const uu=u+.3+a*.42,vv=v+.3+b*.42,h=6+g*22,[x,y]=fmIso(uu,vv),sw=Math.sin(t*2+a+b)*2*g;c.strokeStyle=rd?'#e9c46a':g>.6?'#52b788':'#74c69d';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x-3+sw,y-h);c.moveTo(x,y);c.lineTo(x+3+sw,y-h*.9);c.stroke();
@@ -7815,12 +7855,12 @@ function ktSegI(z){return Math.floor(ktMod(z,KT.L)/KSEG)%KT.N;}
 function ktUpdate(dt){const K=KT;K.t+=dt;if(!K.segs)return;const P=K.P;
   if(K.state==='count'){K.cd-=dt;const n=Math.ceil(K.cd-.6);if(n<K.beep&&n>=0){K.beep=n;if(n>0){fxTone({f:440,d:.18,v:.1,type:'square'});ktMsg(['','🔴🔴🔴','🔴🔴⚫','🔴⚫⚫'][n],900);}else{fxTone({f:880,d:.5,v:.12,type:'square'});ktMsg('🟢🟢🟢<br>GO!',1100);ktSay('ไปเลย','Go!','出发！');K.state='go';}}}
   const racing=K.state==='go'||K.state==='done';K.rt+=racing?dt:0;
-  ['boostT','starT','magT','flyT','slowT','airT','wob','ovT','bumpT','scoop','bubT','spinT','hitT','shieldT','warn','tauntT'].forEach(k=>K[k]=Math.max(0,(K[k]||0)-dt));
+  ['boostT','starT','magT','flyT','slowT','airT','wob','ovT','bumpT','scoop','bubT','spinT','hitT','shieldT','warn','tauntT','jetT'].forEach(k=>K[k]=Math.max(0,(K[k]||0)-dt));
   if(K.roul>0){K.roul-=dt;if(K.roul<=0){K.roul=0;ktGiveItem();}}
   // player
   if(racing){const si=ktSegI(P.d),seg=K.segs[si],sp=P.v/K.MAX;let st=K.steer;if(P.ai||K.state==='done')st=ktAuto(P,seg);
     P.x+=st*dt*2.1*Math.max(.4,Math.min(1,sp));P.x-=dt*sp*seg.c*K.T.cf;if(!st)P.x-=P.x*dt*.55*K.T.as*(Math.abs(P.x)>.75?1.6:.6);P.x=ktCl(P.x,-2.3,2.3);P.lean+=((st||0)-P.lean)*Math.min(1,dt*8);
-    let tg=K.MAX*(1+Math.min(10,K.coins)*.012);const off=Math.abs(P.x)>1.08&&!K.flyT&&!K.airT;if(off)tg*=.6;if(K.slowT)tg*=.5;if(K.boostT)tg*=1.45;if(K.starT)tg*=1.2;if(K.flyT)tg*=1.15;if(K.spinT)tg*=.4;if(K.bubT)tg*=.35;if(K.qcur)tg*=.72;
+    let tg=K.MAX*(1+Math.min(10,K.coins)*.012);const off=Math.abs(P.x)>1.08&&!K.flyT&&!K.airT;if(off)tg*=.6;if(K.slowT)tg*=.5;if(K.boostT)tg*=K.jetT?1.6:1.45;if(K.starT)tg*=1.2;if(K.flyT)tg*=1.15;if(K.spinT)tg*=.4;if(K.bubT)tg*=.35;if(K.qcur)tg*=.72;
     P.v+=(tg-P.v)*dt*(P.v<tg?(K.boostT?2.5:.85):2.2);P.d+=P.v*dt;P.z=ktMod(P.d,K.L);
     if(off&&P.v>K.MAX*.3&&Math.random()<.5)ktPart('dust');if((K.boostT||K.starT)&&Math.random()<.7)ktPart('flame');
     // pickups along the path travelled
@@ -7882,6 +7922,8 @@ function ktHitPlayer(k,A){const K=KT;if(K.hitT>0)return;if(K.starT>0){K.hitT=.5;
   if(Math.random()<.6)setTimeout(()=>{if(KT&&KT.on&&KT.state==='go')ktSay('ไม่เป็นไร สู้ต่อ','Keep going!','加油！');},2600);}
 function ktTapFree(){const K=KT;if(!K||K.state!=='go')return false;let did=false;if(K.bubT>0){K.bubT=Math.max(0,K.bubT-.4);did=true;FX.pop&&FX.pop();for(let i=0;i<5;i++)K.ps.push({k:'c',x:K.W/2+(Math.random()-.5)*(K.pw||100),y:(K.PY||K.H*.8)-(K.pw||100)*.6,vx:(Math.random()-.5)*200,vy:-120-Math.random()*100,g:200,l:.5,m:.5,c:'rgba(200,240,255,.9)',r:5});}
   if(K.splat.length){K.splat.shift();did=true;fxNz({d:.15,f:3000,ft:'highpass',v:.05});}return did;}
+function ktJet(c,x,y,w,t){c.save();c.globalCompositeOperation='lighter';[-1,1].forEach(sd=>{const bx=x+sd*w*.2,by=y-w*.12,L=w*(.9+Math.random()*.35);const g=c.createLinearGradient(bx,by,bx,by+L);g.addColorStop(0,'rgba(120,220,255,.95)');g.addColorStop(.3,'rgba(255,214,10,.9)');g.addColorStop(1,'rgba(251,86,7,0)');c.fillStyle=g;c.beginPath();c.moveTo(bx-w*.11,by);c.lineTo(bx+w*.11,by);c.lineTo(bx+w*.03,by+L);c.lineTo(bx-w*.03,by+L);c.closePath();c.fill();});
+  c.fillStyle='rgba(120,220,255,.25)';c.beginPath();c.ellipse(x,y-w*.15,w*.6,w*.22,0,0,7);c.fill();c.restore();c.fillStyle='#adb5bd';[-1,1].forEach(sd=>{c.beginPath();c.roundRect(x+sd*w*.2-w*.09,y-w*.42,w*.18,w*.32,w*.05);c.fill();c.fillStyle='#ff5a8a';c.fillRect(x+sd*w*.2-w*.09,y-w*.2,w*.18,w*.05);c.fillStyle='#adb5bd';});}
 function ktShield(c,x,y,w,t){c.save();c.strokeStyle=`hsla(${(t*200)%360},90%,70%,.9)`;c.lineWidth=Math.max(2,w*.035);c.fillStyle='rgba(160,230,255,.15)';c.beginPath();c.ellipse(x,y-w*.5,w*.78,w*.68,0,0,7);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(x-w*.38,y-w*.85,w*.12,w*.06,-.6,0,7);c.fill();c.restore();}
 function ktSayBubble(c,x,y,w,txt){const fs=Math.max(11,Math.min(20,w*.17));c.font=`800 ${fs}px Fredoka,sans-serif`;const tw=c.measureText(txt).width+fs*.9,h=fs*1.6;c.fillStyle='rgba(255,255,255,.95)';c.strokeStyle='#ff006e';c.lineWidth=2;c.beginPath();c.roundRect(x-tw/2,y-h,tw,h,h/2);c.fill();c.stroke();
   c.beginPath();c.moveTo(x-5,y-1);c.lineTo(x+5,y-1);c.lineTo(x,y+7);c.closePath();c.fill();c.fillStyle='#33304a';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y-h/2+1);c.textBaseline='alphabetic';}
@@ -7943,7 +7985,7 @@ function ktRender(){const K=KT,c=K.cx,W=K.W,H=K.H;c.setTransform(K.dpr,0,0,K.dpr
     if(K.eshots)K.eshots.forEach(B=>{if(Math.floor(ktMod(B.d,L)/KSEG)%N!==s.i)return;const sc=s.S1,bx=s.X1+sc*B.x*KRW*K.K,by=s.Y1-sc*380*K.K,r=sc*320*K.K;if(B.k==='pie'){c.save();c.translate(bx,by);c.rotate(K.t*8);c.drawImage(eimg('🥧'),-r,-r,r*2,r*2);c.restore();}else ktBubble(c,bx,by,r);});
     K.shots.forEach(B=>{if(Math.floor(ktMod(B.d,L)/KSEG)%N!==s.i)return;const sc=s.S1,f=Math.min(1,B.t*2),bx=s.X1+sc*B.x*KRW*K.K,by=s.Y1-sc*(350+(B.k==='water'?Math.sin(f*Math.PI)*500:0))*K.K,r=sc*300*K.K;if(B.k==='pie'){c.save();c.translate(bx,by);c.rotate(K.t*9);c.drawImage(eimg('🥧'),-r,-r,r*2,r*2);c.restore();}else if(B.k==='water'){c.fillStyle='#4cc9f0';c.beginPath();c.ellipse(bx,by,r*.8,r*.9,0,0,7);c.fill();c.fillStyle='#3a86ff';c.beginPath();c.moveTo(bx-r*.15,by+r*.85);c.lineTo(bx+r*.15,by+r*.85);c.lineTo(bx,by+r*1.1);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(bx-r*.3,by-r*.35,r*.2,r*.12,-.6,0,7);c.fill();}else ktBubble(c,bx,by,r);});
     if(s.i===pseg){const w=KKW/KCH*K.K,lift=(K.airT?Math.sin((1-K.airT)*Math.PI)*w*.6:0)+(K.flyT?Math.min(1,K.flyT,4.2-K.flyT+0)*w*.7:0),cy=K.HZ-(KCD/KPZ)*((ps.y1+(ps.y2-ps.y1)*pp)-camY)*K.K;
-      K.PY=cy;K.pw=w;const bump=Math.abs(P.x)>1.08&&sp>.2&&!lift?Math.sin(K.t*40)*2:0;ktKart(c,W/2,cy+bump,w,P,{lean:P.lean,boost:K.boostT>0,star:K.starT>0,wob:K.wob,fly:K.flyT>0,lift,t:K.t,me:1,scoop:K.scoop||0,bub:K.bubT,spin:K.spinT,shield:K.shieldT>0,blink:K.hitT>0&&!K.bubT&&!K.spinT});}}
+      K.PY=cy;K.pw=w;const bump=Math.abs(P.x)>1.08&&sp>.2&&!lift?Math.sin(K.t*40)*2:0;ktKart(c,W/2,cy+bump,w,P,{lean:P.lean,boost:K.boostT>0,star:K.starT>0,wob:K.wob,fly:K.flyT>0,lift,t:K.t,me:1,scoop:K.scoop||0,bub:K.bubT,spin:K.spinT,shield:K.shieldT>0,blink:K.hitT>0&&!K.bubT&&!K.spinT,jet:K.jetT>0});}}
   // particles
   ktFx(c,W,H,T);
   K.ps=K.ps.filter(p=>{const dt=K.dtv||.016;if(p.k==='coin'){p.t+=dt*1.8;const e=Math.min(1,p.t),tx=K.coinX||60,ty=K.coinY||60,xx=p.x0+(tx-p.x0)*e*e,yy=p.y0+(ty-p.y0)*e-Math.sin(e*Math.PI)*60;ktCoin(c,xx,yy,12,K.t*6);return e<1;}
@@ -7985,6 +8027,7 @@ function ktCoin(c,x,y,r,a){const sx=Math.max(.15,Math.abs(Math.cos(a)));c.fillSt
 function ktBubble(c,x,y,r){c.fillStyle='rgba(180,230,255,.35)';c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(1,r*.08);c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.ellipse(x-r*.35,y-r*.4,r*.22,r*.12,-.6,0,7);c.fill();}
 function ktKart(c,x,y,w,R,o){if(o.blink&&Math.floor((o.t||0)*12)%2){c.save();c.globalAlpha=.45;ktKart(c,x,y,w,R,Object.assign({},o,{blink:0}));c.restore();return;}
   if(o.shield){ktKart(c,x,y,w,R,Object.assign({},o,{shield:0}));ktShield(c,x,y-(o.lift||0),w,o.t||0);return;}
+  if(o.jet){ktJet(c,x,y-(o.lift||0),w,o.t||0);ktKart(c,x,y,w,R,Object.assign({},o,{jet:0}));return;}
   if((o.pie||o.rain||o.stick||o.wet)&&!o.ov){if(o.stick)ktHoneyUnder(c,x,y,w,o.t||0);ktKart(c,x,y,w,R,Object.assign({},o,{ov:1}));ktOverlay(c,x,y,w,o,KTC[R.c][7]==='loader');return;}
   const ch=KTC[R.c],t=o.t||0,lift=o.lift||0;if(ch[7]==='loader')return ktLoader(c,x,y,w*1.12,R,o);
   c.fillStyle=`rgba(0,0,0,${lift?.12:.25})`;c.beginPath();c.ellipse(x,y,w*.55*(lift?.7:1),w*.1,0,0,7);c.fill();
@@ -8354,7 +8397,7 @@ function kqStep(dt){const K=KT,P=K.P;if(!K.qon||K.demo||K.state!=='go')return;co
     if(best!=null&&bd<Math.max(30000,P.v*4.2)){const q=kqNext(K.ti);K.qcur={gd:best,q,t:0};kqBanner(q);fxTone({f:[660,880,1100],d:.3,v:.07,type:'triangle'});setTimeout(()=>{if(KT&&KT.on&&KT.qcur&&KT.qcur.q===q)ktSay(q.th,q.en,q.zh);},150);}}
   else{const Q=K.qcur;Q.t+=dt;if(P.d>=Q.gd){const q=Q.q;let lane=0,bd=9;KQLANES.forEach((o,i)=>{const d=Math.abs(P.x-o);if(d<bd){bd=d;lane=i;}});const ok=lane===q.a;K.qdone[Q.gd]=1;K.qcur=null;K.qn++;
       const S=K.S;S.learn=S.learn||{};const st=S.learn[q.s]||(S.learn[q.s]=[0,0]);st[1]++;K.qsub[q.s]=K.qsub[q.s]||[0,0];K.qsub[q.s][1]++;
-      if(ok){K.qok++;st[0]++;K.qsub[q.s][0]++;K.boostT=Math.max(K.boostT,1.4);K.coins+=2;chime();for(let i=0;i<14;i++)ktPart('box');ktSay('ถูกต้อง เก่งมาก'+(q.x?' '+q.x:''),'Correct! Great job!','答对了！真棒！');}
+      if(ok){K.qok++;st[0]++;K.qsub[q.s][0]++;K.boostT=Math.max(K.boostT,2.8);K.jetT=2.8;K.coins+=2;chime();FX.rocket&&FX.rocket();for(let i=0;i<14;i++)ktPart('box');ktMsg('🚀 '+LZ('JET BOOST!','喷气加速！')+'<small>ถูกต้อง! ไอพ่นพุ่ง!</small>',1500);ktSay('ถูกต้อง ไอพ่นพุ่งเลย'+(q.x?' '+q.x:''),'Correct! Jet boost!','答对了！喷气加速！');}
       else{fxTone({f:[500,420],d:.25,v:.06,type:'triangle'});const nm=kqIsEmoji(q.opts[q.a])?'':' '+q.opts[q.a];ktSay('ไม่เป็นไร คำตอบคือประตูสี'+KQGATE[q.a][1]+nm+(q.x?' '+q.x:''),'Nice try! It was the '+KQGATE[q.a][2]+' gate','没关系！答案是'+KQGATE[q.a][3]+'的门');}
       kqBanner(q,ok?'ok':'bad',lane);ktSave();clearTimeout(K.qhide);K.qhide=setTimeout(()=>{if(KT&&!KT.qcur)kqBanner(null);},2300);}}}
 function kqGateDraw(c,s){const K=KT,Q=K.qcur,sc=s.S1;if(sc*K.K<.00002)return;const q=Q&&ktMod(Q.gd,K.L)===s.i*KSEG?Q.q:null;const h=sc*2300*K.K,ph=h*.42;if(h<3||s.Y1-h>s.clip)return;
@@ -8363,6 +8406,172 @@ function kqGateDraw(c,s){const K=KT,Q=K.qcur,sc=s.S1;if(sc*K.K<.00002)return;con
     const lab=q?q.opts[i]:'❓',bx=cx,by=y0-ph*.1+ph/2;if(kqIsEmoji(lab)){const z=Math.min(ph*.82,hw*1.6);c.drawImage(eimg(lab),bx-z/2,by-z/2,z,z);}
     else{let fs=ph*.62;c.font=`900 ${fs}px Fredoka,Mali,sans-serif`;const tw=c.measureText(lab).width;if(tw>hw*1.85){fs*=hw*1.85/tw;c.font=`900 ${fs}px Fredoka,Mali,sans-serif`;}c.textAlign='center';c.textBaseline='middle';c.lineWidth=Math.max(2,fs*.14);c.strokeStyle='rgba(0,0,0,.35)';c.strokeText(lab,bx,by);c.fillStyle='#fff';c.fillText(lab,bx,by);c.textBaseline='alphabetic';}
     c.fillStyle='rgba(255,255,255,.35)';c.fillRect(cx-hw,y0+ph,2*hw,Math.max(1,h*.02));});});}
+// ---------- FARM SCHOOL: Teacher Owl's quiz stages for 4–5 year-olds + daily ❓ question signs around the farm ----------
+const FQC={num:['🔢','นับเลข','Counting','数数'],col:['🎨','สีสวย','Colours','颜色'],ani:['🐮','สัตว์น่ารัก','Animals','动物'],veg:['🥕','ผักผลไม้','Fruit & Veg','蔬果'],size:['🐘','ใหญ่ เล็ก ยาว สั้น','Big & Small','大和小'],
+ give:['🥛','สัตว์ให้อะไรเรา','Animal Gifts','动物的礼物'],pos:['📦','บน ใต้ ใน ข้างๆ','Where is it?','在哪里'],odd:['🧠','อะไรไม่เข้าพวก','Odd One Out','找不同'],pair:['🧦','ของคู่กัน','Pairs','配对'],th:['🐔','ก ไก่ ข ไข่','Thai Letters','泰文字母'],
+ en:['🍎','ABC','ABC','英文字母'],feel:['😊','ความรู้สึกและมารยาท','Feelings & Manners','情绪和礼貌'],health:['🪥','ฟันสวย สุขภาพดี','Healthy Me','健康的我'],time:['🌙','กลางวัน กลางคืน','Day & Night','白天和黑夜'],
+ add:['➕','บวกเลขด้วยรูป','Adding Pictures','看图加法'],grow:['🌱','ต้นไม้โตได้','Plants Grow','植物生长'],safe:['🚦','ปลอดภัยไว้ก่อน','Be Safe','注意安全'],mix:['🏆','รวมทุกเรื่อง','Everything!','综合挑战']};
+const FQS=['num1','col','ani','veg','size','give','num2','pos','odd','pair','th','en','feel','health','time','add','grow','safe','mix'];
+const FQB=`ani|สัตว์ตัวไหนมีงวงยาว?|Which animal has a long trunk?|哪种动物有长鼻子？|🐘|🦒|🐵
+ani|สัตว์ตัวไหนคอยาวที่สุด?|Which animal has the longest neck?|哪种动物脖子最长？|🦒|🐘|🐢
+ani|สัตว์ตัวไหนมีกระดองแข็ง?|Which animal has a hard shell?|哪种动物有硬壳？|🐢|🐰|🐵
+ani|สัตว์ตัวไหนบินได้?|Which animal can fly?|哪种动物会飞？|🐦|🐶|🐄
+ani|สัตว์ตัวไหนอยู่ในทะเล?|Which animal lives in the sea?|哪种动物住在大海里？|🐬|🐄|🐓
+ani|สัตว์ตัวไหนชอบกินกล้วย?|Which animal loves bananas?|哪种动物爱吃香蕉？|🐵|🐟|🐔
+ani|สัตว์ตัวไหนมีลายทางขาวดำ?|Which animal has black and white stripes?|哪种动物有黑白条纹？|🦓|🐷|🐻
+ani|สัตว์ตัวไหนกระโดดเก่ง หูยาว?|Which animal hops and has long ears?|哪种动物耳朵长、会跳？|🐰|🐢|🐟
+veg|อะไรเป็นผลไม้?|Which one is a fruit?|哪个是水果？|🍎|🥕|🥦
+veg|อะไรเป็นผลไม้?|Which one is a fruit?|哪个是水果？|🍌|🥬|🧅
+veg|อะไรเป็นผัก?|Which one is a vegetable?|哪个是蔬菜？|🥦|🍓|🍇
+veg|อะไรเป็นผัก?|Which one is a vegetable?|哪个是蔬菜？|🥕|🍉|🍒
+veg|ผลไม้ไหนรสเปรี้ยว?|Which fruit is sour?|哪个水果是酸的？|🍋|🍌|🍉
+veg|แตงโมข้างในสีอะไร?|What colour is watermelon inside?|西瓜里面是什么颜色？|🔴|🔵|⚫||🍉
+veg|ผลไม้ไหนต้องปอกเปลือกก่อนกิน?|Which fruit do we peel first?|哪个水果要先剥皮？|🍌|🍇|🍓
+size|อะไรหนักที่สุด?|Which is the heaviest?|哪个最重？|🐘|🪶|🎈
+size|อะไรเบาที่สุด?|Which is the lightest?|哪个最轻？|🪶|🪨|🐘
+size|อะไรยาวที่สุด?|Which is the longest?|哪个最长？|🐍|🐛|🐜
+size|อะไรสูงที่สุด?|Which is the tallest?|哪个最高？|🦒|🐶|🐱
+size|อะไรสูงที่สุด?|Which is the tallest?|哪个最高？|🌳|🌷|🍄
+give|วัวให้อะไรเรา?|What does a cow give us?|奶牛给我们什么？|🥛|🥚|🍯||🐄
+give|ไก่ให้อะไรเรา?|What does a hen give us?|母鸡给我们什么？|🥚|🥛|🧶||🐔
+give|ผึ้งให้อะไรเรา?|What do bees give us?|蜜蜂给我们什么？|🍯|🥚|🥛||🐝
+give|แกะให้อะไรเรา?|What does a sheep give us?|绵羊给我们什么？|🧶|🍯|🥚||🐑
+give|นม มาจากสัตว์ตัวไหน?|Milk comes from which animal?|牛奶来自哪种动物？|🐄|🐔|🐝||🥛
+give|ไข่ มาจากสัตว์ตัวไหน?|Eggs come from which animal?|鸡蛋来自哪种动物？|🐔|🐄|🐑||🥚
+give|น้ำผึ้ง มาจากสัตว์ตัวไหน?|Honey comes from which animal?|蜂蜜来自哪种动物？|🐝|🐄|🐷||🍯
+give|ไหมพรมนุ่มๆ มาจากขนของสัตว์ตัวไหน?|Soft wool comes from…?|毛线来自哪种动物？|🐑|🐔|🐟||🧶
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🚗|🍎|🍌
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🍕|🐶|🐱
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🎸|👕|👖
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🐘|✈️|🚌
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🔨|🌹|🌻
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🥕|🍰|🍩
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🐟|🐦|🦋
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🧦|🥁|🎺
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🍦|🚲|🛴
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🐄|🍇|🍓
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|📚|🐯|🦁
+odd|อะไรไม่เข้าพวก?|Which one doesn’t belong?|哪个不一样？|🧸|🥄|🍴
+feel|หน้าไหนกำลังดีใจ?|Which face is happy?|哪张脸是开心的？|😀|😢|😠
+feel|หน้าไหนกำลังเสียใจ?|Which face is sad?|哪张脸是难过的？|😢|😀|😴
+feel|หน้าไหนกำลังโกรธ?|Which face is angry?|哪张脸是生气的？|😠|😀|😴
+feel|หน้าไหนกำลังง่วงนอน?|Which face is sleepy?|哪张脸是困了？|😴|😠|😀
+feel|หน้าไหนกำลังตกใจ?|Which face is surprised?|哪张脸是吃惊的？|😲|😴|😀
+feel|ได้รับของขวัญ ควรพูดว่าอะไร?|You get a present. You say…?|收到礼物要说…？|ขอบคุณ|ไปเลย|ไม่เอา||🎁
+feel|ทำของเพื่อนพัง ควรพูดว่าอะไร?|You broke a friend’s toy. You say…?|弄坏了朋友的玩具，要说…？|ขอโทษ|ช่างมัน|ไม่รู้||🧸
+feel|เจอคุณครูตอนเช้า ควรทำอย่างไร?|You meet your teacher in the morning. You…?|早上见到老师应该…？|🙏|😝|🙈
+feel|เพื่อนร้องไห้ เราควรทำอย่างไร?|A friend is crying. We…?|朋友在哭，我们应该…？|🤗|😝|🏃
+feel|มีขนม เพื่อนไม่มี ควรทำอย่างไร?|You have snacks, your friend has none. You…?|你有零食，朋友没有，应该…？|แบ่งให้เพื่อน|ซ่อนไว้|แย่งของเพื่อน||🍪
+health|แปรงฟันใช้อะไร?|We brush teeth with a…?|刷牙用什么？|🪥|🍴|✂️||🦷
+health|ควรแปรงฟันวันละกี่ครั้ง?|How many times a day do we brush?|每天刷几次牙？|2|0|9|แปรงตอนเช้า และก่อนนอนนะ|🪥
+health|อาหารไหนดีต่อฟัน?|Which is good for teeth?|哪个对牙齿好？|🥛|🍭|🥤|นมช่วยให้ฟันแข็งแรง|🦷
+health|อะไรกินบ่อยๆ แล้วฟันผุ?|Eating which one a lot gives holes in teeth?|经常吃哪个会蛀牙？|🍭|🥦|🍎|กินลูกอมแล้วต้องแปรงฟันนะ|🦷
+health|ก่อนนอนต้องทำอะไร?|Before bed we…?|睡觉前要…？|🪥|🍭|📱||🛏️
+health|ก่อนกินข้าว ต้องล้างมือด้วยอะไร?|Before eating we wash hands with…?|吃饭前用什么洗手？|🧼|🍭|🧸||🍚
+health|อาหารไหนช่วยให้แข็งแรง?|Which food makes us strong?|哪个食物让我们强壮？|🥦|🍟|🍬
+health|หิวน้ำ ดื่มอะไรดีที่สุด?|Thirsty! The best drink is…?|口渴了，喝什么最好？|💧|🥤|🧋
+health|อะไรทำให้ร่างกายแข็งแรง?|What makes our body strong?|什么让身体强壮？|🏃|📺|🍩
+time|พระอาทิตย์ขึ้นตอนไหน?|When does the sun come up?|太阳什么时候升起？|🌅|🌙|🌃
+time|ตอนกลางคืนเห็นอะไรบนฟ้า?|What do we see in the night sky?|晚上天空中有什么？|🌙|☀️|🌈
+time|ตอนกลางวันมีอะไรส่องแสง?|What shines in the daytime?|白天什么在发光？|☀️|🌙|⭐
+time|เรานอนหลับตอนไหน?|When do we sleep?|我们什么时候睡觉？|🌙|☀️|🌈
+time|ใส่อะไรก่อน?|What do we put on first?|先穿哪个？|🧦|👟|🎒|ใส่ถุงเท้าก่อน แล้วค่อยใส่รองเท้า
+time|อะไรบอกเวลา?|What tells the time?|什么能告诉我们时间？|⏰|🥄|🧦
+time|ตื่นนอนตอนเช้า ทำอะไรก่อนไปโรงเรียน?|In the morning, before school we…?|早上上学前要…？|🪥|🌙|🛌
+grow|ต้นไม้เริ่มจากอะไร?|A plant starts from a…?|植物从什么开始长？|เมล็ด|ก้อนหิน|ตุ๊กตา||🌱
+grow|ต้นไม้ต้องการอะไร?|What do plants need?|植物需要什么？|💧|🍭|🧸
+grow|ต้นไม้ต้องการแสงจากอะไร?|Plants need light from the…?|植物需要什么的光？|☀️|🌙|📺
+grow|ต้นไม้เหี่ยว ควรทำอย่างไร?|The plant is droopy. We should…?|植物蔫了，应该…？|💧|🔥|✂️||🥀
+grow|เมล็ด ➜ ต้นอ่อน ➜ ?|Seed ➜ sprout ➜ ?|种子 ➜ 小苗 ➜ ？|🌳|🪨|🍳||🌱
+grow|แครอทโตอยู่ที่ไหน?|Where do carrots grow?|胡萝卜长在哪里？|ใต้ดิน|บนต้นไม้|บนฟ้า||🥕
+grow|แอปเปิลโตอยู่ที่ไหน?|Where do apples grow?|苹果长在哪里？|บนต้นไม้|ใต้ดิน|ในน้ำ||🍎
+grow|ดอกไม้ไหนหันหาแสงแดด ดอกใหญ่สีเหลือง?|Which big yellow flower follows the sun?|哪种大黄花会向着太阳？|🌻|🌷|🌹
+grow|ข้าวปลูกที่ไหน?|Where do we grow rice?|稻子种在哪里？|ทุ่งนา|ทะเล|บนหลังคา||🌾
+safe|ไฟจราจรสีอะไรต้องหยุด?|Which light means STOP?|哪个灯表示停？|🔴|🟢|🟡||🚦
+safe|ไฟจราจรสีอะไรไปได้?|Which light means GO?|哪个灯表示走？|🟢|🔴|🟡||🚦
+safe|อะไรร้อน ห้ามจับ?|What is hot? Don’t touch!|什么很烫？别碰！|🔥|🧸|⚽
+safe|ของอะไรมีคม ห้ามเล่น?|What is sharp? Don’t play with it!|什么很锋利？别玩！|🔪|🧸|🎈
+safe|ข้ามถนน ต้องจับมือใคร?|Crossing the road, hold hands with…?|过马路要牵谁的手？|👩|🐶|🧸
+safe|นั่งรถยนต์ ต้องคาดอะไร?|In the car we wear a…?|坐车要系什么？|เข็มขัด|ผ้าพันคอ|หมวก||🚗
+safe|คนแปลกหน้าให้ขนม ควรทำอย่างไร?|A stranger offers candy. We…?|陌生人给糖，应该…？|ไม่รับ บอกแม่|รับเลย|เดินตามไป||🍬
+safe|เล่นน้ำในสระ ต้องมีใครดูแล?|Swimming needs who watching?|游泳时要有谁看着？|👨|🐟|🧸||🏊`.split('\n').map((l,i)=>{const f=l.split('|');return{id:'f'+i,c:f[0],th:f[1],en:f[2],zh:f[3],o:[f[4],f[5],f[6]],x:f[7]||'',pic:f[8]||''};});
+const FQSND=[['🐶','โฮ่ง โฮ่ง','woof woof','汪汪','woof'],['🐱','เหมียว','meow','喵','meow'],['🐮','มอ','moo','哞','moo'],['🦆','ก๊าบ ก๊าบ','quack quack','嘎嘎','quack'],['🐷','อู๊ด อู๊ด','oink oink','哼哼','oink'],['🐔','กุ๊ก กุ๊ก','cluck cluck','咯咯','cluck'],['🐴','ฮี้','neigh','嘶','neigh'],['🐸','อ๊บ อ๊บ','ribbit','呱呱',''],['🐦','จิ๊บ จิ๊บ','tweet tweet','叽叽','tweet'],['🐑','แบ๊ะ','baa','咩','']];
+const FQAN=[['🐘','ช้าง','elephant','大象'],['🦒','ยีราฟ','giraffe','长颈鹿'],['🐯','เสือ','tiger','老虎'],['🐵','ลิง','monkey','猴子'],['🐢','เต่า','turtle','乌龟'],['🐰','กระต่าย','rabbit','兔子'],['🐟','ปลา','fish','鱼'],['🦋','ผีเสื้อ','butterfly','蝴蝶'],['🐍','งู','snake','蛇'],['🐧','เพนกวิน','penguin','企鹅'],['🦁','สิงโต','lion','狮子'],['🐻','หมี','bear','熊'],['🐼','แพนด้า','panda','熊猫'],['🦓','ม้าลาย','zebra','斑马'],['🐊','จระเข้','crocodile','鳄鱼']];
+const FQCOLI=[['🍓','red'],['🍎','red'],['🍅','red'],['🍌','yellow'],['🌽','yellow'],['🍋','yellow'],['🥦','green'],['🥒','green'],['🥬','green'],['🍊','orange'],['🥕','orange'],['🍆','purple'],['🍇','purple']];
+const FQCOLN={red:['🔴','แดง','red','红色'],yellow:['🟡','เหลือง','yellow','黄色'],green:['🟢','เขียว','green','绿色'],orange:['🟠','ส้ม','orange','橙色'],purple:['🟣','ม่วง','purple','紫色'],blue:['🔵','น้ำเงิน','blue','蓝色']};
+const FQSIZE=['🐜','🐭','🐱','🐶','🐴','🐘'],FQSIZEN={'🐜':'มด','🐭':'หนู','🐱':'แมว','🐶':'หมา','🐴':'ม้า','🐘':'ช้าง'};
+const FQPAIR=[['🔑','🔒','กุญแจ'],['🐶','🦴','หมา'],['🐰','🥕','กระต่าย'],['🐵','🍌','ลิง'],['🐝','🌸','ผึ้ง'],['🐟','🌊','ปลา'],['🥄','🍴','ช้อน'],['🧦','👟','ถุงเท้า'],['🎨','🖌️','จานสี'],['✏️','📄','ดินสอ'],['🌙','⭐','พระจันทร์'],['🚗','⛽','รถยนต์']];
+const FQPOSA=[['🐱','แมว','cat','猫'],['🐶','หมา','dog','狗'],['🐰','กระต่าย','rabbit','兔子'],['🐥','ลูกเจี๊ยบ','chick','小鸡'],['⚽','ลูกบอล','ball','球'],['🧸','ตุ๊กตาหมี','teddy','小熊']];
+const FQPOSN={on:['บน','on','上面'],under:['ใต้','under','下面'],beside:['ข้างๆ','beside','旁边'],in:['ใน','in','里面']};
+const FQPIC=['🐔','🥕','🍎','🐷','🌻','🥚','🐟','🍓','🐥','🌽'];
+function fqPk(a){return a[Math.floor(Math.random()*a.length)];}
+function fqGen(c){const R=Math.random;
+  if(c==='num1'||c==='num2'){const big=c==='num2',e=fqPk(FQPIC);if(big&&R()<.5){const v=kqPick([1,2,3,4,5,6,7,8],3),more=R()<.5,ans=more?Math.max(...v):Math.min(...v);return{c:'num',th:more?'ข้างไหนมีมากที่สุด?':'ข้างไหนมีน้อยที่สุด?',en:more?'Which has the most?':'Which has the fewest?',zh:more?'哪边最多？':'哪边最少？',o:[e.repeat(ans),...v.filter(x=>x!==ans).map(n=>e.repeat(n))],pic:''};}
+    const n=1+Math.floor(R()*(big?10:5)),cl={'🐔':'ตัว','🥕':'หัว','🍎':'ลูก','🐷':'ตัว','🌻':'ดอก','🥚':'ฟอง','🐟':'ตัว','🍓':'ลูก','🐥':'ตัว','🌽':'ฝัก'}[e]||'อัน';return{c:'num',th:`มี${e}กี่${cl}? นับเลย`,en:`How many ${e}? Count!`,zh:`有几个${e}？数一数！`,pic:e.repeat(n),o:[String(n),...kqNear(n,1,big?12:7)]};}
+  if(c==='col'){const it=fqPk(FQCOLI),cn=FQCOLN[it[1]];if(R()<.5){const others=Object.keys(FQCOLN).filter(k=>k!==it[1]);const w=kqPick(others,2);return{c,th:`${it[0]} สีอะไร?`,en:`What colour is ${it[0]}?`,zh:`${it[0]}是什么颜色？`,pic:it[0],o:[cn[0],FQCOLN[w[0]][0],FQCOLN[w[1]][0]]};}
+    const w=kqPick(FQCOLI.filter(x=>x[1]!==it[1]),2);return{c,th:`อะไรเป็นสี${cn[1]}?`,en:`Which one is ${cn[2]}?`,zh:`哪个是${cn[3]}？`,pic:cn[0],o:[it[0],w[0][0],w[1][0]]};}
+  if(c==='ani'){if(R()<.5){const a=fqPk(FQSND),w=kqPick(FQSND,2,[a]);return{c,th:`ตัวไหนร้อง “${a[1]}”?`,en:`Who says “${a[2]}”?`,zh:`谁会“${a[3]}”叫？`,o:[a[0],w[0][0],w[1][0]],snd:a[4]};}
+    if(R()<.6){const a=fqPk(FQAN),w=kqPick(FQAN,2,[a]);return{c,th:`ตัวไหนคือ ${a[1]}?`,en:`Which one is the ${a[2]}?`,zh:`哪个是${a[3]}？`,o:[a[0],w[0][0],w[1][0]],x:a[1]};}return null;}
+  if(c==='veg'){const L=Object.values(FMI).filter(i=>(i.type==='crop'||i.type==='fruit')&&i.id!=='magic'&&i.e);if(L.length>3&&R()<.55){const a=fqPk(L),w=kqPick(L.filter(i=>i.e!==a.e),2);return{c,th:`ตัวไหนคือ ${a.th}?`,en:`Which one is ${a.en}?`,zh:`哪个是${a.zh}？`,o:[a.e,w[0].e,w[1].e],x:a.th};}return null;}
+  if(c==='size'&&R()<.55){const v=kqPick(FQSIZE,3).sort((a,b)=>FQSIZE.indexOf(a)-FQSIZE.indexOf(b)),big=R()<.5,ans=big?v[2]:v[0];return{c,th:big?'ตัวไหนตัวใหญ่ที่สุด?':'ตัวไหนตัวเล็กที่สุด?',en:big?'Which is the biggest?':'Which is the smallest?',zh:big?'哪个最大？':'哪个最小？',o:[ans,...v.filter(x=>x!==ans)],x:FQSIZEN[ans]};}
+  if(c==='pos'){const a=fqPk(FQPOSA),p=fqPk(['on','under','beside','in']),b=p==='in'?['box','กล่อง','box','盒子']:fqPk([['🪑','เก้าอี้','chair','椅子'],['🛏️','เตียง','bed','床'],['📦','กล่อง','box','盒子']]);const bb=p==='under'&&b[0]==='📦'?['🪑','เก้าอี้','chair','椅子']:b;
+    const w=kqPick(Object.keys(FQPOSN).filter(k=>k!==p),2);return{c,th:`${a[1]}อยู่ตรงไหนของ${bb[1]}?`,en:`Where is the ${a[2]}? (${bb[2]})`,zh:`${a[3]}在${bb[3]}的哪里？`,scene:{a:a[0],b:bb[0],p},o:[FQPOSN[p][0],FQPOSN[w[0]][0],FQPOSN[w[1]][0]],x:a[1]+'อยู่'+FQPOSN[p][0]+bb[1]};}
+  if(c==='pair'){const P=fqPk(FQPAIR),w=kqPick(FQPAIR.filter(x=>x!==P),2);return{c,th:`${P[0]} คู่กับอะไร?`,en:`${P[0]} goes with…?`,zh:`${P[0]}和什么是一对？`,pic:P[0],o:[P[1],w[0][1],w[1][1]]};}
+  if(c==='th'){const T=KQTH.slice(0,14),L=fqPk(T),w=kqPick(T,2,[L]);if(R()<.5)return{c,th:`ตัว ${L[0]} คือ ${L[0]} อะไร?`,en:`Thai letter ${L[0]} goes with…?`,zh:`泰文字母${L[0]}配哪张图？`,pic:L[0],o:[L[2],w[0][2],w[1][2]],x:L[0]+' '+L[1]};return{c,th:`ตัวไหนคือ “_ ${L[1]}”?`,en:`Which letter goes with ${L[2]}?`,zh:`${L[2]}对应哪个字母？`,pic:L[2],o:[L[0],w[0][0],w[1][0]],x:L[0]+' '+L[1]};}
+  if(c==='en'){const T=KQEN.slice(0,12),L=fqPk(T),w=kqPick(T,2,[L]);if(R()<.5)return{c,th:`รูปไหนขึ้นต้นด้วย ${L[0]}?`,en:`Which starts with ${L[0]}?`,zh:`哪个以${L[0]}开头？`,pic:L[0],o:[L[2],w[0][2],w[1][2]],x:L[0]+' for '+L[1]};return{c,th:`${L[1]} ขึ้นต้นด้วยตัวอะไร?`,en:`“${L[1]}” starts with…?`,zh:`“${L[1]}”以哪个字母开头？`,pic:L[2],o:[L[0],w[0][0],w[1][0]],x:L[0]+' for '+L[1]};}
+  if(c==='add'){const a=1+Math.floor(R()*3),b=1+Math.floor(R()*(5-a)),e=fqPk(FQPIC);return{c,th:`${e} ${a} บวก ${b} ได้เท่าไร?`,en:`${a} + ${b} = ?`,zh:`${a} + ${b} = ?`,pic:e.repeat(a)+' ➕ '+e.repeat(b),o:[String(a+b),...kqNear(a+b,1,8)]};}
+  return null;}
+function fqQuestion(c,used){const cats=c==='mix'?Object.keys(FQC).filter(k=>k!=='mix').concat(['num1','num2']):[c];
+  for(let g=0;g<40;g++){let k=fqPk(cats);if(k==='num')k=Math.random()<.5?'num1':'num2';const base=k.replace(/[12]$/,'');const bank=FQB.filter(q=>q.c===base&&!used[q.id]);let q=null;
+    if(bank.length&&(Math.random()<.5||!['num1','num2','col','add','pos','pair','th','en'].includes(k)))q=Object.assign({},fqPk(bank));if(!q)q=fqGen(k);if(!q&&bank.length)q=Object.assign({},fqPk(bank));if(!q)continue;
+    const key=q.id||(q.th+q.o[0]);if(used[key])continue;used[key]=1;q.c=q.c||base;const op=q.o.map((v,i)=>({v,ok:!i}));for(let i=op.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[op[i],op[j]]=[op[j],op[i]];}q.opts=op.map(x=>x.v);q.a=op.findIndex(x=>x.ok);return q;}
+  return null;}
+{const N3=fmNew;fmNew=function(){const S=N3();S.school={st:{},unl:1};S.qsign={d:-1,done:{}};return S;};}
+const FQSPOTS=[[2.6,-5.6],[-7.6,8.8],[9.1,8.4],[16.6,9.3],[-6.2,19.0],[6.3,22.6],[15.0,15.6],[-4.4,-5.0],[17.4,-3.0],[21.0,12.8],[-9.8,16.6],[11.4,-6.0]];
+function fqSpots(){const d=fmDayIdx(),R=fmRng(d*7+3),a=FQSPOTS.map((p,i)=>[R(),i]).sort((x,y)=>x[0]-y[0]).slice(0,5).map(x=>x[1]);return a;}
+function fqSignState(){const S=FM.S,d=fmDayIdx();if(!S.qsign||S.qsign.d!==d)S.qsign={d,done:{}};return S.qsign;}
+const FQSU=-2.6,FQSV=14.8,FQSU1=-0.8,FQSV1=16.3;
+function fqDraw(add,t,now,night){const c=FM.cx,S=FM.S;
+  if(fmVis(-1.7,15.5,120)){add(FQSU1+FQSV1+.4,()=>{const u0=FQSU,v0=FQSV,u1=FQSU1,v1=FQSV1,h=40,rh=26,vm=(v0+v1)/2;fmBox(u0,v0,u1,v1,h,null,0,'#ffe8a3','#fff3c4');
+      const win=night?'#ffe08a':'#a8dadc';[[u0+.2,u0+.6],[u1-.6,u1-.2]].forEach(([a,b])=>fmQ([[a,v1,14],[b,v1,14],[b,v1,30],[a,v1,30]],win,'#fff',2));fmQ([[u1,v0+.3,14],[u1,v0+.8,14],[u1,v0+.8,30],[u1,v0+.3,30]],win,'#fff',2);
+      const dm=(u0+u1)/2;fmQ([[dm-.25,v1,0],[dm+.25,v1,0],[dm+.25,v1,28],[dm-.25,v1,28]],'#3a86ff');fmQ([[dm-.21,v1,2],[dm+.21,v1,2],[dm+.21,v1,25],[dm-.21,v1,25]],'#74c0fc');
+      fmQ([[u0-.15,v0-.15,h],[u1+.15,v0-.15,h],[u1+.15,vm,h+rh],[u0-.15,vm,h+rh]],'#1d4ed8');fmQ([[u1,v0,h],[u1,v1,h],[u1,vm,h+rh]],'#ffe8a3');fmQ([[u0-.15,v1+.15,h],[u1+.15,v1+.15,h],[u1+.15,vm,h+rh],[u0-.15,vm,h+rh]],'#3a86ff');
+      fmBox(dm-.2,vm-.2,dm+.2,vm+.2,22,'#ffb703',h+rh-6,'#f4a300','#ffc300');const [bx,by]=fmIso(dm,vm,h+rh+22);c.fillStyle='#ffd60a';c.beginPath();c.arc(bx,by-6+Math.sin(t*3)*1.2,6,Math.PI,0);c.fill();c.fillRect(bx-7,by-6,14,3);
+      fmPost(u1+.25,v1+.2,0,58,'#8d5524',2);const [fx,fy]=fmIso(u1+.25,v1+.2,58);c.fillStyle='#ff5a8a';c.beginPath();c.moveTo(fx,fy);c.lineTo(fx+18,fy+5+Math.sin(t*4)*2);c.lineTo(fx,fy+11);c.fill();
+      const [sx,sy]=fmIso(dm,v1,52);c.fillStyle='#fff';c.strokeStyle='#1d4ed8';c.lineWidth=2;c.beginPath();c.roundRect(sx-38,sy-15,76,24,8);c.fill();c.stroke();c.fillStyle='#1d4ed8';c.font='800 12px Mali,Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🏫 โรงเรียน',sx,sy-2);c.textBaseline='alphabetic';
+      fmE('🦉',dm+.55,v1+.45,Math.abs(Math.sin(t*2.4))*4,30);});
+    fmHit(fmRect(FQSU-.2,FQSV-.2,FQSU1+.7,FQSV1+.7,95),FQSU1+FQSV1+.5,()=>{fmWalk(-1.4,16.9);fqSchoolUI();});}
+  const st=fqSignState();fqSpots().forEach(i=>{if(st.done[i])return;const [u,v]=FQSPOTS[i];if(!fmVis(u,v,60))return;add(u+v+.1,()=>{fmShadow(u,v,10);fmPost(u,v,0,30,'#8d5524',3);const b=Math.abs(Math.sin(t*3+i))*3,[x,y]=fmIso(u,v,30+b);c.fillStyle='#fff';c.strokeStyle='#ff9f1c';c.lineWidth=3;c.beginPath();c.roundRect(x-16,y-26,32,28,8);c.fill();c.stroke();c.fillStyle='#ff6b35';c.font='900 22px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',x,y-11);c.textBaseline='alphabetic';if(Math.sin(t*4+i)>.6)c.drawImage(eimg('✨'),x+10,y-34,14,14);});
+    const [x,y]=fmIso(u,v);fmHit([x-22,y-64,x+22,y+6],u+v+.6,()=>fqSign(i));});}
+function fqSign(i){const st=fqSignState();if(st.done[i])return;const [u,v]=FQSPOTS[i];fmWalk(u+.4,v+.5);const unl=FM.S.school&&FM.S.school.unl||1,cats=FQS.slice(0,Math.max(3,Math.min(FQS.length-1,unl+1)));const q=fqQuestion(fqPk(cats),{});if(!q)return;
+  fqRun([q],{title:'❓ '+LZ('Question sign','问题牌')+' · ป้ายคำถาม',sign:1},(firstOk)=>{st.done[i]=1;const left=fqSpots().filter(k=>!st.done[k]).length;const gift=fqPk(['carrot','corn','strawberry','apple','tomato','banana']);if(FMI[gift])fmAdd(gift,2);fmXP(4);
+    let bonus='';if(!left){FM.S.seeds.magic=(FM.S.seeds.magic||0)+2;fmSeedsUI();bonus=`<div class="fmgift">🌈 ×2 · ${LZ('All 5 signs today!','今天5个问题牌都完成了！')}<br><small>ตอบป้ายคำถามครบ 5 ป้ายแล้ว!</small></div>`;FX.fanfare&&FX.fanfare();}
+    fmM(`<div class="fmdone"><div class="fmbig">🦉</div><h3>${LZ('Great thinking!','想得真好！')}</h3><p>เก่งมาก! ได้ของรางวัล · ${LZ('signs left today: ','今天还剩：')}${left}</p><div class="fmgift">${FMI[gift]?FMI[gift].e+' ×2 · ':''}⭐ XP +4</div>${bonus}<button id="fmOk">👍 ${LZ('OK','好')}</button></div>`,()=>$('fmOk').onclick=()=>fmMClose());fmSaveSoon();});}
+function fqSchoolUI(){const S=FM.S;S.school=S.school||{st:{},unl:1};const sc=S.school,tot=Object.values(sc.st).reduce((a,b)=>a+b,0);
+  fmM(`<h3>🏫 ${LZ('Teacher Owl’s School','猫头鹰老师的学校')}</h3><p class="fmsub">🦉 ${LZ('Pick a stage! Every stage has 5 questions.','选一关！每关5道题。')} · เลือกด่าน ด่านละ 5 ข้อ · ⭐ ${tot}/${FQS.length*3}</p>
+   <div class="fqmap">${FQS.map((k,i)=>{const n=i+1,lock=n>sc.unl,st=sc.st[n]||0,C=FQC[k.replace(/[12]$/,'')];return`<button data-s="${n}" ${lock?'disabled':''} class="${n===sc.unl&&!st?'next':''}"><em>${lock?'🔒':C[0]}</em><b>${LZ('Stage','第')} ${n}${LZ('','关')}</b><small>${C[1]}</small><i>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</i></button>`;}).join('')}</div>
+   ${sc.unl>FQS.length?`<button class="fmbtn" id="fqEnd" style="display:block;margin:10px auto 0">🎲 ${LZ('Bonus stage (mixed)','奖励关（综合）')} · ด่านพิเศษ</button>`:''}`,m=>{m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>fqStage(+b.dataset.s));if($('fqEnd'))$('fqEnd').onclick=()=>fqStage(FQS.length+1);});
+  if(!FM.fqSaid){FM.fqSaid=1;fmTalk('ครูฮูกมีด่านความรู้ เลือกด่านเลยนะ','Teacher Owl has quiz stages! Pick one!','猫头鹰老师有闯关题！选一关吧！');}}
+function fqStage(n){const k=n>FQS.length?'mix':FQS[n-1],used={},qs=[];for(let i=0;i<5;i++){const q=fqQuestion(k,used);if(q)qs.push(q);}const C=FQC[k.replace(/[12]$/,'')];
+  fqRun(qs,{title:`${C[0]} ${LZ('Stage','第')} ${Math.min(n,FQS.length+1)}${LZ('','关')} · ${C[1]}`},(ok)=>{const S=FM.S,sc=S.school,stars=ok>=5?3:ok>=3?2:1,first=!sc.st[n];const better=stars>(sc.st[n]||0);if(n<=FQS.length){sc.st[n]=Math.max(sc.st[n]||0,stars);if(n>=sc.unl)sc.unl=n+1;}
+    let gift='';if(first&&n<=FQS.length){S.seeds.magic=(S.seeds.magic||0)+1;fmSeedsUI();fmAdd('medal',1);fmXP(10);gift='🌈 ×1 · 🏅 ×1 · ⭐ XP +10';}else{fmXP(better?6:3);gift='⭐ XP +'+(better?6:3);}fmSaveSoon();FX.fanfare&&FX.fanfare();
+    const nx=n+1;fmM(`<div class="fmdone fqdone"><div class="fmbig">🦉</div><h3>${LZ('Stage clear!','过关啦！')} <small>ผ่านด่านแล้ว!</small></h3><div class="fqstars">${'⭐'.repeat(stars)}${'<s>☆</s>'.repeat(3-stars)}</div>
+      <p>${LZ(`First try: ${ok}/5`,`一次答对：${ok}/5`)} · ตอบถูกครั้งแรก ${ok} ข้อ</p><div class="fmgift">${gift}</div>
+      <div class="fqbtns">${nx<=FQS.length+1&&(nx<=FQS.length||sc.unl>FQS.length)?`<button id="fqNext" class="fmbtn">▶️ ${LZ('Next stage','下一关')}</button>`:''}<button id="fqMap" class="fmbtn b">🏫 ${LZ('Stages','关卡')}</button></div></div>`,()=>{if($('fqNext'))$('fqNext').onclick=()=>fqStage(nx);$('fqMap').onclick=fqSchoolUI;});
+    fmTalk(stars===3?'สุดยอด ได้สามดาว เก่งมาก':'ผ่านด่านแล้ว เก่งมาก',stars===3?'Amazing! Three stars!':'Stage clear! Great job!',stars===3?'太棒了！三颗星！':'过关啦！真棒！');});}
+function fqScene(sc){const A=`<span class="fqa">${sc.a}</span>`;if(sc.p==='in')return`<div class="fqsc in"><div class="fqbox">${A}<div class="fqlip"></div></div></div>`;
+  return`<div class="fqsc ${sc.p}"><span class="fqb">${sc.b}</span>${A}</div>`;}
+function fqRun(qs,opt,done){let i=0,firstOk=0;const show=()=>{const q=qs[i];let miss=0;const dots=qs.length>1?qs.map((_,k)=>`<i class="${k<i?'d':k===i?'c':''}"></i>`).join(''):'';
+  fmM(`<div class="fq"><div class="fqh"><span>${opt.title}</span><span class="fqdots">${dots}</span></div><div class="fqrow"><span class="fqowl">🦉</span><div class="fqqb"><b class="fqq">${q.th}</b><small>${LZ(q.en,q.zh)}</small></div><button class="fqsay">🔊</button></div>
+    ${q.scene?fqScene(q.scene):q.pic?`<div class="fqpic">${q.pic}</div>`:''}<div class="fqo">${q.opts.map((o,k)=>`<button data-k="${k}" class="${kqIsEmoji(o)?'em':o.length>8?'lg':''}">${o}</button>`).join('')}</div></div>`,m=>{
+    const say=()=>{fmTalk(q.th,q.en,q.zh);if(q.snd&&FX[q.snd])setTimeout(()=>FX[q.snd](),900);};m.querySelector('.fqsay').onclick=say;setTimeout(say,250);
+    m.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(b.disabled)return;
+      if(k===q.a){if(!miss)firstOk++;b.classList.add('ok');m.querySelectorAll('button[data-k]').forEach(x=>x.disabled=true);chime();FX.sparkle&&FX.sparkle();
+        fmTalk(fqPk(['เก่งมาก','ถูกต้อง','เยี่ยมเลย','สุดยอด'])+(q.x?' '+q.x:''),fqPk(['Great job!','Correct!','Awesome!']),fqPk(['真棒！','答对了！','太好了！']));
+        setTimeout(()=>{i++;if(i<qs.length)show();else done(firstOk);},q.x?2100:1300);}
+      else{miss++;b.classList.add('no');b.disabled=true;fxTone({f:[420,330],d:.2,v:.06,type:'triangle'});if(miss>=2){const r=m.querySelector(`button[data-k="${q.a}"]`);r.classList.add('hint');fmTalk('คำตอบคือข้อนี้นะ','It’s this one!','是这个哦！');}else fmTalk('ลองใหม่นะ','Try again!','再试一次！');}});});};show();}
+function fqOpen(){if(!$('fmSchool')&&$('farm')){const b=document.createElement('button');b.id='fmSchool';b.innerHTML='<span>🦉</span><small>ด่านความรู้</small>';b.onclick=()=>{if(FM&&!FM.modal)fqSchoolUI();};$('farm').appendChild(b);}}
+
 // ---------- SAVE ANYWHERE: whole-game backup code + short cloud code ----------
 const SVX=/^bpb_(album|photo|lang|sound|cloud|cloudt|cloudh|svmsg)$/;
 let SVDB=null,svP=null,svBusy=false,svArm=0;
