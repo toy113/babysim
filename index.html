@@ -509,6 +509,16 @@ body.kton #toast{z-index:40}
 .ktlearn b{width:100%;text-align:center;font-size:13px;color:#6a4c93}.ktlearn span{background:#fff;border-radius:10px;padding:1px 8px;font-weight:900;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .ktlearnres{text-align:center;font-weight:900;background:#f3f0ff;border-radius:14px;padding:6px;margin:6px 0;font-size:17px}.ktlearnres small{display:block;font-size:12px;color:#6a4c93;font-weight:700}
 @media (max-width:480px){.kqt{font-size:17px}.kqp{font-size:21px}.kqo span{font-size:19px;min-width:52px}}
+#ktQ{padding:4px 8px 5px;border-width:3px;border-radius:16px;width:min(520px,96%);background:rgba(255,255,255,.93)}
+#ktQ .kq1{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;line-height:1.2}
+#ktQ .kqs{font-size:16px;background:none;padding:0;margin:0}
+#ktQ .kqt{font-size:18px;display:inline}
+#ktQ .kqp{font-size:19px;margin:0;line-height:1.15}#ktQ .kqp.in{font-size:22px}
+#ktQ .kqe{font-size:11px;line-height:1.2}
+#ktQ .kqo{margin-top:3px;gap:6px}#ktQ .kqo span{font-size:19px;min-width:46px;padding:0 10px;border-radius:12px;line-height:1.35}
+#ktQ .kqo span i{top:-8px;right:-6px;width:18px;height:18px;font-size:11px;line-height:18px}
+#ktQ .kqf{font-size:12px;margin-top:2px}
+@media (max-width:480px){#ktQ .kqt{font-size:16px}#ktQ .kqo span{font-size:17px}}
 .ktmode{display:flex;gap:8px;justify-content:center;margin:8px 0 2px}
 .ktmode button{flex:1;max-width:220px;border-radius:16px;padding:6px 8px;background:#f1f3f5;border:3px solid #e9ecef;font-weight:900;font-size:15px;line-height:1.15}
 .ktmode button small{display:block;font-size:11px;color:#7a6a99;font-weight:700}
@@ -8395,10 +8405,10 @@ function kqNext(ti){const K=KT;{const age=K.S.qage||'7';if(age!=='7'){K.qused2=K
   return Object.assign({},KQB[0],{opts:KQB[0].o.slice(),a:0});}
 const KQLANES=[-.62,0,.62],KQTHINK=15;
 function kqIsEmoji(v){return /\p{Extended_Pictographic}/u.test(v)&&[...v].length<=4&&!/[ก-๙a-zA-Z0-9]/.test(v);}
-function kqBanner(q,state,pick){const el=$('ktQ');if(!el)return;if(!q){el.className='';return;}const S=KQSUB[q.s];
-  el.innerHTML=`<div class="kqs">${S[0]} ${S[1]} · ${LZ(S[2],S[3])}</div><b class="kqt">${q.th}</b>${q.pic?`<div class="kqp">${q.pic}</div>`:''}<small class="kqe">${LZ(q.en,q.zh)}</small>
-    <div class="kqo">${q.opts.map((o,i)=>`<span class="c${i} ${state&&i===q.a?'right':''} ${state==='bad'&&i===pick?'wrong':''}">${o}${state&&i===q.a?'<i>✓</i>':''}</span>`).join('')}</div>${state==='ok'?`<div class="kqf ok">✅ ${LZ('Correct!','答对了！')} · ถูกต้อง เก่งมาก!</div>`:state==='bad'?`<div class="kqf bad">💡 ${LZ('The answer is the '+KQGATE[q.a][2]+' gate','答案是'+KQGATE[q.a][3]+'的门')} · คำตอบคือประตูสี${KQGATE[q.a][1]}</div>`:`<div class="kqf go">🐢 ${LZ('Take your time, then drive through the right gate!','慢慢想，再开进正确的门！')} · ค่อยๆ คิด แล้วขับเข้าประตูที่ถูก</div>`}`;
-  el.className='on '+(state||'');try{const tb=$('ktTop').getBoundingClientRect();el.style.top=(tb.bottom+42)+'px';}catch(e){}}
+function kqBanner(q,state,pick){const el=$('ktQ');if(!el)return;if(!q){el.className='';return;}const S=KQSUB[q.s],pl=q.pic?[...q.pic].length:0;
+  el.innerHTML=`<div class="kq1"><span class="kqs" title="${S[1]}">${S[0]}</span><b class="kqt">${q.th}</b>${pl&&pl<=6?`<span class="kqp in">${q.pic}</span>`:''}</div>${pl>6?`<div class="kqp">${q.pic}</div>`:''}<small class="kqe">${LZ(q.en,q.zh)}</small>
+    <div class="kqo">${q.opts.map((o,i)=>`<span class="c${i} ${state&&i===q.a?'right':''} ${state==='bad'&&i===pick?'wrong':''}">${o}${state&&i===q.a?'<i>✓</i>':''}</span>`).join('')}</div>${state==='ok'?`<div class="kqf ok">✅ ${LZ('Correct! Jet boost!','答对了！')} · ถูกต้อง!</div>`:state==='bad'?`<div class="kqf bad">💡 ${LZ('It was the '+KQGATE[q.a][2]+' gate','答案是'+KQGATE[q.a][3]+'的门')} · คำตอบคือประตูสี${KQGATE[q.a][1]}</div>`:''}`;
+  el.className='on '+(state||'');try{const tb=$('ktTop').getBoundingClientRect(),cr=KT.cv.getBoundingClientRect();el.style.top=(tb.bottom-cr.top+4)+'px';}catch(e){}}
 function kqStep(dt){const K=KT,P=K.P;if(!K.qon||K.demo||K.state!=='go')return;const L=K.L;
   if(!K.qcur){let best=null,bd=1e12;K.qg.forEach(g=>{let gd=Math.floor(P.d/L)*L+g*KSEG;if(gd<P.d+300)gd+=L;if(gd>KLAPS*L-200||K.qdone[gd])return;const d=gd-P.d;if(d<bd){bd=d;best=gd;}});
     if(best!=null&&bd<Math.min(K.L*.3,110000)&&K.t-(K.qlastT||-9)>2.4){const q=kqNext(K.ti);K.qcur={gd:best,q,t:0};kqBanner(q);fxTone({f:[660,880,1100],d:.3,v:.07,type:'triangle'});setTimeout(()=>{if(KT&&KT.on&&KT.qcur&&KT.qcur.q===q)ktSay(q.th,q.en,q.zh);},150);}}
