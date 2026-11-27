@@ -7843,7 +7843,7 @@ function ktBuild(ti){const T=KTS[ti],S=[];let y=0;
   [.3,.63,.92].forEach((f,n)=>{const i=Math.round(N*f);if(i>N-6)return;const off=[0,-.45,.45][n];for(let k=0;k<4;k++)put(i+k,{k:'pad',off,w:.24});});
   [.4,.72,.88].forEach((f,n)=>{const i=Math.round(N*f);if(S[i].it.length)return;put(i,{k:'mud',off:n%2?.45:-.45,w:.26});});
   if(ti>0){const i=Math.round(N*.56);put(i,{k:'ramp',off:0,w:.3});}
-  [.24,.45,.67,.9].forEach(f=>{const g=Math.round(N*f);S[g].quiz=1;for(let j=g-14;j<=g+6;j++)S[ktMod(j,N)].it=[];for(let j=g-60;j<g;j++)S[ktMod(j,N)].qlane=g;});
+  [.25,.58,.9].forEach(f=>{const g=Math.round(N*f);S[g].quiz=1;for(let j=g-14;j<=g+6;j++)S[ktMod(j,N)].it=[];for(let j=g-110;j<g;j++)S[ktMod(j,N)].qlane=g;});
   return S;}
 // ---------- race setup ----------
 function ktStart(ti,demo){const K=KT,T=KTS[ti];K.ti=ti;K.T=T;K.segs=ktBuild(ti);K.N=K.segs.length;K.L=K.N*KSEG;K.MAX=KSEG*52*T.spd;
@@ -7866,7 +7866,7 @@ function ktUpdate(dt){const K=KT;K.t+=dt;if(!K.segs)return;const P=K.P;
   // player
   if(racing){const si=ktSegI(P.d),seg=K.segs[si],sp=P.v/K.MAX;let st=K.steer;if(P.ai||K.state==='done')st=ktAuto(P,seg);
     P.x+=st*dt*2.1*Math.max(.4,Math.min(1,sp));P.x-=dt*sp*seg.c*K.T.cf;if(!st)P.x-=P.x*dt*.55*K.T.as*(Math.abs(P.x)>.75?1.6:.6);P.x=ktCl(P.x,-2.3,2.3);P.lean+=((st||0)-P.lean)*Math.min(1,dt*8);
-    let tg=K.MAX*(1+Math.min(10,K.coins)*.012);const off=Math.abs(P.x)>1.08&&!K.flyT&&!K.airT;if(off)tg*=.6;if(K.slowT)tg*=.5;if(K.boostT)tg*=K.jetT?1.6:1.45;if(K.starT)tg*=1.2;if(K.flyT)tg*=1.15;if(K.spinT)tg*=.4;if(K.bubT)tg*=.35;if(K.qcur)tg*=.72;
+    let tg=K.MAX*(1+Math.min(10,K.coins)*.012);const off=Math.abs(P.x)>1.08&&!K.flyT&&!K.airT;if(off)tg*=.6;if(K.slowT)tg*=.5;if(K.boostT)tg*=K.jetT?1.6:1.45;if(K.starT)tg*=1.2;if(K.flyT)tg*=1.15;if(K.spinT)tg*=.4;if(K.bubT)tg*=.35;if(K.qcur)tg*=K.qcur.f||.72;
     P.v+=(tg-P.v)*dt*(P.v<tg?(K.boostT?2.5:.85):2.2);P.d+=P.v*dt;P.z=ktMod(P.d,K.L);
     if(off&&P.v>K.MAX*.3&&Math.random()<.5)ktPart('dust');if((K.boostT||K.starT)&&Math.random()<.7)ktPart('flame');
     // pickups along the path travelled
@@ -7877,7 +7877,7 @@ function ktUpdate(dt){const K=KT;K.t+=dt;if(!K.segs)return;const P=K.P;
       if(P.d>=KLAPS*K.L){ktFinish();}}}
   // AI racers
   K.racers.forEach(A=>{if(A===P)return;if(A.say){A.say.T-=dt;if(A.say.T<=0)A.say=null;}A.bub=Math.max(0,A.bub-dt);A.spin=Math.max(0,A.spin-dt);['pie','stick','rain','wet'].forEach(q=>{if(A[q])A[q]=Math.max(0,A[q]-dt);});A.bst=Math.max(0,A.bst-dt);if(!racing){return;}
-    const si=ktSegI(A.d),seg=K.segs[si],diff=P.d-A.d;let rb=K.demo?1:ktCl(1+diff/(K.L*.25)*.3,K.prank?.86:.82,1.15);let tg=K.MAX*A.sk*rb;if(A.bub)tg*=.25;if(A.spin)tg*=.45;if(A.pie)tg*=.6;if(A.stick)tg*=.22;if(A.rain)tg*=.62;if(K.qcur)tg*=.72;if(A.bst)tg*=1.35;if(Math.abs(A.x)>1.08)tg*=.6;
+    const si=ktSegI(A.d),seg=K.segs[si],diff=P.d-A.d;let rb=K.demo?1:ktCl(1+diff/(K.L*.25)*.3,K.prank?.86:.82,1.15);let tg=K.MAX*A.sk*rb;if(A.bub)tg*=.25;if(A.spin)tg*=.45;if(A.pie)tg*=.6;if(A.stick)tg*=.22;if(A.rain)tg*=.62;if(K.qcur)tg*=K.qcur.f||.72;if(A.bst)tg*=1.35;if(Math.abs(A.x)>1.08)tg*=.6;
     A.v+=(tg-A.v)*dt*.8;A.d+=A.v*dt;A.z=ktMod(A.d,K.L);A.tw-=dt;if(A.tw<=0){A.tw=2+Math.random()*4;A.tx=(Math.random()-.5)*1.3;}
     let tx=A.pie?A.x+Math.sin(K.t*3+A.ph)*.9:A.tx;K.racers.forEach(O=>{if(O===A)return;const dz=ktMod(O.d-A.d+K.L/2,K.L)-K.L/2;if(dz>0&&dz<900&&Math.abs(O.x-A.x)<.4)tx=O.x+(A.x<=O.x?-.5:.5);});
     if(K.drops)K.drops.forEach(b=>{const dz=ktMod(b.d-A.d,K.L);if(b.o!==A&&dz>0&&dz<1500&&Math.abs(b.x-A.x)<.32&&(A.boss||A.ph>3))tx=b.x+(A.x<=b.x?-.5:.5);});
@@ -8393,16 +8393,16 @@ function kqNext(ti){const K=KT;{const age=K.S.qage||'7';if(age!=='7'){K.qused2=K
     if(q.id){K.qused[q.id]=1;rec.push(q.id);if(rec.length>60)rec.shift();}
     const opts=q.o.map((v,i)=>({v,ok:i===0}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}q.opts=opts.map(o=>o.v);q.a=opts.findIndex(o=>o.ok);return q;}
   return Object.assign({},KQB[0],{opts:KQB[0].o.slice(),a:0});}
-const KQLANES=[-.62,0,.62];
+const KQLANES=[-.62,0,.62],KQTHINK=15;
 function kqIsEmoji(v){return /\p{Extended_Pictographic}/u.test(v)&&[...v].length<=4&&!/[ก-๙a-zA-Z0-9]/.test(v);}
 function kqBanner(q,state,pick){const el=$('ktQ');if(!el)return;if(!q){el.className='';return;}const S=KQSUB[q.s];
   el.innerHTML=`<div class="kqs">${S[0]} ${S[1]} · ${LZ(S[2],S[3])}</div><b class="kqt">${q.th}</b>${q.pic?`<div class="kqp">${q.pic}</div>`:''}<small class="kqe">${LZ(q.en,q.zh)}</small>
-    <div class="kqo">${q.opts.map((o,i)=>`<span class="c${i} ${state&&i===q.a?'right':''} ${state==='bad'&&i===pick?'wrong':''}">${o}${state&&i===q.a?'<i>✓</i>':''}</span>`).join('')}</div>${state==='ok'?`<div class="kqf ok">✅ ${LZ('Correct!','答对了！')} · ถูกต้อง เก่งมาก!</div>`:state==='bad'?`<div class="kqf bad">💡 ${LZ('The answer is the '+KQGATE[q.a][2]+' gate','答案是'+KQGATE[q.a][3]+'的门')} · คำตอบคือประตูสี${KQGATE[q.a][1]}</div>`:`<div class="kqf go">🚗 ${LZ('Drive through the right gate!','开进正确的门！')} · ขับเข้าประตูที่ถูก!</div>`}`;
+    <div class="kqo">${q.opts.map((o,i)=>`<span class="c${i} ${state&&i===q.a?'right':''} ${state==='bad'&&i===pick?'wrong':''}">${o}${state&&i===q.a?'<i>✓</i>':''}</span>`).join('')}</div>${state==='ok'?`<div class="kqf ok">✅ ${LZ('Correct!','答对了！')} · ถูกต้อง เก่งมาก!</div>`:state==='bad'?`<div class="kqf bad">💡 ${LZ('The answer is the '+KQGATE[q.a][2]+' gate','答案是'+KQGATE[q.a][3]+'的门')} · คำตอบคือประตูสี${KQGATE[q.a][1]}</div>`:`<div class="kqf go">🐢 ${LZ('Take your time, then drive through the right gate!','慢慢想，再开进正确的门！')} · ค่อยๆ คิด แล้วขับเข้าประตูที่ถูก</div>`}`;
   el.className='on '+(state||'');try{const tb=$('ktTop').getBoundingClientRect();el.style.top=(tb.bottom+42)+'px';}catch(e){}}
 function kqStep(dt){const K=KT,P=K.P;if(!K.qon||K.demo||K.state!=='go')return;const L=K.L;
   if(!K.qcur){let best=null,bd=1e12;K.qg.forEach(g=>{let gd=Math.floor(P.d/L)*L+g*KSEG;if(gd<P.d+300)gd+=L;if(gd>KLAPS*L-200||K.qdone[gd])return;const d=gd-P.d;if(d<bd){bd=d;best=gd;}});
-    if(best!=null&&bd<Math.max(30000,P.v*4.2)){const q=kqNext(K.ti);K.qcur={gd:best,q,t:0};kqBanner(q);fxTone({f:[660,880,1100],d:.3,v:.07,type:'triangle'});setTimeout(()=>{if(KT&&KT.on&&KT.qcur&&KT.qcur.q===q)ktSay(q.th,q.en,q.zh);},150);}}
-  else{const Q=K.qcur;Q.t+=dt;if(P.d>=Q.gd){const q=Q.q;let lane=0,bd=9;KQLANES.forEach((o,i)=>{const d=Math.abs(P.x-o);if(d<bd){bd=d;lane=i;}});const ok=lane===q.a;K.qdone[Q.gd]=1;K.qcur=null;K.qn++;
+    if(best!=null&&bd<Math.min(K.L*.3,110000)&&K.t-(K.qlastT||-9)>2.4){const q=kqNext(K.ti);K.qcur={gd:best,q,t:0};kqBanner(q);fxTone({f:[660,880,1100],d:.3,v:.07,type:'triangle'});setTimeout(()=>{if(KT&&KT.on&&KT.qcur&&KT.qcur.q===q)ktSay(q.th,q.en,q.zh);},150);}}
+  else{const Q=K.qcur;Q.t+=dt;const rem=Q.gd-P.d,tr=Math.max(1.2,KQTHINK-Q.t);Q.f=ktCl(rem/(tr*K.MAX),.15,.8);if(Q.t>7.5&&!Q.rep){Q.rep=1;ktSay('ฟังอีกครั้งนะ '+Q.q.th,'Once more: '+Q.q.en,'再听一次：'+Q.q.zh);}if(P.d>=Q.gd){const q=Q.q;let lane=0,bd=9;KQLANES.forEach((o,i)=>{const d=Math.abs(P.x-o);if(d<bd){bd=d;lane=i;}});const ok=lane===q.a;K.qdone[Q.gd]=1;K.qcur=null;K.qlastT=K.t;K.qn++;
       const S=K.S;S.learn=S.learn||{};const st=S.learn[q.s]||(S.learn[q.s]=[0,0]);st[1]++;K.qsub[q.s]=K.qsub[q.s]||[0,0];K.qsub[q.s][1]++;
       if(ok){K.qok++;st[0]++;K.qsub[q.s][0]++;K.boostT=Math.max(K.boostT,2.8);K.jetT=2.8;K.coins+=2;chime();FX.rocket&&FX.rocket();for(let i=0;i<14;i++)ktPart('box');ktMsg('🚀 '+LZ('JET BOOST!','喷气加速！')+'<small>ถูกต้อง! ไอพ่นพุ่ง!</small>',1500);ktSay('ถูกต้อง ไอพ่นพุ่งเลย'+(q.x?' '+q.x:''),'Correct! Jet boost!','答对了！喷气加速！');}
       else{fxTone({f:[500,420],d:.25,v:.06,type:'triangle'});const nm=kqIsEmoji(q.opts[q.a])?'':' '+q.opts[q.a];ktSay('ไม่เป็นไร คำตอบคือประตูสี'+KQGATE[q.a][1]+nm+(q.x?' '+q.x:''),'Nice try! It was the '+KQGATE[q.a][2]+' gate','没关系！答案是'+KQGATE[q.a][3]+'的门');}
