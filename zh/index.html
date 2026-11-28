@@ -796,6 +796,100 @@ body.twon #toast{z-index:40}
 .twor button.sk{background:#e9ecef;color:#495057;padding:10px}
 .twlv{text-align:center}.twlv>div{font-size:60px}.twlv p{font-size:18px;font-weight:800}
 .gbhub button:nth-child(5){grid-column:1/-1}
+#am,#mn{display:none;position:fixed;inset:0;z-index:15;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden;color:#33304a}
+#am{background:linear-gradient(#e7f5ff,#f3f0ff)}#mn{background:linear-gradient(#fff4e6,#f3f0ff)}
+body.amon #am,body.mnon #mn{display:flex;flex-direction:column}
+body.amon #toast,body.mnon #toast{z-index:40}
+#amHead,#mnTop{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 4px}
+#amX,#mnX{width:44px;height:44px;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.12);flex:none;padding:0}
+#amSc{display:flex;align-items:center;gap:6px;flex:1;min-width:0;justify-content:center}
+.amp{display:flex;align-items:center;gap:4px;background:#fff;border-radius:16px;padding:3px 8px 3px 3px;box-shadow:0 2px 0 rgba(0,0,0,.1);border:3px solid transparent}
+.amp.on{border-color:#ffb703;background:#fff9db}
+.amp .ktch{width:34px;height:34px;font-size:28px;line-height:34px}
+.amp span{display:flex;flex-direction:column;line-height:1.1}.amp i{font-style:normal;font-size:11px;color:#7a6a99}.amp b{font-size:20px;color:#5f3dc4}
+#amSc em{font-style:normal;font-weight:900;color:#f15bb5}
+.ambag{background:#fff;border-radius:14px;padding:4px 8px;font-size:16px}.ambag b{margin-left:2px}
+#amMain{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px calc(env(safe-area-inset-bottom) + 6px);min-height:0}
+#am.land #amMain{flex-direction:row;align-items:flex-start;justify-content:center}
+#amWrap{overflow:auto;border-radius:10px;box-shadow:0 4px 14px rgba(60,40,120,.18);background:#fff;flex:none;-webkit-overflow-scrolling:touch}
+#amBoard{display:grid;grid-template-columns:repeat(15,1fr);background:#d0bfff;gap:1px;--cs:24px}
+.amc{background:#fdfdfd;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
+.amc.p2{background:#ffd8a8}.amc.p3{background:#a5d8ff}.amc.e2{background:#fff3bf}.amc.e3{background:#ffa8a8}
+.amq{font-size:calc(var(--cs)*.3);color:rgba(60,40,100,.55);font-weight:800;white-space:nowrap}
+.amstar{font-size:calc(var(--cs)*.6)}
+.amt{position:relative;display:flex;align-items:center;justify-content:center;width:92%;height:92%;background:linear-gradient(#fffaf0,#ffe8cc);border-radius:18%;box-shadow:0 2px 0 #d9a66b;font-size:calc(var(--cs)*.5);font-weight:900;color:#3c2a6e;line-height:1}
+.amt.sm{font-size:calc(var(--cs)*.32)}
+.amt i{position:absolute;right:6%;bottom:2%;font-style:normal;font-size:calc(var(--cs)*.22);color:#a06a3a;font-weight:800}
+.amt u{position:absolute;left:6%;top:2%;text-decoration:none;font-size:calc(var(--cs)*.2);color:#e03131}
+.amt.pend{background:linear-gradient(#fff9db,#ffe066);box-shadow:0 0 0 2px #fab005}
+.amt.last{background:linear-gradient(#ebfbee,#b2f2bb)}
+.amt.hint{background:rgba(255,255,255,.6);box-shadow:0 0 0 2px #40c057 inset;color:#2b8a3e;opacity:.85}
+#amSide{display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px}
+#amMsg{background:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;min-height:40px;box-shadow:0 2px 0 rgba(0,0,0,.08);text-align:center}
+#amMsg small{display:block;font-size:11px;color:#7a6a99;font-weight:700}
+#amMsg.ok{background:#ebfbee;color:#2b8a3e}#amMsg.no{background:#fff5f5;color:#c92a2a}
+#amMsg button{background:#40c057;color:#fff;border-radius:12px;padding:4px 10px;font-weight:900}
+#amRack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;--cs:44px;min-height:48px;width:100%}
+#am.land #amRack{grid-template-columns:repeat(4,minmax(0,1fr));--cs:56px}
+.amr{aspect-ratio:1;background:none;padding:0;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.amr .amt{width:100%;height:100%;font-size:calc(var(--cs)*.5)}
+.amr.sel .amt{box-shadow:0 0 0 3px #f06595;transform:translateY(-4px)}
+.amr.xs .amt{box-shadow:0 0 0 3px #1c7ed6;background:#d0ebff}
+.amr.used{background:rgba(0,0,0,.05)}
+.amthink{grid-column:1/-1;text-align:center;font-weight:900;color:#5f3dc4;padding:10px}
+#amBtns{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#am.land #amBtns{grid-template-columns:repeat(4,1fr)}
+#amBtns button{background:#fff;border-radius:14px;padding:5px 0;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#amBtns button small{font-size:11px;font-weight:900;color:#4a3a78}
+#amBtns button.go{background:linear-gradient(#7be495,#2ec46d)}#amBtns button.go small{color:#fff}
+#amBtns button:disabled{opacity:.45}
+#amPan,#mnPan{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(30,20,60,.3);z-index:6;padding:12px}
+#amPan.on,#mnPan.on{display:flex}
+.amcard,.mncard{background:#fff;border-radius:24px;padding:14px;width:100%;max-width:520px;max-height:92%;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;text-align:center}
+.amcard.menu,.mncard.menu{max-width:720px;text-align:left}
+.amcard h2,.mncard h2{margin:2px 0 6px;text-align:center;font-size:24px}.amcard h2 small,.mncard h2 small{display:block;font-size:14px;color:#6a4c93}
+.amcard h3,.mncard h3{margin:4px 0 10px;font-size:22px}.amcard h3 small,.mncard h3 small{display:block;font-size:13px;color:#7a6a99}
+.amch{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.amch button{background:linear-gradient(#fffaf0,#ffe8cc);border-radius:12px;font-size:22px;font-weight:900;padding:10px 0;box-shadow:0 2px 0 #d9a66b;color:#3c2a6e}
+.amcl{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:#f1f3f5;padding:0}
+#mnTop b{flex:1;font-size:17px;color:#5f3dc4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mnRound{background:#fff;border-radius:14px;padding:5px 10px;font-weight:900;font-size:14px;white-space:nowrap}
+#mnMain{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 5px calc(env(safe-area-inset-bottom) + 6px);min-height:0}
+#mn.land #mnMain{flex-direction:row;align-items:flex-start;justify-content:center}
+#mnBW{position:relative;flex:none}
+#mnCv{display:block;touch-action:manipulation;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto;height:auto}
+#mnCtr{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#mnMsg{background:rgba(255,255,255,.92);border-radius:14px;padding:5px 8px;font-weight:800;font-size:14px;text-align:center;color:#3c2a6e;max-width:100%}
+#mnMsg:empty{display:none}
+#mnBtns{display:flex;gap:6px;pointer-events:auto}
+#mnBtns button{background:linear-gradient(#ffd43b,#fab005);border-radius:18px;padding:10px 16px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #e67700;color:#3c2a6e}
+#mnBtns #mnBuild{background:linear-gradient(#b2f2bb,#51cf66);box-shadow:0 4px 0 #2b8a3e}
+#mnPl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%;max-width:560px}
+#mn.land #mnPl{grid-template-columns:1fr}
+.mnp{display:flex;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:4px 8px 4px 4px;border:3px solid transparent;box-shadow:0 2px 0 rgba(0,0,0,.08);border-left:8px solid var(--pc)}
+.mnp.on{border-color:#ffb703;border-left-color:var(--pc);background:#fff9db}
+.mnp.out{opacity:.45}
+.mnp .ktch{width:40px;height:40px;font-size:32px;line-height:40px}
+.mnp span{display:flex;flex-direction:column;line-height:1.15;min-width:0}.mnp b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mnp i{font-style:normal;font-weight:900;color:#2b8a3e;font-size:17px}.mnp small{font-size:11px;color:#7a6a99}
+.mnbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.mnbtns button{background:#e9ecef;border-radius:16px;padding:10px 14px;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.mnbtns button.g{background:linear-gradient(#7be495,#2ec46d);color:#fff}.mnbtns button.off{opacity:.5}
+.mnhd{border-top:14px solid var(--gc);border-radius:14px;background:#f8f9fa;padding:8px;display:flex;flex-direction:column;align-items:center}
+.mnhd span{font-size:50px;line-height:1.1}.mnhd b{font-size:22px}.mnhd i{font-style:normal;font-size:13px;color:#7a6a99}
+.mnpr{font-weight:900;font-size:18px;margin:8px 0}
+.mnrt{margin:0 auto;border-collapse:collapse;font-size:14px}.mnrt td{padding:3px 10px;border-bottom:1px solid #eee;text-align:left}.mnrt td+td{text-align:right;font-weight:900}
+.mnmath{font-size:18px;font-weight:800;background:#fff9db;border-radius:12px;padding:6px;margin:8px 0 0}
+.mnchc{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(#fff0f6,#f3d9fa);border-radius:18px;padding:14px}
+.mnchc span{font-size:64px;line-height:1.1}.mnchc b{font-size:20px}.mnchc i{font-style:normal;color:#7a6a99}
+.mnbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}.mnb{background:#f8f9fa;border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center}.mnb span{font-size:30px}.mnb b{font-size:13px}.mnb i{font-style:normal}
+.mnslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.mnsl{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f8f6ff;border:3px solid #e6e0fa;border-radius:18px;padding:6px;border-top:8px solid var(--pc)}
+.mnsl.on{border-color:#ffb703;border-top-color:var(--pc);background:#fff3c4}
+.mnsl>button:first-child{background:none;display:flex;flex-direction:column;align-items:center;padding:0}
+.mnsl b{font-size:14px}.mnh{background:#e9ecef;border-radius:12px;padding:4px 10px;font-weight:800;font-size:13px}
+.mnrank{display:flex;flex-direction:column;gap:6px;margin:6px 0}.mnrk{display:flex;align-items:center;gap:8px;background:#f8f9fa;border-radius:14px;padding:6px 10px}.mnrk.win{background:#fff3bf}
+.mnrk em{font-style:normal;font-size:26px}.mnrk .ktch{width:40px;height:40px;font-size:32px;line-height:40px}.mnrk b{flex:1;text-align:left}.mnrk i{font-style:normal;font-weight:900;color:#2b8a3e}
+.gbhub button:nth-child(5){grid-column:auto}.gbhub button:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -5515,7 +5609,7 @@ function updateGuests(dt){
 // ---------- RENDER LOOP ----------
 let last=performance.now();
 function frame(now){
-  if((DG&&DG.on)||(FM&&FM.on)||(KT&&KT.on)||(GB&&GB.on)||(AR&&AR.on)||(TW&&TW.on))return;
+  if((DG&&DG.on)||(FM&&FM.on)||(KT&&KT.on)||(GB&&GB.on)||(AR&&AR.on)||(TW&&TW.on)||(AM&&AM.on)||(MN&&MN.on))return;
   try{frameInner(now);}catch(e){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
   if(!window.__manual)requestAnimationFrame(frame);
 }
@@ -9134,15 +9228,15 @@ function gbResult(){const G=GB,w=G.win,S=G.S,two=S.mode==='2p',m=$('gbMenu');G.s
    <p class="ktsub">${G.score[0]} : ${G.score[1]}</p><div class="gbbtns"><button class="g" id="gbAgain">🔁 เล่นอีก<br><small>${LZ('Play again','再玩一次')}</small></button><button id="gbPick">🎭 เปลี่ยนตัว<br><small>${LZ('Characters','换角色')}</small></button><button id="gbHome">🏠 ออก<br><small>${LZ('Exit','退出')}</small></button></div></div>`;
   m.className='on';$('gbAgain').onclick=()=>gbStartRound(false);$('gbPick').onclick=()=>gbMenu();$('gbHome').onclick=()=>gbClose();}
 function gbLoop(now){if(!GB||!GB.on)return;const G=GB,dt=Math.min(.05,Math.max(0,(now-(G.last||now))/1000));G.last=now;G.tt+=dt;try{gbUpdate(dt);gbRender();}catch(e){console.error(e);}gbRAF=requestAnimationFrame(gbLoop);}
-function gbOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
+function gbOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();if(typeof AM!=='undefined'&&AM&&AM.on)amClose();if(typeof MN!=='undefined'&&MN&&MN.on)mnClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
   if(!$('gb')){const d=document.createElement('div');d.id='gb';d.innerHTML='<canvas id="gbCv"></canvas><div id="gbSA"></div><button id="gbX">✖</button><div id="gbMenu"></div>';document.body.appendChild(d);gbPadsInit();gbCvInit();
     $('gbX').onclick=()=>{if(!GB)return;fxTone({f:[500,350],d:.1,v:.06});if(GB.state==='menu')gbClose();else gbMenu();};
     window.addEventListener('resize',()=>{if(GB&&GB.on)gbResize();});}
   GB={on:true,S:gbLoad(),state:'menu',cv:$('gbCv'),cx:$('gbCv').getContext('2d'),tt:0,last:0,slot:0,score:[0,0],key:'',fx:[],proj:[],conf:[],deco:[],spr:new Map(),pl:null,time:0,fall:1,ff:getComputedStyle(document.body).fontFamily||'sans-serif',sat:0,sab:0};
   document.body.classList.add('gbon');gbResize();gbMenu();cancelAnimationFrame(gbRAF);gbRAF=requestAnimationFrame(gbLoop);gbSay('เพชรปะทะ','Gem Battle','宝石大作战');}
 function gbClose(){if(!GB)return;GB.on=false;cancelAnimationFrame(gbRAF);gbSave();GB.pl=null;$('gbMenu').className='';$('gb').classList.remove('play');document.body.classList.remove('gbon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
-function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><div class="gbhub"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button><button id="ghTown"><span>🏘️</span><b>เมืองของหนู</b><i>${LZ('My Town · build & farm','我的小镇 · 建造和种田')}</i></button></div><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
-  $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghTown').onclick=()=>{closeModal();twOpen();};$('ghX').onclick=closeModal;}
+function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><div class="gbhub"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button><button id="ghTown"><span>🏘️</span><b>เมืองของหนู</b><i>${LZ('My Town · build & farm','我的小镇 · 建造和种田')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
+  $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghTown').onclick=()=>{closeModal();twOpen();};$('ghAmath').onclick=()=>{closeModal();amOpen();};$('ghMn').onclick=()=>{closeModal();mnOpen();};$('ghX').onclick=closeModal;}
 $('bKart')&&($('bKart').onclick=gamesHub);
 
 // ---------- ARCADE SHELL (Bubble Tanks + Splash Balloons): menu, pads, keys, loop, results ----------
@@ -9155,7 +9249,7 @@ function arSay(th,en,zh,p){try{kidSay(th,en,zh,p);}catch(e){}}
 function arMode(){return AR.d.modes.find(m=>m.k===AR.S.mode)||AR.d.modes[0];}
 function arTwo(){return !!arMode().two;}
 function arCh(id){return KTC.find(c=>c[0]===id)||KTC[0];}
-function arTxt(x,t,px,py,sz,fill,stroke,al,mw){const ff=(AR&&AR.ff)||'sans-serif';x.font='900 '+Math.round(sz)+'px '+ff;if(mw){const w=x.measureText(t).width;if(w>mw){sz*=mw/w;x.font='900 '+Math.round(sz)+'px '+ff;}}x.textAlign=al||'center';x.textBaseline='middle';
+function arTxt(x,t,px,py,sz,fill,stroke,al,mw){const ff=(AR&&AR.ff)||window.__bff||(window.__bff=getComputedStyle(document.body).fontFamily||'sans-serif');x.font='900 '+Math.round(sz)+'px '+ff;if(mw){const w=x.measureText(t).width;if(w>mw){sz*=mw/w;x.font='900 '+Math.round(sz)+'px '+ff;}}x.textAlign=al||'center';x.textBaseline='middle';
   if(stroke){x.lineWidth=Math.max(2,sz*.18);x.strokeStyle=stroke;x.lineJoin='round';x.strokeText(t,px,py);}x.fillStyle=fill;x.fillText(t,px,py);}
 function arDir(pi){const I=AR.in[pi];return I.pd>=0?I.pd:(I.kd.length?I.kd[I.kd.length-1]:-1);}
 function arPress(pi){const I=AR.in[pi];if(I.q>0){I.q=0;return true;}return false;}
@@ -9263,7 +9357,7 @@ function arRender(){const A=AR,x=A.cx;x.setTransform(A.dpr,0,0,A.dpr,0,0);arBg(x
     x.globalAlpha=Math.min(1,k*3);arTxt(x,t,A.W/2,A.H*.42,sz,'#fff','#e85d04');arTxt(x,sub,A.W/2,A.H*.42+sz*.8,sz*.4,'#ffe066','#4a2c8a');x.globalAlpha=1;}}
   for(const c of A.conf){x.save();x.translate(c.x,c.y);x.rotate(c.r);x.fillStyle=c.c;x.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);x.restore();}}
 function arLoop(now){if(!AR||!AR.on)return;const A=AR,dt=Math.min(.05,Math.max(0,(now-(A.last||now))/1000));A.last=now;A.tt+=dt;try{arUpdate(dt);arRender();}catch(e){console.error(e);}arRAF=requestAnimationFrame(arLoop);}
-function arOpen(id){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
+function arOpen(id){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();if(typeof AM!=='undefined'&&AM&&AM.on)amClose();if(typeof MN!=='undefined'&&MN&&MN.on)mnClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
   if(!$('ar'))arBuild();const d=ARD[id];
   AR={on:true,d,S:arLoad(d),state:'menu',cv:$('arCv'),cx:$('arCv').getContext('2d'),tt:0,last:0,slot:0,score:[0,0],conf:[],deco:[],g:null,in:[0,1].map(()=>({pd:-1,kd:[],act:false,q:0})),ff:getComputedStyle(document.body).fontFamily||'sans-serif',sat:0,sab:0};
   $('ar').dataset.g=id;document.body.classList.add('aron');arResize();arMenu();cancelAnimationFrame(arRAF);arRAF=requestAnimationFrame(arLoop);arSay(d.n[0],d.n[1],d.n[2]);}
@@ -9710,7 +9804,7 @@ function twLoop(now){if(!TW||!TW.on)return;const T=TW,dt=Math.min(.05,Math.max(0
 function twLevelUp(L){const un=[...Object.keys(TWO).filter(k=>TWO[k].lv===L).map(k=>TWO[k].e),...Object.keys(TWC).filter(k=>TWC[k][1]===L).map(k=>TWG[k][0]),...Object.keys(TWR).filter(k=>TWR[k].lv===L).map(k=>TWG[k][0])];
   fxPlay('fanfare');twSay('เก่งมาก เลเวล '+L+' แล้ว','Level '+L+'! Great job!','升到'+L+'级啦！');twPan(`<div class="twlv"><div>🎉</div><h3>เลเวล ${L}! <small>${LZ('Level up!','升级啦！')}</small></h3><p>🪙 +${20*L}</p>${un.length?`<p>${LZ('New:','新解锁：')} ${un.join(' ')}</p>`:''}<button class="twbig" id="twOk">👍 เย้!</button></div>`);$('twOk').onclick=twPanClose;}
 function twResize(){const T=TW;if(!T)return;const c=T.cv,r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);T.dpr=dpr;c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));T.W=r.width||1;T.H=r.height||1;T.bg=null;twClamp();try{twRender();}catch(e){}}
-function twOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
+function twOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof AM!=='undefined'&&AM&&AM.on)amClose();if(typeof MN!=='undefined'&&MN&&MN.on)mnClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
   if(!$('tw')){const d=document.createElement('div');d.id='tw';d.innerHTML=`<canvas id="twCv"></canvas><div id="twTop"><button id="twX">✖</button><div id="twLv"></div><div id="twCoin"></div><div id="twPopN"></div></div><div id="twHint"></div>
     <div id="twZm"><button id="twZi">➕</button><button id="twZo">➖</button></div><div id="twBar"><button id="twBuildB"><span>🏗️</span><small>สร้าง</small></button><button id="twOrdB"><span>🚚</span><small>ส่งของ</small><em></em></button><button id="twBarnB"><span>📦</span><small>โกดัง</small></button><button id="twMoveB"><span>🔀</span><small>ย้าย</small></button></div><div id="twPan"></div>`;document.body.appendChild(d);twInput();
     $('twX').onclick=()=>{if(TW.mode){twModeOff();return;}twClose();};$('twZi').onclick=()=>twZoom(TW.z*1.2,TW.W/2,TW.H/2);$('twZo').onclick=()=>twZoom(TW.z/1.2,TW.W/2,TW.H/2);
@@ -9720,6 +9814,311 @@ function twOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=
   document.body.classList.add('twon');twResize();if(!TW.z){TW.z=Math.max(.6,Math.min(1.5,Math.min(TW.W/640,TW.H/420)));}TW.z=Math.max(.75,TW.z);if(S.cam)twCenter(S.cam[0],S.cam[1]);else twCenter(5.5,8);twOrdTick();twHud();cancelAnimationFrame(twRAF);twRAF=requestAnimationFrame(twLoop);
   twSay('เมืองของหนู','My Town','我的小镇');}
 function twClose(){if(!TW)return;TW.on=false;cancelAnimationFrame(twRAF);twSave();$('twPan').className='';document.body.classList.remove('twon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
+
+// ---------- ➕ A-MATH (Thai crossword-equation board game) vs CPU or 2 players ----------
+var AM=null;
+const AMN=15,AMC=7;
+const AMSET={std:[['0',5,1],['1',6,1],['2',6,1],['3',5,1],['4',5,2],['5',4,2],['6',4,2],['7',4,2],['8',4,2],['9',4,2],['10',2,3],['11',1,4],['12',2,3],['13',1,6],['14',1,4],['15',1,4],['16',1,4],['17',1,6],['18',1,4],['19',1,7],['20',1,5],['+',4,2],['-',4,2],['±',5,1],['×',4,2],['÷',4,2],['*',4,1],['=',11,1],['?',4,0]],
+ kid:[['0',4,1],['1',6,1],['2',6,1],['3',6,1],['4',5,2],['5',5,2],['6',4,2],['7',4,2],['8',4,2],['9',4,2],['10',3,3],['+',7,2],['-',5,2],['=',12,1]]};
+const AMDISP={'-':'−','±':'+/−','*':'×/÷','?':''};
+const AMWORD={'+':['บวก','plus','加'],'-':['ลบ','minus','减'],'×':['คูณ','times','乘'],'÷':['หาร','divided by','除以'],'=':['เท่ากับ','equals','等于']};
+const AMLV=[{e:'🐣',n:['ง่าย','Easy','简单'],ms:250,pick:.35,maxE:4},{e:'🐥',n:['กลาง','Medium','中等'],ms:600,pick:.75,maxE:6},{e:'🦅',n:['ยาก','Hard','困难'],ms:1400,pick:1,maxE:8}];
+const AMPREM=(()=>{const P={},put=(l,v)=>l.forEach(([r,c])=>{for(const [a,b] of [[r,c],[c,r],[14-r,c],[r,14-c],[14-r,14-c],[14-c,r],[c,14-r],[14-c,14-r]])P[a*15+b]=v;});
+  put([[0,0],[0,7]],'e3');put([[1,1],[2,2],[3,3],[4,4]],'e2');put([[1,5],[5,5]],'p3');put([[0,3],[2,6],[3,7],[6,6]],'p2');P[7*15+7]='p3';return P;})();
+function amIsD(x){return!!x&&/^\d$/.test(x);}function amIsDD(x){return!!x&&/^\d\d$/.test(x);}function amIsO(x){return!!x&&!/^\d/.test(x);}
+function amGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function amFr(n,d){if(d<0){n=-n;d=-d;}const g=amGcd(n,d);return[n/g,d/g];}
+// evaluate a list of faces; returns {ok, err, val}
+function amEval(f){if(f.length<3)return{ok:false,err:'short'};const T=[];let i=0;
+  while(i<f.length){const c=f[i];
+    if(amIsD(c)){let s=c,j=i+1;while(j<f.length&&amIsD(f[j])){s+=f[j];j++;}if(j<f.length&&amIsDD(f[j]))return{ok:false,err:'mix'};if(s.length>3)return{ok:false,err:'digits'};if(s.length>1&&s[0]==='0')return{ok:false,err:'zero'};T.push({n:+s});i=j;}
+    else if(amIsDD(c)){if(i+1<f.length&&/^\d/.test(f[i+1]))return{ok:false,err:'mix'};T.push({n:+c});i++;}
+    else{T.push({o:c});i++;}}
+  const sides=[[]];for(const t of T){if(t.o==='=')sides.push([]);else sides[sides.length-1].push(t);}if(sides.length<2)return{ok:false,err:'noeq'};
+  let ref=null;const vals=[];for(const s of sides){const v=amSide(s);if(!v)return{ok:false,err:s.length?'bad':'empty'};vals.push(v);if(!ref)ref=v;else if(v[0]!==ref[0]||v[1]!==ref[1])return{ok:false,err:'neq',vals};}return{ok:true,vals};}
+function amSide(ts){if(!ts.length)return null;let i=0,neg=false;if(ts[0].o!==undefined){if(ts[0].o!=='-')return null;neg=true;i=1;}
+  const nums=[],ops=[];const take=()=>{const x=ts[i];if(!x||x.n===undefined)return false;nums.push(x.n);i++;return true;};
+  if(!take())return null;if(neg){if(nums[0]===0)return null;nums[0]=-nums[0];}
+  while(i<ts.length){const o=ts[i];if(o.o===undefined)return null;ops.push(o.o);i++;if(!take())return null;}
+  const terms=[];let cur=[nums[0],1];
+  for(let k=0;k<ops.length;k++){const o=ops[k],v=nums[k+1];if(o==='×')cur=amFr(cur[0]*v,cur[1]);else if(o==='÷'){if(v===0)return null;cur=amFr(cur[0],cur[1]*v);}else{terms.push(cur);cur=[o==='-'?-v:v,1];}}
+  terms.push(cur);let n=0,d=1;for(const [a,b] of terms){const r=amFr(n*b+a*d,d*b);n=r[0];d=r[1];}return[n,d];}
+function amPre(f,k){const c=f[k],p=k?f[k-1]:null;if(k===0)return!(c==='+'||c==='×'||c==='÷'||c==='=');
+  if(amIsO(c)&&amIsO(p))return p==='='&&c==='-';if(amIsDD(c)&&(amIsD(p)||amIsDD(p)))return false;if(amIsD(c)&&amIsDD(p))return false;
+  if(amIsD(c)&&amIsD(p)){let j=k-1,n=1;while(j>=0&&amIsD(f[j])){n++;j--;}if(n>3)return false;if(f[j+1]==='0')return false;}return true;}
+function amFaces(t){if(t==='±')return['+','-'];if(t==='*')return['×','÷'];if(t==='?')return AM&&AM.set==='kid'?['0','1','2','3','4','5','6','7','8','9','10','+','-','=']:['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','+','-','×','÷','='];return[t];}
+function amPts(t){const s=AMSET[AM.set].find(x=>x[0]===t);return s?s[2]:0;}
+function amSay(f){const th=[],en=[],zh=[];for(const x of f){const w=AMWORD[x];if(w){th.push(w[0]);en.push(w[1]);zh.push(w[2]);}else{th.push(x);en.push(x);zh.push(x);}}try{kidSay(th.join(' '),en.join(' '),zh.join(''));}catch(e){}}
+// ---------- move checking / scoring ----------
+function amGet(B,M,r,c){if(r<0||c<0||r>=AMN||c>=AMN)return null;return M.get(r*AMN+c)||B[r][c];}
+function amLine(B,M,r,c,dr,dc){while(amGet(B,M,r-dr,c-dc)){r-=dr;c-=dc;}const L=[];while(amGet(B,M,r,c)){L.push([r,c,amGet(B,M,r,c)]);r+=dr;c+=dc;}return L;}
+function amScoreLine(L){let s=0,wm=1;for(const [r,c,x] of L){let p=x.p;if(x.nw){const q=AMPREM[r*AMN+c];if(q==='p2')p*=2;else if(q==='p3')p*=3;else if(q==='e2')wm*=2;else if(q==='e3')wm*=3;}s+=p;}return s*wm;}
+function amCheck(B,pl,first){if(!pl.length)return{ok:false,err:'none'};const M=new Map(pl.map(p=>[p.r*AMN+p.c,{f:p.f,p:p.p,nw:1}]));
+  const rows=new Set(pl.map(p=>p.r)),cols=new Set(pl.map(p=>p.c));let dir;if(rows.size===1&&cols.size===1){dir=(amGet(B,M,pl[0].r,pl[0].c-1)||amGet(B,M,pl[0].r,pl[0].c+1))?0:1;}else if(rows.size===1)dir=0;else if(cols.size===1)dir=1;else return{ok:false,err:'line'};
+  const [dr,dc]=dir?[1,0]:[0,1];const main=amLine(B,M,pl[0].r,pl[0].c,dr,dc);for(const p of pl)if(!main.some(([r,c])=>r===p.r&&c===p.c))return{ok:false,err:'gap'};
+  if(first){if(!M.has(AMC*AMN+AMC))return{ok:false,err:'center'};}else{let con=main.some(x=>!x[2].nw);if(!con)for(const p of pl)for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(B[p.r+a]&&B[p.r+a][p.c+b])con=true;if(!con)return{ok:false,err:'connect'};}
+  const lines=[main];for(const p of pl){const L=amLine(B,M,p.r,p.c,dc,dr);if(L.length>=2)lines.push(L);}let tot=0;const strs=[];
+  for(const L of lines){const f=L.map(x=>x[2].f),e=amEval(f);strs.push(f);if(!e.ok)return{ok:false,err:e.err,f,vals:e.vals};tot+=amScoreLine(L);}
+  if(pl.length>=8)tot+=40;return{ok:true,score:tot,lines:strs,bingo:pl.length>=8};}
+// ---------- CPU search ----------
+function amSearch(B,rack,first,ms,maxE,kidBlank){const t0=performance.now(),dl=t0+ms,found=[];let nodes=0,stop=false;const occ=(r,c)=>r>=0&&c>=0&&r<AMN&&c<AMN&&!!B[r][c];
+  const cross=new Map(),ALL=['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','+','-','×','÷','='];
+  const xc=(r,c,dir)=>{const k=(r*AMN+c)*2+dir;if(cross.has(k))return cross.get(k);const [dr,dc]=dir?[0,1]:[1,0];const pre=[],suf=[];let a=r-dr,b=c-dc;while(occ(a,b)){pre.unshift(B[a][b].f);a-=dr;b-=dc;}a=r+dr;b=c+dc;while(occ(a,b)){suf.push(B[a][b].f);a+=dr;b+=dc;}
+    let v=null;if(pre.length||suf.length){v=new Set();for(const F of ALL)if(amEval([...pre,F,...suf]).ok)v.add(F);}cross.set(k,v);return v;};
+  const wins=[];for(let dir=0;dir<2;dir++)for(let L=0;L<AMN;L++){if(first&&L!==AMC)continue;const cell=i=>dir?[i,L]:[L,i];
+    for(let s=0;s<AMN;s++){const [ps,qs]=cell(s-1);if(s>0&&occ(ps,qs))continue;for(let e=s+2;e<AMN&&e-s<12;e++){const [pe,qe]=cell(e+1);if(e<AMN-1&&occ(pe,qe))continue;
+        let emp=0,has=false,anc=false,cen=false;for(let i=s;i<=e;i++){const [r,c]=cell(i);if(occ(r,c))has=true;else{emp++;if(r===AMC&&c===AMC)cen=true;if(occ(r-1,c)||occ(r+1,c)||occ(r,c-1)||occ(r,c+1))anc=true;}}
+        if(!emp||emp>Math.min(maxE,rack.length))continue;if(first?!cen:!(has||anc))continue;wins.push([dir,L,s,e]);}}}
+  for(let i=wins.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wins[i],wins[j]]=[wins[j],wins[i]];}
+  for(const [dir,L,s,e] of wins){if(stop)break;const cell=i=>dir?[i,L]:[L,i],n=e-s+1,f=new Array(n),used=new Array(rack.length).fill(false),pl=[];
+    const dfs=k=>{if(stop)return;if(++nodes%400===0&&performance.now()>dl){stop=true;return;}
+      if(k===n){if(amIsO(f[n-1]))return;if(!amEval(f).ok)return;const ck=amCheck(B,pl.map(p=>({...p})),first);if(ck.ok)found.push({pl:pl.map(p=>({...p})),score:ck.score,lines:ck.lines});return;}
+      const [r,c]=cell(s+k);if(occ(r,c)){f[k]=B[r][c].f;if(amPre(f,k))dfs(k+1);return;}
+      const X=xc(r,c,dir),seen=new Set();for(let ri=0;ri<rack.length;ri++){if(used[ri])continue;const t=rack[ri].t;if(seen.has(t))continue;seen.add(t);
+        const fs=t==='?'?(kidBlank||['=','0','1','2','3','4','5','6','7','8','9','+','-']):amFaces(t);for(const F of fs){if(X&&!X.has(F))continue;f[k]=F;if(!amPre(f,k))continue;used[ri]=true;pl.push({r,c,f:F,p:rack[ri].p,ri,t});dfs(k+1);pl.pop();used[ri]=false;if(stop)return;}}};
+    dfs(0);}
+  return found;}
+// ---------- game state ----------
+function amBag(set){const b=[];for(const [t,n,p] of AMSET[set])for(let i=0;i<n;i++)b.push({t,p});for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function amDraw(P){while(P.rack.length<8&&AM.bag.length)P.rack.push(AM.bag.pop());
+  if(AM.set!=='kid')return;const isOp=t=>t.t==='+'||t.t==='-';for(let n=0;n<6;n++){const ops=P.rack.filter(isOp),eq=P.rack.filter(t=>t.t==='='),dg=P.rack.filter(t=>/^\d/.test(t.t));
+    let out=null;if(ops.length>2)out=ops[0];else if(eq.length>2)out=eq[0];else if(!eq.length)out=dg[0]||ops[0];else if(dg.length<3)out=ops[0]||eq[1];if(!out)break;
+    const want=!eq.length?(t=>t.t==='='):(t=>/^\d/.test(t.t));const k=AM.bag.findIndex(want);if(k<0)break;const inT=AM.bag.splice(k,1)[0];P.rack.splice(P.rack.indexOf(out),1,inT);AM.bag.unshift(out);}}
+function amLoad(){let S=null;try{S=JSON.parse(localStorage.getItem('bpb_amath')||'null');}catch(e){}if(!S||S.v!==1)S={v:1,mode:'cpu',lv:0,set:'kid',p1:'book',p2:'robot',games:0,wins:0,best:0};return S;}
+function amSaveS(){try{localStorage.setItem('bpb_amath',JSON.stringify(AM.S));}catch(e){}}
+function amStart(){const S=AM.S;AM.set=S.set;AM.bag=amBag(S.set);AM.B=Array.from({length:AMN},()=>Array(AMN).fill(null));AM.first=true;AM.pend=[];AM.sel=-1;AM.last=new Set();AM.passes=0;AM.over=false;AM.hint=null;
+  AM.pl=[{n:arCh(S.p1),human:true,rack:[],score:0},{n:arCh(S.p2),human:S.mode==='2p',rack:[],score:0}];AM.pl.forEach(amDraw);AM.turn=0;S.games++;amSaveS();
+  $('amPan').className='';amRender();amMsg('🎯 วางเบี้ยให้ผ่าน ⭐ ตรงกลาง แล้วกด ✅ ลง','Cover the ⭐ in the middle, then press ✅','先盖住中间的⭐，再按✅');arSay('เริ่มเลย วางสมการให้ผ่านดาวตรงกลาง','Make an equation through the middle star!','在中间的星星上摆一个等式！');}
+// ---------- UI ----------
+function amTileHTML(t,f,p,cls){const d=f||AMDISP[t]||t;return `<b class="amt ${cls||''}${d.length>2?' sm':''}">${d==='-'?'−':d}${t==='?'&&!f?'':''}<i>${p}</i>${t==='?'?'<u>?</u>':''}</b>`;}
+function amRender(){if(!AM||!AM.pl)return;const P=AM.pl[AM.turn],me=AM.pl[AM.turn].human?P:AM.pl[0],bd=$('amBoard');let h='';
+  for(let r=0;r<AMN;r++)for(let c=0;c<AMN;c++){const x=AM.B[r][c],pd=AM.pend.find(p=>p.r===r&&p.c===c),hi=AM.hint&&AM.hint.find(p=>p.r===r&&p.c===c),q=AMPREM[r*AMN+c]||'';
+    let inner='';if(x)inner=amTileHTML(x.t,x.f,x.p,AM.last.has(r*AMN+c)?'last':'');else if(pd)inner=amTileHTML(pd.t,pd.f,pd.p,'pend');else if(hi)inner=amTileHTML(hi.t,hi.f,hi.p,'hint');else if(r===AMC&&c===AMC)inner='<span class="amstar">⭐</span>';else if(q)inner=`<span class="amq">${{p2:'2×',p3:'3×',e2:'2×=',e3:'3×='}[q]}</span>`;
+    h+=`<div class="amc ${q}" data-r="${r}" data-c="${c}">${inner}</div>`;}bd.innerHTML=h;
+  const rk=$('amRack');const show=AM.pl[AM.turn].human?AM.pl[AM.turn]:null;rk.innerHTML=show?show.rack.map((t,i)=>AM.pend.some(p=>p.ri===i)?`<button class="amr used"></button>`:`<button class="amr ${AM.sel===i?'sel':''} ${AM.xsel&&AM.xsel.has(i)?'xs':''}" data-i="${i}">${amTileHTML(t.t,null,t.p)}</button>`).join(''):`<div class="amthink">🤖 ${LZ('Thinking…','思考中…')} กำลังคิด…</div>`;
+  $('amSc').innerHTML=AM.pl.map((p,i)=>`<div class="amp ${i===AM.turn?'on':''}">${ktCharHTML(p.n)}<span><i>${i===0?(AM.S.mode==='2p'?'P1':LZ('Me','我')):(AM.S.mode==='2p'?'P2':'🤖')}</i><b>${p.score}</b></span></div>`).join('<em>VS</em>')+`<div class="ambag">👜<b>${AM.bag.length}</b></div>`;
+  bd.querySelectorAll('.amc').forEach(el=>el.onclick=()=>amCellTap(+el.dataset.r,+el.dataset.c));rk.querySelectorAll('.amr[data-i]').forEach(el=>el.onclick=()=>amRackTap(+el.dataset.i));amLive();amFit();}
+function amFit(){const w=$('am');if(!w||!AM)return;const W=w.clientWidth,H=w.clientHeight,land=W>H*1.1;w.classList.toggle('land',land);const top=$('amHead').offsetHeight+8,side=land?Math.min(380,W*.36):0;
+  const avW=(land?W-side-24:W-12),avH=land?H-top-12:H-top-$('amSide').offsetHeight-14;const cs=Math.max(18,Math.floor(Math.min(avW,avH)/AMN)),z=AM.zoom?1.65:1;
+  $('amBoard').style.width=$('amBoard').style.height=Math.floor(cs*AMN*z)+'px';$('amBoard').style.setProperty('--cs',Math.floor(cs*z)+'px');$('amWrap').style.width=Math.floor(cs*AMN)+'px';$('amWrap').style.height=Math.floor(cs*AMN)+'px';if(land)$('amSide').style.width=side+'px';else $('amSide').style.width='';}
+function amMsg(th,en,zh,cls){const m=$('amMsg');m.className=cls||'';m.innerHTML=th+(en?`<small>${LZ(en,zh)}</small>`:'');}
+function amPendPl(){const P=AM.pl[AM.turn];return AM.pend.map(p=>({r:p.r,c:p.c,f:p.f,p:p.p,ri:p.ri,t:p.t}));}
+function amLive(){if(!AM.pend.length||AM.over)return;const ck=amCheck(AM.B,amPendPl(),AM.first),go=$('amGo');go.disabled=!ck.ok;
+  const eq=f=>f.map(x=>x==='-'?'−':x).join(' ');
+  if(ck.ok)amMsg(`✅ ${ck.lines.map(eq).join(' · ')} → <b>+${ck.score}</b>${ck.bingo?' 🎉 BINGO +40':''}`,'Correct! Press ✅ to play','正确！按✅出牌','ok');
+  else{const E={line:['วางให้อยู่แถวเดียวกันนะ','Put tiles in one line','请放在同一行'],gap:['ห้ามเว้นช่องว่างนะ','No gaps please','中间不能空'],center:['ต้องวางผ่าน ⭐ ตรงกลาง','Cover the ⭐ in the middle','要经过中间的⭐'],connect:['ต้องต่อกับเบี้ยบนกระดาน','Connect to tiles on the board','要和棋盘上的连起来'],
+      short:['สมการต้องยาวอย่างน้อย 3 ตัว','Need at least 3 tiles','至少3个'],noeq:['ต้องมีเครื่องหมาย = ด้วย','Needs an = sign','要有=号'],mix:['เบี้ย 10–20 ห้ามติดกับตัวเลขอื่น','10–20 tiles can’t touch other digits','10–20不能和数字相连'],digits:['ต่อเลขได้ไม่เกิน 3 หลัก','Max 3 digits','最多3位数'],
+      zero:['ห้ามมี 0 นำหน้า','No leading zero','不能以0开头'],bad:['เครื่องหมายวางไม่ถูกที่','A sign is in the wrong place','符号位置不对'],empty:['ข้าง = ต้องมีตัวเลข','Both sides need numbers','等号两边都要有数'],neq:['ยังไม่เท่ากัน','Not equal yet','还不相等']}[ck.err]||['ยังไม่ถูก','Not yet','还不对'];
+    let extra='';if(ck.err==='neq'&&ck.vals)extra=' ('+ck.vals.map(v=>v[1]===1?v[0]:v[0]+'/'+v[1]).join(' ≠ ')+')';amMsg('🤔 '+(ck.f?eq(ck.f)+' · ':'')+E[0]+extra,E[1],E[2],'no');}}
+function amRackTap(i){if(AM.over||!AM.pl[AM.turn].human)return;if(AM.xsel){AM.xsel.has(i)?AM.xsel.delete(i):AM.xsel.add(i);amRender();amExMsg();return;}AM.sel=AM.sel===i?-1:i;AM.hint=null;fxTone({f:[700],d:.05,v:.05,type:'triangle'});amRender();
+  if(AM.sel>=0)amMsg('👆 แตะช่องบนกระดานเพื่อวาง','Tap a square to place it','点棋盘格子放下');}
+function amCellTap(r,c){if(AM.over||!AM.pl[AM.turn].human||AM.xsel)return;const pi=AM.pend.findIndex(p=>p.r===r&&p.c===c);
+  if(pi>=0){AM.pend.splice(pi,1);fxTone({f:[500,350],d:.08,v:.05});amRender();if(!AM.pend.length)amMsg('↩️','','');return;}
+  if(AM.B[r][c]||AM.sel<0)return;const P=AM.pl[AM.turn],t=P.rack[AM.sel],ri=AM.sel;AM.sel=-1;
+  const put=f=>{AM.pend.push({r,c,t:t.t,f,p:t.p,ri});fxTone({f:[600,800],d:.07,v:.06,type:'triangle'});amRender();};
+  const fs=amFaces(t.t);if(fs.length===1)put(fs[0]);else amChoose(fs,put);}
+function amChoose(fs,cb){const p=$('amPan');p.innerHTML=`<div class="amcard"><h3>${LZ('Pick one','选一个')} · เลือกตัวไหนดี?</h3><div class="amch">${fs.map(f=>`<button data-f="${f}">${f==='-'?'−':f}</button>`).join('')}</div><button class="amcl">✖</button></div>`;p.className='on';
+  p.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{p.className='';cb(b.dataset.f);});p.querySelector('.amcl').onclick=()=>{p.className='';amRender();};}
+function amRecall(){AM.pend=[];AM.sel=-1;AM.hint=null;amRender();amMsg('↩️ เก็บคืนแล้ว','Tiles back in your rack','棋子已收回');}
+function amShuffle(){const P=AM.pl[AM.turn];if(!P.human||AM.pend.length)return;for(let i=P.rack.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P.rack[i],P.rack[j]]=[P.rack[j],P.rack[i]];}AM.sel=-1;fxPlay('swish');amRender();}
+function amSubmit(){if(AM.over)return;const P=AM.pl[AM.turn],pl=amPendPl(),ck=amCheck(AM.B,pl,AM.first);if(!ck.ok){fxTone({f:[220,160],d:.2,v:.06,type:'square'});return;}amApply(P,pl,ck);}
+function amApply(P,pl,ck){AM.last=new Set();for(const p of pl){AM.B[p.r][p.c]={t:p.t,f:p.f,p:p.p};AM.last.add(p.r*AMN+p.c);}const idx=new Set(pl.map(p=>p.ri));P.rack=P.rack.filter((_,i)=>!idx.has(i));P.score+=ck.score;AM.first=false;AM.pend=[];AM.sel=-1;AM.hint=null;AM.passes=0;amDraw(P);
+  fxPlay(ck.bingo?'fanfare':'coin');amSay(ck.lines[0]);const who=P.human?'':'🤖 ';amMsg(`${who}✨ ${ck.lines.map(f=>f.join(' ').replace(/-/g,'−')).join(' · ')} · <b>+${ck.score}</b>${ck.bingo?' 🎉 BINGO!':''}`,P.human?'Great job!':'CPU played',P.human?'太棒了！':'电脑出牌了','ok');
+  if(AM.S.mode==='cpu'&&P.human)AM.S.best=Math.max(AM.S.best||0,ck.score);if(!P.rack.length&&!AM.bag.length){amEnd('out');return;}amNext();}
+function amPass(){if(AM.over||!AM.pl[AM.turn].human)return;amRecall();AM.passes++;amMsg('⏭️ ผ่าน','Pass','过');if(AM.passes>=6){amEnd('block');return;}amNext();}
+function amExchange(){const P=AM.pl[AM.turn];if(AM.over||!P.human)return;if(AM.bag.length<5){toast('👜 '+LZ('Not enough tiles in the bag to swap','袋子里的棋子不够换'),1800);return;}amRecall();AM.xsel=new Set();amRender();amExMsg();}
+function amExMsg(){const m=$('amMsg');m.className='';m.innerHTML=`🔄 เลือกเบี้ยที่จะเปลี่ยน (${AM.xsel.size}) <button id="amXok">✔️ ${LZ('Swap','换')}</button> <button id="amXno">✖</button>`;
+  $('amXok').onclick=()=>{const P=AM.pl[AM.turn],ids=[...AM.xsel];AM.xsel=null;if(!ids.length){amRender();return;}const out=P.rack.filter((_,i)=>ids.includes(i));P.rack=P.rack.filter((_,i)=>!ids.includes(i));amDraw(P);AM.bag.push(...out);for(let i=AM.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[AM.bag[i],AM.bag[j]]=[AM.bag[j],AM.bag[i]];}AM.passes++;fxPlay('swish');if(AM.passes>=6){amEnd('block');return;}amNext();};
+  $('amXno').onclick=()=>{AM.xsel=null;amRender();};}
+function amHint(){const P=AM.pl[AM.turn];if(AM.over||!P.human)return;amRecall();amMsg('💡 กำลังหา…','Looking…','正在找…');setTimeout(()=>{const f=amSearch(AM.B,P.rack.map(t=>({t:t.t,p:t.p})),AM.first,900,6);if(!f.length){amMsg('💡 ยังหาไม่เจอ ลองเปลี่ยนเบี้ย 🔄','No move found — try swapping 🔄','没找到，试试换棋🔄');return;}
+    const fun=m=>(m.lines[0].some(x=>'+-×÷'.includes(x))?1000:0)+(m.pl.length<=5?200:0)+m.score;f.sort((a,b)=>fun(b)-fun(a));const m=f[Math.min(f.length-1,Math.floor(Math.random()*Math.min(3,f.length)))];AM.hint=m.pl;amRender();amMsg('💡 ลองแบบนี้: '+m.lines[0].join(' ').replace(/-/g,'−'),'Try this one! Tap your tiles to place them','试试这样！','ok');amSay(m.lines[0]);},60);}
+function amNext(){AM.turn=1-AM.turn;amRender();const P=AM.pl[AM.turn];if(!P.human){setTimeout(amCPU,700);return;}if(AM.S.mode==='2p'){$('amRack').innerHTML='';const p=$('amPan');p.innerHTML=`<div class="amcard"><div style="font-size:60px">${ktCharHTML(P.n,true)}</div><h3>ถึงตา ${P.n[4]} แล้ว! <small>${LZ('Your turn','轮到你了')} · ${LZ('Pass the device','把设备交给对方')}</small></h3><button class="twbig" id="amGoT">👀 ${LZ('Show my tiles','看我的棋')}</button></div>`;p.className='on';$('amGoT').onclick=()=>{p.className='';amRender();};arSay('ถึงตา '+P.n[4]+' แล้ว','Your turn, '+P.n[2],'轮到'+P.n[3]+'了');}}
+function amCPU(){if(!AM||!AM.on||AM.over)return;const P=AM.pl[AM.turn],L=AMLV[AM.S.lv];const f=amSearch(AM.B,P.rack.map((t,i)=>({t:t.t,p:t.p,ri:i})),AM.first,L.ms,L.maxE);
+  if(f.length){f.sort((a,b)=>b.score-a.score);const k=Math.min(f.length-1,Math.floor((1-L.pick)*f.length*Math.random()));const m=f[k];const ck=amCheck(AM.B,m.pl,AM.first);if(ck.ok){amApply(P,m.pl,ck);return;}}
+  if(AM.bag.length>=5){const bad=P.rack.map((t,i)=>[i,t.t]).filter(([i,t])=>!/^\d$/.test(t)&&t!=='='||/^\d\d$/.test(t)).map(x=>x[0]).slice(0,4);const ids=bad.length?bad:[0,1,2];const out=P.rack.filter((_,i)=>ids.includes(i));P.rack=P.rack.filter((_,i)=>!ids.includes(i));amDraw(P);AM.bag.push(...out);amMsg('🤖 🔄 เปลี่ยนเบี้ย','CPU swapped tiles','电脑换了棋子');}
+  else amMsg('🤖 ⏭️ ผ่าน','CPU passed','电脑过了');AM.passes++;if(AM.passes>=6){amEnd('block');return;}amNext();}
+function amEnd(why){AM.over=true;const [A,B]=AM.pl,sum=P=>P.rack.reduce((s,t)=>s+t.p,0);
+  if(why==='out'){const w=A.rack.length?B:A,l=w===A?B:A;w.score+=2*sum(l);}else{A.score-=sum(A);B.score-=sum(B);}amRender();
+  const w=A.score>=B.score?0:1,tie=A.score===B.score,cpu=AM.S.mode==='cpu';if(cpu&&w===0&&!tie)AM.S.wins++;amSaveS();fxPlay('fanfare');
+  const head=tie?'🤝 เสมอ! เก่งทั้งคู่':cpu?(w===0?'🏆 ชนะแล้ว! เก่งมาก!':'💪 เกือบแล้ว! เก่งมากเลย'):'🏆 '+AM.pl[w].n[4]+' ชนะ!';arSay(head.replace(/[🏆💪🤝!]/g,''),tie?'A draw!':(cpu&&w===1?'So close! Great try!':'You win!'),tie?'平局！':(cpu&&w===1?'差一点！':'你赢了！'));
+  const p=$('amPan');p.innerHTML=`<div class="amcard"><h3>${head}<small>${LZ('Game over','游戏结束')}</small></h3><div class="gbrw">${AM.pl.map((P,i)=>`<div class="gbrc${!tie&&w===i?' win':''}" style="--kc:${P.n[5]}">${!tie&&w===i?'<span class="cr">👑</span>':''}${ktCharHTML(P.n)}<b>${P.n[4]}</b><p>⭐ ${P.score}</p></div>`).join('')}</div><div class="gbbtns"><button class="g" id="amAgain">🔁 เล่นอีก<br><small>${LZ('Play again','再玩一次')}</small></button><button id="amMenuB">🎭 เมนู<br><small>${LZ('Menu','菜单')}</small></button></div></div>`;p.className='on';
+  $('amAgain').onclick=()=>amStart();$('amMenuB').onclick=()=>amMenu();}
+function amMenu(){const S=AM.S,p=$('amPan'),cpu=S.mode==='cpu',sl=[S.p1,S.p2],slot=AM.slot||0;AM.pl=null;
+  p.innerHTML=`<div class="amcard menu"><h2>➕ ${LZ('A-Math','A-Math 数学棋')}<small>เอแม็ท · เกมต่อสมการ</small></h2>
+   <div class="gbseg"><button data-m="cpu" class="${cpu?'on':''}"><span>🤖</span><b>สู้กับคอม</b><i>${LZ('vs Computer','对战电脑')}</i></button><button data-m="2p" class="${cpu?'':'on'}"><span>👫</span><b>เล่น 2 คน</b><i>${LZ('2 Players','双人')}</i></button></div>
+   <div class="gbseg"><button data-t="kid" class="${S.set==='kid'?'on':''}"><span>🧒</span><b>ชุดฝึกเด็ก</b><i>0–10 · + − =</i></button><button data-t="std" class="${S.set==='std'?'on':''}"><span>🎓</span><b>ชุดแข่งขัน 100 ตัว</b><i>0–20 · + − × ÷ · BLANK</i></button></div>
+   ${cpu?`<div class="gbseg gblv">${AMLV.map((L,j)=>`<button data-lv="${j}" class="${S.lv===j?'on':''}"><span>${L.e}</span><b>${L.n[0]}</b><i>${LZ(L.n[1],L.n[2])}</i></button>`).join('')}</div>`:''}
+   <div class="gbslots">${[0,1].map(j=>{const ch=arCh(sl[j]);return `<button data-s="${j}" class="${slot===j?'on':''}" style="--kc:${ch[5]}">${ktCharHTML(ch,true)}<span><i>${j?(cpu?'🤖 คอม':'2️⃣ P2'):(cpu?'👧 ฉัน':'1️⃣ P1')}</i><b>${ch[4]}</b></span></button>`;}).join('<b class="gbvs">VS</b>')}</div>
+   <button id="amStartB" class="gbgo">▶ เริ่มเลย! <small>${LZ('Start','开始')}</small></button>
+   <div class="ktgrid">${KTC.map(ch=>`<button data-c="${ch[0]}" class="${sl[slot]===ch[0]?'on':''}" style="--kc:${ch[5]}">${ktCharHTML(ch)}<b>${LZ(ch[2],ch[3])}</b><i>${ch[4]}</i></button>`).join('')}</div>
+   <div class="gbhow"><b>❓ วิธีเล่น · ${LZ('How to play','玩法')}</b>
+    <p><span class="gbe">🧮</span><span>เรียงเบี้ยเป็นสมการที่ถูกต้อง เช่น 3 + 4 = 7<small>${LZ('Line up tiles into a true equation, like 3 + 4 = 7','把棋子排成正确的等式，比如 3 + 4 = 7')}</small></span></p>
+    <p><span class="gbe">⭐</span><span>ตาแรกต้องวางผ่านดาวตรงกลาง ต่อไปต้องต่อกับเบี้ยบนกระดาน<small>${LZ('First play covers the star; later plays must connect','第一步要经过中间的星星，之后要连接')}</small></span></p>
+    <p><span class="gbe">🟥</span><span>ช่องสี: 2×/3× คูณแต้มเบี้ย · 2×= / 3×= คูณแต้มทั้งสมการ · ลงครบ 8 ตัว +40<small>${LZ('Coloured squares multiply points · all 8 tiles = +40 bonus','彩色格子加倍 · 一次用完8个棋子+40')}</small></span></p>
+    <p><span class="gbe">🔢</span><span>ต่อเลขหลักเดียวได้ถึง 3 หลัก (เช่น 1 2 = 12) · เบี้ย 10–20 ห้ามติดเลขอื่น · ห้าม 0 นำหน้า<small>${LZ('Join single digits up to 3 digits · 10–20 tiles stand alone · no leading 0','个位数最多连成3位 · 10–20要单独用 · 不能以0开头')}</small></span></p>
+    <p><span class="gbe">✖️</span><span>คูณหารก่อนบวกลบ · หารได้เศษส่วน เช่น 2 ÷ 4 = 4 ÷ 8 · ใส่ − หน้าเลขให้ติดลบได้ (ห้าม −0)<small>${LZ('× ÷ before + − · fractions allowed · a − in front makes a negative','先乘除后加减 · 可以是分数 · 数字前加−是负数')}</small></span></p>
+    <p><span class="gbe">💡</span><span>ปุ่ม 💡 ช่วยหาสมการให้ดูเป็นตัวอย่าง<small>${LZ('The 💡 button shows an example move','💡按钮会给你示范')}</small></span></p></div></div>`;p.className='on';
+  const tap=()=>fxTone({f:[600,900],d:.1,v:.06,type:'triangle'});
+  p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;amSaveS();tap();amMenu();});p.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.set=b.dataset.t;amSaveS();tap();amMenu();});
+  p.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.lv;amSaveS();tap();amMenu();});p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{AM.slot=+b.dataset.s;tap();amMenu();});
+  p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,ch=arCh(id);if(slot===0)S.p1=id;else S.p2=id;amSaveS();tap();arSay(ch[4],ch[2],ch[3]);amMenu();});
+  $('amStartB').onclick=()=>{tap();amStart();};}
+function amOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();closeModal();
+  if(!$('am')){const d=document.createElement('div');d.id='am';d.innerHTML=`<div id="amHead"><button id="amX">✖</button><div id="amSc"></div></div><div id="amMain"><div id="amWrap"><div id="amBoard"></div></div><div id="amSide"><div id="amMsg"></div><div id="amRack"></div>
+    <div id="amBtns"><button id="amGo" class="go">✅<small>ลง</small></button><button id="amBack">↩️<small>เก็บ</small></button><button id="amShuf">🔀<small>สลับ</small></button><button id="amSwap">🔄<small>เปลี่ยน</small></button><button id="amPassB">⏭️<small>ผ่าน</small></button><button id="amHintB">💡<small>ช่วย</small></button><button id="amZoom">🔍<small>ซูม</small></button></div></div></div><div id="amPan"></div>`;document.body.appendChild(d);
+    $('amX').onclick=()=>{if(AM.pl&&!AM.over){amMenu();return;}amClose();};$('amGo').onclick=amSubmit;$('amBack').onclick=amRecall;$('amShuf').onclick=amShuffle;$('amSwap').onclick=amExchange;$('amPassB').onclick=amPass;$('amHintB').onclick=amHint;$('amZoom').onclick=()=>{AM.zoom=!AM.zoom;amFit();};
+    window.addEventListener('resize',()=>{if(AM&&AM.on)amFit();});}
+  AM={on:true,S:amLoad(),pl:null,slot:0,zoom:false};AM.set=AM.S.set;document.body.classList.add('amon');$('amBoard').innerHTML='';$('amRack').innerHTML='';$('amSc').innerHTML='';amMenu();arSay('เอแม็ท เกมต่อสมการ','A-Math','A-Math数学棋');}
+function amClose(){if(!AM)return;AM.on=false;$('amPan').className='';document.body.classList.remove('amon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
+
+// ---------- 🎲 FANTASY TYCOON (dice + buy fantasy places + rent) 2–4 players, humans or CPU ----------
+var MN=null,mnRAF=0;
+const MNG={A:['#b5651d',50],B:['#4dabf7',50],C:['#f06595',100],D:['#ff922b',100],E:['#fa5252',150],F:['#fcc419',150],G:['#5c7cfa',200]};
+const MNB=[{k:'go',e:'🏁',n:['จุดเริ่ม','Start','起点']},{k:'p',g:'A',e:'🍭',n:['ถนนลูกอม','Candy Lane','糖果街'],pr:60},{k:'ch',e:'🎁',n:['กล่องสุ่ม','Surprise box','惊喜盒']},{k:'p',g:'A',e:'🧁',n:['เนินคัพเค้ก','Cupcake Hill','纸杯蛋糕山'],pr:60},
+ {k:'tr',e:'🚂',n:['รถไฟสายรุ้ง','Rainbow Train','彩虹火车'],pr:200},{k:'p',g:'B',e:'🧚',n:['ป่านางฟ้า','Fairy Forest','仙女森林'],pr:100},{k:'rest',e:'🏝️',n:['เกาะพักร้อน','Rest Island','度假岛']},
+ {k:'p',g:'B',e:'🦄',n:['ทุ่งยูนิคอร์น','Unicorn Meadow','独角兽草原'],pr:120},{k:'p',g:'C',e:'🐉',n:['ถ้ำมังกร','Dragon Cave','龙洞'],pr:140},{k:'party',e:'🎉',n:['ปาร์ตี้','Party time','派对'],fee:50},
+ {k:'p',g:'C',e:'🌋',n:['ปราสาทภูเขาไฟ','Volcano Castle','火山城堡'],pr:160},{k:'p',g:'D',e:'🧜',n:['ทะเลสาบนางเงือก','Mermaid Lagoon','美人鱼湖'],pr:180},{k:'park',e:'🎡',n:['สวนสนุกฟรี','Free Fun Park','免费游乐园']},
+ {k:'p',g:'D',e:'🐚',n:['วังเปลือกหอย','Shell Palace','贝壳宫'],pr:200},{k:'p',g:'E',e:'☁️',n:['อาณาจักรเมฆ','Cloud Kingdom','云朵王国'],pr:220},{k:'ch',e:'🎁',n:['กล่องสุ่ม','Surprise box','惊喜盒']},
+ {k:'p',g:'E',e:'🌈',n:['สะพานสายรุ้ง','Rainbow Bridge','彩虹桥'],pr:240},{k:'tr',e:'🛸',n:['ท่าจานบิน','UFO Port','飞碟站'],pr:200},{k:'portal',e:'🌀',n:['ประตูมิติ','Magic Portal','魔法传送门']},
+ {k:'p',g:'F',e:'🦖',n:['หุบเขาไดโนเสาร์','Dino Valley','恐龙谷'],pr:260},{k:'p',g:'F',e:'❄️',n:['วังน้ำแข็ง','Ice Palace','冰雪宫殿'],pr:280},{k:'party',e:'🎂',n:['งานวันเกิด','Birthday bash','生日会'],fee:100},
+ {k:'p',g:'G',e:'🌙',n:['ฐานดวงจันทร์','Moon Base','月球基地'],pr:320},{k:'p',g:'G',e:'⭐',n:['ปราสาทดวงดาว','Star Castle','星星城堡'],pr:360}];
+const MNCARD=[['🧚','นางฟ้าให้ของขวัญ +100','A fairy gives you 100','仙女送你100',{gain:100}],['🐉','มังกรพาบินกลับจุดเริ่ม','A dragon flies you to Start','龙带你飞回起点',{to:0}],['🎂','วันเกิดของคุณ! ทุกคนให้คนละ 20','Your birthday! Everyone gives you 20','你的生日！每人给你20',{bday:20}],
+ ['🦄','ยูนิคอร์นพาเดินหน้า 3 ช่อง','A unicorn carries you 3 squares','独角兽带你前进3格',{fwd:3}],['🍭','ซื้อขนมให้เพื่อนๆ จ่าย 50','Buy sweets for friends: pay 50','给朋友买糖：付50',{pay:50}],['💎','เจอเพชรในสวน +150','You found a gem! +150','你找到宝石！+150',{gain:150}],
+ ['🏝️','ไปพักร้อนที่เกาะ','Go relax on Rest Island','去度假岛休息',{to:6}],['🧹','ทำความสะอาดบ้าน จ่ายหลังละ 25','Clean your houses: 25 each','打扫房子：每栋25',{rep:25}],['🌟','ดาวตกนำโชค ทอยอีกครั้ง!','Lucky star! Roll again','幸运流星！再掷一次',{again:1}],
+ ['🐸','กบวิเศษให้ +50','A magic frog gives you 50','魔法青蛙给你50',{gain:50}],['🎈','ได้ค่าตั๋วลูกโป่ง +80','Balloon ride tickets: +80','气球票收入+80',{gain:80}],['🚀','จรวดพาไปปราสาทดวงดาว','A rocket takes you to Star Castle','火箭带你去星星城堡',{to:23}]];
+const MNCOL=['#e64980','#1c7ed6','#2f9e44','#f08c00'];
+function mnLoad(){let S=null;try{S=JSON.parse(localStorage.getItem('bpb_tycoon')||'null');}catch(e){}if(!S||S.v!==1)S={v:1,slots:[{ch:'book',h:1},{ch:'panda',h:0},{ch:'unicorn',h:0},{ch:'dino',h:0}],np:3,rounds:10,games:0,wins:0};return S;}
+function mnSaveS(){try{localStorage.setItem('bpb_tycoon',JSON.stringify(MN.S));}catch(e){}}
+function mnWait(ms){const g=MN,id=g.gid;return new Promise((res,rej)=>setTimeout(()=>{if(MN!==g||!g.on||g.gid!==id)rej('closed');else res();},ms));}
+function mnSay(th,en,zh){try{kidSay(th,en,zh);}catch(e){}}
+function mnRent(i){const B=MNB[i],o=MN.own[i];if(!o)return 0;if(B.k==='tr'){const n=[4,17].filter(j=>MN.own[j]&&MN.own[j].o===o.o).length;return n>=2?80:30;}
+  const r=Math.round(B.pr/10),full=MNB.every((b,j)=>b.g!==B.g||(MN.own[j]&&MN.own[j].o===o.o));return o.lv?r*[1,5,12,25][o.lv]:full?r*2:r;}
+function mnFull(pi,g){return MNB.every((b,j)=>b.g!==g||(MN.own[j]&&MN.own[j].o===pi));}
+function mnWorth(P){let w=P.money;MNB.forEach((b,j)=>{const o=MN.own[j];if(o&&o.o===P.i){w+=b.pr;if(o.lv)w+=o.lv*MNG[b.g][1];}});return w;}
+// ---------- layout / drawing ----------
+function mnCell(i){if(i===0)return[6,6];if(i<6)return[6,6-i];if(i===6)return[6,0];if(i<12)return[6-(i-6),0];if(i===12)return[0,0];if(i<18)return[0,i-12];if(i===18)return[0,6];return[i-18,6];}
+function mnXY(i,pi){const G=MN,[r,c]=mnCell(i),cs=G.cs,n=G.pl.length,off=[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]][pi]||[0,0];return[G.bx+(c+.5+off[0]*(n>1?1:0))*cs,G.by+(r+.55+off[1]*(n>1?1:0))*cs];}
+function mnResize(){const G=MN;if(!G)return;const w=$('mn'),W=w.clientWidth,H=w.clientHeight,land=W>H*1.1,top=$('mnTop').offsetHeight+6;w.classList.toggle('land',land);
+  const side=land?Math.min(320,W*.3):0,sz=Math.floor(land?Math.min(W-side-24,H-top-10):Math.min(W-10,H-top-$('mnPl').offsetHeight-14));const cv=G.cv,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.style.width=cv.style.height=sz+'px';cv.width=cv.height=Math.round(sz*dpr);G.dpr=dpr;G.sz=sz;G.cs=sz/7;G.bx=0;G.by=0;const ctr=$('mnCtr');Object.assign(ctr.style,{left:(cv.offsetLeft+G.cs*1.15)+'px',top:(cv.offsetTop+G.cs*3.5)+'px',width:(G.cs*4.7)+'px'});
+  if(land)$('mnPl').style.width=side+'px';else $('mnPl').style.width='';}
+function mnDraw(){const G=MN,x=G.cx,cs=G.cs,tt=performance.now()/1000;x.setTransform(G.dpr,0,0,G.dpr,0,0);x.clearRect(0,0,G.sz,G.sz);
+  const g=x.createLinearGradient(0,0,G.sz,G.sz);g.addColorStop(0,'#d3f9d8');g.addColorStop(1,'#e5dbff');x.fillStyle=g;arRR(x,0,0,G.sz,G.sz,cs*.3);x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';arRR(x,cs*1.08,cs*1.08,cs*4.84,cs*4.84,cs*.4);x.fill();arTxt(x,'🎲 เศรษฐีแดนมหัศจรรย์',G.sz/2,cs*1.55,cs*.36,'#5f3dc4','#fff','center',cs*4.4);arTxt(x,LZ('Fantasy Tycoon','奇幻大富翁'),G.sz/2,cs*1.95,cs*.24,'#7a6a99',null,'center',cs*4.4);
+  arTxt(x,'🎡 '+G.pot,G.sz/2,cs*2.45,cs*.3,'#e8590c','#fff');
+  // dice
+  if(G.dice){const [a,b]=G.dice,ds=cs*.75;[a,b].forEach((v,k)=>{const dx=G.sz/2+(k?cs*.15:-cs*.15-ds),dy=cs*2.65,rot=G.rolling?Math.sin(tt*30+k)*.3:0;x.save();x.translate(dx+ds/2,dy+ds/2);x.rotate(rot);x.fillStyle='#fff';arRR(x,-ds/2,-ds/2,ds,ds,ds*.18);x.fill();x.strokeStyle='#5f3dc4';x.lineWidth=2;x.stroke();
+    const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[v];x.fillStyle=v===1?'#e03131':'#2b2b3a';for(const [px,py] of P){x.beginPath();x.arc(px*ds*.25,py*ds*.25,ds*.08,0,7);x.fill();}x.restore();});}
+  for(let i=0;i<24;i++){const B=MNB[i],[r,c]=mnCell(i),px=c*cs,py=r*cs,o=MN.own[i],corner=i%6===0;x.fillStyle=o?'#fff':'#fffdf5';arRR(x,px+2,py+2,cs-4,cs-4,cs*.14);x.fill();
+    if(o){x.strokeStyle=MNCOL[o.o];x.lineWidth=Math.max(3,cs*.07);x.stroke();}else{x.strokeStyle='rgba(90,70,140,.25)';x.lineWidth=1;x.stroke();}
+    if(B.g){x.fillStyle=MNG[B.g][0];const bw=cs*.16;if(r===6)x.fillRect(px+4,py+4,cs-8,bw);else if(c===0)x.fillRect(px+cs-4-bw,py+4,bw,cs-8);else if(r===0)x.fillRect(px+4,py+cs-4-bw,cs-8,bw);else x.fillRect(px+4,py+4,bw,cs-8);}
+    if(G.hi===i){x.fillStyle='rgba(255,224,102,'+(.35+.25*Math.sin(tt*8))+')';arRR(x,px+2,py+2,cs-4,cs-4,cs*.14);x.fill();}
+    const es=corner?cs*.5:cs*.42;x.drawImage(eimg(B.e),px+cs/2-es/2,py+cs*(corner?.12:.2),es,es);arTxt(x,B.n[0],px+cs/2,py+cs*(corner?.74:.72),cs*.15,'#3c2a6e',null,'center',cs*.92);
+    if(B.pr){if(o){if(o.lv)arTxt(x,o.lv>=3?'🏰':'🏠'.repeat(o.lv),px+cs/2,py+cs*.88,cs*.16,'#000',null,'center',cs*.9);else{x.drawImage(ktImg(G.pl[o.o].ch[8]||G.pl[o.o].ch[1]),px+cs*.72,py+cs*.04,cs*.24,cs*.24);arTxt(x,'🪙'+mnRent(i),px+cs/2,py+cs*.88,cs*.14,'#c92a2a',null,'center',cs*.9);}}
+      else arTxt(x,'🪙'+B.pr,px+cs/2,py+cs*.88,cs*.14,'#2b8a3e',null,'center',cs*.9);}else if(B.fee)arTxt(x,'-'+B.fee,px+cs/2,py+cs*.88,cs*.14,'#c92a2a',null,'center',cs*.9);}
+  // tokens
+  G.pl.forEach((P,pi)=>{if(P.out)return;let [tx,ty]=mnXY(P.pos,pi),hop=0;if(P.an){const k=Math.min(1,(performance.now()-P.an.t0)/P.an.d),[ax,ay]=mnXY(P.an.a,pi),[bx,by]=mnXY(P.an.b,pi);tx=ax+(bx-ax)*k;ty=ay+(by-ay)*k;hop=Math.sin(k*Math.PI)*cs*.3;}
+    const s=cs*.42,cur=pi===G.cur;x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(tx,ty+s*.42,s*.36,s*.1,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(tx,ty-hop,s*.5,0,7);x.fill();x.strokeStyle=MNCOL[pi];x.lineWidth=cur?4:2.5;x.stroke();
+    x.drawImage(ktImg(P.ch[8]||P.ch[1]),tx-s*.45,ty-hop-s*.5,s*.9,s*.9);if(cur&&!P.an){x.fillStyle=MNCOL[pi];x.beginPath();x.moveTo(tx-s*.18,ty-s*.75);x.lineTo(tx+s*.18,ty-s*.75);x.lineTo(tx,ty-s*.55);x.fill();}});
+  for(const f of G.fl){x.globalAlpha=Math.min(1,f.l*2.5);arTxt(x,f.t,f.x,f.y-(f.ml-f.l)*cs*(f.ml<1?.3:.6),f.ml<1?cs*.26:cs*.3,f.c,'#3c2a6e');}x.globalAlpha=1;}
+function mnLoop(){if(!MN||!MN.on)return;const G=MN;const now=performance.now(),dt=Math.min(.05,(now-(G.lt||now))/1000);G.lt=now;for(const f of G.fl)f.l-=dt;G.fl=G.fl.filter(f=>f.l>0);try{mnDraw();}catch(e){console.error(e);}mnRAF=requestAnimationFrame(mnLoop);}
+function mnFloat(i,t,c,pi,l){const [x,y]=mnXY(i,pi||0);MN.fl.push({x,y:y-MN.cs*.3,t,c:c||'#fff',l:l||1.2,ml:l||1.2});}
+function mnPlayers(){const G=MN;$('mnPl').innerHTML=G.pl.map((P,i)=>{const n=MNB.filter((b,j)=>MN.own[j]&&MN.own[j].o===i).length;return `<div class="mnp ${i===G.cur?'on':''} ${P.out?'out':''}" style="--pc:${MNCOL[i]}">${ktCharHTML(P.ch)}<span><b>${P.ch[4]}${P.human?'':' 🤖'}</b><i>🪙 ${P.money}</i><small>🏠 ${n}</small></span></div>`;}).join('');
+  $('mnRound').textContent=(G.S.rounds?'🔁 '+Math.min(G.round,G.S.rounds)+'/'+G.S.rounds:'🔁 '+G.round)+' · 🎡 '+G.pot;}
+function mnMsg(h){$('mnMsg').innerHTML=h;}
+// ---------- prompts ----------
+function mnAsk(html,btns){const G=MN,id=G.gid;return new Promise((res,rej)=>{const p=$('mnPan');p.innerHTML=`<div class="mncard">${html}<div class="mnbtns">${btns.map((b,i)=>`<button data-i="${i}" class="${b[1]||''}">${b[0]}</button>`).join('')}</div></div>`;p.className='on';
+  p.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{p.className='';fxTone({f:[600,900],d:.08,v:.06,type:'triangle'});if(MN!==G||G.gid!==id)rej('closed');else res(+b.dataset.i);});G.askRej=rej;});}
+function mnCardHTML(i){const B=MNB[i],o=MN.own[i],g=B.g?MNG[B.g]:null;let rows='';
+  if(B.k==='p'){const r=Math.round(B.pr/10);rows=`<table class="mnrt"><tr><td>${LZ('Rent','租金')} · ค่าเช่า</td><td>🪙${r}</td></tr><tr><td>${LZ('Whole colour set','整组')} · ครบสี</td><td>🪙${r*2}</td></tr><tr><td>🏠</td><td>🪙${r*5}</td></tr><tr><td>🏠🏠</td><td>🪙${r*12}</td></tr><tr><td>🏰</td><td>🪙${r*25}</td></tr><tr><td>${LZ('Build cost','建房费')} · ค่าสร้าง</td><td>🪙${g[1]}</td></tr></table>`;}
+  else if(B.k==='tr')rows=`<table class="mnrt"><tr><td>1 ${LZ('station','站')} · 1 สถานี</td><td>🪙30</td></tr><tr><td>2 ${LZ('stations','站')} · 2 สถานี</td><td>🪙80</td></tr></table>`;
+  return `<div class="mnhd" style="--gc:${g?g[0]:'#9775fa'}"><span>${B.e}</span><b>${B.n[0]}</b><i>${B.n[1]} · ${B.n[2]}</i></div>${B.pr?`<p class="mnpr">🪙 ${B.pr}${o?` · ${LZ('Owner','主人')}: ${MN.pl[o.o].ch[4]}`:''}</p>`:''}${rows}`;}
+// ---------- money ----------
+function mnGive(P,n,i){P.money+=n;mnFloat(i!==undefined?i:P.pos,'+'+n,'#2b8a3e',P.i);fxPlay('coin');mnPlayers();}
+async function mnPay(P,to,amt){const G=MN;if(P.money<amt){await mnRaise(P,amt);}let paid=Math.min(P.money,amt);P.money-=paid;mnFloat(P.pos,'-'+paid,'#e03131',P.i);fxTone({f:[500,300],d:.15,v:.07,type:'triangle'});
+  if(to==='pot')G.pot+=paid;else if(to)to.money+=paid;mnPlayers();
+  if(paid<amt){P.out=true;MNB.forEach((b,j)=>{if(G.own[j]&&G.own[j].o===P.i)delete G.own[j];});mnPlayers();mnMsg(`💸 ${P.ch[4]} ${LZ('ran out of coins — great playing!','的钱用完了——玩得很好！')} · เงินหมดแล้ว แต่เก่งมาก!`);mnSay(P.ch[4]+' เงินหมดแล้ว แต่เก่งมากนะ','Out of coins, but great playing!','钱用完了，但玩得很好！');await mnWait(1600);}}
+async function mnRaise(P,amt){const G=MN;const mine=MNB.map((b,j)=>j).filter(j=>G.own[j]&&G.own[j].o===P.i).sort((a,b)=>MNB[a].pr-MNB[b].pr);
+  for(const j of mine){while(G.own[j]&&G.own[j].lv&&P.money<amt){G.own[j].lv--;P.money+=MNG[MNB[j].g][1]/2;}}
+  for(const j of mine){if(P.money>=amt)break;if(!G.own[j])continue;P.money+=MNB[j].pr/2;delete G.own[j];mnMsg(`🏷️ ${P.ch[4]} ${LZ('sold','卖掉了')} ${MNB[j].e} ${MNB[j].n[0]} (+${MNB[j].pr/2})`);mnPlayers();await mnWait(900);}}
+// ---------- turn flow ----------
+async function mnRollBtn(P){const G=MN;const canB=MNB.some((b,j)=>b.g&&G.own[j]&&G.own[j].o===P.i&&mnFull(P.i,b.g)&&G.own[j].lv<3);
+  $('mnBtns').innerHTML=`<button id="mnRoll">🎲 ${LZ('Roll','掷骰子')} · ทอย</button>${canB?`<button id="mnBuild">🏠 สร้าง</button>`:''}`;
+  return new Promise((res,rej)=>{$('mnRoll').onclick=()=>{$('mnBtns').innerHTML='';res();};if($('mnBuild'))$('mnBuild').onclick=async()=>{try{await mnBuildUI(P);}catch(e){return rej(e);}mnRollBtn(P).then(res,rej);};G.rollRej=rej;});}
+async function mnBuildUI(P){const G=MN;while(true){const list=MNB.map((b,j)=>j).filter(j=>MNB[j].g&&G.own[j]&&G.own[j].o===P.i&&mnFull(P.i,MNB[j].g));
+    const html=`<h3>🏠 ${LZ('Build','建造')} · สร้างบ้าน <small>🪙 ${P.money}</small></h3><div class="mnbl">${list.map(j=>{const b=MNB[j],o=G.own[j],c=MNG[b.g][1];return `<div class="mnb"><span>${b.e}</span><b>${b.n[0]}</b><i>${o.lv?(o.lv>=3?'🏰':'🏠'.repeat(o.lv)):'—'}</i></div>`;}).join('')}</div>`;
+    const btns=list.filter(j=>G.own[j].lv<3).map(j=>[`+🏠 ${MNB[j].e} 🪙${MNG[MNB[j].g][1]}`,P.money>=MNG[MNB[j].g][1]?'g':'off']);btns.push(['✔️ '+LZ('Done','完成'),'']);
+    const k=await mnAsk(html,btns);const cand=list.filter(j=>G.own[j].lv<3);if(k>=cand.length)return;const j=cand[k],c=MNG[MNB[j].g][1];if(P.money<c){toast('🪙 '+LZ('Not enough coins','钱不够'),1500);continue;}
+    P.money-=c;G.own[j].lv++;fxPlay('sparkle');mnSay(G.own[j].lv>=3?'สร้างปราสาทแล้ว':'สร้างบ้านแล้ว','Built!','建好了！');mnPlayers();}}
+function mnCpuBuild(P){const G=MN;for(let k=0;k<3;k++){const list=MNB.map((b,j)=>j).filter(j=>MNB[j].g&&G.own[j]&&G.own[j].o===P.i&&mnFull(P.i,MNB[j].g)&&G.own[j].lv<3).sort((a,b)=>G.own[a].lv-G.own[b].lv);
+    const j=list[0];if(j===undefined)return;const c=MNG[MNB[j].g][1];if(P.money<c+250)return;P.money-=c;G.own[j].lv++;mnFloat(j,'🏠','#fff');mnMsg(`🤖 ${P.ch[4]} ${LZ('built on','建在')} ${MNB[j].e} ${MNB[j].n[0]}`);}mnPlayers();}
+async function mnRoll(){const G=MN;G.rolling=true;fxPlay('clink');for(let k=0;k<8;k++){G.dice=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];await mnWait(80);}G.rolling=false;const d=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];G.dice=d;
+  mnMsg(`🎲 ${d[0]} + ${d[1]} = <b>${d[0]+d[1]}</b>`);mnSay(d[0]+' บวก '+d[1]+' เท่ากับ '+(d[0]+d[1]),d[0]+' plus '+d[1]+' is '+(d[0]+d[1]),d[0]+'加'+d[1]+'等于'+(d[0]+d[1]));await mnWait(700);return d;}
+async function mnMove(P,n){const G=MN;for(let k=1;k<=n;k++){const a=P.pos,b=(P.pos+1)%24;P.an={a,b,t0:performance.now(),d:230};fxTone({f:[500+k*40],d:.06,v:.05,type:'triangle'});await mnWait(240);P.pos=b;P.an=null;mnFloat(b,String(k),'#fff',P.i,.45);
+    if(b===0&&k<=n){mnGive(P,200,0);mnMsg(`🏁 ${LZ('Passed Start','经过起点')} · ผ่านจุดเริ่ม +200`);}}}
+async function mnGoTo(P,t){const n=(t-P.pos+24)%24;if(n)await mnMove(P,n);}
+async function mnLand(P,depth){const G=MN,i=P.pos,B=MNB[i];G.hi=i;await mnWait(250);
+  if(B.k==='p'||B.k==='tr'){const o=G.own[i];
+    if(!o){if(P.money<B.pr){mnMsg(`${B.e} ${B.n[0]} · ${LZ('not enough coins to buy','钱不够买')} · เงินยังไม่พอซื้อ`);await mnWait(1200);return;}
+      let buy;if(P.human){buy=(await mnAsk(mnCardHTML(i)+`<p class="mnmath">🪙 ${P.money} − ${B.pr} = <b>${P.money-B.pr}</b></p>`,[[`✅ ${LZ('Buy','买')} · ซื้อ 🪙${B.pr}`,'g'],[`✖ ${LZ('No thanks','不买')} · ไม่ซื้อ`,'']]))===0;}
+      else{const mineG=MNB.some((b,j)=>b.g&&b.g===B.g&&G.own[j]&&G.own[j].o===P.i);buy=P.money-B.pr>=(mineG?40:120)&&Math.random()<.92;await mnWait(600);}
+      if(buy){P.money-=B.pr;G.own[i]={o:P.i,lv:0};fxPlay('cheer');mnFloat(i,'🏠','#fff',P.i);mnMsg(`🎉 ${P.ch[4]} ${LZ('bought','买了')} ${B.e} ${B.n[0]}`);mnSay((P.human?'ซื้อ ':P.ch[4]+' ซื้อ ')+B.n[0]+' แล้ว','Bought '+B.n[1]+'!','买了'+B.n[2]+'！');mnPlayers();await mnWait(900);}return;}
+    if(o.o===P.i){mnMsg(`😊 ${B.e} ${B.n[0]} · ${LZ('your own place','是你自己的')} · บ้านของเราเอง`);await mnWait(900);return;}
+    const ow=G.pl[o.o];if(ow.out)return;const rent=mnRent(i);mnMsg(`🏠 ${B.e} ${B.n[0]} · ${LZ('rent to','付租金给')} ${ow.ch[4]} 🪙${rent}`);mnSay('จ่ายค่าเช่าให้ '+ow.ch[4]+' '+rent+' เหรียญ','Pay '+rent+' coins rent','付'+rent+'金币租金');
+    if(P.human)await mnAsk(mnCardHTML(i)+`<p class="mnmath">${LZ('Rent','租金')} · ค่าเช่า 🪙<b>${rent}</b><br>🪙 ${P.money} − ${rent} = <b>${Math.max(0,P.money-rent)}</b></p>`,[[`🤝 ${LZ('Pay','付钱')} · จ่าย`,'g']]);else await mnWait(900);
+    await mnPay(P,ow,rent);
+    if(!P.out&&B.k==='p'&&G.own[i]&&G.own[i].o===ow.i&&!G.own[i].lv&&MNB.some((b,j)=>j!==i&&b.g===B.g&&G.own[j]&&G.own[j].o===P.i)){const price=Math.round(B.pr*1.5);if(P.money>=price){let ok;
+      if(P.human)ok=(await mnAsk(mnCardHTML(i)+`<p class="mnmath">🌈 ${LZ('Buy it from','向')} ${ow.ch[4]} ${LZ('to complete your colour set?','买下来凑齐同色？')}<br>ซื้อต่อให้ครบสี ราคา 🪙<b>${price}</b><br>🪙 ${P.money} − ${price} = <b>${P.money-price}</b></p>`,[[`✅ ${LZ('Buy','买')} · ซื้อ`,'g'],[`✖ ${LZ('No thanks','不买')}`,'']]))===0;
+      else{ok=P.money-price>=150;await mnWait(500);}
+      if(ok){P.money-=price;ow.money+=price;G.own[i]={o:P.i,lv:0};fxPlay('cheer');mnFloat(i,'🌈','#fff',P.i);mnMsg(`🌈 ${P.ch[4]} ${LZ('completed a colour set!','凑齐了一组颜色！')} · ครบสีแล้ว!`);mnSay(P.ch[4]+' ได้ครบสีแล้ว สร้างบ้านได้','Colour set complete!','凑齐同色了！');mnPlayers();await mnWait(1000);}}}
+    return;}
+  if(B.k==='ch'){const C=MNCARD[Math.floor(Math.random()*MNCARD.length)],ef=C[4];fxPlay('sparkle');mnSay(C[1],C[2],C[3]);
+    if(P.human)await mnAsk(`<div class="mnchc"><span>${C[0]}</span><b>${C[1]}</b><i>${LZ(C[2],C[3])}</i></div>`,[['👍 OK','g']]);else{mnMsg(`🎁 ${C[0]} ${C[1]}`);await mnWait(1300);}
+    if(ef.gain)mnGive(P,ef.gain);if(ef.pay)await mnPay(P,'pot',ef.pay);if(ef.bday){for(const Q of G.pl)if(Q!==P&&!Q.out){await mnPay(Q,P,ef.bday);}}
+    if(ef.rep){let n=0;MNB.forEach((b,j)=>{if(G.own[j]&&G.own[j].o===P.i)n+=G.own[j].lv;});if(n)await mnPay(P,'pot',n*ef.rep);}
+    if(ef.to!==undefined){await mnGoTo(P,ef.to);if(depth<1)await mnLand(P,depth+1);}if(ef.fwd){await mnMove(P,ef.fwd);if(depth<1)await mnLand(P,depth+1);}if(ef.again)G.again=true;return;}
+  if(B.k==='party'){mnMsg(`${B.e} ${B.n[0]} · ${LZ('pay','付')} ${B.fee} → 🎡`);mnSay(B.n[0]+' จ่าย '+B.fee+' เหรียญ เข้าสวนสนุก',B.n[1]+'! Pay '+B.fee,B.n[2]+'！付'+B.fee);await mnWait(900);await mnPay(P,'pot',B.fee);return;}
+  if(B.k==='park'){const n=G.pot;G.pot=0;if(n){mnGive(P,n);mnMsg(`🎡 ${LZ('Fun park jackpot!','游乐园大奖！')} · ได้เงินกองกลาง +${n}`);mnSay('ได้เงินกองกลาง '+n+' เหรียญ','Jackpot! '+n+' coins','大奖！'+n+'金币');}else mnMsg('🎡 '+LZ('Have fun at the park!','在游乐园玩得开心！')+' · เที่ยวสวนสนุก');await mnWait(1100);return;}
+  if(B.k==='portal'){let t=Math.floor(Math.random()*24);if(t===18)t=12;mnMsg(`🌀 ${LZ('Warp!','传送！')} · วาร์ป! → ${MNB[t].e} ${MNB[t].n[0]}`);fxPlay('ufo');await mnWait(800);P.pos=t;G.hi=t;await mnWait(400);if(depth<1)await mnLand(P,depth+1);return;}
+  if(B.k==='rest'){mnMsg(`🏝️ ${LZ('Relax and enjoy the sea','放松一下')} · พักผ่อนสบายๆ`);await mnWait(900);return;}}
+async function mnTurn(){const G=MN;if(G.over)return;const P=G.pl[G.cur];if(P.out){mnNext();return;}mnPlayers();G.hi=-1;let dbl=0;
+  while(true){G.again=false;mnMsg(`${P.human?'👉':'🤖'} ${P.ch[4]} · ${LZ('your turn!','轮到你了！')}`);if(P.human){mnSay('ตาของ '+P.ch[4],P.ch[2]+'’s turn',P.ch[3]+'的回合');await mnRollBtn(P);}else{await mnWait(700);mnCpuBuild(P);await mnWait(300);}
+    const d=await mnRoll();await mnMove(P,d[0]+d[1]);await mnLand(P,0);if(P.out||G.over)break;
+    if((d[0]===d[1]&&dbl<2)||G.again){dbl++;mnMsg(`✨ ${d[0]===d[1]?LZ('Doubles! Roll again','双数！再掷一次')+' · ได้เลขเหมือนกัน ทอยอีก!':LZ('Roll again!','再掷一次！')+' · ทอยอีกครั้ง!'}`);await mnWait(900);continue;}break;}
+  mnNext();}
+function mnNext(){const G=MN;const alive=G.pl.filter(p=>!p.out);if(alive.length<=1){mnEnd();return;}
+  let n=G.cur;do{n=(n+1)%G.pl.length;if(n===0)G.round++;}while(G.pl[n].out);G.cur=n;if(G.S.rounds&&G.round>G.S.rounds){mnEnd();return;}mnPlayers();mnTurn().catch(()=>{});}
+function mnEnd(){const G=MN;if(G.over)return;G.over=true;$('mnBtns').innerHTML='';const rk=G.pl.map(P=>({P,w:P.out?0:mnWorth(P)})).sort((a,b)=>b.w-a.w);const top=rk[0].P;if(top.human&&G.pl.filter(p=>p.human).length===1)G.S.wins++;mnSaveS();fxPlay('fanfare');setTimeout(()=>fxPlay('cheer'),600);
+  mnSay(top.ch[4]+' เป็นเศรษฐีที่สุด เก่งทุกคนเลย',top.ch[2]+' is the richest! Everyone did great!',top.ch[3]+'最富有！大家都很棒！');
+  const p=$('mnPan');p.innerHTML=`<div class="mncard"><h3>🏆 ${top.ch[4]} ${LZ('is the richest!','最富有！')}<small>เป็นเศรษฐีที่สุด · เก่งทุกคนเลย! 👏</small></h3><div class="mnrank">${rk.map((r,k)=>`<div class="mnrk ${k?'':'win'}"><em>${['🥇','🥈','🥉','🏅'][k]}</em>${ktCharHTML(r.P.ch)}<b>${r.P.ch[4]}</b><i>💰 ${r.w}</i></div>`).join('')}</div><p class="ktsub">💰 = ${LZ('coins + places + houses','金币+地产+房子')} · เงิน + ที่ดิน + บ้าน</p>
+   <div class="gbbtns"><button class="g" id="mnAgain">🔁 เล่นอีก<br><small>${LZ('Play again','再玩一次')}</small></button><button id="mnMenuB">🎭 เมนู<br><small>${LZ('Menu','菜单')}</small></button></div></div>`;p.className='on';$('mnAgain').onclick=()=>mnStart();$('mnMenuB').onclick=()=>mnMenu();}
+function mnStart(){const G=MN,S=G.S;G.gid=(G.gid||0)+1;G.pl=S.slots.slice(0,S.np).map((s,i)=>({i,ch:arCh(s.ch),human:i===0||!!s.h,money:1500,pos:0,out:false,an:null}));G.own={};G.pot=0;G.cur=0;G.round=1;G.over=false;G.dice=[1,1];G.fl=[];G.hi=-1;S.games++;mnSaveS();$('mnPan').className='';
+  mnResize();mnPlayers();cancelAnimationFrame(mnRAF);mnRAF=requestAnimationFrame(mnLoop);mnSay('เริ่มเกมเศรษฐี ทุกคนมีเงิน 1500 เหรียญ','Everyone starts with 1500 coins','每人有1500金币');mnTurn().catch(()=>{});}
+function mnMenu(){const G=MN,S=G.S,p=$('mnPan'),slot=Math.min(G.slot||0,S.np-1);G.over=true;G.gid=(G.gid||0)+1;$('mnBtns').innerHTML='';for(const r of [G.askRej,G.rollRej])if(r){try{r('menu');}catch(e){}}G.askRej=G.rollRej=null;
+  p.innerHTML=`<div class="mncard menu"><h2>🎲 ${LZ('Fantasy Tycoon','奇幻大富翁')}<small>เศรษฐีแดนมหัศจรรย์</small></h2>
+   <p class="ktsub">👥 ${LZ('How many players?','几个人玩？')} · กี่คน?</p><div class="gbseg gblv">${[2,3,4].map(n=>`<button data-n="${n}" class="${S.np===n?'on':''}"><span>${'🙂'.repeat(n)}</span><b>${n} คน</b><i>${n} ${LZ('players','人')}</i></button>`).join('')}</div>
+   <div class="mnslots">${S.slots.slice(0,S.np).map((s,i)=>{const ch=arCh(s.ch);return `<div class="mnsl ${slot===i?'on':''}" style="--pc:${MNCOL[i]}"><button data-s="${i}">${ktCharHTML(ch,true)}<b>${ch[4]}</b></button>${i?`<button class="mnh" data-h="${i}">${s.h?'👤 '+LZ('Person','真人'):'🤖 '+LZ('CPU','电脑')}</button>`:`<span class="mnh">👧 ${LZ('Me','我')}</span>`}</div>`;}).join('')}</div>
+   <p class="ktsub">⏱️ ${LZ('Game length','游戏长度')} · เล่นกี่รอบ?</p><div class="gbseg gblv">${[[10,'🐣','สั้น','Short','短'],[20,'🐥','กลาง','Medium','中'],[30,'🦅','ยาว','Long','长']].map(r=>`<button data-r="${r[0]}" class="${S.rounds===r[0]?'on':''}"><span>${r[1]}</span><b>${r[2]}${r[0]?' '+r[0]+' รอบ':''}</b><i>${LZ(r[3],r[4])}</i></button>`).join('')}</div>
+   <button id="mnStartB" class="gbgo">▶ เริ่มเลย! <small>${LZ('Start','开始')}</small></button>
+   <p class="ktsub">${MNCOL[slot]?'🎨':''} ${LZ('Pick a character for player','选角色：玩家')} ${slot+1} · เลือกตัวละครของผู้เล่น ${slot+1}</p>
+   <div class="ktgrid">${KTC.map(ch=>`<button data-c="${ch[0]}" class="${S.slots[slot].ch===ch[0]?'on':''}" style="--kc:${ch[5]}">${ktCharHTML(ch)}<b>${LZ(ch[2],ch[3])}</b><i>${ch[4]}</i></button>`).join('')}</div>
+   <div class="gbhow"><b>❓ วิธีเล่น · ${LZ('How to play','玩法')}</b>
+    <p><span class="gbe">🎲</span><span>ทอยลูกเต๋า 2 ลูก บวกกันแล้วเดินตามจำนวน<small>${LZ('Roll two dice, add them, and move','掷两个骰子，加起来再走')}</small></span></p>
+    <p><span class="gbe">🏠</span><span>ตกช่องที่ยังไม่มีเจ้าของ ซื้อได้ · ตกบ้านคนอื่น ต้องจ่ายค่าเช่า<small>${LZ('Buy empty places · pay rent on others’ places','买空地 · 走到别人的地要付租金')}</small></span></p>
+    <p><span class="gbe">🌈</span><span>ได้ครบสีเดียวกัน ค่าเช่า ×2 และสร้างบ้าน 🏠 → ปราสาท 🏰 ได้<small>${LZ('Own a whole colour set to double rent and build','集齐同色可以加倍租金并盖房子')}</small></span></p>
+    <p><span class="gbe">🎡</span><span>เงินปาร์ตี้เข้ากองกลาง ใครตกสวนสนุกได้ไปหมด · ผ่าน 🏁 รับ +200<small>${LZ('Party fees go to the fun park pot · pass Start for +200','派对费进奖池 · 经过起点+200')}</small></span></p>
+    <p><span class="gbe">🏆</span><span>ครบรอบแล้ว ใครมีเงิน+ที่ดินมากสุดคือเศรษฐี<small>${LZ('After the last round, the richest player wins','最后一轮结束后最富有的人获胜')}</small></span></p></div></div>`;p.className='on';
+  const tap=()=>fxTone({f:[600,900],d:.1,v:.06,type:'triangle'});
+  p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.np=+b.dataset.n;mnSaveS();tap();mnMenu();});p.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rounds=+b.dataset.r;mnSaveS();tap();mnMenu();});
+  p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{G.slot=+b.dataset.s;tap();mnMenu();});p.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;S.slots[i].h=S.slots[i].h?0:1;mnSaveS();tap();mnMenu();});
+  p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const id=b.dataset.c,ch=arCh(id);S.slots[slot].ch=id;mnSaveS();tap();arSay(ch[4],ch[2],ch[3]);mnMenu();});$('mnStartB').onclick=()=>{tap();mnStart();};}
+function mnTap(e){const G=MN;if(!G||!G.pl)return;const r=G.cv.getBoundingClientRect(),cx=(e.clientX-r.left)/G.cs,cy=(e.clientY-r.top)/G.cs,c=Math.floor(cx),rw=Math.floor(cy);for(let i=0;i<24;i++){const [a,b]=mnCell(i);if(a===rw&&b===c){const B=MNB[i];if($('mnPan').className==='on')return;
+  const p=$('mnPan');p.innerHTML=`<div class="mncard">${mnCardHTML(i)}${B.k==='ch'?`<p>${LZ('Draw a surprise card!','抽一张惊喜卡！')}</p>`:''}<div class="mnbtns"><button class="g" id="mnInfoOk">👍 OK</button></div></div>`;p.className='on';$('mnInfoOk').onclick=()=>p.className='';mnSay(B.n[0],B.n[1],B.n[2]);return;}}}
+function mnOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();if(typeof AM!=='undefined'&&AM&&AM.on)amClose();closeModal();
+  if(!$('mn')){const d=document.createElement('div');d.id='mn';d.innerHTML=`<div id="mnTop"><button id="mnX">✖</button><b>🎲 เศรษฐีแดนมหัศจรรย์</b><span id="mnRound"></span></div><div id="mnMain"><div id="mnBW"><canvas id="mnCv"></canvas><div id="mnCtr"><div id="mnMsg"></div><div id="mnBtns"></div></div></div><div id="mnPl"></div></div><div id="mnPan"></div>`;document.body.appendChild(d);
+    $('mnX').onclick=()=>{if(MN.pl&&!MN.over){mnMenu();return;}mnClose();};$('mnCv').addEventListener('click',mnTap);window.addEventListener('resize',()=>{if(MN&&MN.on){mnResize();}});}
+  if(MN){MN.on=false;}MN={on:true,S:mnLoad(),cv:$('mnCv'),cx:$('mnCv').getContext('2d'),pl:null,own:{},pot:0,fl:[],slot:0,over:true};document.body.classList.add('mnon');$('mnPl').innerHTML='';$('mnMsg').innerHTML='';$('mnBtns').innerHTML='';mnMenu();arSay('เศรษฐีแดนมหัศจรรย์','Fantasy Tycoon','奇幻大富翁');}
+function mnClose(){if(!MN)return;MN.on=false;cancelAnimationFrame(mnRAF);$('mnPan').className='';document.body.classList.remove('mnon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
 
 // ---------- SAVE ANYWHERE: whole-game backup code + short cloud code ----------
 const SVX=/^bpb_(album|photo|lang|sound|cloud|cloudt|cloudh|svmsg)$/;
