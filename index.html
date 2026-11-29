@@ -6023,6 +6023,48 @@ KIDS.forEach(k=>{const key='§kid_'+k.id;try{ecache.set(key,kidThumb([k.P]));}ca
   let th='';try{const c=kidThumb([P]);ecache.set('§kid_angpao',c);th=c.toDataURL();}catch(e){}
   const it={id:'pa_kid_angpao',e:'§kid_angpao',name:'Angpao',zh:'红包',th:'อั่งเปา',kid:'angpao',slot:0,solo:1,cat:'chars',s:1,kind:'pathani',sz:54,col:'#fff',anim:'none',thumb:th,adj:'cute'};ITEMS[it.id]=it;ANI[it.id]=it;
   const fi=LIST.findIndex(q=>q.id==='pa_kidtrio');LIST.splice(fi>=0?fi+1:LIST.length,0,it);}
+// ---------- 3 original chubby friends (Cotton Bear, Cool Piggy, Grumpy Monkey) ----------
+(function(){const mk=(key,draw)=>{try{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.lineJoin='round';x.lineCap='round';draw(x);ecache.set(key,c);}catch(e){}};
+ const E=(x,cx,cy,rx,ry,f,st,lw)=>{x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);if(f){x.fillStyle=f;x.fill();}if(st){x.strokeStyle=st;x.lineWidth=lw||2;x.stroke();}};
+ // Cotton Bear: chubby white bear with a blue knit scarf
+ mk('§ch_snowbear',x=>{const W='#ffffff',O='#c9d3dd',S='#4dabf7',Sd='#1c7ed6';E(x,64,122,28,5,'rgba(0,0,0,.18)');
+  E(x,50,111,11,9,W,O);E(x,78,111,11,9,W,O);E(x,50,114,6,4,'#ffd6e0');E(x,78,114,6,4,'#ffd6e0');
+  E(x,64,90,31,25,W,O,2.5);E(x,64,95,19,15,'#f1f5f9');E(x,33,86,9,13,W,O);E(x,95,86,9,13,W,O);
+  x.fillStyle=S;x.beginPath();x.moveTo(38,68);x.quadraticCurveTo(64,80,90,68);x.lineTo(88,78);x.quadraticCurveTo(64,90,40,78);x.closePath();x.fill();x.strokeStyle=Sd;x.lineWidth=2;x.stroke();
+  x.fillStyle=S;x.beginPath();x.moveTo(74,80);x.lineTo(86,80);x.lineTo(84,100);x.lineTo(74,98);x.closePath();x.fill();x.stroke();x.strokeStyle='#fff';x.lineWidth=1.5;for(const yy of [86,92]){x.beginPath();x.moveTo(75,yy);x.lineTo(85,yy);x.stroke();}
+  E(x,40,28,11,11,W,O,2.5);E(x,88,28,11,11,W,O,2.5);E(x,40,29,6,6,'#ffc9d9');E(x,88,29,6,6,'#ffc9d9');
+  E(x,64,48,29,26,W,O,2.5);E(x,64,59,13,10,'#f8fafc',O,1.5);E(x,64,54,5.5,4,'#2b2b3a');E(x,62.5,52.8,1.6,1,'#fff');
+  x.strokeStyle='#2b2b3a';x.lineWidth=2;x.beginPath();x.moveTo(64,58);x.lineTo(64,61);x.moveTo(59,61);x.quadraticCurveTo(61.5,64,64,61);x.quadraticCurveTo(66.5,64,69,61);x.stroke();
+  E(x,52,45,3.6,4.4,'#2b2b3a');E(x,76,45,3.6,4.4,'#2b2b3a');E(x,53.2,43.5,1.3,1.3,'#fff');E(x,77.2,43.5,1.3,1.3,'#fff');E(x,46,55,5,3,'rgba(255,140,170,.45)');E(x,82,55,5,3,'rgba(255,140,170,.45)');});
+ // Cool Piggy: pink pig with black shades and a teal tee
+ mk('§ch_coolpig',x=>{const P='#ff9fc0',Pd='#e8709a',T='#20c997',Td='#0ca678';E(x,64,122,26,5,'rgba(0,0,0,.18)');
+  x.strokeStyle=Pd;x.lineWidth=4;x.beginPath();x.moveTo(90,100);x.bezierCurveTo(104,102,108,88,100,86);x.bezierCurveTo(93,85,95,95,103,95);x.bezierCurveTo(108,95,111,90,110,86);x.stroke();
+  x.fillStyle=Pd;x.beginPath();x.roundRect(47,104,13,16,5);x.roundRect(68,104,13,16,5);x.fill();x.fillStyle='#5c2a3c';x.fillRect(47,116,13,4);x.fillRect(68,116,13,4);
+  E(x,64,92,32,23,P,Pd,2);x.fillStyle=T;x.beginPath();x.moveTo(35,84);x.quadraticCurveTo(64,71,93,84);x.lineTo(92,104);x.quadraticCurveTo(64,113,36,104);x.closePath();x.fill();x.strokeStyle=Td;x.lineWidth=2;x.stroke();
+  x.fillStyle='#ffe066';x.beginPath();for(let i=0;i<10;i++){const r=i%2?3.2:7.5,a=-Math.PI/2+i*Math.PI/5;x.lineTo(64+Math.cos(a)*r,93+Math.sin(a)*r);}x.closePath();x.fill();
+  E(x,32,90,8,11,P,Pd);E(x,96,90,8,11,P,Pd);
+  x.fillStyle=P;x.strokeStyle=Pd;x.lineWidth=2;for(const m of [1,-1]){x.save();x.translate(64,0);x.scale(m,1);x.beginPath();x.moveTo(-18,25);x.quadraticCurveTo(-36,8,-42,36);x.quadraticCurveTo(-30,34,-24,32);x.closePath();x.fill();x.stroke();x.fillStyle='#ffc2d6';x.beginPath();x.moveTo(-21,27);x.quadraticCurveTo(-33,15,-37,32);x.quadraticCurveTo(-30,31,-25,30);x.closePath();x.fill();x.restore();x.fillStyle=P;}
+  E(x,64,50,29,25,P,Pd,2);E(x,64,61,12,8.5,'#ff7aa8',Pd,1.5);E(x,60,61,2.4,3.4,'#7a2246');E(x,68,61,2.4,3.4,'#7a2246');
+  x.fillStyle='#1b1b1b';x.beginPath();x.roundRect(40,40,21,13,5);x.roundRect(67,40,21,13,5);x.fill();x.fillRect(60,43,8,3);x.strokeStyle='#1b1b1b';x.lineWidth=2.5;x.beginPath();x.moveTo(40,44);x.lineTo(35,42);x.moveTo(88,44);x.lineTo(93,42);x.stroke();
+  x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=2;x.beginPath();x.moveTo(44,50);x.lineTo(50,42);x.moveTo(71,50);x.lineTo(77,42);x.stroke();
+  x.strokeStyle='#7a2246';x.lineWidth=2;x.beginPath();x.moveTo(58,70);x.quadraticCurveTo(66,75,73,68);x.stroke();E(x,46,62,4.5,2.8,'rgba(255,90,140,.4)');E(x,82,62,4.5,2.8,'rgba(255,90,140,.4)');});
+ // Grumpy Monkey: chubby brown monkey, arms crossed, pouty face
+ mk('§ch_grumpy',x=>{const B='#8d5524',Bd='#6b3e17',F='#f1c58f',Fd='#d9a066';E(x,64,122,27,5,'rgba(0,0,0,.18)');
+  x.fillStyle=B;x.beginPath();x.roundRect(46,104,14,16,6);x.roundRect(68,104,14,16,6);x.fill();E(x,53,119,8,3.5,F);E(x,75,119,8,3.5,F);
+  x.strokeStyle=B;x.lineWidth=5;x.beginPath();x.moveTo(90,100);x.bezierCurveTo(108,104,110,84,100,78);x.stroke();
+  E(x,64,92,29,23,B,Bd,2);E(x,64,97,17,14,F);
+  x.fillStyle=B;x.strokeStyle=Bd;x.lineWidth=2;x.save();x.translate(62,92);x.rotate(.2);x.beginPath();x.roundRect(-24,-6.5,46,13,6.5);x.fill();x.stroke();x.restore();E(x,84,96,6.5,5.5,F,Fd,1.2);x.fillStyle=B;x.save();x.translate(66,92);x.rotate(-.2);x.beginPath();x.roundRect(-22,-6.5,46,13,6.5);x.fill();x.stroke();x.restore();E(x,44,96,6.5,5.5,F,Fd,1.2);
+  E(x,34,50,10,11,B,Bd,2);E(x,94,50,10,11,B,Bd,2);E(x,34,50,6,7,F);E(x,94,50,6,7,F);
+  E(x,64,48,29,26,B,Bd,2);x.fillStyle=B;x.beginPath();x.moveTo(58,23);x.quadraticCurveTo(62,12,66,22);x.quadraticCurveTo(70,14,72,24);x.fill();
+  E(x,55,48,11,12,F);E(x,73,48,11,12,F);E(x,64,62,16,11,F,Fd,1.5);
+  E(x,55,50,3.4,4,'#2b1a0e');E(x,73,50,3.4,4,'#2b1a0e');E(x,56,48.8,1.1,1.1,'#fff');E(x,74,48.8,1.1,1.1,'#fff');
+  x.strokeStyle='#4a2a10';x.lineWidth=3.5;x.beginPath();x.moveTo(47,39);x.lineTo(60,44);x.moveTo(81,39);x.lineTo(68,44);x.stroke();
+  E(x,60,58,1.6,1.2,'#5a3412');E(x,68,58,1.6,1.2,'#5a3412');x.strokeStyle='#5a3412';x.lineWidth=2.5;x.beginPath();x.moveTo(56,68);x.quadraticCurveTo(64,62,72,68);x.stroke();
+  E(x,48,62,4.5,3,'rgba(230,90,60,.35)');E(x,80,62,4.5,3,'rgba(230,90,60,.35)');});
+ // park items (placeable on paths like the other characters)
+ [['snowbear','Cotton Bear','棉花熊','หมีปุยฝ้าย'],['coolpig','Cool Piggy','酷猪猪','หมูเท่'],['grumpy','Grumpy Monkey','生气猴','ลิงหน้าบูด']].forEach(([id,en,zh,th],i)=>{const key='§ch_'+id;let tb='';try{tb=ecache.get(key).toDataURL();}catch(e){}
+   const it={id:'pa_'+id,e:key,name:en,zh,th,cat:'chars',s:1,kind:'pathani',sz:54,col:'#fff',anim:'none',thumb:tb,adj:'cute'};ITEMS[it.id]=it;ANI[it.id]=it;const fi=LIST.findIndex(q=>q.id==='pa_kid_angpao');LIST.splice(fi>=0?fi+1+i:LIST.length,0,it);});})();
+
 {const P={skin:'#f2c49b',hair:'bob',hairCol:'#1b1b1b',suit:'#ff8a1f',chubby:1,shorts:1};
   const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.lineJoin='round';x.lineCap='round';
   const wheel=(cx,cy,r)=>{x.fillStyle='#2b2b2b';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#8d99ae';x.beginPath();x.arc(cx,cy,r*.5,0,7);x.fill();x.fillStyle='#2b2b2b';x.beginPath();x.arc(cx,cy,r*.15,0,7);x.fill();};
@@ -8050,7 +8092,7 @@ function fmHMOpen(){const S=FM.S,f=fmFest(),sea=fmSeason();fmHelperStart();if((S
 var KT=null;let ktRAF=0;
 const KSEG=200,KRW=1300,KCH=1000,KCD=1/Math.tan(50*Math.PI/180),KPZ=KCH*KCD,KDD=200,KKW=520,KLAPS=2;
 const KTC=[['book','§kid_book','Nong Book','小布克','น้องบุ๊ค','#ff4f9a','#ffd23f'],['miguel','§kid_miguel','Miguel','米格尔','มิเกล','#7b2cbf','#ffffff'],['tongta','§kid_tongta','Tongta','彤塔','ต้องตา','#ffb703','#e63946'],
- ['angpao','§kid_angpao','Angpao','红包','อั่งเปา','#e63946','#ffd23f'],['angpaoloader','§kt_apdrv','Angpao Loader','红包铲车','อั่งเปารถตักทราย','#ffc300','#2b2b2b','loader','§kid_angpao2'],['elephant','§mu_elephant','Elephant','小象','ช้างน้อย','#8d99ae','#ff8fab'],['panda','🐼','Panda','熊猫','แพนด้า','#2b2d42','#ffffff'],
+ ['angpao','§kid_angpao','Angpao','红包','อั่งเปา','#e63946','#ffd23f'],['angpaoloader','§kt_apdrv','Angpao Loader','红包铲车','อั่งเปารถตักทราย','#ffc300','#2b2b2b','loader','§kid_angpao2'],['elephant','§mu_elephant','Elephant','小象','ช้างน้อย','#8d99ae','#ff8fab'],['snowbear','§ch_snowbear','Cotton Bear','棉花熊','หมีปุยฝ้าย','#74c0fc','#ffffff'],['coolpig','§ch_coolpig','Cool Piggy','酷猪猪','หมูเท่','#ff8fab','#1b1b1b'],['grumpy','§ch_grumpy','Grumpy Monkey','生气猴','ลิงหน้าบูด','#8d5524','#e0b084'],['panda','🐼','Panda','熊猫','แพนด้า','#2b2d42','#ffffff'],
  ['bear','🐻','Bear','小熊','หมีน้อย','#8d5524','#ffd166'],['bunny','🐰','Bunny','兔子','กระต่าย','#ff8fab','#ffffff'],['penguin','🐧','Penguin','企鹅','เพนกวิน','#1d3557','#ffb703'],
  ['dino','🦖','Dino','恐龙','ไดโนเสาร์','#2a9d8f','#e9c46a'],['monkey','🐵','Monkey','猴子','ลิงน้อย','#bc6c25','#ffd166'],['fox','🦊','Fox','狐狸','จิ้งจอก','#f77f00','#ffffff'],
  ['cat','🐱','Kitty','小猫','แมวเหมียว','#f4a261','#ff8fab'],['puppy','🐶','Puppy','小狗','หมาน้อย','#3a86ff','#ffd23f'],['unicorn','🦄','Unicorn','独角兽','ยูนิคอร์น','#c77dff','#90e0ef'],
