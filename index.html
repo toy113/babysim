@@ -1034,6 +1034,7 @@ body.m-look #tabs,body.m-look #subtabs,body.m-look #items,body.m-rm #tabs,body.m
  .card{width:80px;height:84px;border-radius:16px}.card .em{font-size:34px}.card .pimg{width:52px;height:52px}.card .nm{font-size:11px}
  #mapctl{flex-direction:row;top:calc(env(safe-area-inset-top) + 12px);right:112px}#mapctl button{width:40px;height:40px}
 }
+#tools #mapctl{position:static;flex-direction:row;gap:4px;z-index:auto;display:flex}#tools #mapctl button{width:40px;height:40px;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 #mg{display:none;position:fixed;inset:0;z-index:15;background:#bde0fe;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 #mgCv{position:absolute!important;left:0;top:0;width:100%;height:100%;display:block}
@@ -10768,9 +10769,9 @@ function amLive(){if(!AM.pend.length||AM.over)return;const ck=amCheck(AM.B,amPen
       short:['สมการต้องยาวอย่างน้อย 3 ตัว','Need at least 3 tiles','至少3个'],noeq:['ต้องมีเครื่องหมาย = ด้วย','Needs an = sign','要有=号'],mix:['เบี้ย 10–20 ห้ามติดกับตัวเลขอื่น','10–20 tiles can’t touch other digits','10–20不能和数字相连'],digits:['ต่อเลขได้ไม่เกิน 3 หลัก','Max 3 digits','最多3位数'],
       zero:['ห้ามมี 0 นำหน้า','No leading zero','不能以0开头'],bad:['เครื่องหมายวางไม่ถูกที่','A sign is in the wrong place','符号位置不对'],empty:['ข้าง = ต้องมีตัวเลข','Both sides need numbers','等号两边都要有数'],neq:['ยังไม่เท่ากัน','Not equal yet','还不相等']}[ck.err]||['ยังไม่ถูก','Not yet','还不对'];
     let extra='';if(ck.err==='neq'&&ck.vals)extra=' ('+ck.vals.map(v=>v[1]===1?v[0]:v[0]+'/'+v[1]).join(' ≠ ')+')';amMsg('🤔 '+(ck.f?eq(ck.f)+' · ':'')+E[0]+extra,E[1],E[2],'no');}}
-function amRackTap(i){if(AM.over||!AM.pl[AM.turn].human)return;if(AM.xsel){AM.xsel.has(i)?AM.xsel.delete(i):AM.xsel.add(i);amRender();amExMsg();return;}AM.sel=AM.sel===i?-1:i;AM.hint=null;fxTone({f:[700],d:.05,v:.05,type:'triangle'});amRender();
+function amRackTap(i){if(!AM||!AM.pl||AM.over||!AM.pl[AM.turn].human)return;if(AM.xsel){AM.xsel.has(i)?AM.xsel.delete(i):AM.xsel.add(i);amRender();amExMsg();return;}AM.sel=AM.sel===i?-1:i;AM.hint=null;fxTone({f:[700],d:.05,v:.05,type:'triangle'});amRender();
   if(AM.sel>=0)amMsg('👆 แตะช่องบนกระดานเพื่อวาง','Tap a square to place it','点棋盘格子放下');}
-function amCellTap(r,c){if(AM.over||!AM.pl[AM.turn].human||AM.xsel)return;const pi=AM.pend.findIndex(p=>p.r===r&&p.c===c);
+function amCellTap(r,c){if(!AM||!AM.pl||AM.over||!AM.pl[AM.turn].human||AM.xsel)return;const pi=AM.pend.findIndex(p=>p.r===r&&p.c===c);
   if(pi>=0){AM.pend.splice(pi,1);fxTone({f:[500,350],d:.08,v:.05});amRender();if(!AM.pend.length)amMsg('↩️','','');return;}
   if(AM.B[r][c]||AM.sel<0)return;const P=AM.pl[AM.turn],t=P.rack[AM.sel],ri=AM.sel;AM.sel=-1;
   const put=f=>{AM.pend.push({r,c,t:t.t,f,p:t.p,ri});fxTone({f:[600,800],d:.07,v:.06,type:'triangle'});amRender();};
@@ -10778,17 +10779,17 @@ function amCellTap(r,c){if(AM.over||!AM.pl[AM.turn].human||AM.xsel)return;const 
 function amChoose(fs,cb){const p=$('amPan');p.innerHTML=`<div class="amcard"><h3>${LZ('Pick one','选一个')} · เลือกตัวไหนดี?</h3><div class="amch">${fs.map(f=>`<button data-f="${f}">${f==='-'?'−':f}</button>`).join('')}</div><button class="amcl">✖</button></div>`;p.className='on';
   p.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{p.className='';cb(b.dataset.f);});p.querySelector('.amcl').onclick=()=>{p.className='';amRender();};}
 function amRecall(){AM.pend=[];AM.sel=-1;AM.hint=null;amRender();amMsg('↩️ เก็บคืนแล้ว','Tiles back in your rack','棋子已收回');}
-function amShuffle(){const P=AM.pl[AM.turn];if(!P.human||AM.pend.length)return;for(let i=P.rack.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P.rack[i],P.rack[j]]=[P.rack[j],P.rack[i]];}AM.sel=-1;fxPlay('swish');amRender();}
-function amSubmit(){if(AM.over)return;const P=AM.pl[AM.turn],pl=amPendPl(),ck=amCheck(AM.B,pl,AM.first);if(!ck.ok){fxTone({f:[220,160],d:.2,v:.06,type:'square'});return;}amApply(P,pl,ck);}
+function amShuffle(){if(!AM||!AM.pl)return;const P=AM.pl[AM.turn];if(!P.human||AM.pend.length)return;for(let i=P.rack.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P.rack[i],P.rack[j]]=[P.rack[j],P.rack[i]];}AM.sel=-1;fxPlay('swish');amRender();}
+function amSubmit(){if(!AM||!AM.pl||AM.over)return;const P=AM.pl[AM.turn],pl=amPendPl(),ck=amCheck(AM.B,pl,AM.first);if(!ck.ok){fxTone({f:[220,160],d:.2,v:.06,type:'square'});return;}amApply(P,pl,ck);}
 function amApply(P,pl,ck){AM.last=new Set();for(const p of pl){AM.B[p.r][p.c]={t:p.t,f:p.f,p:p.p};AM.last.add(p.r*AMN+p.c);}const idx=new Set(pl.map(p=>p.ri));P.rack=P.rack.filter((_,i)=>!idx.has(i));P.score+=ck.score;AM.first=false;AM.pend=[];AM.sel=-1;AM.hint=null;AM.passes=0;amDraw(P);
   fxPlay(ck.bingo?'fanfare':'coin');amSay(ck.lines[0]);const who=P.human?'':'🤖 ';amMsg(`${who}✨ ${ck.lines.map(f=>f.join(' ').replace(/-/g,'−')).join(' · ')} · <b>+${ck.score}</b>${ck.bingo?' 🎉 BINGO!':''}`,P.human?'Great job!':'CPU played',P.human?'太棒了！':'电脑出牌了','ok');
   if(AM.S.mode==='cpu'&&P.human)AM.S.best=Math.max(AM.S.best||0,ck.score);if(!P.rack.length&&!AM.bag.length){amEnd('out');return;}amNext();}
-function amPass(){if(AM.over||!AM.pl[AM.turn].human)return;amRecall();AM.passes++;amMsg('⏭️ ผ่าน','Pass','过');if(AM.passes>=6){amEnd('block');return;}amNext();}
-function amExchange(){const P=AM.pl[AM.turn];if(AM.over||!P.human)return;if(AM.bag.length<5){toast('👜 '+LZ('Not enough tiles in the bag to swap','袋子里的棋子不够换'),1800);return;}amRecall();AM.xsel=new Set();amRender();amExMsg();}
+function amPass(){if(!AM||!AM.pl||AM.over||!AM.pl[AM.turn].human)return;amRecall();AM.passes++;amMsg('⏭️ ผ่าน','Pass','过');if(AM.passes>=6){amEnd('block');return;}amNext();}
+function amExchange(){if(!AM||!AM.pl)return;const P=AM.pl[AM.turn];if(AM.over||!P.human)return;if(AM.bag.length<5){toast('👜 '+LZ('Not enough tiles in the bag to swap','袋子里的棋子不够换'),1800);return;}amRecall();AM.xsel=new Set();amRender();amExMsg();}
 function amExMsg(){const m=$('amMsg');m.className='';m.innerHTML=`🔄 เลือกเบี้ยที่จะเปลี่ยน (${AM.xsel.size}) <button id="amXok">✔️ ${LZ('Swap','换')}</button> <button id="amXno">✖</button>`;
   $('amXok').onclick=()=>{const P=AM.pl[AM.turn],ids=[...AM.xsel];AM.xsel=null;if(!ids.length){amRender();return;}const out=P.rack.filter((_,i)=>ids.includes(i));P.rack=P.rack.filter((_,i)=>!ids.includes(i));amDraw(P);AM.bag.push(...out);for(let i=AM.bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[AM.bag[i],AM.bag[j]]=[AM.bag[j],AM.bag[i]];}AM.passes++;fxPlay('swish');if(AM.passes>=6){amEnd('block');return;}amNext();};
   $('amXno').onclick=()=>{AM.xsel=null;amRender();};}
-function amHint(){const P=AM.pl[AM.turn];if(AM.over||!P.human)return;amRecall();amMsg('💡 กำลังหา…','Looking…','正在找…');setTimeout(()=>{const f=amSearch(AM.B,P.rack.map(t=>({t:t.t,p:t.p})),AM.first,900,6);if(!f.length){amMsg('💡 ยังหาไม่เจอ ลองเปลี่ยนเบี้ย 🔄','No move found — try swapping 🔄','没找到，试试换棋🔄');return;}
+function amHint(){if(!AM||!AM.pl)return;const P=AM.pl[AM.turn];if(AM.over||!P.human)return;amRecall();amMsg('💡 กำลังหา…','Looking…','正在找…');setTimeout(()=>{const f=amSearch(AM.B,P.rack.map(t=>({t:t.t,p:t.p})),AM.first,900,6);if(!f.length){amMsg('💡 ยังหาไม่เจอ ลองเปลี่ยนเบี้ย 🔄','No move found — try swapping 🔄','没找到，试试换棋🔄');return;}
     const fun=m=>(m.lines[0].some(x=>'+-×÷'.includes(x))?1000:0)+(m.pl.length<=5?200:0)+m.score;f.sort((a,b)=>fun(b)-fun(a));const m=f[Math.min(f.length-1,Math.floor(Math.random()*Math.min(3,f.length)))];AM.hint=m.pl;amRender();amMsg('💡 ลองแบบนี้: '+m.lines[0].join(' ').replace(/-/g,'−'),'Try this one! Tap your tiles to place them','试试这样！','ok');amSay(m.lines[0]);},60);}
 function amNext(){AM.turn=1-AM.turn;amRender();const P=AM.pl[AM.turn];if(!P.human){setTimeout(amCPU,700);return;}if(AM.S.mode==='2p'){$('amRack').innerHTML='';const p=$('amPan');p.innerHTML=`<div class="amcard"><div style="font-size:60px">${ktCharHTML(P.n,true)}</div><h3>ถึงตา ${P.n[4]} แล้ว! <small>${LZ('Your turn','轮到你了')} · ${LZ('Pass the device','把设备交给对方')}</small></h3><button class="twbig" id="amGoT">👀 ${LZ('Show my tiles','看我的棋')}</button></div>`;p.className='on';$('amGoT').onclick=()=>{p.className='';amRender();};arSay('ถึงตา '+P.n[4]+' แล้ว','Your turn, '+P.n[2],'轮到'+P.n[3]+'了');}}
 function amCPU(){if(!AM||!AM.on||AM.over)return;const P=AM.pl[AM.turn],L=AMLV[AM.S.lv];const f=amSearch(AM.B,P.rack.map((t,i)=>({t:t.t,p:t.p,ri:i})),AM.first,L.ms,L.maxE);
@@ -12201,10 +12202,10 @@ MGG.cook={e:'🍳',th:'ร้านอาหารของบุ๊ค',en:'Coo
 const SNF=[['🍎','Apple','苹果'],['🍌','Banana','香蕉'],['🍇','Grapes','葡萄'],['🍓','Strawberry','草莓'],['🍊','Orange','橙子'],['🍉','Watermelon','西瓜'],['🍒','Cherries','樱桃'],['🍐','Pear','梨'],['🥝','Kiwi','猕猴桃'],['🍍','Pineapple','菠萝'],['🥭','Mango','芒果'],['🍑','Peach','桃子']];
 MGG.snake={e:'🐍',th:'เกมงู',en:'Snake',zh:'贪吃蛇',bg:'#3d4a1c',unit:'🍎',
  how:['ปัดนิ้วหรือกดลูกศรให้งูกินผลไม้ ระวังอย่าชนตัวเองนะ','Swipe or press the arrows. Eat the fruit and don\'t bump into yourself!','滑动或按箭头吃水果，别撞到自己！'],
- start(G){const land=G.W>G.H*1.05,aw=land?G.W-250:G.W-24,ah=land?G.H-G.sat-64:G.H-G.sat-64-214,c=Math.floor(Math.min(aw/(land?22:15),ah/(land?12:19)));G.cols=Math.max(10,Math.floor(aw/c));G.rows=Math.max(8,Math.floor(ah/c));
-  const cx=Math.floor(G.cols/2),cy=Math.floor(G.rows/2);G.S=[[cx,cy],[cx-1,cy],[cx-2,cy]];G.dir='r';G.q=[];G.acc=0;G.eat=0;G.dead=0;G.spd=G.lv?4.2:2.6;G.go=0;G.wrap=!G.lv;G.grow=0;this.fruit(G);
+ grid(G){const land=G.W>G.H*1.05,aw=land?G.W-250:G.W-24,ah=land?G.H-G.sat-64:G.H-G.sat-64-214,c=Math.floor(Math.min(aw/(land?22:15),ah/(land?12:19)));G.cols=Math.max(10,Math.floor(aw/c));G.rows=Math.max(8,Math.floor(ah/c));const cx=Math.floor(G.cols/2),cy=Math.floor(G.rows/2);G.S=[[cx,cy],[cx-1,cy],[cx-2,cy]];G.dir='r';G.q=[];this.fruit(G);},
+ start(G){this.grid(G);G.acc=0;G.eat=0;G.dead=0;G.spd=G.lv?4.2:2.6;G.go=0;G.wrap=!G.lv;G.grow=0;
   mgPad(mgDpadHTML());mgDpadBind(d=>this.turn(G,d));mgSay('Eat the fruit!','กินผลไม้กันเลย','吃水果吧！');},
- resize(G,W,H){G.W=W;G.H=H;if(!G.cols)return;const land=W>H*1.05,aw=land?W-250:W-24,ah=land?H-G.sat-64:H-G.sat-64-214;G.c=Math.floor(Math.min(aw/G.cols,ah/G.rows));G.ox=(land?12:12)+(aw-G.c*G.cols)/2;G.oy=G.sat+56+(ah-G.c*G.rows)/2;$('mg').classList.toggle('land',land);},
+ resize(G,W,H){G.W=W;G.H=H;if(!G.cols)return;if(!G.go&&!G.eat&&G.S)this.grid(G);const land=W>H*1.05,aw=land?W-250:W-24,ah=land?H-G.sat-64:H-G.sat-64-214;G.c=Math.floor(Math.min(aw/G.cols,ah/G.rows));G.ox=(land?12:12)+(aw-G.c*G.cols)/2;G.oy=G.sat+56+(ah-G.c*G.rows)/2;$('mg').classList.toggle('land',land);},
  fruit(G){const occ=new Set(G.S.map(p=>p[0]+','+p[1]));let x,y,n=0;do{x=Math.floor(Math.random()*G.cols);y=Math.floor(Math.random()*G.rows);}while(occ.has(x+','+y)&&n++<500);G.F={x,y,k:SNF[Math.floor(Math.random()*SNF.length)],t:0};},
  turn(G,d){G.go=1;const last=G.q.length?G.q[G.q.length-1]:G.dir;if(d===last||MZR[d]===last||G.q.length>=2)return;G.q.push(d);},
  key(G,k,dn){const d=MGKEY[k];if(d&&dn){this.turn(G,d);return true;}return false;},
@@ -12225,7 +12226,7 @@ MGG.snake={e:'🐍',th:'เกมงู',en:'Snake',zh:'贪吃蛇',bg:'#3d4a1c',
   const flash=G.dead&&Math.sin(t*30)>0;G.S.forEach((p,i)=>{const px=ox+p[0]*c,py=oy+p[1]*c,g=c*.1;x.fillStyle=flash?'#e63946':'#2f3b12';x.fillRect(px+g,py+g,c-2*g,c-2*g);
    if(i===0){const d=MZD[G.dir],ex=px+c/2+d[0]*c*.15,ey=py+c/2+d[1]*c*.15,pxo=d[1]*c*.18,pyo=d[0]*c*.18;x.fillStyle='#d7e8a0';x.beginPath();x.arc(ex+pxo,ey+pyo,c*.1,0,7);x.arc(ex-pxo,ey-pyo,c*.1,0,7);x.fill();
     if(Math.sin(t*8)>.3){x.strokeStyle='#e63946';x.lineWidth=2;x.beginPath();x.moveTo(px+c/2+d[0]*c*.5,py+c/2+d[1]*c*.5);x.lineTo(px+c/2+d[0]*c*.75,py+c/2+d[1]*c*.75);x.stroke();}}});
-  if(!G.go||G.t<4)mgT(x,'👆 '+(G.go?LZ('Swipe to turn!','滑动来转弯！'):LZ('Swipe to start!','滑动开始！')),W/2,oy+c*G.rows+30,Math.min(18,W/22),'#fff','#2f3b12');},
+  if(!G.go)mgT(x,'👆 '+LZ('Swipe to start!','滑动开始！'),ox+c*G.cols/2,oy+c*G.rows*.3,Math.min(22,W/18),'#fff','#2f3b12');},
  idle(x,W,H,t){x.fillStyle='#3d4a1c';x.fillRect(0,0,W,H);mgE(x,'🐍',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
 
 // 7) Dance Party — press the arrows in order before the beat bar ends
@@ -12793,6 +12794,8 @@ async function phDownload(d,fn){
 // ---------- INIT ----------
 zApply();
 try{ever=new Set(JSON.parse(LS.get('bpb_ever')||'[]'));}catch(e){ever=new Set();}
+function placeMapCtl(){const m=$('mapctl');if(!m)return;const land=innerWidth>innerHeight*1.05&&innerHeight<=520;if(land&&m.parentNode!==$('tools'))$('tools').insertBefore(m,$('bFold'));else if(!land&&m.parentNode===$('tools'))document.body.insertBefore(m,$('quest'));}
+placeMapCtl();addEventListener('resize',placeMapCtl);addEventListener('orientationchange',()=>setTimeout(placeMapCtl,200));
 let saved=null;try{saved=JSON.parse(LS.get('bpb_auto')||'null');}catch(e){}
 renderTabs();
 load(saved&&Array.isArray(saved.o)?saved:starter());
