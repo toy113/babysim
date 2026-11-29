@@ -935,6 +935,35 @@ body.wmon #toast{z-index:40}
 #wmPop .row{display:flex;gap:10px;justify-content:center}
 #wmPop button{border:0;border-radius:18px;padding:12px 18px;font-size:18px;font-weight:800;background:#8ac926;color:#fff;box-shadow:0 4px 0 #5a8a12;cursor:pointer}
 #wmPop button.no{background:#e9ecef;color:#333;box-shadow:0 4px 0 #adb5bd}
+#sci{display:none;position:fixed;inset:0;z-index:15;background:#0b1d3a;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+body.scion #sci{display:block}
+body.scion #toast{z-index:40}
+#scCv{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;touch-action:none;z-index:auto!important}
+#scTop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;pointer-events:none}
+#scTop>*{pointer-events:auto}
+#sci .wb{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font-size:22px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#sci .wb:active{transform:translateY(2px)}
+#scTitle{flex:1;min-width:0;background:rgba(255,255,255,.94);border-radius:18px;padding:8px 12px;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#scTitle i{font-style:normal;font-weight:700;font-size:13px;color:#6a4c93;margin-left:6px}
+#scCap{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-radius:22px;padding:10px 12px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:760px;margin:0 auto}
+#scTh{font-size:19px;font-weight:900;line-height:1.35;color:#2b2d42}
+#scFo{font-size:14px;color:#555;margin-top:2px;line-height:1.3}
+#scHi{font-size:13px;color:#6a4c93;font-weight:800;margin-top:4px}
+#scNav{display:flex;align-items:center;gap:8px;margin-top:8px}
+#scNav button{border:0;border-radius:16px;height:44px;min-width:54px;font-size:20px;font-weight:900;background:#e9ecef;color:#333;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+#scNav #scNext{background:#8ac926;color:#fff;box-shadow:0 3px 0 #5a8a12;flex:0 0 auto;min-width:86px}
+#scNav #scNext.pulse{animation:scp 1s ease-in-out infinite}
+@keyframes scp{50%{transform:scale(1.1)}}
+#scDots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+#scDots i{width:10px;height:10px;border-radius:50%;background:#dee2e6;display:block}
+#scDots i.on{background:#6a4c93;transform:scale(1.3)}
+#scMenu{position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top));bottom:0;overflow:auto;padding:8px 12px 20px;display:none;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#scMenu.on{display:block}
+#scMenu .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:900px;margin:0 auto}
+#scMenu button{border:0;border-radius:24px;padding:14px 6px 12px;font-weight:900;font-size:17px;line-height:1.2;box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;color:#2b2d42}
+#scMenu button span{font-size:52px;display:block;line-height:1.15}
+#scMenu button i{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:#555;margin-top:3px}
+#scMenu h3{color:#fff;text-align:center;margin:4px 0 12px;font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -2992,12 +3021,12 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-const LTILES=[['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a'],['kmath','🧮','Math School + − × ÷','数学学校 + − × ÷','#ffe8cc'],['dig','🚜','Dig Site','工地','#ffe8a3']];
-const LHANDLERS=()=>({code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit,kmath:kmMenu,dig:digOpen});
+const LTILES=[['why','🌦️','Why? How Nature Works','为什么？大自然的秘密','#d0f4de'],['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a'],['kmath','🧮','Math School + − × ÷','数学学校 + − × ÷','#ffe8cc'],['dig','🚜','Dig Site','工地','#ffe8a3']];
+const LHANDLERS=()=>({why:()=>{closeModal();sciOpen();},code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit,kmath:kmMenu,dig:digOpen});
 const LBOXES=[['satit','🏫','P.1 Exam Prep (Thai)','泰国小一入学准备','#fde68a',['satit']],['num','🔢','Numbers & Money','数字和钱','#ccf5f0',['kmath','math','money','share','lemon','time']],
  ['word','🔤','Words & Stories','文字和故事','#e0f2ff',['abc','story','opp','sounds','speak']],
  ['think','🧠','Puzzles','动脑筋','#ede7f6',['code','memory','maze','hidden','spot','bridge','tidy','laundry','gift']],
- ['sci','🔬','Science & World','科学和世界','#e9f5db',['lab','space','homes','recycle','flags','daily','pass']],
+ ['sci','🔬','Science & World','科学和世界','#e9f5db',['why','lab','space','homes','recycle','flags','daily','pass']],
  ['me','❤️','Me & Safety','我和安全','#ffe5ec',['body','brush','dentist','feel','safe','traffic']],
  ['make','🎨','Make & Play','动手玩','#fff3b0',['dig','music','cook']]];
 let LBOX=null;
@@ -6082,7 +6111,7 @@ function updateGuests(dt){
 // ---------- RENDER LOOP ----------
 let last=performance.now();
 function frame(now){
-  if((DG&&DG.on)||(FM&&FM.on)||(KT&&KT.on)||(GB&&GB.on)||(AR&&AR.on)||(TW&&TW.on)||(AM&&AM.on)||(MN&&MN.on)||(DD&&DD.on)||(WM&&WM.on))return;
+  if((DG&&DG.on)||(FM&&FM.on)||(KT&&KT.on)||(GB&&GB.on)||(AR&&AR.on)||(TW&&TW.on)||(AM&&AM.on)||(MN&&MN.on)||(DD&&DD.on)||(WM&&WM.on)||(SC&&SC.on))return;
   try{frameInner(now);}catch(e){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
   if(!window.__manual)requestAnimationFrame(frame);
 }
@@ -10978,6 +11007,392 @@ function wmRender(){const x=WM.cx,dpr=WM.dpr,c=WM.cam,G=wmGeo(),t=WM.t||performa
     const bb=flagBB(C.it.e),fh=fw*bb[3]/bb[2],yb=Y-(C.tiny?fh/2+5:fh/2);x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=3;x.shadowOffsetY=1;x.drawImage(eimg(C.it.e),bb[0],bb[1],bb[2],bb[3],X-fw/2,yb-fh/2,fw,fh);x.restore();
     if(names&&fw>=26){x.font='800 '+Math.round(Math.min(15,8+fw*.16))+'px '+ff;x.textAlign='center';x.textBaseline='top';x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.92)';x.strokeText(C.it.th,X,yb+fh/2+2);x.fillStyle='#2b2d42';x.fillText(C.it.th,X,yb+fh/2+2);}}
   for(const p of WM.fx){const al=Math.max(0,Math.min(1,p.life/p.max*1.6));x.globalAlpha=al;x.drawImage(eimg(p.e),p.x-p.s/2,p.y-p.s/2,p.s,p.s);}x.globalAlpha=1;}
+
+// ---------- WHY? HOW NATURE WORKS (10 animated explainers) ----------
+var SC=null,scRAF=0,scTok=0;
+function scSay(th,en,zh){if(!soundOn)return;const tok=++scTok;let thOK=true;try{const vs=speechSynthesis.getVoices();if(vs.length)thOK=vs.some(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('th'));}catch(_){}
+  const fo=ZHM?zh:en;if(!thOK){sayName(fo);return;}sayLang(th,'th-TH');
+  setTimeout(()=>{if(tok!==scTok)return;try{const u=new SpeechSynthesisUtterance(fo);u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.9;u.pitch=1.12;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;speechSynthesis.speak(u);}catch(e){}},260);}
+function scF(sz,w){return(w||800)+' '+Math.round(sz)+'px '+(window.__bff||(window.__bff=getComputedStyle(document.body).fontFamily||'sans-serif'));}
+function scTxt(x,t,cx,cy,sz,col,al,noStroke){sz*=SC&&SC.fz||1;x.font=scF(sz);x.textAlign=al||'center';x.textBaseline='middle';if(!noStroke){x.lineJoin='round';x.lineWidth=Math.max(3,sz/4);x.strokeStyle='rgba(255,255,255,.92)';x.strokeText(t,cx,cy);}x.fillStyle=col||'#2b2d42';x.fillText(t,cx,cy);}
+function scTag(x,t,cx,cy,sz,bg,fg){sz*=SC&&SC.fz||1;x.font=scF(sz);const w=x.measureText(t).width+sz*1.1,h=sz*1.7;x.fillStyle=bg||'rgba(255,255,255,.92)';x.beginPath();x.roundRect(cx-w/2,cy-h/2,w,h,h/2);x.fill();x.fillStyle=fg||'#2b2d42';x.textAlign='center';x.textBaseline='middle';x.fillText(t,cx,cy+1);}
+function scE(x,e,cx,cy,sz){x.drawImage(eimg(e),cx-sz/2,cy-sz/2,sz,sz);}
+function scCirc(x,cx,cy,r,f){x.beginPath();x.arc(cx,cy,Math.max(0,r),0,7);x.fillStyle=f;x.fill();}
+function scArrow(x,x1,y1,x2,y2,col,w){const a=Math.atan2(y2-y1,x2-x1),h=Math.max(9,w*3);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(x1,y1);x.lineTo(x2-Math.cos(a)*h*.6,y2-Math.sin(a)*h*.6);x.stroke();x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-Math.cos(a-.45)*h,y2-Math.sin(a-.45)*h);x.lineTo(x2-Math.cos(a+.45)*h,y2-Math.sin(a+.45)*h);x.closePath();x.fill();}
+function scSun(x,cx,cy,r,t,rays){const g=x.createRadialGradient(cx,cy,r*.2,cx,cy,r*2.3);g.addColorStop(0,'rgba(255,230,120,.9)');g.addColorStop(.45,'rgba(255,200,60,.32)');g.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*2.3,0,7);x.fill();
+  if(rays!==false){x.strokeStyle='#ffb703';x.lineWidth=Math.max(3,r*.11);x.lineCap='round';for(let i=0;i<12;i++){const a=t*.4+i*Math.PI/6;x.beginPath();x.moveTo(cx+Math.cos(a)*r*1.2,cy+Math.sin(a)*r*1.2);x.lineTo(cx+Math.cos(a)*r*1.52,cy+Math.sin(a)*r*1.52);x.stroke();}}
+  const g2=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);g2.addColorStop(0,'#fff6a5');g2.addColorStop(.6,'#ffd60a');g2.addColorStop(1,'#ff9f1c');x.fillStyle=g2;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+function scCloud(x,cx,cy,s,col){x.fillStyle=col||'#fff';for(const [dx,dy,r] of [[-42,8,26],[-14,-10,34],[22,-4,30],[46,10,22],[0,14,30]]){x.beginPath();x.arc(cx+dx*s,cy+dy*s,r*s,0,7);x.fill();}}
+function scBall(x,cx,cy,r,c1,c2,lx){const g=x.createRadialGradient(cx-r*.35*(lx==null?1:lx),cy-r*.35,r*.08,cx,cy,r);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+function scStars(x,T,n){const vb=T.vb;if(!SC.stars){SC.stars=[];let s=7;const R=()=>{s=(s*9301+49297)%233280;return s/233280;};for(let i=0;i<240;i++)SC.stars.push([R(),R(),R()]);}x.fillStyle='#fff';for(let i=0;i<(n||170);i++){const [a,b,c]=SC.stars[i],X=vb[0]+(vb[2]-vb[0])*a,Y=vb[1]+(vb[3]-vb[1])*b;x.globalAlpha=.3+.7*Math.abs(Math.sin(T.t*1.1+c*20));x.fillRect(X,Y,1.4+c*1.6,1.4+c*1.6);}x.globalAlpha=1;}
+function scBg(x,T,c1,c2){const vb=T.vb,g=x.createLinearGradient(0,vb[1],0,vb[3]);g.addColorStop(0,c1);g.addColorStop(1,c2||c1);x.fillStyle=g;x.fillRect(vb[0],vb[1],vb[2]-vb[0],vb[3]-vb[1]);}
+function scEarthTex(){if(SC.etex)return SC.etex;const c=document.createElement('canvas');c.width=720;c.height=360;const x=c.getContext('2d');x.fillStyle='#2e86de';x.fillRect(0,0,720,360);
+  try{const G=wmGeo();x.save();x.translate(0,12);x.scale(.36,.36);x.fillStyle='#5cb85c';for(const C of G.C)if(C.path)x.fill(C.path);x.fill(G.neutral);x.restore();}catch(e){}
+  x.fillStyle='#f4fbff';x.fillRect(0,0,720,16);x.fillRect(0,316,720,44);SC.etex=c;return c;}
+function scGlobe(x,cx,cy,r,lon0,sunDir){const tex=scEarthTex(),N=Math.max(36,Math.round(r*.9));
+  for(let i=0;i<N;i++){const u0=-1+2*i/N,u1=-1+2*(i+1)/N,um=(u0+u1)/2,hh=Math.sqrt(Math.max(0,1-um*um))*r,l0=lon0+Math.asin(u0)*57.2958,l1=lon0+Math.asin(u1)*57.2958;let sx=(((l0+180)%360)+360)%360*2,sw=Math.max(.6,(l1-l0)*2);const dx=cx+u0*r,dw=(u1-u0)*r+.7;
+    if(sx+sw>720){const k=(720-sx)/sw;if(k>0)x.drawImage(tex,sx,0,720-sx,360,dx,cy-hh,dw*k,hh*2);x.drawImage(tex,0,0,Math.max(.5,sw-(720-sx)),360,dx+dw*k,cy-hh,dw*(1-k),hh*2);}else x.drawImage(tex,sx,0,sw,360,dx,cy-hh,dw,hh*2);}
+  const g=x.createRadialGradient(cx-r*.35,cy-r*.35,r*.1,cx,cy,r*1.02);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,20,60,.38)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  if(sunDir){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();const g2=x.createLinearGradient(cx+sunDir*.15*r,0,cx-sunDir*r,0);g2.addColorStop(0,'rgba(5,10,40,0)');g2.addColorStop(.3,'rgba(5,10,40,.6)');g2.addColorStop(1,'rgba(5,10,40,.8)');x.fillStyle=g2;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();}
+  x.strokeStyle='rgba(150,210,255,.65)';x.lineWidth=Math.max(1.5,r*.025);x.beginPath();x.arc(cx,cy,r+1,0,7);x.stroke();}
+function scMoon(x,cx,cy,r,tint){scBall(x,cx,cy,r,'#f8f9fa','#adb5bd');x.fillStyle='rgba(120,120,130,.35)';for(const [dx,dy,k] of [[-.3,-.2,.22],[.25,.1,.16],[-.05,.38,.13],[.35,-.35,.1]]){x.beginPath();x.arc(cx+dx*r,cy+dy*r,k*r,0,7);x.fill();}if(tint){x.fillStyle=tint;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}}
+const SCPL=[['พุธ','Mercury','水星','#c9c3bb','#6d6560',.38],['ศุกร์','Venus','金星','#ffe8a3','#c9a227',.95],['โลก','Earth','地球','#4ea8de','#1d4e89',1],['อังคาร','Mars','火星','#f08a5d','#9c2c13',.53],['พฤหัสบดี','Jupiter','木星','#f0d0a8','#9c6644',11.2],['เสาร์','Saturn','土星','#f7e3b5','#b08a48',9.45],['ยูเรนัส','Uranus','天王星','#c4f1f6','#4fb3bf',4],['เนปจูน','Neptune','海王星','#7aa2ff','#2541b2',3.88]];
+function scPlanet(x,i,cx,cy,r,t){const P=SCPL[i];
+  if(i===5){x.save();x.translate(cx,cy);x.rotate(-.35);x.strokeStyle='rgba(222,196,140,.9)';x.lineWidth=r*.28;x.beginPath();x.ellipse(0,0,r*1.75,r*.5,0,Math.PI,0);x.stroke();x.strokeStyle='rgba(180,150,100,.7)';x.lineWidth=r*.08;x.beginPath();x.ellipse(0,0,r*2.05,r*.62,0,Math.PI,0);x.stroke();x.restore();}
+  if(i===2){scGlobe(x,cx,cy,r,t*25,null);}else scBall(x,cx,cy,r,P[3],P[4]);
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+  if(i===4||i===5){const cols=i===4?['rgba(180,110,60,.45)','rgba(255,240,220,.35)','rgba(160,90,50,.4)','rgba(255,230,200,.3)','rgba(170,100,60,.35)']:['rgba(200,160,90,.3)','rgba(255,250,230,.3)','rgba(190,150,80,.3)'];for(let k=0;k<9;k++){x.fillStyle=cols[k%cols.length];x.fillRect(cx-r,cy-r+k*2*r/9+Math.sin(t+k)*1.5,2*r,r/7);}
+    if(i===4){x.fillStyle='rgba(200,70,40,.85)';x.beginPath();x.ellipse(cx+r*.3,cy+r*.3,r*.22,r*.12,0,0,7);x.fill();}}
+  if(i===0){x.fillStyle='rgba(90,85,80,.35)';for(const [a,b,k] of [[-.3,-.3,.18],[.3,.2,.14],[-.1,.45,.1],[.45,-.2,.09],[-.5,.15,.08]]){x.beginPath();x.arc(cx+a*r,cy+b*r,k*r,0,7);x.fill();}}
+  if(i===1){x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=r*.08;for(let k=0;k<4;k++){x.beginPath();x.ellipse(cx,cy+(k-1.5)*r*.4,r*1.1,r*.18,Math.sin(t*.5+k)*.15,0,7);x.stroke();}}
+  if(i===3){x.fillStyle='rgba(120,40,20,.35)';for(const [a,b,k] of [[-.2,.1,.25],[.35,-.1,.16],[.1,.45,.13]]){x.beginPath();x.arc(cx+a*r,cy+b*r,k*r,0,7);x.fill();}x.fillStyle='#fff';x.beginPath();x.ellipse(cx,cy-r*.92,r*.35,r*.14,0,0,7);x.fill();}
+  if(i===7){x.fillStyle='rgba(20,30,90,.55)';x.beginPath();x.ellipse(cx-r*.2,cy+r*.15,r*.2,r*.12,0,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=r*.05;x.beginPath();x.moveTo(cx-r*.6,cy-r*.3);x.lineTo(cx+r*.3,cy-r*.35);x.stroke();}
+  x.restore();
+  if(i===5){x.save();x.translate(cx,cy);x.rotate(-.35);x.strokeStyle='rgba(222,196,140,.95)';x.lineWidth=r*.28;x.beginPath();x.ellipse(0,0,r*1.75,r*.5,0,0,Math.PI);x.stroke();x.strokeStyle='rgba(180,150,100,.75)';x.lineWidth=r*.08;x.beginPath();x.ellipse(0,0,r*2.05,r*.62,0,0,Math.PI);x.stroke();x.restore();}
+  if(i===6){x.save();x.translate(cx,cy);x.strokeStyle='rgba(200,240,250,.6)';x.lineWidth=Math.max(1,r*.05);x.beginPath();x.ellipse(0,0,r*.35,r*1.5,0,0,7);x.stroke();x.restore();}}
+const SCT=[
+{id:'rain',e:'🌧️',th:'ฝนเกิดได้อย่างไร',en:'How Rain Is Made',zh:'雨是怎么来的',col:'#bde0fe',
+ hint:['แตะดวงอาทิตย์ หรือแตะเมฆให้ฝนตก','Tap the sun, or tap the cloud to make rain!','点太阳，或者点云让它下雨！'],
+ steps:[['ดวงอาทิตย์ส่องแสงร้อน ๆ ลงบนทะเล','The sun shines and warms the sea.','太阳照射，把海水晒热。'],
+  ['น้ำทะเลอุ่นขึ้น กลายเป็นไอน้ำ ลอยขึ้นฟ้า','Warm water turns into vapor and floats up.','海水变热，变成水蒸气飞上天空。'],
+  ['ข้างบนอากาศเย็น ไอน้ำรวมกันเป็นก้อนเมฆ','Up high it is cold, so the vapor makes clouds.','高空很冷，水蒸气变成了云。'],
+  ['เมฆเก็บน้ำไว้มากขึ้นเรื่อย ๆ จนหนักและเป็นสีเทา','Clouds collect more and more water and turn grey.','云里的水越来越多，变成了灰色。'],
+  ['พอหนักมาก ๆ น้ำก็ตกลงมาเป็นฝน','When they get too heavy, water falls as rain!','云太重了，水就变成雨落下来！'],
+  ['น้ำฝนไหลลงแม่น้ำ แล้วกลับสู่ทะเล วนไปเรื่อย ๆ','Rain flows into rivers and back to the sea, again and again.','雨水流进河里，再回到大海，一直循环。']],
+ init(T){T.vap=[];T.drops=[];T.boost=0;T.burst=0;T.water=0;},
+ draw(x,T,dt){const st=T.step,vb=T.vb,dark=st>=3?.25:0,cx=430,cy=135;
+  scBg(x,T,st>=3?'#7fa7c4':'#8ecae6','#e3f4ff');if(dark){x.fillStyle='rgba(40,50,70,'+(dark*.5)+')';x.fillRect(vb[0],vb[1],vb[2]-vb[0],vb[3]-vb[1]);}
+  scSun(x,95,95,44+(T.boost>0?6*Math.sin(T.t*12):0),T.t);
+  // land + mountain
+  x.fillStyle='#7cb342';x.beginPath();x.moveTo(265,vb[3]);x.lineTo(285,425);x.lineTo(360,385);x.lineTo(430,300);x.lineTo(505,232);x.lineTo(575,300);x.lineTo(vb[2],330);x.lineTo(vb[2],vb[3]);x.closePath();x.fill();
+  x.fillStyle='#689f38';x.beginPath();x.moveTo(505,232);x.lineTo(575,300);x.lineTo(vb[2],330);x.lineTo(vb[2],vb[3]);x.lineTo(470,vb[3]);x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();x.moveTo(505,232);x.lineTo(530,256);x.lineTo(516,252);x.lineTo(505,262);x.lineTo(494,250);x.lineTo(482,255);x.closePath();x.fill();
+  // river
+  x.strokeStyle='#4ea8de';x.lineWidth=11;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(512,268);x.bezierCurveTo(470,320,520,360,430,385);x.bezierCurveTo(360,405,340,420,280,440);x.stroke();
+  if(st>=5){x.save();x.setLineDash([10,14]);x.lineDashOffset=-T.t*40;x.strokeStyle='#caf0f8';x.lineWidth=3;x.stroke();x.restore();}
+  scE(x,'🌳',600,330,40);scE(x,'🌲',395,370,34);scE(x,'🏠',610,370,34);
+  // sea
+  const g=x.createLinearGradient(0,425,0,vb[3]);g.addColorStop(0,'#3a9bd9');g.addColorStop(1,'#1d5f9e');x.fillStyle=g;x.beginPath();x.moveTo(vb[0],430);for(let X=vb[0];X<=290;X+=10)x.lineTo(X,430+Math.sin(X*.06+T.t*2)*4);x.lineTo(300,vb[3]);x.lineTo(vb[0],vb[3]);x.closePath();x.fill();
+  scTxt(x,'ทะเล',140,495,20,'#fff',null,true);
+  // vapor
+  if(st>=1||T.boost>0){const rate=(T.boost>0?14:5)*dt;if(Math.random()<rate*3)T.vap.push({x:30+Math.random()*250,y:430,a:Math.random()*6});}
+  for(const p of T.vap){p.y-=dt*(38+(T.boost>0?25:0));p.x+=(cx-p.x)*dt*.25+Math.sin(T.t*3+p.a)*.4;if(p.y<cy+30){p.dead=1;T.water=Math.min(1,T.water+.01);}const k=1-(p.y-cy)/300;x.fillStyle='rgba(255,255,255,'+(.25+.5*(1-k)).toFixed(2)+')';x.beginPath();x.arc(p.x,p.y,3+k*4,0,7);x.fill();}
+  T.vap=T.vap.filter(p=>!p.dead);
+  if(st===1||st===2){scArrow(x,110,410,110,300,'rgba(255,255,255,.9)',5);scArrow(x,200,410,200,300,'rgba(255,255,255,.9)',5);scTag(x,'ไอน้ำ ☁️',160,280,16);}
+  // cloud
+  if(st>=2||T.burst>0||T.water>0){const sc=.9+.12*Math.min(st,4)+T.water*.1,col=st>=3?'#8e9aaf':'#ffffff';scCloud(x,cx+40,cy+12,sc*.6,st>=3?'#a3adbb':'#f1f5f9');scCloud(x,cx,cy,sc,col);scTag(x,'เมฆ',cx,cy-58*sc,16);}
+  // rain
+  if(st>=4||T.burst>0){for(let k=0;k<(T.burst>0?6:3);k++)T.drops.push({x:cx-70+Math.random()*140,y:cy+30});}
+  x.strokeStyle='#4ea8de';x.lineWidth=2.5;for(const d of T.drops){d.y+=dt*340;const gy=d.x>430?300+(d.x-430)*.5:330;if(d.y>gy){d.dead=1;continue;}x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+10);x.stroke();}T.drops=T.drops.filter(d=>!d.dead);
+  if(st>=4)scTag(x,'ฝน 🌧️',cx+110,cy+90,16);
+  if(st>=5){scTag(x,'แม่น้ำ',455,345,15);x.save();x.globalAlpha=.85;scArrow(x,170,400,170,250,'#ff8fab',6);scArrow(x,230,190,350,140,'#ff8fab',6);scArrow(x,cx,cy+60,cx,cy+150,'#ff8fab',6);scArrow(x,400,400,300,430,'#ff8fab',6);x.restore();}
+  T.boost=Math.max(0,T.boost-dt);T.burst=Math.max(0,T.burst-dt);},
+ tap(T,px,py){if(Math.hypot(px-95,py-95)<75){T.boost=3;scSay('ร้อนจัง ไอน้ำลอยขึ้นเยอะเลย','So hot! Lots of vapor!','好热！好多水蒸气！');return;}
+  if(Math.hypot(px-430,py-135)<95){T.burst=2.6;scSay('ฝนตกแล้ว','It is raining!','下雨啦！');snd(300,.2,'sine',.06,.6);}}},
+
+{id:'earth',e:'🌍',th:'โลกของเรา',en:'Our Earth',zh:'我们的地球',col:'#caffbf',
+ hint:['ลากเพื่อหมุนโลก · แตะโลกเพื่อดูข้างใน','Drag to spin Earth. Tap it to look inside!','拖动转地球，点一点看看里面！'],
+ steps:[['นี่คือโลก บ้านของเรา','This is Earth, our home.','这是地球，我们的家。'],
+  ['โลกเป็นทรงกลม มีทั้งทะเลสีฟ้า และแผ่นดินสีเขียว','Earth is round, with blue oceans and green land.','地球是圆的，有蓝色的海洋和绿色的陆地。'],
+  ['โลกหมุนรอบตัวเองตลอดเวลา','Earth spins around all the time.','地球一直在自己转。'],
+  ['ด้านที่หันหาดวงอาทิตย์เป็นกลางวัน อีกด้านเป็นกลางคืน','The side facing the Sun has day. The other side has night.','对着太阳的一面是白天，另一面是夜晚。'],
+  ['หมุนครบหนึ่งรอบ ใช้เวลาหนึ่งวัน','One full spin takes one day.','转一整圈就是一天。'],
+  ['ข้างในโลก มีเปลือกโลก แมนเทิลที่ร้อน และแกนโลกที่ร้อนมาก','Inside are the crust, the hot mantle, and the very hot core.','地球里面有地壳、很热的地幔和非常热的地核。']],
+ init(T){T.lon=60;T.cut=false;T.v=0;},
+ draw(x,T,dt){const st=T.step,ex=370,ey=280,r=160;scBg(x,T,'#0b1d3a','#1b2f5a');scStars(x,T);
+  if(st>=3)scSun(x,T.vb[0]-10,ey,90,T.t);
+  T.lon+=dt*(st>=2?28:10)+T.v;T.v*=.92;
+  scGlobe(x,ex,ey,r,T.lon,st>=3?-1:0);
+  if(st===1){scTag(x,'🌊 ทะเล',ex-150,ey+150,17);scTag(x,'🏔️ แผ่นดิน',ex+150,ey-150,17);}
+  if(st>=2&&st<5){x.save();x.strokeStyle='#ffd166';x.lineWidth=5;x.beginPath();x.ellipse(ex,ey+r*.15,r*1.12,r*.3,0,.15,Math.PI-.15);x.stroke();scArrow(x,ex-r*1.0,ey+r*.27,ex-r*1.12,ey+r*.16,'#ffd166',5);x.restore();}
+  if(st===3||st===4){scTag(x,'☀️ กลางวัน',ex-90,ey-r-22,17,'#fff3b0');scTag(x,'🌙 กลางคืน',ex+95,ey-r-22,17,'#cdb4ff');}
+  if(st===4){const turns=Math.floor(T.lon/360);scTag(x,'🕐 หมุน 1 รอบ = 1 วัน',ex,ey+r+30,18);}
+  if(st>=5||T.cut){x.save();x.beginPath();x.moveTo(ex,ey);x.arc(ex,ey,r,-.75,.75);x.closePath();x.clip();
+   const L=[[1,'#8d6e63'],[.93,'#e85d04'],[.55,'#ffb703'],[.3,'#fff3b0']];for(const [k,c] of L){x.fillStyle=c;x.beginPath();x.arc(ex,ey,r*k,0,7);x.fill();}
+   x.restore();x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+Math.cos(-.75)*r,ey+Math.sin(-.75)*r);x.moveTo(ex,ey);x.lineTo(ex+Math.cos(.75)*r,ey+Math.sin(.75)*r);x.stroke();
+   const lab=(t2,k,yo)=>{const a=-.4+yo,X=ex+Math.cos(a)*r*k,Y=ey+Math.sin(a)*r*k;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(ex+r+40,Y);x.stroke();scTag(x,t2,ex+r+40,Y,15);};
+   lab('เปลือกโลก',.97,-.35);lab('แมนเทิล',.75,0);lab('แกนโลก 🔥',.2,.45);}
+  scTag(x,'โลก',ex,ey-r-55>T.vb[1]+10?ey-r-55:ey-r+20,19,'#fff');},
+ drag(T,px,py,ph,dx){if(ph==='move'){T.lon-=dx*.5;T.v=-dx*.02;}},
+ tap(T,px,py){if(Math.hypot(px-370,py-280)<160){T.cut=!T.cut;if(T.cut)scSay('ข้างในโลกร้อนมาก','Inside Earth is very hot!','地球里面非常热！');snd(500,.1,'triangle',.08,1.2);}}},
+
+{id:'solar',e:'☀️',th:'ระบบสุริยะ',en:'The Solar System',zh:'太阳系',col:'#ffe066',
+ hint:['แตะดาวเคราะห์เพื่อฟังชื่อ','Tap a planet to hear its name!','点一点行星，听听它的名字！'],
+ steps:[['ดวงอาทิตย์อยู่ตรงกลาง เป็นดาวฤกษ์ที่ร้อนและสว่างมาก','The Sun is in the middle. It is a hot, bright star.','太阳在中间，它是一颗又热又亮的恒星。'],
+  ['มีดาวเคราะห์ 8 ดวง โคจรรอบดวงอาทิตย์','Eight planets travel around the Sun.','八颗行星绕着太阳转。'],
+  ['ดวงที่อยู่ใกล้ วิ่งเร็ว ดวงที่อยู่ไกล วิ่งช้า','Close planets go fast. Far planets go slowly.','近的行星跑得快，远的跑得慢。'],
+  ['โลกของเราเป็นดวงที่ 3 นับจากดวงอาทิตย์','Our Earth is the third planet from the Sun.','我们的地球是离太阳第三近的行星。'],
+  ['ดวงจันทร์โคจรรอบโลกของเรา','The Moon goes around our Earth.','月亮绕着我们的地球转。'],
+  ['แตะดาวเคราะห์แต่ละดวง เพื่อฟังชื่อ','Tap each planet to hear its name!','点一点每颗行星，听听它的名字！']],
+ init(T){T.ang=SCPL.map((_,i)=>i*1.7+.5);T.sel=-1;T.selT=-9;},
+ orb:[62,88,116,142,184,224,260,292],sz:[5,8,8.5,6.5,18,15,11,11],
+ draw(x,T,dt){const st=T.step,cx=320,cy=280,O=this.orb;scBg(x,T,'#0a1230','#151f45');scStars(x,T);
+  const sp=st>=2?1:.45;const pos=[];for(let i=0;i<8;i++){if(st>=1)T.ang[i]+=dt*sp*1.5/Math.pow(O[i]/62,1.5);pos.push([cx+Math.cos(T.ang[i])*O[i],cy+Math.sin(T.ang[i])*O[i]*.42]);}
+  if(st>=1){x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1.2;for(let i=0;i<8;i++){x.beginPath();x.ellipse(cx,cy,O[i],O[i]*.42,0,0,7);x.stroke();}}
+  const drawP=i=>{const [px,py]=pos[i],r=this.sz[i]*(T.sel===i&&T.t-T.selT<3?1.35:1);scPlanet(x,i,px,py,r,T.t);
+    if(i===2&&st>=4){const ma=T.t*2.2,mx=px+Math.cos(ma)*16,my=py+Math.sin(ma)*7;scMoon(x,mx,my,2.8);}
+    const show=st>=5||(T.sel===i&&T.t-T.selT<3)||(st===3&&i===2);if(show)scTag(x,SCPL[i][0]+(st===3&&i===2?' 🏠':''),px,py-r-14,st>=5?12:16,i===2?'#caffbf':null);
+    if(T.sel===i&&T.t-T.selT<3){x.strokeStyle='#ffd166';x.lineWidth=2.5;x.beginPath();x.arc(px,py,r+6+Math.sin(T.t*8)*2,0,7);x.stroke();}};
+  if(st>=1)for(let i=0;i<8;i++)if(pos[i][1]<cy)drawP(i);
+  scSun(x,cx,cy,st===0?60:34,T.t);if(st===0)scTag(x,'☀️ ดวงอาทิตย์',cx,cy+110,20,'#fff3b0');
+  if(st>=1)for(let i=0;i<8;i++)if(pos[i][1]>=cy)drawP(i);
+  if(st===3){const [px,py]=pos[2];scArrow(x,px+60,py-60,px+14,py-12,'#caffbf',4);}
+  T.pos=pos;},
+ tap(T,px,py){if(Math.hypot(px-320,py-280)<40){scSay('ดวงอาทิตย์','The Sun','太阳');return;}if(!T.pos||T.step<1)return;let b=-1,bd=34;T.pos.forEach((p,i)=>{const d=Math.hypot(px-p[0],py-p[1]);if(d<bd){bd=d;b=i;}});if(b>=0){T.sel=b;T.selT=T.t;const P=SCPL[b];scSay('ดาว'+(b===2?'โลก':P[0]),P[1],P[2]);snd(700+b*40,.1,'triangle',.08,1.3);}}},
+
+{id:'planets',e:'🪐',th:'ดาวเคราะห์ 8 ดวง',en:'The 8 Planets',zh:'八大行星',col:'#e0c3fc',
+ hint:['แตะดาวเคราะห์ แล้วกด ▶ ไปดวงต่อไป','Tap the planet, then press ▶ for the next one.','点一点行星，再按 ▶ 看下一颗。'],
+ steps:[['มาทำความรู้จักดาวเคราะห์ทั้ง 8 ดวงกัน','Let\'s meet the 8 planets!','我们来认识八大行星吧！'],
+  ['ดาวพุธ อยู่ใกล้ดวงอาทิตย์ที่สุด และเล็กที่สุด','Mercury is closest to the Sun, and the smallest planet.','水星离太阳最近，也是最小的行星。'],
+  ['ดาวศุกร์ ร้อนที่สุด และสว่างมากบนท้องฟ้า','Venus is the hottest planet, and shines brightly in the sky.','金星是最热的行星，在天空中很亮。'],
+  ['โลก เป็นดาวดวงเดียวที่เรารู้ว่ามีสิ่งมีชีวิต','Earth is the only planet we know that has life.','地球是我们知道的唯一有生命的行星。'],
+  ['ดาวอังคาร มีสีแดง เพราะดินมีสนิมเหล็ก','Mars is red because its dust has rust in it.','火星是红色的，因为它的土里有铁锈。'],
+  ['ดาวพฤหัสบดี ใหญ่ที่สุด จุดแดงคือพายุยักษ์','Jupiter is the biggest. Its red spot is a giant storm.','木星是最大的行星，红斑是一个巨大的风暴。'],
+  ['ดาวเสาร์ มีวงแหวนสวย ทำจากน้ำแข็งและหิน','Saturn has beautiful rings made of ice and rock.','土星有美丽的光环，是由冰和岩石组成的。'],
+  ['ดาวยูเรนัส หมุนตะแคงข้าง เหมือนลูกบอลกลิ้ง','Uranus spins on its side, like a rolling ball.','天王星侧着身子转，像一个滚动的球。'],
+  ['ดาวเนปจูน อยู่ไกลที่สุด หนาวมาก และลมแรงที่สุด','Neptune is the farthest, very cold, with the strongest winds.','海王星离太阳最远，非常冷，风也最大。'],
+  ['เทียบขนาดกัน ดาวพฤหัสบดีใหญ่ที่สุด ดาวพุธเล็กที่สุด','Side by side: Jupiter is the biggest, Mercury is the smallest.','放在一起比：木星最大，水星最小。']],
+ init(T){T.bump=-9;},
+ draw(x,T,dt){const st=T.step;scBg(x,T,'#0a1230','#1d1b4b');scStars(x,T);
+  if(st===0){for(let i=0;i<8;i++){const X=102+i*72,Y=280+Math.sin(T.t*1.5+i)*8,r=[10,16,17,13,30,26,20,20][i];scPlanet(x,i,X,Y,r,T.t);scTag(x,(i+1)+'',X,Y+r+26,15);scTxt(x,SCPL[i][0],X,Y-r-22,14,'#fff',null,true);}scSun(x,T.vb[0]-20,280,70,T.t);return;}
+  if(st>=1&&st<=8){const i=st-1,b=T.t-T.bump<.5?1+Math.sin((T.t-T.bump)/.5*Math.PI)*.12:1,r=(i===5?95:120)*b;scPlanet(x,i,320,255,r,T.t);
+   scTxt(x,'ดาว'+(i===2?'โลก':SCPL[i][0]),320,52,30,'#fff',null,true);scTxt(x,(ZHM?SCPL[i][2]:SCPL[i][1]),320,88,18,'#cdb4ff',null,true);
+   scTag(x,'ดวงที่ '+(i+1),70,60,16,'#ffd166');
+   const y0=495;scSun(x,40,y0,14,T.t,false);for(let k=0;k<8;k++){const X=80+k*70;scCirc(x,X,y0,k===i?9:5,k===i?'#ffd166':'rgba(255,255,255,.45)');}scTxt(x,'ดวงอาทิตย์ → ไกลออกไป',360,525,13,'#fff',null,true);return;}
+  // size comparison
+  const R=SCPL.map(p=>p[5]*6.2),gap=10;let tot=R.reduce((a,b)=>a+2*b,0)+gap*7,X=320-tot/2;const base=360;
+  for(let i=0;i<8;i++){const r=R[i];scPlanet(x,i,X+r,base-r,r,T.t);scTxt(x,SCPL[i][0],X+r,base+18+(i%2)*20,13,'#fff',null,true);X+=2*r+gap;}
+  scTxt(x,'ดาวพฤหัสบดีใหญ่กว่าโลกประมาณ 11 เท่า (กว้าง)',320,450,15,'#ffd166',null,true);},
+ tap(T,px,py){const st=T.step;if(st>=1&&st<=8){if(Math.hypot(px-320,py-255)<130){T.bump=T.t;const i=st-1;scSay('ดาว'+(i===2?'โลก':SCPL[i][0]),SCPL[i][1],SCPL[i][2]);snd(600,.1,'triangle',.08,1.4);}}
+  else if(st===0){const i=Math.round((px-102)/72);if(i>=0&&i<8&&Math.abs(py-280)<50){scSay('ดาว'+(i===2?'โลก':SCPL[i][0]),SCPL[i][1],SCPL[i][2]);}}}},
+{id:'quake',e:'🏚️',th:'แผ่นดินไหว',en:'Earthquakes',zh:'地震',col:'#ffd6a5',
+ hint:['กดค้างไว้เพื่อดันแผ่นเปลือกโลก แล้วปล่อย!','Press and hold to push the plates, then let go!','按住推动地壳，然后放开！'],
+ steps:[['เปลือกโลกแบ่งเป็นแผ่นใหญ่ ๆ เหมือนจิ๊กซอว์','Earth\'s crust is split into giant pieces, like a jigsaw.','地壳分成很多大块，像拼图一样。'],
+  ['แผ่นเปลือกโลกค่อย ๆ เคลื่อนที่ ช้ามาก ๆ','The pieces move very, very slowly.','这些大块移动得非常非常慢。'],
+  ['บางครั้งขอบแผ่นติดกัน แรงดันก็สะสมมากขึ้นเรื่อย ๆ','Sometimes the edges get stuck, and the push builds up.','有时候边缘卡住了，力量越积越大。'],
+  ['แล้วก็ขยับทีเดียว พื้นดินสั่นไหว นี่คือแผ่นดินไหว','Then they slip all at once! The ground shakes. That is an earthquake!','然后一下子滑动！地面摇晃起来，这就是地震！'],
+  ['ถ้าเกิดแผ่นดินไหว ให้หมอบลง หลบใต้โต๊ะ และจับไว้แน่น ๆ','In an earthquake: drop, cover under a table, and hold on!','发生地震时：趴下、躲到桌子下面、抓牢！']],
+ init(T){T.p=0;T.hold=false;T.q=0;T.waves=[];T.slip=0;T.cr=0;},
+ down(T){T.hold=true;},up(T){T.hold=false;if(T.p>.35&&T.q<=0)this.go(T);},
+ go(T){T.q=2.4;T.p=0;T.slip+=14;T.waves.push(0);T.cr=Math.min(5,T.cr+1);snd(60,.9,'sawtooth',.14,.5);setTimeout(()=>snd(45,.7,'square',.08,.6),120);if(navigator.vibrate)try{navigator.vibrate(400);}catch(e){}},
+ draw(x,T,dt){const st=T.step,vb=T.vb;
+  if(st===2&&!T.hold&&T.q<=0)T.p=Math.min(1,T.p+dt*.18);if(T.hold)T.p=Math.min(1,T.p+dt*.45);if(T.p>=1&&T.q<=0)this.go(T);
+  if(st===3&&T.q<=0&&!T.auto3){T.auto3=1;this.go(T);}if(st!==3)T.auto3=0;
+  const sh=T.q>0?Math.min(1,T.q)*9:0;x.save();x.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+  scBg(x,T,'#9ad1f5','#d7f0ff');scSun(x,560,70,30,T.t);
+  const gy=200,fx=320;
+  // plates
+  const lay=(x0,x1,off)=>{const cols=['#8d6e63','#a1887f','#795548','#6d4c41','#5d4037'];for(let k=0;k<5;k++){x.fillStyle=cols[k];x.fillRect(x0,gy+k*72+(k?0:0),x1-x0,72);}
+   x.strokeStyle='rgba(0,0,0,.12)';x.lineWidth=2;for(let k=0;k<12;k++){const X=x0+((k*53+off)%(x1-x0+60))-30;x.beginPath();x.moveTo(X,gy+10);x.lineTo(X+18,vb[3]);x.stroke();}};
+  const off=T.t*(st>=1?3:0)+T.slip;
+  x.save();x.beginPath();x.moveTo(vb[0],gy);x.lineTo(fx,gy);for(let k=1;k<=8;k++)x.lineTo(fx+(k%2?-14:12),gy+k*45);x.lineTo(vb[0],vb[3]);x.closePath();x.clip();lay(vb[0],fx+20,off);x.restore();
+  x.save();x.beginPath();x.moveTo(vb[2],gy);x.lineTo(fx,gy);for(let k=1;k<=8;k++)x.lineTo(fx+(k%2?-14:12),gy+k*45);x.lineTo(vb[2],vb[3]);x.closePath();x.clip();lay(fx-20,vb[2],-off);x.restore();
+  x.strokeStyle='#3e2723';x.lineWidth=4;x.beginPath();x.moveTo(fx,gy);for(let k=1;k<=8;k++)x.lineTo(fx+(k%2?-14:12),gy+k*45);x.stroke();
+  x.fillStyle='#7cb342';x.fillRect(vb[0],gy-14,vb[2]-vb[0],16);
+  if(st>=1){scArrow(x,120,330,230,330,'#ffd166',8);scArrow(x,520,380,410,380,'#ffd166',8);}
+  if(st===0){scTag(x,'แผ่นที่ 1',160,300,17);scTag(x,'แผ่นที่ 2',480,300,17);}
+  if(st>=2||T.hold){const g=T.p;x.fillStyle='rgba(255,60,40,'+(g*.55).toFixed(2)+')';x.beginPath();x.arc(fx,gy+190,30+g*50,0,7);x.fill();
+   x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.roundRect(20,gy+30,26,170,13);x.fill();x.fillStyle=g>.8?'#e63946':'#ff9f1c';x.beginPath();x.roundRect(23,gy+197-164*g,20,164*g,10);x.fill();scTxt(x,'แรงดัน',33,gy+215,13,'#fff',null,true);}
+  for(let i=0;i<T.waves.length;i++){T.waves[i]+=dt*220;const R=T.waves[i];x.strokeStyle='rgba(255,255,255,'+Math.max(0,1-R/420).toFixed(2)+')';x.lineWidth=4;x.beginPath();x.arc(fx,gy+190,R,0,7);x.stroke();}T.waves=T.waves.filter(R=>R<420);
+  if(T.q>0||T.waves.length)scE(x,'⭐',fx,gy+190,26);
+  for(let k=0;k<T.cr;k++){x.strokeStyle='#3e2723';x.lineWidth=2.5;const X=[250,400,180,470,330][k];x.beginPath();x.moveTo(X,gy-12);x.lineTo(X+6,gy+6);x.lineTo(X-4,gy+18);x.lineTo(X+5,gy+30);x.stroke();}
+  const wob=T.q>0?Math.sin(T.t*40)*.15*Math.min(1,T.q):0;
+  for(const [e,X,s] of [['🏠',110,60],['🌳',210,56],['🏫',430,66],['🏠',545,56],['🌲',600,46]]){x.save();x.translate(X,gy-12);x.rotate(wob*(X%2?1:-1));scE(x,e,0,-s/2,s);x.restore();}
+  if(T.q>0){scTxt(x,'สั่น ๆ ๆ !',320,120,30,'#e63946');}
+  x.restore();
+  if(st===4){x.fillStyle='rgba(255,255,255,.92)';x.beginPath();x.roundRect(90,250,460,190,26);x.fill();scTxt(x,'หมอบ · ป้อง · เกาะ',320,282,26,'#e63946',null,true);
+   for(const [e,t2,X] of [['🧎','หมอบลง',170],['🪑','หลบใต้โต๊ะ',320],['✊','จับไว้แน่น',470]]){scE(x,e,X,350,64);scTxt(x,t2,X,410,17,'#2b2d42',null,true);}}
+  T.q=Math.max(0,T.q-dt);},
+ tap(T){if(T.q<=0&&T.step>=2)this.go(T);}},
+
+{id:'tide',e:'🌊',th:'น้ำขึ้น น้ำลง',en:'Tides',zh:'潮汐',col:'#a5d8ff',
+ hint:['ลากดวงจันทร์ไปรอบ ๆ โลก แล้วดูชายหาด','Drag the Moon around Earth and watch the beach!','拖动月亮绕地球转，看看海滩！'],
+ steps:[['น้ำทะเลขึ้นและลง วันละ 2 ครั้ง','The sea goes up and down twice a day.','海水每天涨落两次。'],
+  ['ดวงจันทร์ดึงน้ำทะเลเข้าหาตัว ด้วยแรงดึงดูด','The Moon pulls the sea toward it with gravity.','月亮用引力把海水拉向它。'],
+  ['ด้านที่หันหาดวงจันทร์ น้ำโป่งออก เป็นน้ำขึ้น','The side facing the Moon bulges out: high tide.','对着月亮的一边海水鼓起来，就是涨潮。'],
+  ['อีกด้านหนึ่งของโลก ก็มีน้ำโป่งเหมือนกัน','There is a bulge on the other side too!','地球的另一边也鼓起来了！'],
+  ['ตรงกลางระหว่างสองข้าง น้ำลดลง เป็นน้ำลง','In between, the water is low: low tide.','两边中间的地方海水变少，就是退潮。'],
+  ['ลากดวงจันทร์ไปรอบ ๆ โลก แล้วดูชายหาดนะ','Drag the Moon around Earth and watch the beach!','拖动月亮绕地球转，看看海滩！']],
+ init(T){T.ma=-.6;T.dragging=false;},
+ draw(x,T,dt){const st=T.step,ex=205,ey=285,er=82,R=168;scBg(x,T,'#0a1230','#18265a');scStars(x,T,90);
+  if(!T.dragging)T.ma+=dt*.32;const ma=T.ma,mx=ex+Math.cos(ma)*R,my=ey+Math.sin(ma)*R;
+  x.strokeStyle='rgba(255,255,255,.25)';x.setLineDash([6,8]);x.lineWidth=1.5;x.beginPath();x.arc(ex,ey,R,0,7);x.stroke();x.setLineDash([]);
+  const bulge=st>=2?1:st>=1?.5:.25;x.save();x.translate(ex,ey);x.rotate(ma);x.fillStyle='rgba(80,170,255,.7)';x.beginPath();x.ellipse(0,0,er+10+26*bulge,er+6,0,0,7);x.fill();x.restore();
+  scGlobe(x,ex,ey,er,100,0);
+  if(st>=1){x.save();x.setLineDash([8,8]);x.strokeStyle='#ffd166';x.lineWidth=3;x.beginPath();x.moveTo(ex+Math.cos(ma)*(er+40),ey+Math.sin(ma)*(er+40));x.lineTo(mx-Math.cos(ma)*30,my-Math.sin(ma)*30);x.stroke();x.restore();scArrow(x,ex+Math.cos(ma)*(er+55),ey+Math.sin(ma)*(er+55),ex+Math.cos(ma)*(er+30),ey+Math.sin(ma)*(er+30),'#ffd166',4);}
+  if(st===2||st===3)scTag(x,'น้ำขึ้น',ex+Math.cos(ma)*(er+52),ey+Math.sin(ma)*(er+52)-(st>=1?22:0),14,'#a5d8ff');
+  if(st===3)scTag(x,'น้ำขึ้น',ex-Math.cos(ma)*(er+52),ey-Math.sin(ma)*(er+52),14,'#a5d8ff');
+  if(st===4){scTag(x,'น้ำลง',ex+Math.cos(ma+1.57)*(er+38),ey+Math.sin(ma+1.57)*(er+38),14,'#ffe8cc');scTag(x,'น้ำลง',ex-Math.cos(ma+1.57)*(er+38),ey-Math.sin(ma+1.57)*(er+38),14,'#ffe8cc');}
+  scMoon(x,mx,my,24);scTxt(x,'ดวงจันทร์',mx,my+40,14,'#fff',null,true);
+  // beach marker on Earth (east side)
+  const bx=ex+er-6,by=ey;scCirc(x,bx,by,7,'#ffd166');x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();x.moveTo(bx+8,by);x.lineTo(400,by);x.stroke();
+  // beach panel
+  const L=Math.cos(2*ma),X0=400,Y0=150,W=230,H=270;x.save();x.beginPath();x.roundRect(X0,Y0,W,H,20);x.clip();
+  const g=x.createLinearGradient(0,Y0,0,Y0+H);g.addColorStop(0,'#8ecae6');g.addColorStop(1,'#d7f0ff');x.fillStyle=g;x.fillRect(X0,Y0,W,H);scSun(x,X0+190,Y0+40,16,T.t,false);
+  x.fillStyle='#f4d58d';x.beginPath();x.moveTo(X0,Y0+H);x.lineTo(X0,Y0+150);x.lineTo(X0+W,Y0+230);x.lineTo(X0+W,Y0+H);x.closePath();x.fill();
+  scE(x,'🦀',X0+60,Y0+168,24);scE(x,'🐚',X0+120,Y0+192,20);scE(x,'🏖️',X0+35,Y0+130,30);
+  const wl=Y0+205-L*45;x.fillStyle='rgba(40,130,220,.85)';x.beginPath();x.moveTo(X0+W,Y0+H);x.lineTo(X0+W,wl);for(let X=X0+W;X>=X0;X-=8)x.lineTo(X,wl+Math.sin(X*.08+T.t*3)*3);x.lineTo(X0,Y0+H);x.closePath();x.fill();
+  scE(x,'⛵',X0+180,wl-14+Math.sin(T.t*2)*2,30);x.restore();
+  x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.roundRect(X0,Y0,W,H,20);x.stroke();
+  scTag(x,'ชายหาดของเรา',X0+W/2,Y0-18,15);scTag(x,L>.3?'🌊 น้ำขึ้น':L<-.3?'🏖️ น้ำลง':'〰️ กำลังเปลี่ยน',X0+W/2,Y0+H+22,17,L>.3?'#a5d8ff':L<-.3?'#ffe8cc':'#fff');
+  T.mp=[mx,my];},
+ drag(T,px,py,ph){if(ph==='start'){T.dragging=true;}if(ph==='end'){T.dragging=false;return;}T.ma=Math.atan2(py-285,px-205);},
+ tap(T,px,py){const L=Math.cos(2*T.ma);scSay(L>0?'ตอนนี้น้ำขึ้น':'ตอนนี้น้ำลง',L>0?'High tide now!':'Low tide now!',L>0?'现在是涨潮！':'现在是退潮！');}},
+{id:'lunar',e:'🌕',th:'จันทรุปราคา',en:'Lunar Eclipse',zh:'月食',col:'#ffc9b9',
+ hint:['ลากดวงจันทร์เข้าไปในเงาของโลก','Drag the Moon into Earth\'s shadow!','把月亮拖进地球的影子里！'],
+ steps:[['ดวงจันทร์ไม่มีแสงในตัวเอง แต่สะท้อนแสงจากดวงอาทิตย์','The Moon has no light of its own. It reflects sunlight.','月亮自己不会发光，它反射太阳的光。'],
+  ['บางครั้ง ดวงอาทิตย์ โลก และดวงจันทร์ เรียงเป็นเส้นตรง','Sometimes the Sun, Earth and Moon line up.','有时候，太阳、地球和月亮排成一条直线。'],
+  ['เงาของโลกไปบังดวงจันทร์ เรียกว่า จันทรุปราคา','Earth\'s shadow covers the Moon. This is a lunar eclipse.','地球的影子挡住了月亮，这叫月食。'],
+  ['ดวงจันทร์กลายเป็นสีแดงส้ม สวยมาก','The Moon turns a pretty orange-red!','月亮变成了漂亮的红橙色！'],
+  ['จันทรุปราคา ดูด้วยตาเปล่าได้ ปลอดภัย','A lunar eclipse is safe to watch with your eyes.','月食可以用眼睛直接看，很安全。']],
+ init(T){T.ma=-1.1;T.user=-9;},
+ draw(x,T,dt){const st=T.step,ex=290,ey=300,er=40,R=175;scBg(x,T,'#070d24','#111a3d');scStars(x,T);
+  const tgt=st===0?-1.1:st===1?-.35:0;if(T.t-T.user>4)T.ma+=(tgt-T.ma)*Math.min(1,dt*1.2);
+  const mx=ex+Math.cos(T.ma)*R,my=ey+Math.sin(T.ma)*R*.55;
+  scSun(x,40,ey,70,T.t);
+  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.moveTo(ex,ey-er-6);x.lineTo(T.vb[2],ey-er-60);x.lineTo(T.vb[2],ey+er+60);x.lineTo(ex,ey+er+6);x.closePath();x.fill();
+  x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.moveTo(ex,ey-er);x.lineTo(ex+400,ey);x.lineTo(ex,ey+er);x.closePath();x.fill();
+  if(st>=2)scTxt(x,'เงาของโลก',ex+150,ey-60,15,'#cdb4ff',null,true);
+  x.strokeStyle='rgba(255,255,255,.22)';x.setLineDash([6,8]);x.lineWidth=1.5;x.beginPath();x.ellipse(ex,ey,R,R*.55,0,0,7);x.stroke();x.setLineDash([]);
+  if(st===0){x.save();x.globalAlpha=.8;scArrow(x,120,ey-40,mx-30,my+10,'#ffd166',4);scArrow(x,mx-10,my+18,ex+60,ey-20,'#fff3b0',3);x.restore();}
+  scGlobe(x,ex,ey,er,T.t*20,-1);scTxt(x,'โลก',ex,ey+er+18,15,'#fff',null,true);
+  const hw=er*(1-(mx-ex)/400),dy=Math.abs(my-ey),f=mx>ex?Math.max(0,Math.min(1,(hw+16-dy)/32)):0;
+  scMoon(x,mx,my,16,f>0?'rgba(190,60,30,'+(f*.75).toFixed(2)+')':null);scTxt(x,'ดวงจันทร์',mx,my-28,13,'#fff',null,true);
+  // view from Earth
+  const vx=540,vy=110,vr=48;x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.roundRect(vx-70,vy-70,140,160,18);x.fill();scMoon(x,vx,vy,vr,f>0?'rgba(190,60,30,'+(f*.78).toFixed(2)+')':null);
+  if(f>0&&f<1){x.fillStyle='rgba(20,10,10,'+(.5*(1-f)).toFixed(2)+')';x.beginPath();x.arc(vx-vr*2*(1-f)+vr*.2,vy,vr*1.15,0,7);x.fill();}
+  scTxt(x,'มองจากโลก 👀',vx,vy+72,13,'#fff',null,true);
+  if(st===4){scE(x,'👧',120,470,60);scE(x,'✅',170,440,30);scTxt(x,'ดูได้ ปลอดภัย',140,515,17,'#caffbf',null,true);}
+  T.mp=[mx,my];T.f=f;},
+ drag(T,px,py,ph){if(ph==='end')return;T.user=T.t;T.ma=Math.atan2((py-300)/.55,px-290);},
+ tap(T){if(T.f>.6)scSay('ดวงจันทร์สีแดงแล้ว','The Moon is red!','月亮变红了！');}},
+
+{id:'solar_ecl',e:'🌑',th:'สุริยุปราคา',en:'Solar Eclipse',zh:'日食',col:'#ffe8a3',
+ hint:['ลากดวงจันทร์ไปบังดวงอาทิตย์','Drag the Moon over the Sun!','把月亮拖到太阳前面！'],
+ steps:[['ดวงจันทร์โคจรมาอยู่ระหว่างดวงอาทิตย์กับโลก','The Moon moves between the Sun and Earth.','月亮走到了太阳和地球中间。'],
+  ['ดวงจันทร์บังแสงดวงอาทิตย์ เรียกว่า สุริยุปราคา','The Moon blocks the Sun. This is a solar eclipse.','月亮挡住了太阳，这叫日食。'],
+  ['เงาของดวงจันทร์ตกบนโลก ท้องฟ้ามืดลงทั้งที่เป็นกลางวัน','The Moon\'s shadow falls on Earth. The sky gets dark in the daytime.','月亮的影子落在地球上，白天天空也变暗了。'],
+  ['ถ้าบังหมดดวง จะเห็นแสงเรือง ๆ รอบดวงอาทิตย์ สวยมาก','When fully covered, a glowing ring shines around the Sun.','完全挡住时，太阳周围会出现美丽的光环。'],
+  ['ห้ามมองดวงอาทิตย์ด้วยตาเปล่า ต้องใช้แว่นพิเศษเท่านั้น','Never look at the Sun with your eyes. Use special glasses!','千万不要直接看太阳，一定要戴专用眼镜！']],
+ init(T){T.mx=70;T.user=-9;},
+ draw(x,T,dt){const st=T.step,sx=320,sy=190,sr=62,mr=64,vb=T.vb;
+  const tgt=st===0?170:sx;if(T.t-T.user>4)T.mx+=(tgt-T.mx)*Math.min(1,dt*1.3);
+  const d=Math.abs(T.mx-sx),cov=d>=sr+mr?0:d<=mr-sr?1:Math.max(0,1-d/(sr+mr))*1.0,c2=Math.min(1,Math.max(0,1-d/(mr*1.1)));
+  const dark=Math.pow(c2,2.2);const sky1=`rgb(${Math.round(120-100*dark)},${Math.round(190-170*dark)},${Math.round(240-190*dark)})`;scBg(x,T,sky1,dark>.8?'#141c3d':'#d7f0ff');
+  if(dark>.6){x.globalAlpha=(dark-.6)/.4;scStars(x,T,90);x.globalAlpha=1;}
+  if(c2>.93){const g=x.createRadialGradient(sx,sy,sr*.9,sx,sy,sr*2.4);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(220,235,255,.45)');g.addColorStop(1,'rgba(220,235,255,0)');x.fillStyle=g;x.beginPath();x.arc(sx,sy,sr*2.4,0,7);x.fill();
+   x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=2;for(let k=0;k<14;k++){const a=k/14*6.283+Math.sin(T.t+k)*.05,l=sr*(1.4+.5*((k*37)%5)/5);x.beginPath();x.moveTo(sx+Math.cos(a)*sr,sy+Math.sin(a)*sr);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l);x.stroke();}}
+  else scSun(x,sx,sy,sr,T.t,c2<.5);
+  scBall(x,T.mx,sy,mr,'#3d405b','#1b1d2e');
+  // ground silhouette
+  const gc=`rgb(${Math.round(90-70*dark)},${Math.round(160-120*dark)},${Math.round(70-50*dark)})`;x.fillStyle=gc;x.beginPath();x.moveTo(vb[0],vb[3]);x.lineTo(vb[0],400);x.quadraticCurveTo(160,350,320,395);x.quadraticCurveTo(480,430,vb[2],380);x.lineTo(vb[2],vb[3]);x.closePath();x.fill();
+  scE(x,'🏠',120,375,46);scE(x,'🌳',220,372,46);scE(x,'🏡',520,395,46);
+  if(st>=4){scE(x,'🧒',330,440,58);scE(x,'🕶️',330,428,34);scTag(x,'🕶️ ต้องใส่แว่นพิเศษ',330,500,17,'#fff3b0');scTag(x,'❌ ห้ามมองตรง ๆ',120,470,15,'#ffc9c9');}
+  // inset diagram
+  if(st>=2){const ix=vb[0]+14>0?14:vb[0]+14,iy=18;x.fillStyle='rgba(0,0,30,.72)';x.beginPath();x.roundRect(ix,iy,200,86,14);x.fill();scSun(x,ix+26,iy+43,16,T.t,false);scMoon(x,ix+105,iy+43,7);
+   x.fillStyle='rgba(0,0,0,.6)';x.beginPath();x.moveTo(ix+105,iy+36);x.lineTo(ix+168,iy+43);x.lineTo(ix+105,iy+50);x.closePath();x.fill();scGlobe(x,ix+172,iy+43,14,T.t*20,-1);scTxt(x,'☀️ 🌑 🌍',ix+100,iy+76,12,'#fff',null,true);}
+  scTag(x,c2>.93?'มืดหมดแล้ว! ✨':Math.round(c2*100)+'%',sx,sy+sr+34,15);T.c2=c2;},
+ drag(T,px,py,ph){if(ph==='end')return;T.user=T.t;T.mx=Math.max(-40,Math.min(680,px));},
+ tap(T){if(T.c2>.93)scSay('มืดเหมือนกลางคืนเลย','It is dark like night!','像晚上一样黑！');}},
+
+{id:'storm',e:'⛈️',th:'พายุ ฟ้าแลบ ฟ้าร้อง',en:'Storms & Thunder',zh:'暴风雨和雷电',col:'#cfd8dc',
+ hint:['แตะท้องฟ้าให้ฟ้าแลบ แล้วนับ 1 2 3 จนฟ้าร้อง','Tap the sky for lightning, then count until the thunder!','点天空打闪电，然后数一数，等雷声！'],
+ steps:[['ทะเลที่อุ่น ทำให้อากาศร้อนชื้น ลอยขึ้นสูง','Warm sea makes warm, wet air rise up high.','温暖的大海让湿热的空气升上高空。'],
+  ['อากาศลอยขึ้นไป กลายเป็นเมฆก้อนใหญ่ สูงมาก','The rising air builds a huge, tall cloud.','上升的空气形成又大又高的云。'],
+  ['ในเมฆ เม็ดน้ำแข็งชนกัน เกิดไฟฟ้า เป็นฟ้าแลบ','Inside, bits of ice bump together and make electricity: lightning!','云里的冰粒互相碰撞，产生电，就是闪电！'],
+  ['ฟ้าร้องดังตามมาทีหลัง เพราะแสงเร็วกว่าเสียง','Thunder comes after, because light is faster than sound.','雷声后来才到，因为光比声音快。'],
+  ['ถ้าเมฆหมุนเป็นวงใหญ่ เรียกว่าพายุไต้ฝุ่น ลมแรงมาก','When clouds spin in a giant circle, it is a typhoon with strong winds.','云旋转成一个大圈，就是台风，风非常大。'],
+  ['เวลามีพายุ อยู่ในบ้าน ห่างหน้าต่าง และต้นไม้ใหญ่','In a storm, stay inside, away from windows and big trees.','有暴风雨时，待在屋里，远离窗户和大树。']],
+ init(T){T.bolt=null;T.flash=0;T.thAt=-1;T.cnt=0;T.rot=0;T.ice=[];T.drops=[];T.auto=2;},
+ strike(T,X){const pts=[[X+(Math.random()-.5)*40,170]];let y=170,xx=pts[0][0];while(y<400){y+=25+Math.random()*25;xx+=(Math.random()-.5)*40;pts.push([xx,Math.min(400,y)]);}T.bolt={pts,life:.35};T.flash=.25;T.thAt=T.t+1.6;T.cnt=T.t;snd(1800,.05,'square',.05,.3);},
+ draw(x,T,dt){const st=T.step,vb=T.vb;
+  if(st===4){scBg(x,T,'#0d3b66','#0b2545');T.rot+=dt*(.8+(T.spin||0));T.spin=Math.max(0,(T.spin||0)-dt*.6);const cx=320,cy=280;
+   for(let k=0;k<5;k++){x.save();x.translate(cx,cy);x.rotate(-T.rot+k*1.2566);x.strokeStyle='rgba(255,255,255,.55)';x.lineCap='round';for(let j=0;j<3;j++){x.lineWidth=26-j*7;x.beginPath();for(let a=0;a<4.2;a+=.12){const r=38+a*48+j*9;x.lineTo(Math.cos(a)*r,Math.sin(a)*r*.92);}x.stroke();}x.restore();}
+   scCirc(x,cx,cy,30,'#0b2545');x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=3;x.beginPath();x.arc(cx,cy,30,0,7);x.stroke();scTag(x,'ตาพายุ',cx,cy+56,15);scTag(x,'🌀 พายุไต้ฝุ่น (มองจากอวกาศ)',320,40,17);return;}
+  if(st===5){scBg(x,T,'#4a5a6a','#8a9aa8');for(let k=0;k<40;k++){const X=vb[0]+((k*97+T.t*400)%(vb[2]-vb[0])),Y=vb[1]+((k*57+T.t*600)%(vb[3]-vb[1]));x.strokeStyle='rgba(220,230,255,.6)';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X-8,Y+16);x.stroke();}
+   x.fillStyle='#5b7a3a';x.fillRect(vb[0],430,vb[2]-vb[0],vb[3]-430);scE(x,'🏠',320,330,200);scE(x,'👨‍👩‍👧',320,372,64);scTag(x,'✅ อยู่ในบ้าน',320,470,18,'#caffbf');
+   x.save();x.translate(560,420);x.rotate(Math.sin(T.t*3)*.15);scE(x,'🌳',0,-50,100);x.restore();scTag(x,'❌ ห่างต้นไม้',560,480,15,'#ffc9c9');scE(x,'🪟',90,330,64);scTag(x,'❌ ห่างหน้าต่าง',90,385,15,'#ffc9c9');return;}
+  const dk=st>=1?.45:0;scBg(x,T,st>=1?'#5c6b7a':'#8ecae6',st>=1?'#9aa9b8':'#e0f4ff');
+  if(T.flash>0){x.fillStyle='rgba(255,255,255,'+(T.flash*3).toFixed(2)+')';x.fillRect(vb[0],vb[1],vb[2]-vb[0],vb[3]-vb[1]);}
+  if(st===0)scSun(x,520,80,40,T.t);
+  const g=x.createLinearGradient(0,400,0,vb[3]);g.addColorStop(0,'#2a7fc1');g.addColorStop(1,'#14507e');x.fillStyle=g;x.beginPath();x.moveTo(vb[0],410);for(let X=vb[0];X<=vb[2];X+=10)x.lineTo(X,410+Math.sin(X*.05+T.t*(st>=1?4:2))*(st>=1?7:3));x.lineTo(vb[2],vb[3]);x.lineTo(vb[0],vb[3]);x.closePath();x.fill();
+  for(const X of [150,250,350]){const o=Math.sin(T.t*2+X)*8;x.save();x.globalAlpha=.85;scArrow(x,X+o,400,X+o*.5,st>=1?330:250,'#ff9f1c',6);x.restore();}
+  if(st===0)scTag(x,'อากาศร้อนชื้น ลอยขึ้น ⬆️',250,220,17);
+  if(st>=1){const h=Math.min(1,.5+st*.25);const cols=['#6c7a89','#7f8c9a','#95a3b0'];for(let k=0;k<6;k++){scCloud(x,250+((k*37)%60)-30,330-k*45*h,1.1+.12*(k%3),cols[k%3]);}x.fillStyle='#7f8c9a';x.beginPath();x.ellipse(250,330-5*45*h-30,170,28,0,0,7);x.fill();
+   for(let k=0;k<4;k++)T.drops.push({x:170+Math.random()*170,y:350});x.strokeStyle='rgba(200,225,255,.85)';x.lineWidth=2;for(const d of T.drops){d.y+=dt*360;if(d.y>410){d.dead=1;continue;}x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-3,d.y+10);x.stroke();}T.drops=T.drops.filter(d=>!d.dead);}
+  if(st>=2){while(T.ice.length<10)T.ice.push({x:200+Math.random()*100,y:150+Math.random()*130,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80});for(const p of T.ice){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<170||p.x>330)p.vx*=-1;if(p.y<120||p.y>300)p.vy*=-1;scE(x,'❄️',p.x,p.y,14);}
+   T.auto-=dt;if(T.auto<=0&&!T.bolt){T.auto=3.5+Math.random()*2;this.strike(T,250);}}
+  if(T.bolt){x.strokeStyle='#fff9c4';x.lineWidth=6;x.shadowColor='#fff';x.shadowBlur=18;x.beginPath();T.bolt.pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.shadowBlur=0;x.strokeStyle='#fff';x.lineWidth=2;x.stroke();T.bolt.life-=dt;if(T.bolt.life<=0)T.bolt=null;}
+  if(T.thAt>0){const n=Math.floor(T.t-T.cnt)+1;if(T.t<T.thAt){scTag(x,'⚡ นับ… '+n,480,150,22,'#fff3b0');}else{T.thAt=-1;T.boom=T.t;snd(55,1,'sawtooth',.16,.6);setTimeout(()=>snd(40,.8,'square',.1,.7),150);}}
+  if(T.boom&&T.t-T.boom<1.2){x.save();x.translate((Math.random()-.5)*6,0);scTag(x,'🔊 ครืน ๆ ๆ !',480,150,24,'#ffd6a5');x.restore();}
+  scE(x,'🌴',560+Math.sin(T.t*3)*(st>=1?6:2),370,70);scE(x,'⛵',80,400+Math.sin(T.t*3)*4,40);
+  T.flash=Math.max(0,T.flash-dt);},
+ tap(T,px,py){if(T.step===4){T.spin=2;snd(300,.3,'sine',.06,.5);return;}if(T.step<=3&&py<420){this.strike(T,Math.max(170,Math.min(330,px)));}}},
+
+{id:'seasons',e:'🍂',th:'ฤดูกาล',en:'The Seasons',zh:'四季',col:'#ffd8a8',
+ hint:['ลากโลกไปรอบดวงอาทิตย์ แล้วดูต้นไม้','Drag Earth around the Sun and watch the tree!','拖动地球绕太阳转，看看小树！'],
+ steps:[['โลกเดินทางรอบดวงอาทิตย์ ครบรอบใช้เวลา 1 ปี','Earth travels around the Sun. One trip takes one year.','地球绕着太阳转，转一圈是一年。'],
+  ['แกนของโลกเอียงอยู่ตลอดเวลา','Earth is always tilted.','地球的轴一直是倾斜的。'],
+  ['ส่วนที่เอียงเข้าหาดวงอาทิตย์ ได้แสงมาก อากาศร้อน เป็นฤดูร้อน','The part tilted toward the Sun gets more sunlight: summer!','倾向太阳的地方阳光多，是夏天！'],
+  ['ส่วนที่เอียงออก ได้แสงน้อย อากาศหนาว เป็นฤดูหนาว','The part tilted away gets less sunlight: winter!','背向太阳的地方阳光少，是冬天！'],
+  ['บางประเทศมี 4 ฤดู ใบไม้ผลิ ร้อน ใบไม้ร่วง และหนาว','Some countries have 4 seasons: spring, summer, autumn and winter.','有的国家有四季：春、夏、秋、冬。'],
+  ['ประเทศไทยมี 3 ฤดู ฤดูร้อน ฤดูฝน และฤดูหนาว','Thailand has 3 seasons: hot, rainy and cool.','泰国有三个季节：热季、雨季和凉季。']],
+ init(T){T.ea=-Math.PI;T.user=-9;T.leaves=[];},
+ season(a){let q=((-a)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.round(q/(Math.PI/2))%4;},
+ draw(x,T,dt){const st=T.step,cx=300,cy=300,rx=215,ry=110;scBg(x,T,'#0a1230','#1b2350');scStars(x,T,100);
+  if(T.t-T.user>3)T.ea-=dt*.35;const ex=cx+Math.cos(T.ea)*rx,ey=cy+Math.sin(T.ea)*ry,er=30;
+  x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1.5;x.setLineDash([6,8]);x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.stroke();x.setLineDash([]);
+  const NM=[['ฤดูหนาว','❄️'],['ใบไม้ผลิ','🌸'],['ฤดูร้อน','☀️'],['ใบไม้ร่วง','🍂']];
+  if(st>=4)for(let k=0;k<4;k++){const a=-k*Math.PI/2,X=cx+Math.cos(a)*rx,Y=cy+Math.sin(a)*ry;scTag(x,NM[k][1]+' '+NM[k][0],X+(k===0?40:k===2?-40:0),Y+(k===1?-48:k===3?48:0),13,'rgba(255,255,255,.85)');}
+  const behind=ey<cy;const drawE=()=>{const sd=Math.sign(cx-ex)||1;scGlobe(x,ex,ey,er,T.t*30,sd);
+    if(st>=1){const tl=.41;x.strokeStyle='#ff4d6d';x.lineWidth=3;x.beginPath();x.moveTo(ex-Math.sin(tl)*er*1.5,ey+Math.cos(tl)*er*1.5);x.lineTo(ex+Math.sin(tl)*er*1.5,ey-Math.cos(tl)*er*1.5);x.stroke();scTxt(x,'N',ex+Math.sin(tl)*er*1.7,ey-Math.cos(tl)*er*1.7,13,'#ff4d6d',null,true);}};
+  if(behind)drawE();scSun(x,cx,cy,44,T.t);if(!behind)drawE();
+  if(st===2||st===3){x.save();x.globalAlpha=.8;scArrow(x,cx+Math.sign(ex-cx)*50,cy,ex-Math.sign(ex-cx)*38,ey,'#ffd166',5);x.restore();}
+  const s=this.season(T.ea);
+  if(st===5){const P=[['☀️','ฤดูร้อน','มี.ค. – พ.ค.','#ffd6a5'],['🌧️','ฤดูฝน','มิ.ย. – ต.ค.','#a5d8ff'],['🧣','ฤดูหนาว','พ.ย. – ก.พ.','#e0c3fc']];P.forEach(([e,n,m,c],i)=>{const X=110+i*210,Y=470;x.fillStyle=c;x.beginPath();x.roundRect(X-90,Y-55,180,110,20);x.fill();scE(x,e,X,Y-20,46);scTxt(x,n,X,Y+18,18,'#2b2d42',null,true);scTxt(x,m,X,Y+40,13,'#555',null,true);});scE(x,'🇹🇭',560,40,40);return;}
+  // tree panel (northern hemisphere)
+  const tx=520,ty=60,TW=110,TH=150;x.fillStyle=['#e3f2fd','#fde2e4','#d8f3dc','#ffe8cc'][s];x.beginPath();x.roundRect(tx-TW/2,ty,TW,TH,18);x.fill();
+  x.fillStyle='#8d5524';x.fillRect(tx-6,ty+75,12,55);x.fillStyle=s===0?'#e9ecef':'#95d5b2';x.fillRect(tx-TW/2+6,ty+128,TW-12,14);
+  if(s===0){x.strokeStyle='#8d5524';x.lineWidth=4;for(const [a,l] of [[-.7,34],[.6,30],[-.2,38]]){x.beginPath();x.moveTo(tx,ty+80);x.lineTo(tx+Math.sin(a)*l,ty+80-Math.cos(a)*l);x.stroke();}scE(x,'⛄',tx+32,ty+115,28);for(let k=0;k<6;k++)scE(x,'❄️',tx-40+((k*23+T.t*20)%80),ty+10+((k*31+T.t*30)%110),11);}
+  else{const c=s===1?'#ffafcc':s===2?'#52b788':'#f4a261';scCirc(x,tx,ty+55,40,c);scCirc(x,tx-24,ty+68,26,c);scCirc(x,tx+24,ty+68,26,c);if(s===1)for(let k=0;k<5;k++)scE(x,'🌸',tx-30+k*15,ty+45+(k%2)*20,14);if(s===2)scE(x,'☀️',tx+38,ty+20,26);if(s===3)for(let k=0;k<4;k++)scE(x,'🍂',tx-40+((k*29+T.t*15)%80),ty+60+((k*17+T.t*40)%70),14);}
+  scTxt(x,NM[s][1]+' '+NM[s][0],tx,ty+TH+16,16,'#fff',null,true);scTxt(x,'ซีกโลกเหนือ',tx,ty+TH+36,12,'#cdb4ff',null,true);
+  T.ep=[ex,ey];T.s=s;},
+ drag(T,px,py,ph){if(ph==='end')return;T.user=T.t;T.ea=Math.atan2((py-300)/110,(px-300)/215);},
+ tap(T,px,py){const N=[['ฤดูหนาว','Winter','冬天'],['ฤดูใบไม้ผลิ','Spring','春天'],['ฤดูร้อน','Summer','夏天'],['ฤดูใบไม้ร่วง','Autumn','秋天']][T.s||0];if(T.step<5)scSay(N[0],N[1],N[2]);}}
+];
+function sciOpen(id){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=='undefined'&&camOn)camStop();if(typeof DG!=='undefined'&&DG&&DG.on)digClose();if(typeof KT!=='undefined'&&KT&&KT.on)ktClose();if(typeof GB!=='undefined'&&GB&&GB.on)gbClose();if(typeof AR!=='undefined'&&AR&&AR.on)arClose();if(typeof TW!=='undefined'&&TW&&TW.on)twClose();if(typeof AM!=='undefined'&&AM&&AM.on)amClose();if(typeof MN!=='undefined'&&MN&&MN.on)mnClose();if(typeof DD!=='undefined'&&DD&&DD.on)ddClose();if(typeof WM!=='undefined'&&WM&&WM.on)wmClose();closeModal();try{$('toast').classList.remove('show');}catch(e){}
+  if(!$('sci')){const d=document.createElement('div');d.id='sci';d.innerHTML=`<canvas id="scCv"></canvas><div id="scTop"><button class="wb" id="scX">✖</button><div id="scTitle"></div><button class="wb" id="scHome">🏠</button></div><div id="scMenu"></div><div id="scCap"><div id="scTh"></div><div id="scFo"></div><div id="scHi"></div><div id="scNav"><button id="scPrev">◀</button><div id="scDots"></div><button id="scSnd">🔊</button><button id="scNext">▶</button></div></div>`;document.body.appendChild(d);
+    const cv=$('scCv');let pd=null;const pos=e=>{const r=cv.getBoundingClientRect();const X=e.clientX-r.left,Y=e.clientY-r.top;return[X,Y,(X-SC.ox)/SC.s,(Y-SC.oy)/SC.s];};
+    cv.addEventListener('pointerdown',e=>{if(!SC||!SC.tp)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}const p=pos(e);pd={id:e.pointerId,x0:p[0],y0:p[1],lx:p[2],ly:p[3],drag:false,t0:performance.now()};const tp=SC.tp;if(tp.down)tp.down(SC.T,p[2],p[3]);});
+    cv.addEventListener('pointermove',e=>{if(!pd||pd.id!==e.pointerId)return;e.preventDefault();const p=pos(e),tp=SC.tp;if(!pd.drag&&Math.hypot(p[0]-pd.x0,p[1]-pd.y0)>8){pd.drag=true;if(tp.drag)tp.drag(SC.T,p[2],p[3],'start',0,0);}if(pd.drag&&tp.drag)tp.drag(SC.T,p[2],p[3],'move',p[2]-pd.lx,p[3]-pd.ly);pd.lx=p[2];pd.ly=p[3];});
+    const up=e=>{if(!pd||pd.id!==e.pointerId)return;const p=pos(e),tp=SC.tp;if(tp.up)tp.up(SC.T,p[2],p[3]);if(pd.drag){if(tp.drag)tp.drag(SC.T,p[2],p[3],'end',0,0);}else if(e.type==='pointerup'&&tp.tap)tp.tap(SC.T,p[2],p[3]);pd=null;};
+    ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,up));
+    $('scX').onclick=sciClose;$('scHome').onclick=()=>sciMenu(true);$('scPrev').onclick=()=>scStep(SC.T.step-1);$('scNext').onclick=()=>{if(SC.T.step>=SC.tp.steps.length-1){sciDone();return;}scStep(SC.T.step+1);};
+    $('scSnd').onclick=()=>{const S=SC.tp.steps[SC.T.step];scSay(S[0],S[1],S[2]);};
+    addEventListener('resize',()=>{if(SC&&SC.on)sciResize();});addEventListener('keydown',e=>{if(!SC||!SC.on)return;if(e.key==='Escape')sciClose();if(SC.tp&&e.key==='ArrowRight')$('scNext').click();if(SC.tp&&e.key==='ArrowLeft')scStep(SC.T.step-1);});}
+  SC={on:true,cv:$('scCv'),cx:$('scCv').getContext('2d'),tp:null,T:null,last:0,stars:SC&&SC.stars,etex:SC&&SC.etex,done:(()=>{try{return JSON.parse(localStorage.getItem('bpb_sci')||'{}');}catch(e){return{};}})()};
+  document.body.classList.add('scion');sciResize();if(id)sciStart(id);else sciMenu(false);cancelAnimationFrame(scRAF);scRAF=requestAnimationFrame(sciLoop);}
+function sciClose(){if(!SC)return;SC.on=false;cancelAnimationFrame(scRAF);document.body.classList.remove('scion');try{speechSynthesis.cancel();}catch(e){}scTok++;if(!window.__manual)requestAnimationFrame(frame);}
+function sciResize(){const c=SC.cv,r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);SC.dpr=dpr;c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));SC.W=r.width||innerWidth;SC.H=r.height||innerHeight;sciFit();}
+function sciFit(){if(!SC)return;const top=62,cap=SC.tp?(($('scCap').offsetHeight||150)+14):0,A=Math.max(160,SC.H-top-cap);SC.s=Math.min(SC.W/640,A/560);SC.fz=Math.min(1.45,Math.max(1,.9/SC.s));SC.ox=(SC.W-640*SC.s)/2;SC.oy=top+(A-560*SC.s)/2;}
+function sciMenu(say){SC.tp=null;SC.T=null;scTok++;try{speechSynthesis.cancel();}catch(e){}$('scCap').style.display='none';$('scHome').style.visibility='hidden';$('scTitle').innerHTML='🔬 ทำไมนะ? <i>'+LZ('How nature works','大自然的秘密')+'</i>';
+  const m=$('scMenu');m.className='on';m.innerHTML='<h3>'+LZ('Pick a topic!','选一个主题！')+' · เลือกเรื่องที่อยากรู้</h3><div class="g">'+SCT.map(t=>'<button data-k="'+t.id+'" style="background:'+t.col+'"><span>'+t.e+'</span>'+t.th+(SC.done[t.id]?' ⭐':'')+'<i>'+(ZHM?t.zh:t.en)+'</i></button>').join('')+'</div>';
+  m.querySelectorAll('button').forEach(b=>b.onclick=()=>{snd(640,.08,'triangle',.08,1.3);sciStart(b.dataset.k);});sciFit();
+  if(say)scSay('อยากรู้เรื่องอะไร เลือกเลย','What do you want to learn about?','你想了解什么？');}
+function sciStart(id){const tp=SCT.find(t=>t.id===id);if(!tp)return;SC.tp=tp;SC.T={t:0,step:0,vb:[0,0,640,560]};tp.init(SC.T);$('scMenu').className='';$('scCap').style.display='';$('scHome').style.visibility='visible';
+  $('scTitle').innerHTML=tp.e+' '+esc(tp.th)+' <i>'+esc(ZHM?tp.zh:tp.en)+'</i>';$('scHi').textContent='👆 '+tp.hint[0]+' · '+(ZHM?tp.hint[2]:tp.hint[1]);scStep(0,true);}
+function scStep(n,first){const tp=SC.tp;if(!tp)return;n=Math.max(0,Math.min(tp.steps.length-1,n));const T=SC.T;if(n===T.step&&!first){}T.step=n;T.st=T.t;const S=tp.steps[n];
+  $('scTh').textContent=S[0];$('scFo').textContent=ZHM?S[2]:S[1];$('scDots').innerHTML=tp.steps.map((_,i)=>'<i class="'+(i===n?'on':'')+'"></i>').join('');
+  $('scPrev').style.visibility=n>0?'visible':'hidden';const last=n>=tp.steps.length-1;$('scNext').textContent=last?'⭐ จบ':'▶';$('scNext').classList.remove('pulse');clearTimeout(SC.pulseTO);SC.pulseTO=setTimeout(()=>{try{$('scNext').classList.add('pulse');}catch(e){}},7000);
+  scSay(S[0],S[1],S[2]);if(!first)snd(560+n*30,.07,'triangle',.07,1.25);requestAnimationFrame(()=>sciFit());}
+function sciDone(){const tp=SC.tp;SC.done[tp.id]=1;try{localStorage.setItem('bpb_sci',JSON.stringify(SC.done));}catch(e){}chime();SC.T.party=SC.T.t;scSay('เก่งมาก รู้เรื่อง'+tp.th+'แล้ว','Great job! You learned about '+tp.en.toLowerCase()+'!','太棒了！你学会了'+tp.zh+'！');setTimeout(()=>{if(SC&&SC.on&&SC.tp===tp)sciMenu(false);},3200);}
+function sciLoop(now){if(!SC||!SC.on)return;scRAF=requestAnimationFrame(sciLoop);const dt=Math.min(.05,SC.last?(now-SC.last)/1000:.016);SC.last=now;const x=SC.cx,dpr=SC.dpr;
+  x.setTransform(dpr,0,0,dpr,0,0);
+  if(!SC.tp){const g=x.createLinearGradient(0,0,0,SC.H);g.addColorStop(0,'#0b1d3a');g.addColorStop(1,'#283c86');x.fillStyle=g;x.fillRect(0,0,SC.W,SC.H);SC.mt=(SC.mt||0)+dt;const T0={t:SC.mt,vb:[0,0,SC.W,SC.H]};scStars(x,T0,140);return;}
+  const T=SC.T;T.t+=dt;T.vb=[-SC.ox/SC.s,-SC.oy/SC.s,(SC.W-SC.ox)/SC.s,(SC.H-SC.oy)/SC.s];
+  x.setTransform(dpr*SC.s,0,0,dpr*SC.s,dpr*SC.ox,dpr*SC.oy);x.lineCap='butt';x.lineJoin='miter';
+  try{SC.tp.draw(x,T,dt);}catch(e){console.error(e);}
+  if(T.party&&T.t-T.party<3){for(let k=0;k<26;k++){const a=k*2.4+T.party,r=(T.t-T.party)*220,X=320+Math.cos(a)*r,Y=260+Math.sin(a)*r+(T.t-T.party)*60;x.globalAlpha=Math.max(0,1-(T.t-T.party)/3);scE(x,['⭐','🎉','✨'][k%3],X,Y,26);}x.globalAlpha=1;}}
 
 // ---------- SAVE ANYWHERE: whole-game backup code + short cloud code ----------
 const SVX=/^bpb_(album|photo|lang|sound|cloud|cloudt|cloudh|svmsg)$/;
