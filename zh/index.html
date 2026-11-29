@@ -12196,19 +12196,20 @@ const SNF=[['🍎','Apple','苹果'],['🍌','Banana','香蕉'],['🍇','Grapes'
 MGG.snake={e:'🐍',th:'เกมงู',en:'Snake',zh:'贪吃蛇',bg:'#3d4a1c',unit:'🍎',
  how:['ปัดนิ้วหรือกดลูกศรให้งูกินผลไม้ ระวังอย่าชนตัวเองนะ','Swipe or press the arrows. Eat the fruit and don\'t bump into yourself!','滑动或按箭头吃水果，别撞到自己！'],
  start(G){const land=G.W>G.H*1.05,aw=land?G.W-250:G.W-24,ah=land?G.H-G.sat-64:G.H-G.sat-64-214,c=Math.floor(Math.min(aw/(land?22:15),ah/(land?12:19)));G.cols=Math.max(10,Math.floor(aw/c));G.rows=Math.max(8,Math.floor(ah/c));
-  const cx=Math.floor(G.cols/2),cy=Math.floor(G.rows/2);G.S=[[cx,cy],[cx-1,cy],[cx-2,cy]];G.dir='r';G.q=[];G.acc=0;G.eat=0;G.dead=0;G.spd=G.lv?7:4.6;G.wrap=!G.lv;G.grow=0;this.fruit(G);
+  const cx=Math.floor(G.cols/2),cy=Math.floor(G.rows/2);G.S=[[cx,cy],[cx-1,cy],[cx-2,cy]];G.dir='r';G.q=[];G.acc=0;G.eat=0;G.dead=0;G.spd=G.lv?4.2:2.6;G.go=0;G.wrap=!G.lv;G.grow=0;this.fruit(G);
   mgPad(mgDpadHTML());mgDpadBind(d=>this.turn(G,d));mgSay('Eat the fruit!','กินผลไม้กันเลย','吃水果吧！');},
  resize(G,W,H){G.W=W;G.H=H;if(!G.cols)return;const land=W>H*1.05,aw=land?W-250:W-24,ah=land?H-G.sat-64:H-G.sat-64-214;G.c=Math.floor(Math.min(aw/G.cols,ah/G.rows));G.ox=(land?12:12)+(aw-G.c*G.cols)/2;G.oy=G.sat+56+(ah-G.c*G.rows)/2;$('mg').classList.toggle('land',land);},
  fruit(G){const occ=new Set(G.S.map(p=>p[0]+','+p[1]));let x,y,n=0;do{x=Math.floor(Math.random()*G.cols);y=Math.floor(Math.random()*G.rows);}while(occ.has(x+','+y)&&n++<500);G.F={x,y,k:SNF[Math.floor(Math.random()*SNF.length)],t:0};},
- turn(G,d){const last=G.q.length?G.q[G.q.length-1]:G.dir;if(d===last||MZR[d]===last||G.q.length>=2)return;G.q.push(d);},
+ turn(G,d){G.go=1;const last=G.q.length?G.q[G.q.length-1]:G.dir;if(d===last||MZR[d]===last||G.q.length>=2)return;G.q.push(d);},
  key(G,k,dn){const d=MGKEY[k];if(d&&dn){this.turn(G,d);return true;}return false;},
  down(G,x,y){mgSwipe(G,x,y,'d');},move(G,x,y){const d=mgSwipe(G,x,y,'m');if(d)this.turn(G,d);},up(G,x,y){const d=mgSwipe(G,x,y,'u');if(d)this.turn(G,d);},
  update(G,dt){G.F.t+=dt;if(G.dead){G.dead+=dt;if(G.dead>1.1){const n=G.eat,st=n>=(G.lv?20:15)?3:n>=(G.lv?10:7)?2:1;mgEnd(st,n,['Great job! The snake ate '+(n===1?'one fruit':n+' fruits')+'!','เก่งมาก งูกินผลไม้ได้ '+n+' ลูก','真棒！小蛇吃了'+n+'个水果！']);}return;}
+  if(!G.go){if(G.t>3)G.go=1;else{mgHud(['🍎 '+G.eat,'🐍 '+G.S.length]);return;}}
   G.acc+=dt;const iv=1/G.spd;while(G.acc>=iv){G.acc-=iv;if(G.q.length)G.dir=G.q.shift();const h=G.S[0];let nx=h[0]+MZD[G.dir][0],ny=h[1]+MZD[G.dir][1];
    if(G.wrap){nx=(nx+G.cols)%G.cols;ny=(ny+G.rows)%G.rows;}else if(nx<0||ny<0||nx>=G.cols||ny>=G.rows){this.crash(G);return;}
    const tail=G.grow>0?null:G.S[G.S.length-1];if(G.S.some(p=>p[0]===nx&&p[1]===ny&&p!==tail)){this.crash(G);return;}
    G.S.unshift([nx,ny]);if(G.grow>0)G.grow--;else G.S.pop();
-   if(nx===G.F.x&&ny===G.F.y){G.eat++;G.grow+=1;const k=G.F.k;mgEn(k[1]+'!');mgBurst(G,G.ox+(nx+.5)*G.c,G.oy+(ny+.5)*G.c,k[0],5,140);mgPop(G,G.ox+(nx+.5)*G.c,G.oy+ny*G.c-10,'+1','#ffd60a',22);snd(880,.06,'square',.05,1.3);G.spd=Math.min(G.lv?11:7.5,G.spd+(G.lv?.15:.1));this.fruit(G);}}
+   if(nx===G.F.x&&ny===G.F.y){G.eat++;G.grow+=1;const k=G.F.k;mgEn(k[1]+'!');mgBurst(G,G.ox+(nx+.5)*G.c,G.oy+(ny+.5)*G.c,k[0],5,140);mgPop(G,G.ox+(nx+.5)*G.c,G.oy+ny*G.c-10,'+1','#ffd60a',22);snd(880,.06,'square',.05,1.3);G.spd=Math.min(G.lv?7:4,G.spd+(G.lv?.1:.06));this.fruit(G);}}
   mgHud(['🍎 '+G.eat,'🐍 '+G.S.length]);},
  crash(G){G.dead=.001;snd(180,.4,'square',.07,.5);mgEn('Bonk!');const h=G.S[0];mgBurst(G,G.ox+(h[0]+.5)*G.c,G.oy+(h[1]+.5)*G.c,'💫',6);},
  draw(G,x,W,H){const c=G.c,ox=G.ox,oy=G.oy,t=G.t;x.fillStyle='#3d4a1c';x.fillRect(0,0,W,H);mgRR(x,ox-14,oy-14,c*G.cols+28,c*G.rows+28,18,'#2b3312');mgRR(x,ox-6,oy-6,c*G.cols+12,c*G.rows+12,8,'#b5c96a');
@@ -12218,7 +12219,7 @@ MGG.snake={e:'🐍',th:'เกมงู',en:'Snake',zh:'贪吃蛇',bg:'#3d4a1c',
   const flash=G.dead&&Math.sin(t*30)>0;G.S.forEach((p,i)=>{const px=ox+p[0]*c,py=oy+p[1]*c,g=c*.1;x.fillStyle=flash?'#e63946':'#2f3b12';x.fillRect(px+g,py+g,c-2*g,c-2*g);
    if(i===0){const d=MZD[G.dir],ex=px+c/2+d[0]*c*.15,ey=py+c/2+d[1]*c*.15,pxo=d[1]*c*.18,pyo=d[0]*c*.18;x.fillStyle='#d7e8a0';x.beginPath();x.arc(ex+pxo,ey+pyo,c*.1,0,7);x.arc(ex-pxo,ey-pyo,c*.1,0,7);x.fill();
     if(Math.sin(t*8)>.3){x.strokeStyle='#e63946';x.lineWidth=2;x.beginPath();x.moveTo(px+c/2+d[0]*c*.5,py+c/2+d[1]*c*.5);x.lineTo(px+c/2+d[0]*c*.75,py+c/2+d[1]*c*.75);x.stroke();}}});
-  if(G.t<2.5)mgT(x,'👆 '+LZ('Swipe to turn!','滑动来转弯！'),W/2,oy+c*G.rows+30,Math.min(18,W/22),'#fff','#2f3b12');},
+  if(!G.go||G.t<4)mgT(x,'👆 '+(G.go?LZ('Swipe to turn!','滑动来转弯！'):LZ('Swipe to start!','滑动开始！')),W/2,oy+c*G.rows+30,Math.min(18,W/22),'#fff','#2f3b12');},
  idle(x,W,H,t){x.fillStyle='#3d4a1c';x.fillRect(0,0,W,H);mgE(x,'🐍',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
 
 // 7) Dance Party — press the arrows in order before the beat bar ends
