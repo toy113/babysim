@@ -1035,6 +1035,31 @@ body.m-look #tabs,body.m-look #subtabs,body.m-look #items,body.m-rm #tabs,body.m
  #mapctl{flex-direction:row;top:calc(env(safe-area-inset-top) + 12px);right:112px}#mapctl button{width:40px;height:40px}
 }
 #tools #mapctl{position:static;flex-direction:row;gap:4px;z-index:auto;display:flex}#tools #mapctl button{width:40px;height:40px;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+
+/* --- Home screen --- */
+#home{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;background:linear-gradient(180deg,#a2d2ff 0%,#cdb4db 58%,#ffc8dd 100%);overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 16px)}
+body.homeon #home{display:flex}body.homeon #toast{z-index:40}
+#home::before{content:'☁️';position:absolute;left:6%;top:calc(env(safe-area-inset-top) + 64px);font-size:54px;opacity:.75;pointer-events:none}
+#home::after{content:'☁️';position:absolute;right:4%;bottom:10%;font-size:44px;opacity:.6;pointer-events:none}
+.hmTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 12px;width:100%;max-width:900px;position:relative;z-index:1}
+.hmTitle{display:flex;align-items:center;gap:8px;min-width:0}.hmTitle span{font-size:34px}.hmTitle b{font-size:24px;font-weight:900;color:#3c096c;text-shadow:0 2px 0 #fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmStar{border:0;border-radius:18px;background:#fff;padding:8px 14px;font:inherit;font-weight:900;font-size:18px;color:#33304a;box-shadow:0 4px 0 rgba(0,0,0,.12);flex:none}
+.hmGrid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(110px,1fr);gap:16px;width:100%;max-width:560px;margin:0 auto;position:relative;z-index:1}
+.hmT{position:relative;border:0;border-radius:30px;background:var(--c);box-shadow:0 8px 0 var(--d),0 14px 22px rgba(60,20,90,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;color:#fff;padding:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:visible}
+.hmT::before{content:'';position:absolute;inset:8px 8px auto 8px;height:38%;border-radius:24px 24px 60% 60%;background:rgba(255,255,255,.18);pointer-events:none}
+.hmT span{font-size:clamp(56px,min(21vw,10.5vh),104px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.14));animation:hmBob 2.8s ease-in-out infinite}
+.hmT:nth-child(2) span{animation-delay:-.5s}.hmT:nth-child(3) span{animation-delay:-1s}.hmT:nth-child(4) span{animation-delay:-1.5s}.hmT:nth-child(5) span{animation-delay:-2s}.hmT:nth-child(6) span{animation-delay:-2.4s}
+.hmT b{font-size:clamp(20px,min(6vw,4.2vh),30px);font-weight:900;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.hmT[data-h="learn"] b{color:#5a3e00;text-shadow:0 2px 0 rgba(255,255,255,.5)}
+.hmT:active{transform:translateY(6px);box-shadow:0 2px 0 var(--d)}
+.hmT.pop span{animation:hmPop .35s}
+.hmT em{position:absolute;top:10px;right:12px;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:#e63946;color:#fff;font-style:normal;font-weight:900;font-size:17px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}.hmT em.on{display:flex}
+@keyframes hmBob{50%{transform:translateY(-6px) rotate(-4deg)}}@keyframes hmPop{40%{transform:scale(1.3)}}
+@media (orientation:landscape){.hmGrid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;grid-auto-rows:minmax(90px,1fr);gap:14px}.hmT span{font-size:clamp(40px,min(9vw,15vh),84px)}.hmT b{font-size:clamp(18px,min(3vw,5.5vh),28px)}#home::before{display:none}}
+@media (orientation:landscape) and (max-height:420px){.hmTop{margin-bottom:8px}.hmTitle span{font-size:26px}.hmTitle b{font-size:19px}.hmStar{padding:5px 12px;font-size:16px}#home{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}}
+/* park top bar: Home replaces Learn / Farm / Games (they live on the Home screen) */
+#bLearn,#bFarm,#bKart{display:none!important}
+.kbtn.home{background:#7b61ff;color:#fff}
 #mg{display:none;position:fixed;inset:0;z-index:15;background:#bde0fe;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 #mgCv{position:absolute!important;left:0;top:0;width:100%;height:100%;display:block}
@@ -1075,6 +1100,7 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 <canvas id="c"></canvas>
 
 <div id="top">
+  <button class="kbtn home" id="bGoHome"><span class="ki">🏠</span><small data-l="Home|首页">Home</small></button>
   <button class="kbtn learn" id="bLearn"><span class="ki">🎓</span><small data-l="Learn|学习">Learn</small></button>
   <button class="kbtn quest qbtn" id="bQuest"><span class="ki">🎯</span><small data-l="Quest|任务">Quest</small></button>
   <button class="kbtn drive" id="bDrive"><span class="ki">🚗</span><small data-l="Drive|开车">Drive</small></button>
@@ -1113,6 +1139,15 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
   <div id="joy"><div id="knob"></div></div>
   <div id="dbtns"><button class="dbtn" id="bHorn">📯</button><button class="dbtn big" id="bSpecial"><span id="spIcon">🚨</span><small id="spLbl">Siren</small></button></div>
 </div>
+<div id="home"><div class="hmTop"><div class="hmTitle"><span>🎡</span><b id="hmName">Block Park</b></div><button id="hmStar" class="hmStar">⭐ <span id="hmStars">0</span></button></div>
+<div class="hmGrid">
+ <button class="hmT" data-h="build" style="--c:#7b61ff;--d:#5541d6"><span>🎡</span><b data-l="Build|建造">Build</b></button>
+ <button class="hmT" data-h="games" style="--c:#ff6b35;--d:#c94a1c"><span>🎮</span><b data-l="Games|游戏">Games</b></button>
+ <button class="hmT" data-h="learn" style="--c:#ffc53d;--d:#d99a00"><span>🎓</span><b data-l="Learn|学习">Learn</b></button>
+ <button class="hmT" data-h="farm" style="--c:#80b918;--d:#5a8a0f"><span>🌾</span><b data-l="Farm|农场">Farm</b><em id="hmFarmB"></em></button>
+ <button class="hmT" data-h="drive" style="--c:#2ec4b6;--d:#1a9a8f"><span>🚗</span><b data-l="Drive|开车">Drive</b></button>
+ <button class="hmT" data-h="photo" style="--c:#ff5a8a;--d:#d13b69"><span>📷</span><b data-l="Photo|拍照">Photo</b></button>
+</div></div>
 <div id="mapctl"><button id="zIn" title="Zoom in">➕</button><button id="zOut" title="Zoom out">➖</button><button id="bHome" title="Go to park">🎯</button></div>
 <div id="quest"><button id="qSpeak">🔊</button><div id="qText"></div><span class="qstar" id="qStars">⭐ 0</span><button id="qHint">💡</button><button id="qClose">✖</button></div>
 <div id="wcard"></div>
@@ -6240,7 +6275,9 @@ function updateGuests(dt){
 
 // ---------- RENDER LOOP ----------
 let last=performance.now();
+var HOMEON=false,FRDEAD=false;
 function frame(now){
+  if(HOMEON){FRDEAD=true;return;}FRDEAD=false;
   if((MG&&MG.on)||(DG&&DG.on)||(FM&&FM.on)||(KT&&KT.on)||(GB&&GB.on)||(AR&&AR.on)||(TW&&TW.on)||(AM&&AM.on)||(MN&&MN.on)||(DD&&DD.on)||(WM&&WM.on)||(SC&&SC.on))return;
   try{frameInner(now);}catch(e){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
   if(!window.__manual)requestAnimationFrame(frame);
@@ -8116,7 +8153,7 @@ function farmHub(){openModal(`<h2>🌾 ฟาร์ม · ${LZ('Farms','农场')
  <button id="fhPark" style="background:#fff3d6;border-color:#ffd166"><span>🚜</span><div><b>ฟาร์มในสวน</b><i>${LZ('Farm in my park · plant, feed, bake','公园里的农场 · 种植 喂养 烘焙')}</i></div></button>
  <button id="fhTown" style="background:#e7f0ff;border-color:#a5c8ff"><span>🏘️</span><div><b>เฮย์เดือน</b><i>${LZ('Hay Deuan · farm & town','Hay Deuan 农场小镇')}</i></div></button></div>`);
   sayName(LZ('Which farm?','去哪个农场？'));
-  $('fhBig').onclick=()=>{closeModal();fmOpen();};$('fhPark').onclick=()=>{closeModal();hfGo();};$('fhTown').onclick=()=>{closeModal();twOpen();};}
+  $('fhBig').onclick=()=>{closeModal();fmOpen();};$('fhPark').onclick=()=>{closeModal();hideHome();hfGo();};$('fhTown').onclick=()=>{closeModal();twOpen();};}
 $('bFarm')&&($('bFarm').onclick=farmHub);
 
 // ---------- FARM WORLD (9x bigger): mountain & mine, orchard, rice fields, forest, ranch, meadow, village, lake & beach ----------
@@ -12799,9 +12836,21 @@ placeMapCtl();addEventListener('resize',placeMapCtl);addEventListener('orientati
 let saved=null;try{saved=JSON.parse(LS.get('bpb_auto')||'null');}catch(e){}
 renderTabs();
 load(saved&&Array.isArray(saved.o)?saved:starter());
+function hmSync(){try{const t=($('title').textContent||'').replace(/^🎡\s*/,'').trim();$('hmName').textContent=t||'Block Park';$('hmStars').textContent=$('stCollect').textContent.replace(/^⭐\s*/,'');const fb=document.querySelector('#bFarm .fmbadge'),hb=$('hmFarmB');if(fb&&hb){hb.textContent=fb.textContent;hb.classList.toggle('on',fb.classList.contains('on')&&!!fb.textContent);}}catch(e){}}
+function showHome(){if(HOMEON)return;try{if(drv)stopDrive();}catch(e){}try{if(camOn)camStop();}catch(e){}try{if(typeof TB!=='undefined'&&TB)trExit();}catch(e){}closeModal();HOMEON=true;document.body.classList.add('homeon');hmSync();}
+function hideHome(){if(!HOMEON)return;HOMEON=false;document.body.classList.remove('homeon');if(FRDEAD&&!window.__manual){FRDEAD=false;requestAnimationFrame(frame);}}
+document.querySelectorAll('#home .hmT').forEach(b=>b.onclick=()=>{const k=b.dataset.h,l=b.querySelector('b');snd(660,.08,'triangle',.1,1.3);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(l&&k!=='build')sayName(l.textContent);
+  if(k==='build'){hideHome();setMode('build');sayName(l.textContent);if(window.__firstBuildHint){window.__firstBuildHint=0;setTimeout(()=>toast(ZHM?'选一个游乐设施，再点草地来建造！🎡':'Pick a ride below, then tap the grass to build! 🎡',3200),300);}}
+  else if(k==='games')gamesHub();else if(k==='learn'){LBOX=null;openLearn();}else if(k==='farm')farmHub();
+  else if(k==='drive'){hideHome();$('bDrive').click();}else if(k==='photo'){hideHome();$('bCam').click();}});
+$('hmStar').onclick=()=>{snd(660,.08,'triangle',.1,1.3);openCollection();};
+$('bGoHome').onclick=()=>{snd(520,.08,'triangle',.08,1.2);showHome();};
+{const fb0=fmBadge;fmBadge=function(){const r=fb0.apply(this,arguments);if(HOMEON)hmSync();return r;};}
+showHome();setTimeout(hmSync,700);setInterval(()=>{if(HOMEON)hmSync();},1000);
+
 setTimeout(kidAuto,700);
 {const b=document.getElementById('bLang');b.textContent=ZHM?'EN':'中文';b.onclick=()=>{try{LS.set('bpb_auto',JSON.stringify(serialize()));}catch(e){}LS.set('bpb_lang',ZHM?'en':'zh');location.reload();};}
-if(!saved)toast('Pick a ride below, then tap the grass to build! 🎡',3200);
+if(!saved)window.__firstBuildHint=1;
 requestAnimationFrame(frame);
 })();
 </script>
