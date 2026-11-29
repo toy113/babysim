@@ -1008,7 +1008,6 @@ body.scion #toast{z-index:40}
 #mapctl button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 3px 0 rgba(0,0,0,.15);font-size:19px;display:flex;align-items:center;justify-content:center;border:0;padding:0}
 #mapctl button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
 #drive.on~#mapctl,body.cam #mapctl,body.trk #mapctl{display:none}
-body.m-look #tabs,body.m-look #subtabs,body.m-look #items,body.m-rm #tabs,body.m-rm #subtabs,body.m-rm #items{display:none!important}
 #tools{justify-content:space-between}
 .tab.grpb{background:#6c5ce7;color:#fff;width:76px;box-shadow:0 3px 0 #4b3bc4}
 .tab.grpb small{max-width:74px}
@@ -1060,6 +1059,10 @@ body.homeon #home{display:flex}body.homeon #toast{z-index:40}
 /* park top bar: Home replaces Learn / Farm / Games (they live on the Home screen) */
 #bLearn,#bFarm,#bKart{display:none!important}
 .kbtn.home{background:#7b61ff;color:#fff}
+
+/* no page zoom: two-finger pinch / double-tap must not zoom the whole page (menus fall off-screen) */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+@media (min-width:600px){#tools{justify-content:flex-start;gap:10px}}
 #mg{display:none;position:fixed;inset:0;z-index:15;background:#bde0fe;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 #mgCv{position:absolute!important;left:0;top:0;width:100%;height:100%;display:block}
@@ -12831,6 +12834,8 @@ async function phDownload(d,fn){
 // ---------- INIT ----------
 zApply();
 try{ever=new Set(JSON.parse(LS.get('bpb_ever')||'[]'));}catch(e){ever=new Set();}
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1&&!e.target.closest('canvas'))e.preventDefault();},{passive:false});
 function placeMapCtl(){const m=$('mapctl');if(!m)return;const land=innerWidth>innerHeight*1.05&&innerHeight<=520;if(land&&m.parentNode!==$('tools'))$('tools').insertBefore(m,$('bFold'));else if(!land&&m.parentNode===$('tools'))document.body.insertBefore(m,$('quest'));}
 placeMapCtl();addEventListener('resize',placeMapCtl);addEventListener('orientationchange',()=>setTimeout(placeMapCtl,200));
 let saved=null;try{saved=JSON.parse(LS.get('bpb_auto')||'null');}catch(e){}
