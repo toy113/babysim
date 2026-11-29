@@ -988,6 +988,7 @@ const CATS=[
   {id:'castles',name:'Castles',icon:'🏰'},
   {id:'farm',name:'Farm',icon:'🐔'},
   {id:'world',name:'World',icon:'🌍'},
+  {id:'flags',name:'Flags',icon:'🚩'},
   {id:'vehicles',name:'Vehicles',icon:'🚗'},
   {id:'pets',name:'Pets',icon:'🐾'},
   {id:'critters',name:'Animal Friends',icon:'🐄'},
@@ -1284,6 +1285,228 @@ const TOWN3=[
  ['tw_windfarm','🌬️','Wind Turbines','风力发电机',2,{wall:'#ffffff',roof:'#dee2e6',rt:'windmill',fl:1,gnd:'#95d5b2',th:150,ex:[]},'⚡','work'],
  ['tw_solar','☀️','Solar Farm','太阳能电站',3,{wall:'#1d3557',roof:'#457b9d',rt:'solar',fl:1,gnd:'#95d5b2',th:60,ex:[]},'⚡','work']];
 TOWN3.forEach(([id,e,name,zh,s,bld,think,grp])=>{const it={id,e,name,zh,cat:'town',s,kind:'place',bld,think,col:bld.wall,anim:'none',grp};ITEMS[id]=it;LIST.push(it);});
+// ---------- FLAGS OF THE WORLD (decor: tap = country + capital) ----------
+const FLGRP=[['asia','🌏 Asia','🌏 亚洲'],['europe','🏰 Europe','🏰 欧洲'],['africa','🦁 Africa','🦁 非洲'],['america','🌎 Americas','🌎 美洲'],['oceania','🏝️ Oceania','🏝️ 大洋洲']];
+let curFlSub='asia',flSayTok=0;
+const FLAGS195=`TH|asia|Thailand|泰国|ไทย|Bangkok|曼谷|กรุงเทพมหานคร
+LA|asia|Laos|老挝|ลาว|Vientiane|万象|เวียงจันทน์
+KH|asia|Cambodia|柬埔寨|กัมพูชา|Phnom Penh|金边|พนมเปญ
+MM|asia|Myanmar|缅甸|เมียนมา|Naypyidaw|内比都|เนปิดอว์
+MY|asia|Malaysia|马来西亚|มาเลเซีย|Kuala Lumpur|吉隆坡|กัวลาลัมเปอร์
+SG|asia|Singapore|新加坡|สิงคโปร์|Singapore|新加坡|สิงคโปร์
+VN|asia|Vietnam|越南|เวียดนาม|Hanoi|河内|ฮานอย
+ID|asia|Indonesia|印度尼西亚|อินโดนีเซีย|Jakarta|雅加达|จาการ์ตา
+PH|asia|Philippines|菲律宾|ฟิลิปปินส์|Manila|马尼拉|มะนิลา
+BN|asia|Brunei|文莱|บรูไน|Bandar Seri Begawan|斯里巴加湾市|บันดาร์เสรีเบกาวัน
+TL|asia|Timor-Leste|东帝汶|ติมอร์-เลสเต|Dili|帝力|ดิลี
+CN|asia|China|中国|จีน|Beijing|北京|ปักกิ่ง
+JP|asia|Japan|日本|ญี่ปุ่น|Tokyo|东京|โตเกียว
+KR|asia|South Korea|韩国|เกาหลีใต้|Seoul|首尔|โซล
+KP|asia|North Korea|朝鲜|เกาหลีเหนือ|Pyongyang|平壤|เปียงยาง
+MN|asia|Mongolia|蒙古|มองโกเลีย|Ulaanbaatar|乌兰巴托|อูลานบาตอร์
+IN|asia|India|印度|อินเดีย|New Delhi|新德里|นิวเดลี
+PK|asia|Pakistan|巴基斯坦|ปากีสถาน|Islamabad|伊斯兰堡|อิสลามาบัด
+BD|asia|Bangladesh|孟加拉国|บังกลาเทศ|Dhaka|达卡|ธากา
+LK|asia|Sri Lanka|斯里兰卡|ศรีลังกา|Sri Jayawardenepura Kotte|斯里贾亚瓦德纳普拉科特|ศรีชัยวรรธนปุระโกฏเฏ
+NP|asia|Nepal|尼泊尔|เนปาล|Kathmandu|加德满都|กาฐมาณฑุ
+BT|asia|Bhutan|不丹|ภูฏาน|Thimphu|廷布|ทิมพู
+MV|asia|Maldives|马尔代夫|มัลดีฟส์|Malé|马累|มาเล
+AF|asia|Afghanistan|阿富汗|อัฟกานิสถาน|Kabul|喀布尔|คาบูล
+KZ|asia|Kazakhstan|哈萨克斯坦|คาซัคสถาน|Astana|阿斯塔纳|อัสตานา
+UZ|asia|Uzbekistan|乌兹别克斯坦|อุซเบกิสถาน|Tashkent|塔什干|ทาชเคนต์
+TM|asia|Turkmenistan|土库曼斯坦|เติร์กเมนิสถาน|Ashgabat|阿什哈巴德|อาชกาบัต
+KG|asia|Kyrgyzstan|吉尔吉斯斯坦|คีร์กีซสถาน|Bishkek|比什凯克|บิชเคก
+TJ|asia|Tajikistan|塔吉克斯坦|ทาจิกิสถาน|Dushanbe|杜尚别|ดูชานเบ
+IR|asia|Iran|伊朗|อิหร่าน|Tehran|德黑兰|เตหะราน
+IQ|asia|Iraq|伊拉克|อิรัก|Baghdad|巴格达|แบกแดด
+SA|asia|Saudi Arabia|沙特阿拉伯|ซาอุดีอาระเบีย|Riyadh|利雅得|ริยาด
+AE|asia|United Arab Emirates|阿联酋|สหรัฐอาหรับเอมิเรตส์|Abu Dhabi|阿布扎比|อาบูดาบี
+QA|asia|Qatar|卡塔尔|กาตาร์|Doha|多哈|โดฮา
+KW|asia|Kuwait|科威特|คูเวต|Kuwait City|科威特城|คูเวตซิตี
+BH|asia|Bahrain|巴林|บาห์เรน|Manama|麦纳麦|มานามา
+OM|asia|Oman|阿曼|โอมาน|Muscat|马斯喀特|มัสกัต
+YE|asia|Yemen|也门|เยเมน|Sanaa|萨那|ซานา
+JO|asia|Jordan|约旦|จอร์แดน|Amman|安曼|อัมมาน
+LB|asia|Lebanon|黎巴嫩|เลบานอน|Beirut|贝鲁特|เบรุต
+SY|asia|Syria|叙利亚|ซีเรีย|Damascus|大马士革|ดามัสกัส
+IL|asia|Israel|以色列|อิสราเอล|Jerusalem|耶路撒冷|เยรูซาเลม
+PS|asia|Palestine|巴勒斯坦|ปาเลสไตน์|East Jerusalem|东耶路撒冷|เยรูซาเลมตะวันออก
+TR|asia|Turkey|土耳其|ตุรกี|Ankara|安卡拉|อังการา
+CY|asia|Cyprus|塞浦路斯|ไซปรัส|Nicosia|尼科西亚|นิโคเซีย
+GE|asia|Georgia|格鲁吉亚|จอร์เจีย|Tbilisi|第比利斯|ทบิลิซี
+AM|asia|Armenia|亚美尼亚|อาร์มีเนีย|Yerevan|埃里温|เยเรวาน
+AZ|asia|Azerbaijan|阿塞拜疆|อาเซอร์ไบจาน|Baku|巴库|บากู
+GB|europe|United Kingdom|英国|สหราชอาณาจักร|London|伦敦|ลอนดอน
+FR|europe|France|法国|ฝรั่งเศส|Paris|巴黎|ปารีส
+DE|europe|Germany|德国|เยอรมนี|Berlin|柏林|เบอร์ลิน
+IT|europe|Italy|意大利|อิตาลี|Rome|罗马|โรม
+ES|europe|Spain|西班牙|สเปน|Madrid|马德里|มาดริด
+PT|europe|Portugal|葡萄牙|โปรตุเกส|Lisbon|里斯本|ลิสบอน
+NL|europe|Netherlands|荷兰|เนเธอร์แลนด์|Amsterdam|阿姆斯特丹|อัมสเตอร์ดัม
+BE|europe|Belgium|比利时|เบลเยียม|Brussels|布鲁塞尔|บรัสเซลส์
+LU|europe|Luxembourg|卢森堡|ลักเซมเบิร์ก|Luxembourg|卢森堡|ลักเซมเบิร์ก
+CH|europe|Switzerland|瑞士|สวิตเซอร์แลนด์|Bern|伯尔尼|เบิร์น
+AT|europe|Austria|奥地利|ออสเตรีย|Vienna|维也纳|เวียนนา
+IE|europe|Ireland|爱尔兰|ไอร์แลนด์|Dublin|都柏林|ดับลิน
+IS|europe|Iceland|冰岛|ไอซ์แลนด์|Reykjavik|雷克雅未克|เรคยาวิก
+NO|europe|Norway|挪威|นอร์เวย์|Oslo|奥斯陆|ออสโล
+SE|europe|Sweden|瑞典|สวีเดน|Stockholm|斯德哥尔摩|สตอกโฮล์ม
+FI|europe|Finland|芬兰|ฟินแลนด์|Helsinki|赫尔辛基|เฮลซิงกิ
+DK|europe|Denmark|丹麦|เดนมาร์ก|Copenhagen|哥本哈根|โคเปนเฮเกน
+EE|europe|Estonia|爱沙尼亚|เอสโตเนีย|Tallinn|塔林|ทาลลินน์
+LV|europe|Latvia|拉脱维亚|ลัตเวีย|Riga|里加|ริกา
+LT|europe|Lithuania|立陶宛|ลิทัวเนีย|Vilnius|维尔纽斯|วิลนีอุส
+PL|europe|Poland|波兰|โปแลนด์|Warsaw|华沙|วอร์ซอ
+CZ|europe|Czechia|捷克|เช็กเกีย|Prague|布拉格|ปราก
+SK|europe|Slovakia|斯洛伐克|สโลวาเกีย|Bratislava|布拉迪斯拉发|บราติสลาวา
+HU|europe|Hungary|匈牙利|ฮังการี|Budapest|布达佩斯|บูดาเปสต์
+SI|europe|Slovenia|斯洛文尼亚|สโลวีเนีย|Ljubljana|卢布尔雅那|ลูบลิยานา
+HR|europe|Croatia|克罗地亚|โครเอเชีย|Zagreb|萨格勒布|ซาเกร็บ
+BA|europe|Bosnia and Herzegovina|波斯尼亚和黑塞哥维那|บอสเนียและเฮอร์เซโกวีนา|Sarajevo|萨拉热窝|ซาราเยโว
+RS|europe|Serbia|塞尔维亚|เซอร์เบีย|Belgrade|贝尔格莱德|เบลเกรด
+ME|europe|Montenegro|黑山|มอนเตเนโกร|Podgorica|波德戈里察|พอดกอรีตซา
+MK|europe|North Macedonia|北马其顿|มาซิโดเนียเหนือ|Skopje|斯科普里|สโกเปีย
+AL|europe|Albania|阿尔巴尼亚|แอลเบเนีย|Tirana|地拉那|ติรานา
+GR|europe|Greece|希腊|กรีซ|Athens|雅典|เอเธนส์
+BG|europe|Bulgaria|保加利亚|บัลแกเรีย|Sofia|索非亚|โซเฟีย
+RO|europe|Romania|罗马尼亚|โรมาเนีย|Bucharest|布加勒斯特|บูคาเรสต์
+MD|europe|Moldova|摩尔多瓦|มอลโดวา|Chisinau|基希讷乌|คีชีเนา
+UA|europe|Ukraine|乌克兰|ยูเครน|Kyiv|基辅|เคียฟ
+BY|europe|Belarus|白俄罗斯|เบลารุส|Minsk|明斯克|มินสก์
+RU|europe|Russia|俄罗斯|รัสเซีย|Moscow|莫斯科|มอสโก
+MT|europe|Malta|马耳他|มอลตา|Valletta|瓦莱塔|วัลเลตตา
+AD|europe|Andorra|安道尔|อันดอร์รา|Andorra la Vella|安道尔城|อันดอร์ราลาเบลยา
+MC|europe|Monaco|摩纳哥|โมนาโก|Monaco|摩纳哥|โมนาโก
+SM|europe|San Marino|圣马力诺|ซานมารีโน|San Marino|圣马力诺|ซานมารีโน
+LI|europe|Liechtenstein|列支敦士登|ลิกเตนสไตน์|Vaduz|瓦杜兹|วาดุซ
+VA|europe|Vatican City|梵蒂冈|นครรัฐวาติกัน|Vatican City|梵蒂冈城|นครวาติกัน
+EG|africa|Egypt|埃及|อียิปต์|Cairo|开罗|ไคโร
+MA|africa|Morocco|摩洛哥|โมร็อกโก|Rabat|拉巴特|ราบัต
+DZ|africa|Algeria|阿尔及利亚|แอลจีเรีย|Algiers|阿尔及尔|แอลเจียร์
+TN|africa|Tunisia|突尼斯|ตูนิเซีย|Tunis|突尼斯城|ตูนิส
+LY|africa|Libya|利比亚|ลิเบีย|Tripoli|的黎波里|ตริโปลี
+SD|africa|Sudan|苏丹|ซูดาน|Khartoum|喀土穆|คาร์ทูม
+SS|africa|South Sudan|南苏丹|ซูดานใต้|Juba|朱巴|จูบา
+ET|africa|Ethiopia|埃塞俄比亚|เอธิโอเปีย|Addis Ababa|亚的斯亚贝巴|แอดดิสอาบาบา
+ER|africa|Eritrea|厄立特里亚|เอริเทรีย|Asmara|阿斯马拉|แอสมารา
+DJ|africa|Djibouti|吉布提|จิบูตี|Djibouti|吉布提市|จิบูตี
+SO|africa|Somalia|索马里|โซมาเลีย|Mogadishu|摩加迪沙|โมกาดิชู
+KE|africa|Kenya|肯尼亚|เคนยา|Nairobi|内罗毕|ไนโรบี
+UG|africa|Uganda|乌干达|ยูกันดา|Kampala|坎帕拉|กัมปาลา
+TZ|africa|Tanzania|坦桑尼亚|แทนซาเนีย|Dodoma|多多马|โดโดมา
+RW|africa|Rwanda|卢旺达|รวันดา|Kigali|基加利|คิกาลี
+BI|africa|Burundi|布隆迪|บุรุนดี|Gitega|基特加|กีเตกา
+CD|africa|DR Congo|刚果民主共和国|สาธารณรัฐประชาธิปไตยคองโก|Kinshasa|金沙萨|กินชาซา
+CG|africa|Republic of the Congo|刚果共和国|สาธารณรัฐคองโก|Brazzaville|布拉柴维尔|บราซซาวิล
+GA|africa|Gabon|加蓬|กาบอง|Libreville|利伯维尔|ลีเบรอวิล
+GQ|africa|Equatorial Guinea|赤道几内亚|อิเควทอเรียลกินี|Malabo|马拉博|มาลาโบ
+CM|africa|Cameroon|喀麦隆|แคเมอรูน|Yaounde|雅温得|ยาอุนเด
+CF|africa|Central African Republic|中非共和国|สาธารณรัฐแอฟริกากลาง|Bangui|班吉|บังกี
+TD|africa|Chad|乍得|ชาด|N'Djamena|恩贾梅纳|อึนจาเมนา
+NE|africa|Niger|尼日尔|ไนเจอร์|Niamey|尼亚美|นีอาเม
+NG|africa|Nigeria|尼日利亚|ไนจีเรีย|Abuja|阿布贾|อาบูจา
+GH|africa|Ghana|加纳|กานา|Accra|阿克拉|อักกรา
+CI|africa|Côte d'Ivoire|科特迪瓦|โกตดิวัวร์|Yamoussoukro|亚穆苏克罗|ยามูซูโกร
+BF|africa|Burkina Faso|布基纳法索|บูร์กินาฟาโซ|Ouagadougou|瓦加杜古|วากาดูกู
+ML|africa|Mali|马里|มาลี|Bamako|巴马科|บามาโก
+SN|africa|Senegal|塞内加尔|เซเนกัล|Dakar|达喀尔|ดาการ์
+GM|africa|Gambia|冈比亚|แกมเบีย|Banjul|班珠尔|บันจูล
+GW|africa|Guinea-Bissau|几内亚比绍|กินี-บิสเซา|Bissau|比绍|บิสเซา
+GN|africa|Guinea|几内亚|กินี|Conakry|科纳克里|โกนากรี
+SL|africa|Sierra Leone|塞拉利昂|เซียร์ราลีโอน|Freetown|弗里敦|ฟรีทาวน์
+LR|africa|Liberia|利比里亚|ไลบีเรีย|Monrovia|蒙罗维亚|มันโรเวีย
+TG|africa|Togo|多哥|โตโก|Lome|洛美|โลเม
+BJ|africa|Benin|贝宁|เบนิน|Porto-Novo|波多诺伏|ปอร์โต-โนโว
+MR|africa|Mauritania|毛里塔尼亚|มอริเตเนีย|Nouakchott|努瓦克肖特|นูแอกชอต
+CV|africa|Cabo Verde|佛得角|กาบูเวร์ดี|Praia|普拉亚|ไปรอา
+ST|africa|São Tomé and Príncipe|圣多美和普林西比|เซาตูเมและปรินซีปี|São Tomé|圣多美|เซาตูเม
+AO|africa|Angola|安哥拉|แองโกลา|Luanda|罗安达|ลูอันดา
+ZM|africa|Zambia|赞比亚|แซมเบีย|Lusaka|卢萨卡|ลูซากา
+MW|africa|Malawi|马拉维|มาลาวี|Lilongwe|利隆圭|ลิลองเว
+MZ|africa|Mozambique|莫桑比克|โมซัมบิก|Maputo|马普托|มาปูโต
+ZW|africa|Zimbabwe|津巴布韦|ซิมบับเว|Harare|哈拉雷|ฮาราเร
+BW|africa|Botswana|博茨瓦纳|บอตสวานา|Gaborone|哈博罗内|กาโบโรเน
+NA|africa|Namibia|纳米比亚|นามิเบีย|Windhoek|温得和克|วินด์ฮุก
+ZA|africa|South Africa|南非|แอฟริกาใต้|Pretoria|比勒陀利亚|พริทอเรีย
+LS|africa|Lesotho|莱索托|เลโซโท|Maseru|马塞卢|มาเซรู
+SZ|africa|Eswatini|斯威士兰|เอสวาตีนี|Mbabane|姆巴巴内|อัมบาบาเน
+MG|africa|Madagascar|马达加斯加|มาดากัสการ์|Antananarivo|塔那那利佛|อันตานานาริโว
+MU|africa|Mauritius|毛里求斯|มอริเชียส|Port Louis|路易港|พอร์ตหลุยส์
+SC|africa|Seychelles|塞舌尔|เซเชลส์|Victoria|维多利亚|วิกตอเรีย
+KM|africa|Comoros|科摩罗|คอโมโรส|Moroni|莫罗尼|โมโรนี
+US|america|United States|美国|สหรัฐอเมริกา|Washington, D.C.|华盛顿|วอชิงตัน ดี.ซี.
+CA|america|Canada|加拿大|แคนาดา|Ottawa|渥太华|ออตตาวา
+MX|america|Mexico|墨西哥|เม็กซิโก|Mexico City|墨西哥城|เม็กซิโกซิตี
+GT|america|Guatemala|危地马拉|กัวเตมาลา|Guatemala City|危地马拉城|กัวเตมาลาซิตี
+BZ|america|Belize|伯利兹|เบลีซ|Belmopan|贝尔莫潘|เบลโมแพน
+SV|america|El Salvador|萨尔瓦多|เอลซัลวาดอร์|San Salvador|圣萨尔瓦多|ซานซัลวาดอร์
+HN|america|Honduras|洪都拉斯|ฮอนดูรัส|Tegucigalpa|特古西加尔巴|เตกูซิกัลปา
+NI|america|Nicaragua|尼加拉瓜|นิการากัว|Managua|马那瓜|มานากัว
+CR|america|Costa Rica|哥斯达黎加|คอสตาริกา|San José|圣何塞|ซานโฮเซ
+PA|america|Panama|巴拿马|ปานามา|Panama City|巴拿马城|ปานามาซิตี
+CU|america|Cuba|古巴|คิวบา|Havana|哈瓦那|ฮาวานา
+JM|america|Jamaica|牙买加|จาเมกา|Kingston|金斯敦|คิงส์ตัน
+HT|america|Haiti|海地|เฮติ|Port-au-Prince|太子港|ปอร์โตแปรงซ์
+DO|america|Dominican Republic|多米尼加|สาธารณรัฐโดมินิกัน|Santo Domingo|圣多明各|ซานโตโดมิงโก
+BS|america|Bahamas|巴哈马|บาฮามาส|Nassau|拿骚|แนสซอ
+BB|america|Barbados|巴巴多斯|บาร์เบโดส|Bridgetown|布里奇敦|บริดจ์ทาวน์
+TT|america|Trinidad and Tobago|特立尼达和多巴哥|ตรินิแดดและโตเบโก|Port of Spain|西班牙港|พอร์ตออฟสเปน
+GD|america|Grenada|格林纳达|เกรนาดา|St. George's|圣乔治|เซนต์จอร์เจส
+LC|america|Saint Lucia|圣卢西亚|เซนต์ลูเชีย|Castries|卡斯特里|แคสตรีส์
+VC|america|Saint Vincent and the Grenadines|圣文森特和格林纳丁斯|เซนต์วินเซนต์และเกรนาดีนส์|Kingstown|金斯敦|คิงส์ทาวน์
+AG|america|Antigua and Barbuda|安提瓜和巴布达|แอนติกาและบาร์บูดา|St. John's|圣约翰|เซนต์จอนส์
+KN|america|Saint Kitts and Nevis|圣基茨和尼维斯|เซนต์คิตส์และเนวิส|Basseterre|巴斯特尔|บาสแตร์
+DM|america|Dominica|多米尼克|โดมินิกา|Roseau|罗索|โรโซ
+CO|america|Colombia|哥伦比亚|โคลอมเบีย|Bogotá|波哥大|โบโกตา
+VE|america|Venezuela|委内瑞拉|เวเนซุเอลา|Caracas|加拉加斯|การากัส
+GY|america|Guyana|圭亚那|กายอานา|Georgetown|乔治敦|จอร์จทาวน์
+SR|america|Suriname|苏里南|ซูรินาม|Paramaribo|帕拉马里博|ปารามาริโบ
+EC|america|Ecuador|厄瓜多尔|เอกวาดอร์|Quito|基多|กีโต
+PE|america|Peru|秘鲁|เปรู|Lima|利马|ลิมา
+BR|america|Brazil|巴西|บราซิล|Brasília|巴西利亚|บราซิเลีย
+BO|america|Bolivia|玻利维亚|โบลิเวีย|Sucre|苏克雷|ซูเกร
+PY|america|Paraguay|巴拉圭|ปารากวัย|Asunción|亚松森|อาซุนซิออน
+CL|america|Chile|智利|ชิลี|Santiago|圣地亚哥|ซานติอาโก
+AR|america|Argentina|阿根廷|อาร์เจนตินา|Buenos Aires|布宜诺斯艾利斯|บัวโนสไอเรส
+UY|america|Uruguay|乌拉圭|อุรุกวัย|Montevideo|蒙得维的亚|มอนเตวิเดโอ
+AU|oceania|Australia|澳大利亚|ออสเตรเลีย|Canberra|堪培拉|แคนเบอร์รา
+NZ|oceania|New Zealand|新西兰|นิวซีแลนด์|Wellington|惠灵顿|เวลลิงตัน
+PG|oceania|Papua New Guinea|巴布亚新几内亚|ปาปัวนิวกินี|Port Moresby|莫尔兹比港|พอร์ตมอร์สบี
+FJ|oceania|Fiji|斐济|ฟีจี|Suva|苏瓦|ซูวา
+SB|oceania|Solomon Islands|所罗门群岛|หมู่เกาะโซโลมอน|Honiara|霍尼亚拉|โฮนีอารา
+VU|oceania|Vanuatu|瓦努阿图|วานูอาตู|Port Vila|维拉港|พอร์ตวิลา
+WS|oceania|Samoa|萨摩亚|ซามัว|Apia|阿皮亚|อาปีอา
+TO|oceania|Tonga|汤加|ตองงา|Nuku'alofa|努库阿洛法|นูกูอาโลฟา
+KI|oceania|Kiribati|基里巴斯|คิริบาส|Tarawa|塔拉瓦|ตาราวา
+TV|oceania|Tuvalu|图瓦卢|ตูวาลู|Funafuti|富纳富提|ฟูนะฟูตี
+NR|oceania|Nauru|瑙鲁|นาอูรู|Yaren|亚伦|ยาเรน
+MH|oceania|Marshall Islands|马绍尔群岛|หมู่เกาะมาร์แชลล์|Majuro|马朱罗|มาจูโร
+FM|oceania|Micronesia|密克罗尼西亚联邦|ไมโครนีเซีย|Palikir|帕利基尔|ปาลีกีร์
+PW|oceania|Palau|帕劳|ปาเลา|Ngerulmud|恩吉鲁穆德|เงรุลมุด`.split('\n').map(l=>l.split('|'));
+const flEmoji=cc=>String.fromCodePoint(...[...cc].map(ch=>0x1F1E6+ch.charCodeAt(0)-65));
+FLAGS195.forEach(([cc,grp,en,zh,th,cen,czh,cth])=>{const it={id:'flag_'+cc,e:flEmoji(cc),name:en,zh,th,cc,fen:en,fzh:zh,cen,czh,cth,cat:'flags',grp,s:1,kind:'flag',col:'#fff',anim:'none',adj:'colorful'};ITEMS[it.id]=it;LIST.push(it);});
+const FLBB=new Map();
+function flagBB(em){let b=FLBB.get(em);if(b)return b;const c=eimg(em);let x0=128,y0=128,x1=-1,y1=-1;try{const d=c.getContext('2d').getImageData(0,0,128,128).data;for(let y=0;y<128;y++)for(let x=0;x<128;x++)if(d[(y*128+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}catch(e){}
+  if(x1<x0+8||y1<y0+8){x0=14;y0=30;x1=113;y1=103;}b=[x0,y0,x1-x0+1,y1-y0+1];FLBB.set(em,b);return b;}
+function drawFlagPole(o,t,alpha,blocked){const it=ITEMS[o.id],G=(u,v,z)=>{const p=lpo(o,u,v);return[p[0],p[1]-(z||0)];};ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([G(0,0),G(1,0),G(1,1),G(0,1)]);ctx.fillStyle=blocked?'rgba(255,80,80,.45)':'rgba(120,255,140,.35)';ctx.fill();}
+  lmBox(G,.32,.32,.68,.68,0,7,'#ced4da');const b=G(.5,.5,7),x=b[0],H=84,top=b[1]-H;
+  ctx.fillStyle='#adb5bd';ctx.fillRect(x-2,top,4,H);ctx.fillStyle='#f8f9fa';ctx.fillRect(x-2,top,1.5,H);ctx.fillStyle='#ffd60a';ctx.beginPath();ctx.arc(x,top-2,3.6,0,7);ctx.fill();
+  if(alpha===1&&o.wv>0)o.wv-=gdt;const w=o.wv>0?Math.min(1,o.wv):0,bb=flagBB(it.e),fw=48,fh=Math.min(38,fw*bb[3]/bb[2]),N=12,amp=1.7+w*4,sp=4.5+w*7,src=eimg(it.e),ph0=o.x*.7+o.y*1.3;
+  for(let i=0;i<N;i++){const f=i/N,dy=Math.sin(t*sp-i*.6+ph0)*amp*f;ctx.drawImage(src,bb[0]+bb[2]*f,bb[1],bb[2]/N+.5,bb[3],x+2+fw*f,top+2+dy,fw/N+.7,fh);}
+  ctx.restore();ctx.globalAlpha=1;}
+function flagSay(it){if(!soundOn)return;const tok=++flSayTok;let thOK=true;try{const vs=speechSynthesis.getVoices();if(vs.length)thOK=vs.some(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith('th'));}catch(_){}
+  const fore=ZHM?it.fzh+'，首都是'+it.czh+'。':it.fen+'. The capital is '+it.cen.replace('D.C.','D C')+'.';
+  if(!thOK){sayName(fore);return;}
+  const pre=/^(สาธารณรัฐ|สหรัฐ|สหราช|นครรัฐ|หมู่เกาะ)/.test(it.th)?'':'ประเทศ';sayLang(pre+it.th+' เมืองหลวงคือ '+it.cth,'th-TH');
+  setTimeout(()=>{if(tok!==flSayTok)return;try{const u=new SpeechSynthesisUtterance(fore);u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.9;u.pitch=1.15;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;speechSynthesis.speak(u);}catch(e){}},260);}
+function flagPick(sx,sy){const w=s2w(sx,sy);let best=null,bd=1e9;for(const o of objs.values()){if(ITEMS[o.id].kind!=='flag')continue;const b=lpo(o,.5,.5),top=b[1]-91;
+  const inCloth=w.x>b[0]-2&&w.x<b[0]+56&&w.y>top-8&&w.y<top+48,inPole=Math.abs(w.x-b[0])<9&&w.y>top-6&&w.y<b[1]+6;if(!inCloth&&!inPole)continue;const d=Math.hypot(w.x-(b[0]+26),w.y-(top+20));if(d<bd){bd=d;best=o;}}return best;}
+function flagTap(o){const it=ITEMS[o.id];o.wv=2.2;const p=lpo(o,.5,.5);
+  for(let i=0;i<9;i++){const an=Math.random()*6.283;P({k:'emo',e:i%3?'✨':it.e,x:p[0]+24,y:p[1]-82,vx:Math.cos(an)*80,vy:-40-Math.random()*60,g:120,life:1.1,max:1.1,s:i%3?11:18,rot:0,vr:0});}
+  if(!PASS['f_'+it.cc]){PASS['f_'+it.cc]=1;try{localStorage.setItem('bpb_pass',JSON.stringify(PASS));}catch(e){}}
+  toast(it.e+' '+it.th+' · '+(ZHM?it.fzh:it.fen)+' — 🏛️ '+it.cth+' · '+(ZHM?it.czh:it.cen),6500);snd(760,.12,'triangle',.1,1.4);flagSay(it);}
+
 // custom-drawn town places (no plain box); L(u,v,z) -> screen point, e = plinth height
 const twE=(L,em,u,v,z,sz,bob)=>{const p=L(u,v,z);ctx.drawImage(eimg(em),p[0]-sz/2,p[1]-sz+(bob||0),sz,sz);};
 const twLine=(p,q,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();};
@@ -1597,7 +1820,7 @@ function zApply(){if(!ZHM)return;
   for(const id in DRESS)DRESS[id].name=ZT(DRESS[id].name);DRESS_SLOTS.forEach(d=>d[2]=ZT(d[2]));
   for(const id in JOBI){JOBI[id].name=ZT(JOBI[id].name);JOBI[id].say=ZT(JOBI[id].say);}
   for(const id in LSH){LSH[id].name=ZT(LSH[id].name);LSH[id].say=ZT(LSH[id].say);}
-  CATS.forEach(c=>c.name=c.id==='eat'?'餐厅':c.id==='toys'?'玩具':c.id==='pathani'?'走路的动物':c.id==='chars'?'英雄和朋友':c.id==='famous'?'世界名人':c.id==='castles'?'城堡':c.id==='farm'?'农场':c.id==='world'?'世界':ZT(c.name));for(const r of RESTO)ITEMS[r[0]].name=r[3];for(const r of TOYS)ITEMS[r[0]].name=r[3];for(const id in ANI)ANI[id].name=ANI[id].zh;for(const r of POOLS2)ITEMS[r[0]].name=r[3];for(const r of CASTLES)ITEMS['castle_'+r[0]].name=r[3];for(const r of TOWN2)ITEMS[r[0]].name=r[3];for(const r of FARM)ITEMS['farm_'+r[0]].name=r[3];for(const r of SCIFARM)ITEMS['sci_'+r[0]].name=r[3];for(const r of LANDMARKS)ITEMS[r[0]].name=r[2];ITEMS.worldmap.name='世界地图';ITEMS.timetrain.name='时光火车';Object.assign(TZ,SCIPLZH);THINGS.forEach(t=>t[1]=ZT(t[1]));VEH.forEach(v=>{v.name=ZT(v.name);if(v.sl)v.sl=ZT(v.sl);});
+  CATS.forEach(c=>c.name=c.id==='eat'?'餐厅':c.id==='toys'?'玩具':c.id==='pathani'?'走路的动物':c.id==='chars'?'英雄和朋友':c.id==='famous'?'世界名人':c.id==='castles'?'城堡':c.id==='farm'?'农场':c.id==='world'?'世界':c.id==='flags'?'国旗':ZT(c.name));for(const r of RESTO)ITEMS[r[0]].name=r[3];for(const r of TOYS)ITEMS[r[0]].name=r[3];for(const id in ANI)ANI[id].name=ANI[id].zh;for(const r of POOLS2)ITEMS[r[0]].name=r[3];for(const r of CASTLES)ITEMS['castle_'+r[0]].name=r[3];for(const r of TOWN2)ITEMS[r[0]].name=r[3];for(const r of FARM)ITEMS['farm_'+r[0]].name=r[3];for(const r of SCIFARM)ITEMS['sci_'+r[0]].name=r[3];for(const r of LANDMARKS)ITEMS[r[0]].name=r[2];ITEMS.worldmap.name='世界地图';ITEMS.timetrain.name='时光火车';Object.assign(TZ,SCIPLZH);THINGS.forEach(t=>t[1]=ZT(t[1]));VEH.forEach(v=>{v.name=ZT(v.name);if(v.sl)v.sl=ZT(v.sl);});
   SCHOOL_ACTS.forEach(a=>{a.b=ZT(a.b);a.say=ZT(a.say);});for(const k in SHOP_FOOD)SHOP_FOOD[k]=ZT(SHOP_FOOD[k]);MMODES.forEach(m=>m[1]=ZT(m[1]));
   for(let i=0;i<NUMW.length;i++)NUMW[i]=ZNUM[i]||NUMW[i];
   document.documentElement.lang='zh-CN';document.title='积木乐园';
@@ -1843,6 +2066,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.tt){drawTimeTrain(o,t,alpha,blocked,riders);return;}
   if(it.kind==='coop'){drawPen(o,t,alpha,blocked);return;}
   if(it.kind==='garden'){drawGarden(o,t,alpha,blocked);return;}
+  if(it.kind==='flag'){drawFlagPole(o,t,alpha,blocked);return;}
   if(it.kind==='place'){drawTown(o,t,alpha,blocked);return;}
   if(it.draw){drawToy(o,t,alpha,blocked);return;}
   const T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
@@ -2544,6 +2768,7 @@ function worldPick(sx,sy){const o=pickObjScreen(sx,sy);if(o){const k=ITEMS[o.id]
 function openPassport(){const L2=LANDMARKS.map(r=>ITEMS[r[0]]);const nC=COUNTRIES.filter(c=>PASS['c_'+c[0]]).length,nL=L2.filter(i=>PASS[i.id]).length;
   let h='<h2>🛂 '+(ZHM?'我的护照':'My Passport')+'</h2><p style="margin:4px 0 10px">'+(ZHM?'国家':'Countries')+': '+nC+'/20 · '+(ZHM?'名胜':'Places')+': '+nL+'/100</p>';
   h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+COUNTRIES.map(c=>PASS['c_'+c[0]]?'<span style="background:#fff3b0;border:2px dashed #e76f51;border-radius:10px;padding:4px 8px;font-weight:700">'+c[1]+' '+(ZHM?c[3]:c[2])+'</span>':'<span style="background:#eee;border-radius:10px;padding:4px 8px;color:#999">❓</span>').join('')+'</div>';
+  {const got=FLAGS195.filter(f=>PASS['f_'+f[0]]);h+='<p style="margin:0 0 4px;font-weight:700">🚩 '+(ZHM?'国旗':'Flags')+' / ธงชาติ: '+got.length+'/195</p><div style="font-size:22px;line-height:1.35;margin-bottom:12px;word-break:break-all">'+(got.length?got.map(f=>flEmoji(f[0])).join(' '):'<span style="font-size:13px;color:#999">'+(ZHM?'在 ✋ 模式点国旗来收集！':'Tap a flag in ✋ Play mode to collect it!')+'</span>')+'</div>';}
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px">'+L2.map(i=>PASS[i.id]?'<div style="background:#e8f7ff;border:2px dashed #4895ef;border-radius:10px;padding:4px;text-align:center;font-size:11px;font-weight:700"><img src="'+(i.thumb||'')+'" style="width:44px;height:44px"><br>'+i.flag+' '+esc(i.name)+'</div>':'<div style="background:#eee;border-radius:10px;padding:4px;text-align:center;color:#aaa;font-size:24px;line-height:70px">❓</div>').join('')+'</div>';
   h+='<p style="font-size:12px;color:#666;margin-top:10px">'+(ZHM?'在 ✋ 看看模式点名胜和地图上的国旗来收集印章！':'Tap landmarks and the flags on the World Map to collect stamps!')+'</p><div class="row" style="margin-top:8px"><button class="btn" onclick="closeModal()">✅ '+(ZHM?'好的':'OK')+'</button></div>';
   for(const i of L2)if(PASS[i.id]&&!i.thumb)makeThumb(i);openModal(h);}
@@ -5326,7 +5551,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -5954,7 +6179,8 @@ function tap(sx,sy){
   if(mode!=='remove'&&mode!=='wand'){const kg=kidAt(sx,sy);if(kg){kidTap(kg);return;}}
   const tt=s2t(sx,sy);
   if(mode==='wand'){wandTap(sx,sy);return;}
-  if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
+  if((mode==='look'&&!quest)||mode==='build'){const fp=flagPick(sx,sy);if(fp&&(mode==='look'||objAt(tt.x,tt.y))){flagTap(fp);return;}}
+  if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
   if(mode==='look'&&!quest){const pg=personAt(sx,sy);if(pg){openDresser(pg);return;}}
@@ -6087,10 +6313,12 @@ $('title').onclick=openSave;
 
 function renderTabs(){$('tabs').innerHTML=CATS.map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'"><span class="ti">'+c.icon+'</span><small>'+c.name+'</small></button>').join('');
   $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;{const cc=CATS.find(x=>x.id===curCat);if(cc)sayName(cc.name);}if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
-  const st=$('subtabs');st.classList.toggle('on',(curCat==='town'||curCat==='things'||curCat==='lego'||curCat==='eat'||curCat==='toys'||curCat==='farm'||curCat==='world'||curCat==='famous')&&mode!=='wand');
+  const st=$('subtabs');st.classList.toggle('on',(curCat==='flags'||curCat==='town'||curCat==='things'||curCat==='lego'||curCat==='eat'||curCat==='toys'||curCat==='farm'||curCat==='world'||curCat==='famous')&&mode!=='wand');
   if(curCat==='lego'){st.innerHTML='<button class="sub" id="lSpin" style="background:#ffd23f;font-weight:800">🌀 Spin my LEGO</button><button class="sub" id="lRot">🔄 Turn piece</button>'+LCOLS.map(([n,c])=>'<button class="sub'+(n===legoCol?' on':'')+'" data-lc="'+n+'" style="display:flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:'+c+';border:2px solid rgba(0,0,0,.15);display:inline-block"></span>'+ZT(n)+'</button>').join('');
     st.querySelector('#lRot').onclick=()=>{legoRot=(legoRot+1)%4;sayName('Turn!');renderItems();};st.querySelector('#lSpin').onclick=spinLego;
     st.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{legoCol=b.dataset.lc;sayName(ZT(legoCol));renderTabs();renderItems();});return;}
+  if(curCat==='flags'){st.innerHTML=FLGRP.map(([k,en,zh])=>'<button class="sub'+(k===curFlSub?' on':'')+'" data-s="'+k+'">'+(ZHM?zh:en)+'</button>').join('');
+    st.querySelectorAll('.sub').forEach(b=>b.onclick=()=>{curFlSub=b.dataset.s;renderTabs();renderItems();$('items').scrollLeft=0;});return;}
   if(curCat==='town'){st.innerHTML=TWGRP.map(([k,en,zh])=>'<button class="sub'+(k===curTwSub?' on':'')+'" data-s="'+k+'">'+(ZHM?zh:en)+'</button>').join('');
     st.querySelectorAll('.sub').forEach(b=>b.onclick=()=>{curTwSub=b.dataset.s;renderTabs();renderItems();$('items').scrollLeft=0;});return;}
   if(curCat==='famous'){st.innerHTML=FAMGRP.map(([k,en,zh])=>'<button class="sub'+(k===curPSub?' on':'')+'" data-s="'+k+'">'+(ZHM?zh:en)+'</button>').join('');
@@ -6109,7 +6337,7 @@ function renderItems(){
   if(curCat==='lego'&&mode!=='wand')legoThumbs();
   if(mode==='wand'){$('items').innerHTML=WAND.map(([w,e])=>'<button class="card'+(w===selWand?' on':'')+'" data-w="'+w+'"><span class="em">'+e+'</span><span class="nm" style="font-size:14px">'+ZT(w)+'</span></button>').join('');
     $('items').querySelectorAll('.card').forEach(b=>b.onclick=()=>{selWand=b.dataset.w;renderItems();sayName(ZT(selWand==='normal'?'back to normal':selWand));});return;}
-  const list=LIST.filter(i=>i.cat===curCat&&(curCat!=='things'||i.sub===curSub)&&(curCat!=='eat'||i.grp===curRSub)&&(curCat!=='toys'||i.grp===curTSub)&&(curCat!=='farm'||i.grp===curFSub)&&(curCat!=='world'||i.grp===curWSub)&&(curCat!=='famous'||i.grp===curPSub)&&(curCat!=='town'||twGrp(i)===curTwSub));if(curCat==='town')list.sort((x,y)=>(x.kind==='place'?1:0)-(y.kind==='place'?1:0));
+  const list=LIST.filter(i=>i.cat===curCat&&(curCat!=='things'||i.sub===curSub)&&(curCat!=='eat'||i.grp===curRSub)&&(curCat!=='toys'||i.grp===curTSub)&&(curCat!=='farm'||i.grp===curFSub)&&(curCat!=='world'||i.grp===curWSub)&&(curCat!=='famous'||i.grp===curPSub)&&(curCat!=='town'||twGrp(i)===curTwSub)&&(curCat!=='flags'||i.grp===curFlSub));if(curCat==='town')list.sort((x,y)=>(x.kind==='place'?1:0)-(y.kind==='place'?1:0));
   for(const i of list)if(!i.thumb&&needThumb(i))makeThumb(i);
   $('items').innerHTML=list.map(i=>{
     const icon=i.thumb?'<img class="pimg" src="'+i.thumb+'">':i.kind==='ground'?'<div class="sw" style="background:'+i.col+'"></div>':'<span class="em">'+i.e+'</span>';
