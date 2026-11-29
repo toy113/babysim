@@ -964,6 +964,8 @@ body.scion #toast{z-index:40}
 #scMenu button span{font-size:52px;display:block;line-height:1.15}
 #scMenu button i{display:block;font-style:normal;font-weight:700;font-size:12.5px;color:#555;margin-top:3px}
 #scMenu h3{color:#fff;text-align:center;margin:4px 0 12px;font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.ktsubj{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:6px 0 2px}.ktsubj b{width:100%;text-align:center;font-size:13px;color:#6a4c93}.ktsubj button{border-radius:14px;padding:4px 8px;background:#f1f3f5;border:2px solid #e9ecef;font-weight:800;font-size:13px;line-height:1.2}.ktsubj button.on{background:#e3fcef;border-color:#2ec4b6}
+.ktmode.ktage button{padding:5px 4px}.ktmode.ktage button small{font-size:10px}
 </style>
 </head>
 <body>
@@ -8967,14 +8969,17 @@ function ktMenuChar(fromRace){const K=KT;K.scr='menu';K.res=null;if(fromRace||!K
   m.innerHTML=`<div class="ktpan"><h2>🏎️ ${LZ('Kart Race','卡丁车大赛')}<small>แข่งรถโกคาร์ท</small></h2><p class="ktsub">${LZ('Pick your racer!','选你的车手！')} · เลือกนักแข่ง</p>
    <div class="ktgrid">${KTC.map((ch,i)=>`<button data-c="${ch[0]}" class="${K.S.ch===ch[0]?'on':''}" style="--kc:${ch[5]}">${ktCharHTML(ch)}<b>${LZ(ch[2],ch[3])}</b><i>${ch[4]}</i></button>`).join('')}</div></div>`;
   m.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{K.S.ch=b.dataset.c;ktSave();const ch=KTC.find(c=>c[0]===b.dataset.c);if(ch[7]==='loader'){ktSay('อั่งเปารถตักทราย ตักโคลนได้ด้วย','Angpao Loader! It scoops up mud!','红包铲车！还能铲走泥巴！');fxTone({f:[400,300,400,300],d:.6,v:.07,type:'square'});}else ktSay(ch[4],ch[2],ch[3]);fxTone({f:[600,900],d:.12,v:.08});ktMenuTrack();});}
+const KQSUBS={th:'ไทย',ma:'คณิต',sc:'วิทย์',so:'สังคม',hi:'ประวัติ/เวลา',he:'สุขศึกษา',ar:'ศิลปะ/ดนตรี',wo:'การงาน',te:'เทคโนฯ',en:'อังกฤษ',iq:'เชาวน์'};
+function ktSubjHTML(S){const all=Object.keys(KQSUB),cur=Array.isArray(S.qsub)&&S.qsub.length&&S.qsub.length<all.length?S.qsub:null;return`<div class="ktsubj"><b>📝 เลือกวิชา · ${LZ('Pick subjects','选择科目')}</b><button data-sa="1" class="${cur?'':'on'}">✅ ทุกวิชา</button>${all.map(k=>`<button data-sj="${k}" class="${cur&&cur.includes(k)?'on':''}">${KQSUB[k][0]} ${KQSUBS[k]||KQSUB[k][1]}</button>`).join('')}</div>`;}
 function ktMenuTrack(){const K=KT,S=K.S,m=$('ktMenu'),ch=KTC.find(c=>c[0]===S.ch)||KTC[0];m.className='on';
   m.innerHTML=`<div class="ktpan"><div class="kthead"><button id="ktBack">◀</button><div class="ktme">${ktCharHTML(ch,1)}<div><b>${LZ(ch[2],ch[3])}</b><small>${ch[4]}</small></div></div><div class="ktbank">🪙 ${S.coins||0}</div></div>
    <div class="ktmode"><button data-m="nice" class="${S.mode==='nice'?'on':''}">😊 ${LZ('Friendly rivals','友好对手')}<small>คู่แข่งใจดี</small></button><button data-m="prank" class="${S.mode!=='nice'?'on':''}">😈 ${LZ('Tricky rivals','调皮对手')}<small>คู่แข่งขี้แกล้ง</small></button></div>
-   <div class="ktmode"><button data-q="1" class="${S.quiz!==false?'on':''}">📚 ${LZ('Quiz gates','答题门')}<small>ตอบคำถาม ป.1 ระหว่างแข่ง</small></button></div>${S.quiz!==false?`<div class="ktmode ktage">${['4','6','7'].map(a=>`<button data-qa="${a}" class="${(S.qage||'7')===a?'on':''}">${FQAGEN[a][0]} ${LZ(FQAGEN[a][2],FQAGEN[a][3])}<small>${FQAGEN[a][1]}</small></button>`).join('')}</div>`:''}${S.quiz!==false?`<div class="ktlearn"><b>📚 ${LZ('My knowledge book','我的知识本')} · สมุดความรู้</b>${Object.keys(KQSUB).map(k=>`<span title="${KQSUB[k][1]}">${KQSUB[k][0]} ${S.learn&&S.learn[k]?S.learn[k][0]:0}</span>`).join('')}</div>`:''}
+   <div class="ktmode"><button data-q="1" class="${S.quiz!==false?'on':''}">📚 ${LZ('Quiz gates','答题门')}<small>ตอบคำถามระหว่างแข่ง</small></button></div>${S.quiz!==false?`<div class="ktmode ktage">${['4','6','7','8'].map(a=>`<button data-qa="${a}" class="${(S.qage||'7')===a?'on':''}">${FQAGEN[a][0]} ${FQAGEN[a][1]}<small>${LZ(FQAGEN[a][2],FQAGEN[a][3])}</small></button>`).join('')}</div>${ktSubjHTML(S)}`:''}${S.quiz!==false?`<div class="ktlearn"><b>📚 ${LZ('My knowledge book','我的知识本')} · สมุดความรู้</b>${Object.keys(KQSUB).map(k=>`<span title="${KQSUB[k][1]}">${KQSUB[k][0]} ${S.learn&&S.learn[k]?S.learn[k][0]:0}</span>`).join('')}</div>`:''}
    <p class="ktsub">${LZ('Pick a race track!','选一条赛道！')} · เลือกสนามแข่ง</p><div class="kttr">${KTS.map((T,i)=>{const lock=i>=(S.unl||1),st=S.st[T.id]||0,cup=S.cup[T.id];return`<button data-t="${i}" ${lock?'disabled':''} style="--a:${T.sky[0]};--b:${T.gr[0]}">
     <span class="kte">${lock?'🔒':T.e}</span><b>${i+1}. ${LZ(T.en,T.zh)}</b><i>${T.th}</i><em>${'⭐'.repeat(st)}${'<s>☆</s>'.repeat(3-st)}</em>${cup?`<u>${cup}</u>`:''}${S.mode!=='nice'&&!lock?`<small class="ktbs">${(S.boss||{})[T.id]?'😵':'😈'} ${ktBossN(KTC.find(c=>c[0]===T.boss)).th}</small>`:''}</button>`;}).join('')}</div>
    <p class="ktsub">${LZ('Finish a track to open the next one!','完成一条赛道就能打开下一条！')} · แข่งจบ 1 สนาม จะเปิดสนามต่อไป</p></div>`;
-  m.querySelectorAll('button[data-qa]').forEach(b=>b.onclick=()=>{S.qage=b.dataset.qa;ktSave();const A=FQAGEN[S.qage];ktSay('คำถามสำหรับเด็ก '+A[1],A[2]+' questions',A[3]+'的题目');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
+  m.querySelectorAll('button[data-sj],button[data-sa]').forEach(b=>b.onclick=()=>{const all=Object.keys(KQSUB);let cur=Array.isArray(S.qsub)&&S.qsub.length&&S.qsub.length<all.length?S.qsub.slice():null;if(b.dataset.sa){cur=null;ktSay('ทุกวิชา','All subjects','所有科目');}else{const k=b.dataset.sj;if(!cur)cur=[k];else if(cur.includes(k)){cur=cur.filter(x=>x!==k);if(!cur.length)cur=null;}else cur.push(k);const on=cur&&cur.includes(k);ktSay((on?'เลือก ':'ไม่เอา ')+KQSUB[k][1],(on?'':'No ')+KQSUB[k][2],(on?'':'不要')+KQSUB[k][3]);}S.qsub=cur&&cur.length<all.length?cur:null;K.qused={};ktSave();fxTone({f:[500,800],d:.12,v:.07});ktMenuTrack();});
+  m.querySelectorAll('button[data-qa]').forEach(b=>b.onclick=()=>{S.qage=b.dataset.qa;ktSave();const A=FQAGEN[S.qage];ktSay('คำถามระดับ '+(A[4]||A[1]),A[2]+' questions',A[3]+'的题目');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   m.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{S.quiz=true;ktSave();ktSay(S.quiz?'เปิดประตูคำถาม ขับเข้าประตูที่ถูกนะ':'แข่งอย่างเดียว',S.quiz?'Quiz gates on!':'Just racing!',S.quiz?'答题门开启！':'只比赛！');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   m.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ktSave();if(S.mode==='nice')ktSay('คู่แข่งใจดี','Friendly rivals','友好对手');else ktSay('คู่แข่งขี้แกล้ง ระวังเปลือกกล้วยนะ','Tricky rivals! Watch out!','调皮对手！小心！');fxTone({f:[500,800],d:.15,v:.08});ktMenuTrack();});
   $('ktBack').onclick=()=>ktMenuChar();m.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;const T=KTS[i];m.className='';K.scr='race';ktSay(T.th,T.en,T.zh);ktStart(i,false);});}
@@ -9193,9 +9198,163 @@ function kqGen(s,lv){const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
   if(s==='hi'){const i=Math.floor(R()*7),D=KQDAY;const t=pk(['next','prev','color']);if(t==='color'){const w=kqPick(D,2,[D[i]]);return{s,th:`สีประจำวัน${D[i][0]} คือสีอะไร?`,en:`What is the Thai colour of ${D[i][1]}?`,zh:`${D[i][2]}的泰国代表色是？`,pic:'',o:[D[i][3],w[0][3],w[1][3]]};}
     const j=t==='next'?(i+1)%7:(i+6)%7,w=kqPick(D,2,[D[j],D[i]]);return{s,th:t==='next'?`วันนี้วัน${D[i][0]} พรุ่งนี้วันอะไร?`:`วันนี้วัน${D[i][0]} เมื่อวานวันอะไร?`,en:t==='next'?`Today is ${D[i][1]}. Tomorrow is…?`:`Today is ${D[i][1]}. Yesterday was…?`,zh:t==='next'?`今天${D[i][2]}，明天是？`:`今天${D[i][2]}，昨天是？`,pic:'📅',o:[D[j][0],w[0][0],w[1][0]]};}
   return null;}
-function kqNext(ti){const K=KT;{const age=K.S.qage||'7';if(age!=='7'){K.qused2=K.qused2||{};for(let g=0;g<20;g++){const q=fqQuestion(age==='4'?'mix':'mix6',K.qused2,true);if(q){q.s=fqToKs(q.c);return q;}}}}const T=KTS[ti],foc=T.subj||['ma','th','sc'],all=Object.keys(KQSUB);K.qused=K.qused||{};const rec=K.S.qrec||(K.S.qrec=[]);
-  for(let g=0;g<30;g++){const s=Math.random()<.65?foc[Math.floor(Math.random()*foc.length)]:all[Math.floor(Math.random()*all.length)];let q=null;
-    const bank=KQB.filter(b=>b.s===s&&!rec.includes(b.id)&&!K.qused[b.id]);const gen=['ma','th','en','hi'].includes(s);if(bank.length&&(!gen||Math.random()<.45))q=Object.assign({},bank[Math.floor(Math.random()*bank.length)]);else if(gen)q=kqGen(s,ti);if(!q)continue;
+// ---------- P.2 (ป.2) question set for kart quiz gates ----------
+const KQB2=`sc|พืชต้องการอะไรเพื่อเจริญเติบโต?|What do plants need to grow?|植物生长需要什么？|น้ำและแสงแดด|ขนมและนม|ของเล่น||🌱
+sc|ผีเสื้อตอนเด็กเป็นตัวอะไร?|A baby butterfly is a…?|蝴蝶小时候是什么？|หนอนผีเสื้อ|ลูกอ๊อด|ลูกไก่||🦋
+sc|ลูกอ๊อดโตขึ้นเป็นตัวอะไร?|A tadpole grows into a…?|蝌蚪长大变成什么？|กบ|ปลา|เต่า||🐸
+sc|น้ำแข็งละลายกลายเป็นอะไร?|Melting ice turns into…?|冰融化后变成什么？|น้ำ|ไอน้ำ|ก้อนหิน||🧊
+sc|น้ำเดือดกลายเป็นอะไรลอยขึ้นไป?|Boiling water turns into…?|水烧开会变成什么？|ไอน้ำ|น้ำแข็ง|ทราย||♨️
+sc|แม่เหล็กดูดสิ่งใดได้?|What does a magnet pull?|磁铁能吸什么？|ตะปูเหล็ก|กระดาษ|ยางลบ||🧲
+sc|สิ่งใดลอยน้ำได้?|Which one floats on water?|哪个能浮在水上？|ใบไม้|ก้อนหิน|ตะปู||💧
+sc|สิ่งใดมีแสงในตัวเอง?|Which one makes its own light?|哪个自己会发光？|ดวงอาทิตย์|ดวงจันทร์|กระจก|ดวงจันทร์สะท้อนแสงอาทิตย์|💡
+sc|เงาเกิดขึ้นได้อย่างไร?|How does a shadow form?|影子是怎么形成的？|มีของบังแสง|ฝนตก|ลมพัด||👤
+sc|ส่วนไหนของพืชดูดน้ำจากดิน?|Which part of a plant drinks water from the soil?|植物的哪个部分从土里吸水？|ราก|ดอก|ผล||🌳
+sc|สัตว์ชนิดใดออกลูกเป็นไข่?|Which animal lays eggs?|哪种动物下蛋？|ไก่|แมว|วัว||🥚
+sc|วัสดุใดแตกง่าย?|Which material breaks easily?|哪种材料容易碎？|แก้ว|ผ้า|ยาง||🪟
+sc|ดวงจันทร์สว่างได้เพราะอะไร?|Why does the Moon shine?|月亮为什么会亮？|สะท้อนแสง|มีไฟในตัว|มีหลอดไฟ|ดวงจันทร์สะท้อนแสงจากดวงอาทิตย์|🌕
+sc|ดินชนิดใดเหมาะกับการปลูกพืชที่สุด?|Which soil is best for growing plants?|哪种土最适合种植物？|ดินร่วน|ดินทราย|ดินเหนียว||🪴
+sc|เสียงเกิดจากอะไร?|Sound comes from things that…?|声音是怎么产生的？|การสั่น|การนอน|ความมืด||🔔
+so|ธงชาติไทยมีกี่สี?|How many colours are on the Thai flag?|泰国国旗有几种颜色？|3 สี|2 สี|5 สี||🇹🇭
+so|สีแดงในธงชาติไทย หมายถึงอะไร?|Red on the Thai flag stands for…?|泰国国旗的红色代表什么？|ชาติ|ศาสนา|พระมหากษัตริย์||🇹🇭
+so|สีขาวในธงชาติไทย หมายถึงอะไร?|White on the Thai flag stands for…?|泰国国旗的白色代表什么？|ศาสนา|ชาติ|ทะเล||🇹🇭
+so|สีน้ำเงินในธงชาติไทย หมายถึงอะไร?|Blue on the Thai flag stands for…?|泰国国旗的蓝色代表什么？|พระมหากษัตริย์|ท้องฟ้า|ศาสนา||🇹🇭
+so|สงกรานต์ ปีใหม่ไทย ตรงกับเดือนอะไร?|Songkran (Thai New Year) is in which month?|泼水节在几月？|เมษายน|ธันวาคม|มกราคม||💦
+so|วันลอยกระทง เราลอยกระทงที่ไหน?|Where do we float a krathong?|水灯节把水灯放在哪里？|แม่น้ำ|บนต้นไม้|ในบ้าน||🪷
+so|เวลาซื้อของ เราควรทำอย่างไร?|When we buy things, we should…?|买东西时应该怎么做？|เข้าแถวรอคิว|แซงคิว|ผลักเพื่อน||🧍
+so|สิ่งใดเป็นสิ่งจำเป็น?|Which one is a NEED?|哪个是生活必需品？|อาหาร|ของเล่นใหม่|ขนมหวาน|อาหาร น้ำ บ้าน เสื้อผ้า และยา เป็นสิ่งจำเป็น|🍚
+so|ใครช่วยดับไฟ?|Who puts out fires?|谁负责灭火？|นักดับเพลิง|หมอ|ครู||🚒
+so|ใครปลูกข้าวให้เรากิน?|Who grows the rice we eat?|谁种我们吃的米？|ชาวนา|ตำรวจ|นักบิน||🌾
+so|เงินที่เหลือควรทำอย่างไร?|What should we do with leftover money?|剩下的钱应该怎么办？|หยอดกระปุก|ทิ้ง|ซื้อขนมให้หมด||🐷
+so|เมืองหลวงของประเทศไทยคือ?|What is the capital of Thailand?|泰国的首都是哪里？|กรุงเทพฯ|เชียงใหม่|ภูเก็ต||🏙️
+so|เมื่อทำผิด ควรพูดว่าอะไร?|When we make a mistake, we say…?|做错事应该说什么？|ขอโทษ|ขอบคุณ|สวัสดี||🙏
+he|อาหารหลักของไทยมีกี่หมู่?|How many main food groups are there (Thai)?|泰国的主要食物分几类？|5 หมู่|3 หมู่|10 หมู่||🥗
+he|ควรแปรงฟันวันละกี่ครั้ง?|How many times a day should we brush our teeth?|一天应该刷几次牙？|2 ครั้ง|สัปดาห์ละครั้ง|ไม่ต้องแปรง|แปรงเช้าและก่อนนอน|🪥
+he|หัวใจทำหน้าที่อะไร?|What does the heart do?|心脏有什么作用？|สูบฉีดเลือด|ย่อยอาหาร|ใช้คิด||❤️
+he|ปอดช่วยให้เราทำอะไร?|Lungs help us…?|肺帮助我们做什么？|หายใจ|เดิน|มองเห็น||🫁
+he|ข้ามถนนควรข้ามตรงไหน?|Where should we cross the road?|应该在哪里过马路？|ทางม้าลาย|กลางถนน|หลังรถ||🦓
+he|ขี่จักรยานควรสวมอะไร?|What should you wear on a bike?|骑自行车要戴什么？|หมวกกันน็อก|แว่นดำ|ผ้าพันคอ||🚴
+he|ก่อนกินข้าวควรทำอะไร?|Before eating we should…?|吃饭前应该做什么？|ล้างมือ|เล่นดิน|นอน||🧼
+he|เด็กควรนอนวันละประมาณกี่ชั่วโมง?|About how many hours should kids sleep?|小朋友每天大约要睡几个小时？|10 ชั่วโมง|3 ชั่วโมง|20 ชั่วโมง||😴
+he|ผักและผลไม้ให้สารอาหารอะไร?|Fruits and vegetables give us…?|水果和蔬菜给我们什么营养？|วิตามิน|ไขมัน|น้ำตาล||🥦
+he|ไฟจราจรสีแดงหมายถึงอะไร?|A red traffic light means…?|红灯表示什么？|หยุด|ไปได้|ขับเร็ว||🚦
+he|กินขนมหวานมาก ๆ ฟันจะเป็นอย่างไร?|Too many sweets can give you…?|吃太多甜食，牙齿会怎样？|ฟันผุ|ฟันขาว|ฟันยาว||🦷
+he|ถ้าคนแปลกหน้าชวนไปด้วย ควรทำอย่างไร?|A stranger asks you to go with them. You…?|陌生人叫你跟他走，你应该？|บอกผู้ใหญ่|ไปด้วยเลย|รับขนม||🙅
+ar|สีใดเป็นแม่สี?|Which one is a primary colour?|哪个是三原色之一？|🔴|🟢|🟣|แม่สีคือ แดง เหลือง น้ำเงิน|🎨
+ar|เหลือง ผสม น้ำเงิน ได้สีอะไร?|Yellow + blue = ?|黄色加蓝色是什么颜色？|🟢|🟠|🟣||🟡➕🔵
+ar|แดง ผสม เหลือง ได้สีอะไร?|Red + yellow = ?|红色加黄色是什么颜色？|🟠|🟢|🟣||🔴➕🟡
+ar|แดง ผสม น้ำเงิน ได้สีอะไร?|Red + blue = ?|红色加蓝色是什么颜色？|🟣|🟠|🟢||🔴➕🔵
+ar|สีไหนเป็นสีโทนร้อน?|Which is a warm colour?|哪个是暖色？|🔴|🔵|🟢||🔥
+ar|สีไหนเป็นสีโทนเย็น?|Which is a cool colour?|哪个是冷色？|🔵|🟠|🔴||❄️
+ar|ระนาด เล่นโดยวิธีใด?|How do you play a ranat (Thai xylophone)?|泰国木琴怎么演奏？|ตี|สี|เป่า||🎵
+ar|ขลุ่ย เล่นโดยวิธีใด?|How do you play a flute?|笛子怎么演奏？|เป่า|ตี|ดีด||🎶
+ar|กีตาร์ เล่นโดยวิธีใด?|How do you play a guitar?|吉他怎么演奏？|ดีด|เป่า|ตี||🎸
+ar|ซอ เล่นโดยวิธีใด?|How do you play a saw (Thai fiddle)?|泰国胡琴怎么演奏？|สี|เป่า|ตี||🎻
+ar|รูปใดมี 3 ด้าน?|Which shape has 3 sides?|哪个图形有三条边？|สามเหลี่ยม|วงกลม|สี่เหลี่ยม||🔺
+ar|กลอง เล่นโดยวิธีใด?|How do you play a drum?|鼓怎么演奏？|ตี|เป่า|สี||🥁
+wo|ขวดพลาสติกรีไซเคิลได้ ทิ้งถังสีอะไร?|Plastic bottles (recycling) go in which bin?|塑料瓶（可回收）放进什么颜色的垃圾桶？|🟡|🟢|🔴|ถังเหลืองสำหรับขยะรีไซเคิล|🧴
+wo|เศษอาหาร เปลือกผลไม้ ทิ้งถังสีอะไร?|Food scraps go in which bin?|厨余垃圾放进什么颜色的垃圾桶？|🟢|🟡|🔵|ถังเขียวสำหรับขยะเปียก|🍌
+wo|ถ่านไฟฉายใช้แล้ว ทิ้งถังสีอะไร?|Used batteries go in which bin?|废电池放进什么颜色的垃圾桶？|🔴|🟢|🟡|ถังแดงสำหรับขยะอันตราย|🔋
+wo|ปิดก๊อกน้ำตอนแปรงฟัน ช่วยอะไร?|Turning off the tap while brushing helps…?|刷牙时关水龙头可以？|ประหยัดน้ำ|ประหยัดไฟ|ฟันขาว||🚰
+wo|ออกจากห้องแล้ว ควรทำอะไร?|When we leave a room, we should…?|离开房间时应该做什么？|ปิดไฟ|เปิดพัดลม|เปิดทีวี||💡
+wo|เล่นของเล่นเสร็จ ควรทำอะไร?|After playing with toys we should…?|玩完玩具应该做什么？|เก็บเข้าที่|ทิ้งไว้|โยนทิ้ง||🧸
+wo|อุปกรณ์ใดใช้กวาดบ้าน?|What do we use to sweep the floor?|用什么扫地？|ไม้กวาด|ช้อน|แปรงสีฟัน||🧹
+wo|ล้างจานเสร็จ ควรวางจานไว้ที่ไหน?|Where do clean dishes go?|洗好的碗放在哪里？|ที่คว่ำจาน|ในตู้เย็น|บนเตียง||🍽️
+wo|มีดเป็นของมีคม ควรทำอย่างไร?|Knives are sharp. We should…?|刀很锋利，应该怎么做？|ให้ผู้ใหญ่ใช้|เอามาเล่น|วิ่งถือมีด||🔪
+wo|ควรรดน้ำต้นไม้ตอนไหน?|When is a good time to water plants?|什么时候浇花比较好？|ตอนเช้า|ตอนเที่ยง|ไม่ต้องรด||🪴
+te|อุปกรณ์ใดใช้พิมพ์ตัวอักษร?|Which device do we type with?|用什么打字？|คีย์บอร์ด|เมาส์|ลำโพง||⌨️
+te|อุปกรณ์ใดใช้ชี้และคลิก?|Which device do we point and click with?|用什么点击？|เมาส์|ลำโพง|ไมค์||🖱️
+te|ลำโพงมีไว้ทำอะไร?|What is a speaker for?|音箱是用来做什么的？|ส่งเสียง|ถ่ายรูป|พิมพ์งาน||🔊
+te|รหัสผ่าน บอกใครได้?|Who can you tell your password to?|密码可以告诉谁？|พ่อแม่|คนแปลกหน้า|ทุกคน||🔑
+te|ขั้นแรกของการแปรงฟันคืออะไร?|What is the FIRST step to brush teeth?|刷牙的第一步是什么？|บีบยาสีฟัน|บ้วนปาก|เก็บแปรง||🪥
+te|ถ้าโค้ดทำงานผิด ควรทำอย่างไร?|If our code goes wrong, we…?|如果程序出错了，我们应该？|หาที่ผิดแล้วแก้|ร้องไห้|ทิ้งเครื่อง||🐞
+te|หุ่นยนต์เดิน "ขวา ขวา" ไปกี่ช่อง?|A robot goes "right, right". How many squares?|机器人“向右、向右”，走了几格？|2 ช่อง|1 ช่อง|4 ช่อง||🤖
+te|เครื่องพิมพ์ทำหน้าที่อะไร?|What does a printer do?|打印机是做什么的？|พิมพ์ลงกระดาษ|เล่นเพลง|ถ่ายรูป||🖨️
+te|ควรใช้แท็บเล็ตอย่างไร?|How should we use tablets?|应该怎样使用平板电脑？|ใช้แต่พอดี|เล่นทั้งวัน|เล่นตอนนอน||📱
+te|เจอข้อความแปลก ๆ ทางออนไลน์ ควรทำอย่างไร?|You see something strange online. You…?|在网上看到奇怪的信息，你应该？|บอกพ่อแม่|กดตามเลย|ส่งต่อ||💬
+iq|ต่อไปคืออะไร?|What comes next?|接下来是什么？|🔵|🔴|🟢||🔴🔵🔴🔵🔴
+iq|ต่อไปคืออะไร?|What comes next?|接下来是什么？|⭕|🔺|⬛||🔺🔺⭕🔺🔺⭕🔺🔺
+iq|อะไรไม่เข้าพวก?|Which one doesn't belong?|哪个不一样？|🥕|🍎|🍌|แครอทเป็นผัก ที่เหลือเป็นผลไม้|🍎🍌🍇🥕
+iq|อะไรไม่เข้าพวก?|Which one doesn't belong?|哪个不一样？|🌳|🐶|🐱|ต้นไม้ไม่ใช่สัตว์|🐶🐱🐰🌳
+iq|นกบิน ปลาทำอะไร?|Birds fly. Fish…?|鸟会飞，鱼会？|ว่าย|วิ่ง|กระโดด||🐦🐟
+iq|มือใส่ถุงมือ เท้าใส่อะไร?|Hands wear gloves. Feet wear…?|手戴手套，脚穿什么？|🧦|🎩|🧣||✋🧤🦶
+iq|วันนี้วันจันทร์ อีก 2 วันเป็นวันอะไร?|Today is Monday. In 2 days it will be…?|今天星期一，两天后是星期几？|พุธ|อังคาร|ศุกร์||📅
+iq|แดงสูงกว่าเขียว เขียวสูงกว่าฟ้า ใครสูงที่สุด?|Red is taller than Green. Green is taller than Blue. Who is tallest?|红比绿高，绿比蓝高，谁最高？|แดง|เขียว|ฟ้า||📏
+iq|1, 3, 5, 7 ต่อไปคือเลขอะไร?|1, 3, 5, 7, … what comes next?|1、3、5、7，下一个是几？|9|8|10||🔢
+iq|ลูกเต๋ามีกี่หน้า?|How many faces does a dice have?|骰子有几个面？|6|4|8||🎲
+iq|ไก่ 2 ตัว มีขารวมกี่ขา?|2 chickens have how many legs?|两只鸡一共有几条腿？|4|2|8||🐔🐔
+iq|แมว 3 ตัว มีหูรวมกี่หู?|3 cats have how many ears?|三只猫一共有几只耳朵？|6|3|9||🐱🐱🐱
+hi|วันแม่แห่งชาติ ตรงกับวันที่เท่าไร?|Thai Mother's Day is on…?|泰国母亲节是哪一天？|12 สิงหาคม|5 ธันวาคม|1 มกราคม||💙
+hi|วันพ่อแห่งชาติ ตรงกับวันที่เท่าไร?|Thai Father's Day is on…?|泰国父亲节是哪一天？|5 ธันวาคม|12 สิงหาคม|14 กุมภาพันธ์||💛
+hi|วันเด็กแห่งชาติ อยู่ในเดือนอะไร?|Thai Children's Day is in which month?|泰国儿童节在几月？|มกราคม|เมษายน|ตุลาคม||🧒
+hi|พ่อขุนรามคำแหงทรงประดิษฐ์อะไร?|King Ramkhamhaeng created…?|兰甘亨大帝创造了什么？|อักษรไทย|รถยนต์|เงินบาท||📜
+hi|รูปตอนเราเป็นทารก เป็นเรื่องของเวลาไหน?|A photo of you as a baby is from the…?|你婴儿时的照片是什么时候的？|อดีต|ปัจจุบัน|อนาคต||👶
+th|คำว่า “โรงเรียน” มีกี่พยางค์?|How many syllables in “โรงเรียน” (school)?|“โรงเรียน”（学校）有几个音节？|2|1|3||🏫
+th|คำไหนสะกดถูก?|Which word is spelled correctly?|哪个词拼写正确？|อร่อย|อะร่อย|อร่อร||😋
+th|คำไหนสะกดถูก?|Which word is spelled correctly?|哪个词拼写正确？|กระต่าย|กะต่าย|กระตาย||🐰`.split('\n').map((l,i)=>{const f=l.split('|');return{id:'p2_'+i,s:f[0],th:f[1],en:f[2],zh:f[3],o:[f[4],f[5],f[6]],x:f[7]||'',pic:f[8]||''};});
+const KQ2SAK=[['แม่กก',['นก','ลูก','มาก','ผัก','รัก','แบก']],['แม่กด',['มด','รถ','พูด','บาท','ขวด','จด']],['แม่กบ',['กบ','ภาพ','รูป','ลาภ','ทับ','ตับ']],['แม่กง',['ลิง','ช้าง','กลอง','ทอง','แตง','ร้อง']],['แม่กน',['บ้าน','คน','ดิน','กิน','ฝน','ขนุน']],['แม่กม',['ร่ม','ส้ม','นม','ลม','ผม','ชม']],['แม่เกย',['ควาย','หอย','ยาย','ปลาย','คอย','สาย']],['แม่เกอว',['แมว','ขาว','หิว','เร็ว','ดาว','ข้าว']]];
+const KQ2CLS=[['แมว','ตัว','🐱'],['หมา','ตัว','🐶'],['บ้าน','หลัง','🏠'],['หนังสือ','เล่ม','📕'],['รถยนต์','คัน','🚗'],['ต้นไม้','ต้น','🌳'],['ดินสอ','แท่ง','✏️'],['ปากกา','ด้าม','🖊️'],['จาน','ใบ','🍽️'],['กระดาษ','แผ่น','📄'],['ไข่','ฟอง','🥚'],['ร่ม','คัน','☂️'],['เสื้อ','ตัว','👕'],['ช้อน','คัน','🥄'],['แก้วน้ำ','ใบ','🥛'],['ส้ม','ลูก','🍊']];
+const KQ2KW=['ปลา','กลอง','ครู','ขวด','พระ','กล้วย','เพลง','กวาง','ครัว','แปรง','ใคร','กราบ'],KQ2NKW=['ช้าง','แมว','บ้าน','หมู','ดินสอ','นาฬิกา','ไก่','ส้ม','ม้า','ปู','เสือ','โต๊ะ'];
+const KQ2MID='กจดตบปอ',KQ2HIGH='ขฉถผฝสห',KQ2LOW='คงชซทนพฟมยรลว';
+const KQ2TONE=[['ไก่','ไม้เอก'],['แม่','ไม้เอก'],['ป่า','ไม้เอก'],['บ้าน','ไม้โท'],['น้ำ','ไม้โท'],['ป้า','ไม้โท'],['โต๊ะ','ไม้ตรี'],['จ๊ะ','ไม้ตรี'],['เก๊ก','ไม้ตรี'],['จ๋า','ไม้จัตวา'],['ตั๋ว','ไม้จัตวา'],['ก๋วย','ไม้จัตวา']];
+const KQ2OPP=[['ขยัน','ขี้เกียจ'],['สว่าง','มืด'],['ยาก','ง่าย'],['เปิด','ปิด'],['ขึ้น','ลง'],['เต็ม','ว่าง'],['ใหม่','เก่า'],['ก่อน','หลัง'],['ซ้าย','ขวา'],['หนา','บาง'],['ใกล้','ไกล'],['ดัง','เบา']];
+const KQ2SYL=[['ช้าง',1],['ปลา',1],['ทะเล',2],['แตงโม',2],['ดินสอ',2],['กระต่าย',2],['รถไฟ',2],['เครื่องบิน',2],['นาฬิกา',3],['สับปะรด',3],['จักรยาน',3],['มะละกอ',3]];
+const KQ2PL=[['cat','cats','🐱'],['dog','dogs','🐶'],['apple','apples','🍎'],['car','cars','🚗'],['book','books','📚'],['box','boxes','📦'],['bus','buses','🚌'],['fox','foxes','🦊'],['ball','balls','⚽'],['duck','ducks','🦆']];
+const KQ2EOPP=[['big','small'],['hot','cold'],['happy','sad'],['up','down'],['fast','slow'],['open','closed'],['tall','short'],['day','night'],['wet','dry'],['full','empty']];
+const KQ2WEA=[['sunny','☀️','แดดออก','晴天'],['rainy','🌧️','ฝนตก','下雨'],['cloudy','☁️','มีเมฆ','多云'],['snowy','❄️','หิมะตก','下雪'],['windy','🌬️','ลมแรง','刮风']];
+const KQ2JOB=[['doctor','👩‍⚕️'],['teacher','👩‍🏫'],['farmer','👨‍🌾'],['police officer','👮'],['firefighter','👨‍🚒'],['cook','👨‍🍳'],['pilot','👨‍✈️']];
+const KQ2VERB=[['run','🏃'],['swim','🏊'],['sleep','😴'],['eat','🍽️'],['read','📖'],['sing','🎤'],['dance','💃'],['ride a bike','🚴']];
+const KQ2FAM=[['mother','👩'],['father','👨'],['brother','👦'],['sister','👧'],['grandma','👵'],['grandpa','👴'],['baby','👶']];
+const KQ2N=['eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const KQ2MON=[['มกราคม','January','一月'],['กุมภาพันธ์','February','二月'],['มีนาคม','March','三月'],['เมษายน','April','四月'],['พฤษภาคม','May','五月'],['มิถุนายน','June','六月'],['กรกฎาคม','July','七月'],['สิงหาคม','August','八月'],['กันยายน','September','九月'],['ตุลาคม','October','十月'],['พฤศจิกายน','November','十一月'],['ธันวาคม','December','十二月']];
+const KQ2DAYE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function kqGen2(s){const R=Math.random,pk=a=>a[Math.floor(R()*a.length)],ri=(a,b)=>a+Math.floor(R()*(b-a+1)),oth=(arr,ex,n)=>kqPick(arr.filter(v=>v!==ex),n||2);
+  if(s==='ma'){const t=pk(['add','add','sub','sub','mul','mul','div','place','cmp','odd','clock','money','len','skip','word']);
+    if(t==='add'){const big=R()<.4,a=big?ri(100,499):ri(12,79),b=big?ri(100,399):ri(11,89-0);const n=a+b;return{s,th:`${a} + ${b} = ?`,en:`${a} + ${b} = ?`,zh:`${a} + ${b} = ?`,pic:'',o:[String(n),String(n+10),String(n-1)]};}
+    if(t==='sub'){const big=R()<.4,a=big?ri(300,999):ri(30,99),b=big?ri(100,a-50):ri(11,a-5);const n=a-b;return{s,th:`${a} − ${b} = ?`,en:`${a} − ${b} = ?`,zh:`${a} − ${b} = ?`,pic:'',o:[String(n),String(n+10),String(n+1)]};}
+    if(t==='mul'){const a=pk([2,2,3,4,5,5,10]),b=ri(2,a===10?9:6),n=a*b,pic=b<=5&&a<=5?Array(b).fill('🍎'.repeat(a)).join(' '):'';return{s,th:pic?`มี ${b} กลุ่ม กลุ่มละ ${a} รวมเท่าไร? (${b} × ${a})`:`${b} × ${a} = ?`,en:`${b} × ${a} = ?`,zh:`${b} × ${a} = ?`,pic,o:[String(n),...kqNear(n,1,100).slice(0,1),String(a+b)].filter((v,i,A)=>A.indexOf(v)===i).concat([String(n+a)]).slice(0,3)};}
+    if(t==='div'){const k=ri(2,5),each=ri(2,5),tot=k*each;return{s,th:`ขนม ${tot} ชิ้น แบ่งให้เพื่อน ${k} คน เท่า ๆ กัน ได้คนละกี่ชิ้น?`,en:`Share ${tot} sweets equally with ${k} friends. How many each?`,zh:`${tot}块糖平分给${k}个朋友，每人几块？`,pic:'🍬'.repeat(Math.min(tot,20)),o:[String(each),...kqNear(each,1,12)]};}
+    if(t==='place'){const n=ri(101,989),h=Math.floor(n/100),te=Math.floor(n/10)%10,o=n%10;if(R()<.5){const ds=[...new Set([h,te,o])];if(ds.length<3)return kqGen2(s);return{s,th:`เลข ${n} หลักร้อยคือเลขอะไร?`,en:`In ${n}, which digit is in the hundreds place?`,zh:`${n}的百位上是几？`,pic:'',o:[String(h),String(te),String(o)]};}
+      return{s,th:`${h} ร้อย ${te} สิบ ${o} หน่วย คือเลขอะไร?`,en:`${h} hundreds, ${te} tens, ${o} ones = ?`,zh:`${h}个百、${te}个十、${o}个一是多少？`,pic:'',o:[String(n),String(o*100+te*10+h),String(h*100+o*10+te)].filter((v,i,A)=>A.indexOf(v)===i).concat([String(n+100)]).slice(0,3)};}
+    if(t==='cmp'){const v=kqPick([...Array(899).keys()].map(i=>i+100),3).sort((a,b)=>a-b),big=R()<.5,ans=big?v[2]:v[0];return{s,th:big?'เลขไหนมากที่สุด?':'เลขไหนน้อยที่สุด?',en:big?'Which number is the biggest?':'Which number is the smallest?',zh:big?'哪个数最大？':'哪个数最小？',pic:'',o:[String(ans),...v.filter(x=>x!==ans).map(String)]};}
+    if(t==='odd'){const ev=R()<.5,a=ri(5,48)*2+(ev?0:1),w=[ri(5,48)*2+(ev?1:0),ri(5,48)*2+(ev?1:0)];if(w[0]===w[1])w[1]+=2;return{s,th:ev?'เลขไหนเป็นเลขคู่?':'เลขไหนเป็นเลขคี่?',en:ev?'Which number is even?':'Which number is odd?',zh:ev?'哪个是双数？':'哪个是单数？',pic:'',o:[String(a),...w.map(String)]};}
+    if(t==='clock'){const h=ri(1,12),half=R()<.5,e=String.fromCodePoint((half?0x1F55C:0x1F550)+h-1),f=(hh,m)=>hh+':'+(m?'30':'00');const w=[f(h,!half),f(h%12+1,half)];return{s,th:'นาฬิกาบอกเวลาเท่าไร?',en:'What time is it?',zh:'现在几点？',pic:e,o:[f(h,half),...w]};}
+    if(t==='money'){if(R()<.4)return{s,th:'1 บาท เท่ากับกี่สตางค์?',en:'1 baht = how many satang?',zh:'1泰铢等于多少萨当？',pic:'🪙',o:['100','10','50']};const p=ri(3,18),pay=p<10?10:20;return{s,th:`ขนมราคา ${p} บาท จ่าย ${pay} บาท ได้เงินทอนกี่บาท?`,en:`A snack costs ${p} baht. You pay ${pay}. Change?`,zh:`零食${p}泰铢，付${pay}泰铢，找回多少？`,pic:'💵',o:[String(pay-p),...kqNear(pay-p,0,20)]};}
+    if(t==='len'){if(R()<.4)return{s,th:'1 เมตร เท่ากับกี่เซนติเมตร?',en:'1 metre = how many centimetres?',zh:'1米等于多少厘米？',pic:'📏',o:['100','10','1000']};const a=pk([10,15,20,30]),k=ri(2,3);return{s,th:`ไม้ยาว ${a} ซม. ${k} อัน ต่อกันยาวกี่ ซม.?`,en:`${k} sticks, each ${a} cm long, end to end = ? cm`,zh:`${k}根${a}厘米的木棍连起来有多少厘米？`,pic:'📏'.repeat(k),o:[String(a*k),String(a+k),String(a*k+10)]};}
+    if(t==='skip'){const st=pk([2,5,10,100]),a=st*ri(1,5),seq=[a,a+st,a+2*st,a+3*st],n=a+4*st;return{s,th:`${seq.join(', ')}, ? ต่อไปคือเลขอะไร?`,en:`${seq.join(', ')}, … what comes next?`,zh:`${seq.join('、')}，下一个是几？`,pic:'',o:[String(n),String(n+1),String(n+st)]};}
+    const it=pk([['ไข่','ฟอง','eggs','个鸡蛋','🥚'],['ส้ม','ลูก','oranges','个橙子','🍊'],['ดินสอ','แท่ง','pencils','支铅笔','✏️']]),a=ri(20,60),b=ri(5,a-8);return{s,th:`มี${it[0]} ${a} ${it[1]} ใช้ไป ${b} ${it[1]} เหลือกี่${it[1]}?`,en:`There are ${a} ${it[2]}. ${b} are used. How many are left?`,zh:`有${a}${it[3]}，用掉${b}个，还剩几个？`,pic:it[4],o:[String(a-b),String(a+b),String(a-b+10)]};}
+  if(s==='th'){const t=pk(['sak','sak','cls','cls','kw','grp','tone','opp','syl']);
+    if(t==='sak'){const M=pk(KQ2SAK),w=pk(M[1]),ws=kqPick(KQ2SAK.filter(x=>x!==M),2);return{s,th:`คำว่า “${w}” มีตัวสะกดมาตราไหน?`,en:`“${w}”: which Thai final-sound group?`,zh:`“${w}”属于哪个尾音组？`,pic:'',o:[M[0],ws[0][0],ws[1][0]],x:`${w} ${M[0]}`};}
+    if(t==='cls'){const C=pk(KQ2CLS),n=ri(2,5),ws=[...new Set(KQ2CLS.map(c=>c[1]).filter(v=>v!==C[1]))];const w=kqPick(ws,2);return{s,th:`${C[0]} ${n} ___ ใช้ลักษณนามอะไร?`,en:`Which Thai counting word goes with “${C[0]}”?`,zh:`“${C[0]}”用哪个泰语量词？`,pic:C[2],o:[C[1],w[0],w[1]],x:`${C[0]} ${n} ${C[1]}`};}
+    if(t==='kw'){const w=pk(KQ2KW),n=kqPick(KQ2NKW,2);return{s,th:'คำไหนเป็นคำควบกล้ำ?',en:'Which word has a consonant cluster?',zh:'哪个词有复合辅音？',pic:'',o:[w,n[0],n[1]]};}
+    if(t==='grp'){const g=pk([[KQ2MID,'อักษรกลาง'],[KQ2HIGH,'อักษรสูง'],[KQ2LOW,'อักษรต่ำ']]),ch=pk([...g[0]]);return{s,th:`ตัว “${ch}” เป็นอักษรหมู่ไหน?`,en:`Which class is the Thai letter “${ch}”?`,zh:`泰文字母“${ch}”属于哪一组？`,pic:ch,o:[g[1],...['อักษรกลาง','อักษรสูง','อักษรต่ำ'].filter(v=>v!==g[1])]};}
+    if(t==='tone'){const T=pk(KQ2TONE),w=['ไม้เอก','ไม้โท','ไม้ตรี','ไม้จัตวา'].filter(v=>v!==T[1]);return{s,th:`คำว่า “${T[0]}” ใช้วรรณยุกต์อะไร?`,en:`Which tone mark is in “${T[0]}”?`,zh:`“${T[0]}”用的是哪个声调符号？`,pic:'',o:[T[1],...kqPick(w,2)]};}
+    if(t==='opp'){const P=pk(KQ2OPP),rev=R()<.5,a=rev?P[1]:P[0],b=rev?P[0]:P[1],w=kqPick(KQ2OPP.filter(x=>x!==P).flat(),2);return{s,th:`คำตรงข้ามของ “${a}” คือคำไหน?`,en:`The opposite of “${a}” is…?`,zh:`“${a}”的反义词是？`,pic:'',o:[b,w[0],w[1]]};}
+    const S2=pk(KQ2SYL),n=S2[1];return{s,th:`คำว่า “${S2[0]}” มีกี่พยางค์?`,en:`How many syllables in “${S2[0]}”?`,zh:`“${S2[0]}”有几个音节？`,pic:'',o:[String(n),...[1,2,3,4].filter(v=>v!==n).slice(0,2).map(String)]};}
+  if(s==='en'){const t=pk(['pl','opp','wea','job','verb','fam','num','day']);
+    if(t==='pl'){const P=pk(KQ2PL),bad=P[1].endsWith('es')?P[0]+'s':P[0]+'es';return{s,th:`one ${P[0]}, two ___?`,en:`One ${P[0]}, two ___?`,zh:`one ${P[0]}，two ___？`,pic:P[2]+P[2],o:[P[1],P[0],bad]};}
+    if(t==='opp'){const P=pk(KQ2EOPP),rev=R()<.5,a=rev?P[1]:P[0],b=rev?P[0]:P[1],w=kqPick(KQ2EOPP.filter(x=>x!==P).flat(),2);return{s,th:`คำตรงข้ามของ “${a}” คือ?`,en:`The opposite of “${a}” is…?`,zh:`“${a}”的反义词是？`,pic:'',o:[b,w[0],w[1]]};}
+    if(t==='wea'){const W=pk(KQ2WEA),w=kqPick(KQ2WEA.filter(x=>x!==W),2);return{s,th:'อากาศเป็นอย่างไร? ตอบเป็นภาษาอังกฤษ',en:'What is the weather like?',zh:'天气怎么样？用英语回答',pic:W[1],o:[W[0],w[0][0],w[1][0]]};}
+    if(t==='job'){const J=pk(KQ2JOB),w=kqPick(KQ2JOB.filter(x=>x!==J),2);return{s,th:'อาชีพนี้ภาษาอังกฤษคืออะไร?',en:'Who is this?',zh:'这个职业用英语怎么说？',pic:J[1],o:[J[0],w[0][0],w[1][0]]};}
+    if(t==='verb'){const V=pk(KQ2VERB),w=kqPick(KQ2VERB.filter(x=>x!==V),2);return{s,th:'ภาพนี้กำลังทำอะไร? I can ___',en:'I can ___',zh:'他在做什么？I can ___',pic:V[1],o:[V[0],w[0][0],w[1][0]]};}
+    if(t==='fam'){const F=pk(KQ2FAM),w=kqPick(KQ2FAM.filter(x=>x!==F),2);return{s,th:'คนนี้ภาษาอังกฤษเรียกว่าอะไร?',en:'Who is this in the family?',zh:'这是家里的谁？用英语说',pic:F[1],o:[F[0],w[0][0],w[1][0]]};}
+    if(t==='num'){const i=ri(0,9),w=kqPick(KQ2N.filter((_,k)=>k!==i),2);return{s,th:`เลข ${11+i} ภาษาอังกฤษคือ?`,en:`How do you say ${11+i} in English?`,zh:`${11+i}用英语怎么说？`,pic:'',o:[KQ2N[i],w[0],w[1]]};}
+    const i=ri(0,6),j=(i+1)%7,w=kqPick(KQ2DAYE.filter((_,k)=>k!==j&&k!==i),2);return{s,th:`วันถัดจาก ${KQ2DAYE[i]} คือวันอะไร?`,en:`What day comes after ${KQ2DAYE[i]}?`,zh:`${KQ2DAYE[i]}的后一天是？`,pic:'📅',o:[KQ2DAYE[j],w[0],w[1]]};}
+  if(s==='hi'){const t=pk(['mon','mon','unit','unit']);
+    if(t==='mon'){const i=ri(0,11),nx=R()<.6,j=nx?(i+1)%12:(i+11)%12,w=kqPick(KQ2MON.filter((_,k)=>k!==j&&k!==i),2);return{s,th:nx?`เดือนถัดจาก ${KQ2MON[i][0]} คือเดือนอะไร?`:`เดือนก่อน ${KQ2MON[i][0]} คือเดือนอะไร?`,en:nx?`Which month comes after ${KQ2MON[i][1]}?`:`Which month comes before ${KQ2MON[i][1]}?`,zh:nx?`${KQ2MON[i][2]}的下一个月是？`:`${KQ2MON[i][2]}的前一个月是？`,pic:'🗓️',o:[KQ2MON[j][0],w[0][0],w[1][0]]};}
+    const U=pk([['1 สัปดาห์ มีกี่วัน?','How many days are in a week?','一个星期有几天？','7',['5','10']],['1 ปี มีกี่เดือน?','How many months are in a year?','一年有几个月？','12',['10','7']],['1 วัน มีกี่ชั่วโมง?','How many hours are in a day?','一天有几个小时？','24',['12','60']],['1 ชั่วโมง มีกี่นาที?','How many minutes are in an hour?','一小时有几分钟？','60',['100','24']],['1 ปี มีประมาณกี่วัน?','About how many days are in a year?','一年大约有多少天？','365',['100','30']]]);return{s,th:U[0],en:U[1],zh:U[2],pic:'⏰',o:[U[3],...U[4]]};}
+  return null;}
+function kq2Q(s,K){K.q2used=K.q2used||{};const gen=['ma','th','en','hi'].includes(s);let bank=KQB2.filter(b=>b.s===s&&!K.q2used[b.id]);if(!bank.length&&!gen){KQB2.filter(b=>b.s===s).forEach(b=>delete K.q2used[b.id]);bank=KQB2.filter(b=>b.s===s);}
+  let q=null;if(bank.length&&(!gen||Math.random()<.25))q=Object.assign({},bank[Math.floor(Math.random()*bank.length)]);else if(gen)q=kqGen2(s);if(!q||!q.o||q.o.length<3||new Set(q.o.slice(0,3)).size<3)return null;if(q.id)K.q2used[q.id]=1;
+  const opts=q.o.slice(0,3).map((v,i)=>({v,ok:i===0}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}q.opts=opts.map(o=>o.v);q.a=opts.findIndex(o=>o.ok);q.s=s;return q;}
+function kqSel(){const S=KT.S,all=Object.keys(KQSUB),a=Array.isArray(S.qsub)?S.qsub.filter(k=>all.includes(k)):[];return a.length?a:all;}
+
+function kqNext(ti){const K=KT,age=K.S.qage||'7',sel=kqSel();
+  if(age==='4'||age==='6'){K.qused2=K.qused2||{};const base=fqMixList(age).flatMap(k=>k==='safe6'?['health','safe','feel','k:he']:[k]).filter(k=>k!=='pos'&&k!=='lr');
+    for(let g=0;g<24;g++){const s=sel[Math.floor(Math.random()*sel.length)];let cs=base.filter(k=>fqToKs(k)===s);if(!cs.length)cs=['k:'+s];const q=fqQuestion(cs[Math.floor(Math.random()*cs.length)],K.qused2,true);if(q){const ks=fqToKs(q.c);q.s=KQSUB[ks]?ks:s;return q;}}}
+  if(age==='8'){for(let g=0;g<40;g++){const q=kq2Q(sel[Math.floor(Math.random()*sel.length)],K);if(q)return q;}}
+  const T=KTS[ti],foc=(T.subj||['ma','th','sc']).filter(k=>sel.includes(k)),all=sel;K.qused=K.qused||{};const rec=K.S.qrec||(K.S.qrec=[]);
+  for(let g=0;g<30;g++){const s=Math.random()<.65&&foc.length?foc[Math.floor(Math.random()*foc.length)]:all[Math.floor(Math.random()*all.length)];let q=null;
+    let bank=KQB.filter(b=>b.s===s&&!rec.includes(b.id)&&!K.qused[b.id]);if(!bank.length)bank=KQB.filter(b=>b.s===s&&!K.qused[b.id]);if(!bank.length)bank=KQB.filter(b=>b.s===s);const gen=['ma','th','en','hi'].includes(s);if(bank.length&&(!gen||Math.random()<.45))q=Object.assign({},bank[Math.floor(Math.random()*bank.length)]);else if(gen)q=kqGen(s,ti);if(!q)continue;
     if(q.id){K.qused[q.id]=1;rec.push(q.id);if(rec.length>60)rec.shift();}
     const opts=q.o.map((v,i)=>({v,ok:i===0}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}q.opts=opts.map(o=>o.v);q.a=opts.findIndex(o=>o.ok);return q;}
   return Object.assign({},KQB[0],{opts:KQB[0].o.slice(),a:0});}
@@ -9375,7 +9534,7 @@ Object.assign(FQC,{n20:['🔢','นับเลข 1–20','Numbers to 20','数�
  'k:he':['💪','สุขศึกษา','Health','健康'],'k:ar':['🎨','ศิลปะ ดนตรี','Arts & Music','艺术音乐'],'k:wo':['🧹','งานบ้านและเทคโนโลยี','Life Skills & Tech','生活与科技'],'k:iq':['🧠','เชาวน์ปัญญา','Thinking','思维'],mix7:['🏆','รวมทุกเรื่อง ป.1','P.1 Challenge','一年级综合']});
 const FQS6=['n20','add10','sub10','cmp','ord','coin','th44','vow','opp','abc','enw','body','life','ani6','ana','lr','safe6','mix6'];
 const FQS7=['n100','add20','sub20','word','money','clock','tone','rhyme','k:th','spell','k:sc','k:so','k:hi','k:he','k:ar','k:wo','k:iq','mix7'];
-const FQAGE={4:FQS,6:FQS6,7:FQS7},FQAGEN={4:['🐣','4–5 ขวบ','Age 4–5','4–5岁'],6:['🐥','6 ขวบ','Age 6','6岁'],7:['🦅','7 ขวบ (ป.1)','Age 7 (P.1)','7岁（一年级）']};
+const FQAGE={4:FQS,6:FQS6,7:FQS7},FQAGEN={4:['🐣','อ.1–2','K1–2','幼儿园','อนุบาล 1 ถึง 2'],6:['🐥','อ.3','K3','幼儿园大班','อนุบาล 3'],7:['🦅','ป.1','Grade 1','一年级','ประถม 1'],8:['🚀','ป.2','Grade 2','二年级','ประถม 2']};
 const FQB2=`body|ส่วนไหนของร่างกายใช้มองเห็น?|Which part do we see with?|我们用哪个部位看？|👁️|👂|👃
 body|ส่วนไหนของร่างกายใช้ฟังเสียง?|Which part do we hear with?|我们用哪个部位听？|👂|👁️|✋
 body|ส่วนไหนของร่างกายใช้ดมกลิ่น?|Which part do we smell with?|我们用哪个部位闻？|👃|👂|🦶
@@ -9468,7 +9627,7 @@ function fqSchoolUI(){const S=FM.S,age=fqAge(),L=FQAGE[age],sc=fqProg(age),tot=O
    <p class="fmsub">🦉 ${LZ('Pick a stage! 5 questions each.','选一关！每关5道题。')} · เลือกด่าน ด่านละ 5 ข้อ · ⭐ ${tot}/${L.length*3}</p>
    <div class="fqmap">${L.map((k,i)=>{const n=i+1,lock=n>sc.unl,st=sc.st[n]||0,C=FQC[k.replace(/[12]$/,'')]||FQC.mix;return`<button data-s="${n}" ${lock?'disabled':''} class="${n===sc.unl&&!st?'next':''}"><em>${lock?'🔒':C[0]}</em><b>${LZ('Stage','第')} ${n}${LZ('','关')}</b><small>${C[1]}</small><i>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</i></button>`;}).join('')}</div>
    ${sc.unl>L.length?`<button class="fmbtn" id="fqEnd" style="display:block;margin:10px auto 0">🎲 ${LZ('Bonus stage (mixed)','奖励关（综合）')} · ด่านพิเศษ</button>`:''}`,m=>{
-    m.querySelectorAll('button[data-age]').forEach(b=>b.onclick=()=>{S.schoolAge=b.dataset.age;fmSaveSoon();fxTone({f:[500,800],d:.15,v:.08});const A=FQAGEN[S.schoolAge];fmTalk('ด่านความรู้สำหรับเด็ก '+A[1],A[2]+' stages',A[3]+'的关卡');fqSchoolUI();});
+    m.querySelectorAll('button[data-age]').forEach(b=>b.onclick=()=>{S.schoolAge=b.dataset.age;fmSaveSoon();fxTone({f:[500,800],d:.15,v:.08});const A=FQAGEN[S.schoolAge];fmTalk('ด่านความรู้สำหรับเด็ก '+(A[4]||A[1]),A[2]+' stages',A[3]+'的关卡');fqSchoolUI();});
     m.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>fqStage(+b.dataset.s));if($('fqEnd'))$('fqEnd').onclick=()=>fqStage(L.length+1);});
   if(!FM.fqSaid){FM.fqSaid=1;fmTalk('ครูฮูกมีด่านความรู้ เลือกด่านเลยนะ','Teacher Owl has quiz stages! Pick one!','猫头鹰老师有闯关题！选一关吧！');}}
 function fqStage(n){const age=fqAge(),L=FQAGE[age],mixK=age==='4'?'mix':'mix'+age,k=n>L.length?mixK:L[n-1],used={},qs=[];for(let i=0;i<5;i++){const q=fqQuestion(k,used);if(q)qs.push(q);}const C=FQC[k.replace(/[12]$/,'')]||FQC.mix;
