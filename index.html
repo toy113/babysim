@@ -1003,6 +1003,37 @@ body.scion #toast{z-index:40}
 .hfdel{margin-top:6px}.hfdel:disabled{opacity:.4}
 .hfskip{position:absolute;right:8px;top:8px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;box-shadow:0 2px 0 #ddd;font-size:16px}
 .card.hfstart{background:linear-gradient(#fff3bf,#ffd166)}
+/* --- layout cleanup --- */
+#mapctl{position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 150px);display:flex;flex-direction:column;gap:8px;z-index:3}
+#mapctl button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 3px 0 rgba(0,0,0,.15);font-size:19px;display:flex;align-items:center;justify-content:center;border:0;padding:0}
+#mapctl button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+#drive.on~#mapctl,body.cam #mapctl,body.trk #mapctl{display:none}
+body.m-look #tabs,body.m-look #subtabs,body.m-look #items,body.m-rm #tabs,body.m-rm #subtabs,body.m-rm #items{display:none!important}
+#tools{justify-content:space-between}
+.tab.grpb{background:#6c5ce7;color:#fff;width:76px;box-shadow:0 3px 0 #4b3bc4}
+.tab.grpb small{max-width:74px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cgc{border:3px solid #ece8ff;background:#f8f6ff;border-radius:22px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;border-bottom-width:6px;font:inherit;min-width:0}
+.cgc.on{border-color:#6c5ce7;background:#efeaff}
+.cgc:last-child:nth-child(odd){grid-column:1/-1}
+.cgc span{font-size:46px;line-height:1.1}.cgc b{font-size:18px}.cgc i{font-style:normal;font-size:12.5px;color:#7a6a99}
+.cgc small{font-size:15px;margin-top:3px;letter-spacing:1px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fhub{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.fhub button{display:flex;align-items:center;gap:12px;border:3px solid;border-bottom-width:7px;border-radius:22px;padding:10px 14px;text-align:left;font:inherit}
+.fhub span{font-size:56px;line-height:1}.fhub b{display:block;font-size:21px}.fhub i{font-style:normal;font-size:13.5px;color:#555}
+.hubh{margin:12px 2px 0;font-size:16px}.hubh i{font-style:normal;font-size:13px;color:#7a6a99;font-weight:600}
+.gbhub.g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hubn{font-size:12.5px;color:#7a6a99;text-align:center;margin:8px 0 0}
+@media (orientation:landscape) and (max-height:520px){
+ #bottom{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;padding-top:6px}
+ #tools{flex:none;justify-content:flex-start}#tabs{flex:1;min-width:0;margin-top:0}
+ #subtabs{flex-basis:100%;margin-top:4px}#items{flex-basis:100%;margin-top:6px}
+ .tool{height:50px;min-width:56px;padding:0 6px;border-radius:15px}.tool .ti{font-size:22px}.tool small{font-size:11px}.tool.sm{width:40px;min-width:40px;height:40px}
+ .tab{width:58px;height:50px;border-radius:14px}.tab .ti{font-size:22px}.tab small{font-size:9.5px;max-width:56px}.tab.grpb{width:64px}.tab.on{transform:scale(1.04)}
+ .sub{padding:6px 11px;font-size:13px}
+ .card{width:80px;height:84px;border-radius:16px}.card .em{font-size:34px}.card .pimg{width:52px;height:52px}.card .nm{font-size:11px}
+ #mapctl{flex-direction:row;top:calc(env(safe-area-inset-top) + 12px);right:112px}#mapctl button{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
@@ -1035,9 +1066,6 @@ body.scion #toast{z-index:40}
     <button class="tool on" data-mode="build"><span class="ti">🔨</span><small data-l="Build|建造">Build</small></button>
     <button class="tool wand" data-mode="wand"><span class="ti">🪄</span><small data-l="Magic|魔法">Magic</small></button>
     <button class="tool rm" data-mode="remove"><span class="ti">🧹</span><small data-l="Remove|清除">Remove</small></button>
-    <button class="tool sm" id="zOut">➖</button>
-    <button class="tool sm" id="zIn">➕</button>
-    <button class="tool sm" id="bHome" title="Go to park">🎯</button>
     <button class="tool sm" id="bFold">▾</button>
   </div>
   <div id="tabs"></div>
@@ -1050,6 +1078,7 @@ body.scion #toast{z-index:40}
   <div id="joy"><div id="knob"></div></div>
   <div id="dbtns"><button class="dbtn" id="bHorn">📯</button><button class="dbtn big" id="bSpecial"><span id="spIcon">🚨</span><small id="spLbl">Siren</small></button></div>
 </div>
+<div id="mapctl"><button id="zIn" title="Zoom in">➕</button><button id="zOut" title="Zoom out">➖</button><button id="bHome" title="Go to park">🎯</button></div>
 <div id="quest"><button id="qSpeak">🔊</button><div id="qText"></div><span class="qstar" id="qStars">⭐ 0</span><button id="qHint">💡</button><button id="qClose">✖</button></div>
 <div id="wcard"></div>
 <div id="math"><div class="mbox">
@@ -3087,12 +3116,12 @@ function cookDone(){const C=CK,r=C.r;COOKP[r[0]]=1;try{LS.set('bpb_cook',JSON.st
   openModal(h);if($('ckn'))$('ckn').onclick=()=>cookStart(C.i+1);$('cka').onclick=()=>cookStart(C.i);$('ckm').onclick=()=>{CK=null;openKitchen();};}
 
 // ---------- LEARNING HUB ----------
-const LTILES=[['why','🌦️','Why? How Nature Works','为什么？大自然的秘密','#d0f4de'],['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a'],['kmath','🧮','Math School + − × ÷','数学学校 + − × ÷','#ffe8cc'],['dig','🚜','Dig Site','工地','#ffe8a3']];
-const LHANDLERS=()=>({why:()=>{closeModal();sciOpen();},code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit,kmath:kmMenu,dig:digOpen});
+const LTILES=[['why','🌦️','Why? How Nature Works','为什么？大自然的秘密','#d0f4de'],['code','🤖','Coding Games','编程游戏','#e0f2ff'],['body','🧍','My Body','我的身体','#ffe5ec'],['cook','🍳','Little Chef','小厨师','#fff6e5'],['brush','🪥','Brush Teeth','刷牙','#e0fbfc'],['feel','😊','Feelings','情绪','#fff3b0'],['money','🪙','Coin Shop','硬币商店','#fef3c7'],['safe','🚦','Safety Heroes','安全小英雄','#ffe5d9'],['time','⏰','Time & Routines','时间和日常','#e9ecef'],['abc','🔤','Letters ก–ฮ A–Z','字母 ก–ฮ A–Z','#e0f2ff'],['recycle','♻️','Sort the Trash','垃圾分类','#d8f3dc'],['memory','🧠','Memory Match','记忆翻牌','#ede7f6'],['music','🎵','Music Time','音乐时间','#ffe5ec'],['homes','🐾','Animal Homes','动物的家','#e9f5db'],['hidden','🔍','Find It!','找东西','#fff0f3'],['flags','🏳️','Flags','国旗','#e8f7ff'],['wmap','🗺️','World Flag Map','世界国旗地图','#d7f0ff'],['lab','🧪','Science Lab','科学实验室','#f3e8ff'],['bridge','🏗️','Bridge Builder','造桥师','#fde68a'],['dentist','🦷','Little Dentist','小牙医','#e0fbfc'],['opp','↔️','Opposites','反义词','#fff3b0'],['share','🍪','Fair Share','平均分','#ffe8cc'],['maze','🧭','Maze','迷宫','#d8f3dc'],['space','🚀','Space Trip','太空旅行','#e0d4ff'],['story','📖','Story Maker','编故事','#fde2e4'],['tidy','🧹','Tidy Up','收拾房间','#e2ece9'],['spot','🔎','Spot the Difference','找不同','#dfe7fd'],['lemon','🍋','Lemonade Stand','柠檬水小摊','#fff3b0'],['sounds','🐮','Animal Sounds','动物叫声','#e9f5db'],['math','🔢','Math Fun','数学乐园','#ccf5f0'],['pass','🛂','Passport','护照','#e8f7ff'],['speak','🗣️','Say It','跟我说','#e0f2ff'],['daily','🌱','Daily Plant','每日植物','#d8f3dc'],['gift','🎁','Gift Wrap','包礼物','#ffe5ec'],['traffic','🚦','Traffic Cop','交通警察','#e9ecef'],['laundry','🧺','Laundry Day','洗衣日','#e0fbfc'],['satit','🏫','P.1 Exam Prep','小学入学准备','#fde68a'],['kmath','🧮','Math School + − × ÷','数学学校 + − × ÷','#ffe8cc'],['dig','🚜','Dig Site','工地','#ffe8a3']];
+const LHANDLERS=()=>({why:()=>{closeModal();sciOpen();},code:openCode,body:()=>{BX.mode='learn';BX.sel=null;openBody();},cook:openKitchen,brush:openBrush,feel:openFeel,money:openMoney,safe:openSafety,time:openTime,abc:openABC,recycle:openRecycle,memory:openMemory,music:openMusic,homes:openHomes,hidden:openHidden,flags:openFlags,wmap:()=>{closeModal();wmOpen();},lab:openLab,bridge:()=>openBridge(),dentist:openDentist,opp:openOpp,share:()=>openShare(),maze:openMazeHub,space:openSpace,story:openStory,tidy:openTidy,spot:()=>openSpot(1),lemon:openLemon,sounds:openSounds,math:()=>{closeModal();$('bMath').click();},pass:openPassport,speak:openSpeak,daily:openDaily,gift:openGift,traffic:openTraffic,laundry:openLaundry,satit:openSatit,kmath:kmMenu,dig:digOpen});
 const LBOXES=[['satit','🏫','P.1 Exam Prep (Thai)','泰国小一入学准备','#fde68a',['satit']],['num','🔢','Numbers & Money','数字和钱','#ccf5f0',['kmath','math','money','share','lemon','time']],
  ['word','🔤','Words & Stories','文字和故事','#e0f2ff',['abc','story','opp','sounds','speak']],
  ['think','🧠','Puzzles','动脑筋','#ede7f6',['code','memory','maze','hidden','spot','bridge','tidy','laundry','gift']],
- ['sci','🔬','Science & World','科学和世界','#e9f5db',['why','lab','space','homes','recycle','flags','daily','pass']],
+ ['sci','🔬','Science & World','科学和世界','#e9f5db',['why','wmap','flags','pass','lab','space','homes','recycle','daily']],
  ['me','❤️','Me & Safety','我和安全','#ffe5ec',['body','brush','dentist','feel','safe','traffic']],
  ['make','🎨','Make & Play','动手玩','#fff3b0',['dig','music','cook']]];
 let LBOX=null;
@@ -6411,7 +6440,7 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 function sayName(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;
   const u=new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g,'').replace(/&/g,' and ').replace(/MEGA/g,'Mega').replace(/LEGO/g,'Lego').trim());
   u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.92;u.pitch=1.15;u.volume=1;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;ttsSpeak(u,1);}catch(e){}}
-function setMode(m){if(TB&&m!=='build')trExit();const was=mode;mode=m;document.querySelectorAll('.tool[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if((was==='wand')!==(m==='wand')){renderTabs();renderItems();}if(m==='wand'){toast('🪄 Pick a magic word, then tap something!');}}
+function setMode(m){if(TB&&m!=='build')trExit();const was=mode;mode=m;document.body.classList.toggle('m-look',m==='look');document.body.classList.toggle('m-rm',m==='remove');document.querySelectorAll('.tool[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if((was==='wand')!==(m==='wand')){renderTabs();renderItems();}if(m==='wand'){toast('🪄 Pick a magic word, then tap something!');}}
 document.querySelectorAll('.tool[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);snd(600,.06,'triangle',.08,1.2);});
 $('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(.8);
 $('bHome').onclick=goHome;
@@ -6435,8 +6464,23 @@ $('bSave').onclick=openSave;
 $('stCollect').onclick=openCollection;
 $('title').onclick=openSave;
 
-function renderTabs(){$('tabs').innerHTML=CATS.map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'"><span class="ti">'+c.icon+'</span><small>'+c.name+'</small></button>').join('');
-  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;{const cc=CATS.find(x=>x.id===curCat);if(cc)sayName(cc.name);}if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
+const CGRP=[['rides','🎢','สวนสนุก','Rides','游乐设施',['mega','thrill','family','water','kids','space','fantasy','future']],
+ ['animals','🐾','สัตว์','Animals','动物',['pathani','pets','critters','animals','zoo']],
+ ['people','👥','คนและฮีโร่','People','人物',['people','chars','famous','music','sports']],
+ ['town','🏘️','เมือง','Town','城镇',['town','vehicles','things','castles','eat','food']],
+ ['farm','🌾','ฟาร์ม','Farm','农场',['farm']],
+ ['world','🌍','รอบโลก','World','世界',['world','flags']],
+ ['make','🧱','ต่อและแต่ง','Build & Decor','搭建装饰',['ground','lego','toys','decor']]];
+const CGLAST={};
+function cgOf(id){return CGRP.find(g=>g[5].includes(id))||CGRP[CGRP.length-1];}
+function cgCats(g){const known=new Set(CGRP.flatMap(x=>x[5]));const ids=g[5].slice();if(g===CGRP[CGRP.length-1])for(const c of CATS)if(!known.has(c.id))ids.push(c.id);return ids.map(id=>CATS.find(c=>c.id===id)).filter(Boolean);}
+function cgPick(){const cur=cgOf(curCat)[0];
+  openModal(`<h2>📂 เลือกหมวด · ${LZ('Pick a group','选择类别')} <button class="x" onclick="closeModal()">✕</button></h2><div class="cgrid">${CGRP.map(g=>`<button class="cgc${g[0]===cur?' on':''}" data-g="${g[0]}"><span>${g[1]}</span><b>${g[2]}</b><i>${LZ(g[3],g[4])}</i><small>${cgCats(g).map(c=>c.icon).join('')}</small></button>`).join('')}</div>`);
+  sayName(LZ('Pick a group','选择类别'));
+  $('mbox').querySelectorAll('.cgc').forEach(b=>b.onclick=()=>{const g=CGRP.find(x=>x[0]===b.dataset.g);const cats=cgCats(g);CGLAST[cgOf(curCat)[0]]=curCat;curCat=CGLAST[g[0]]&&cats.some(c=>c.id===CGLAST[g[0]])?CGLAST[g[0]]:cats[0].id;
+    if(mode==='wand'||mode==='look'||mode==='remove')setMode('build');closeModal();sayName(LZ(g[3],g[4]));snd(660,.07,'triangle',.08,1.3);renderTabs();renderItems();$('items').scrollLeft=0;$('tabs').scrollLeft=0;});}
+function renderTabs(){const G=cgOf(curCat);$('tabs').innerHTML='<button class="tab grpb" id="grpBtn"><span class="ti">'+G[1]+'</span><small>'+G[2]+' ▾</small></button>'+cgCats(G).map(c=>'<button class="tab'+(c.id===curCat?' on':'')+'" data-c="'+c.id+'"><span class="ti">'+c.icon+'</span><small>'+c.name+'</small></button>').join('');$('grpBtn').onclick=()=>{snd(600,.06,'triangle',.08,1.2);cgPick();};
+  $('tabs').querySelectorAll('.tab[data-c]').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;{const cc=CATS.find(x=>x.id===curCat);if(cc)sayName(cc.name);}if(mode==='wand')mode='build',setMode('build');renderTabs();renderItems();$('items').scrollLeft=0;});
   const st=$('subtabs');st.classList.toggle('on',(curCat==='flags'||curCat==='town'||curCat==='things'||curCat==='lego'||curCat==='eat'||curCat==='toys'||curCat==='farm'||curCat==='world'||curCat==='famous')&&mode!=='wand');
   if(curCat==='lego'){st.innerHTML='<button class="sub" id="lSpin" style="background:#ffd23f;font-weight:800">🌀 Spin my LEGO</button><button class="sub" id="lRot">🔄 Turn piece</button>'+LCOLS.map(([n,c])=>'<button class="sub'+(n===legoCol?' on':'')+'" data-lc="'+n+'" style="display:flex;align-items:center;gap:5px"><span style="width:18px;height:18px;border-radius:50%;background:'+c+';border:2px solid rgba(0,0,0,.15);display:inline-block"></span>'+ZT(n)+'</button>').join('');
     st.querySelector('#lRot').onclick=()=>{legoRot=(legoRot+1)%4;sayName('Turn!');renderItems();};st.querySelector('#lSpin').onclick=spinLego;
@@ -8031,7 +8075,13 @@ function fmStall(t,night){const c=FM.cx;const pb=Math.abs(Math.sin(t*2))*2;fmE('
   const [sx,sy]=fmIso(10.8,V0-.15,104);c.fillStyle='#fff8e1';c.strokeStyle='#8d5524';c.lineWidth=2;c.beginPath();c.roundRect(sx-38,sy-12,76,22,8);c.fill();c.stroke();c.fillStyle='#8d5524';c.font='800 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('🐼 '+LZ('MARKET','市场'),sx,sy+4);
   if(fmSunday()){for(let k=0;k<8;k++){const [x,y]=fmIso(A0+k*st,V0-.15,90);c.fillStyle=['#ff595e','#ffca3a','#8ac926','#1982c4'][k%4];c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.lineTo(x,y+9);c.fill();}}
   if(FM.S.tut===3){const b=Math.abs(Math.sin(t*4))*4;c.drawImage(eimg('💬'),sx+30,sy-40-b,26,26);}}
-$('bFarm')&&($('bFarm').onclick=fmOpen);
+function farmHub(){openModal(`<h2>🌾 ฟาร์ม · ${LZ('Farms','农场')} <button class="x" onclick="closeModal()">✕</button></h2><div class="fhub">
+ <button id="fhBig" style="background:#e9f7d6;border-color:#b5e48c"><span>🐎</span><div><b>ฟาร์มของบุ๊ค</b><i>${LZ('Book’s Farm · ride, explore, level up','小布克的农场 · 骑马 探索 升级')}</i></div></button>
+ <button id="fhPark" style="background:#fff3d6;border-color:#ffd166"><span>🚜</span><div><b>ฟาร์มในสวน</b><i>${LZ('Farm in my park · plant, feed, bake','公园里的农场 · 种植 喂养 烘焙')}</i></div></button>
+ <button id="fhTown" style="background:#e7f0ff;border-color:#a5c8ff"><span>🏘️</span><div><b>เฮย์เดือน</b><i>${LZ('Hay Deuan · farm & town','Hay Deuan 农场小镇')}</i></div></button></div>`);
+  sayName(LZ('Which farm?','去哪个农场？'));
+  $('fhBig').onclick=()=>{closeModal();fmOpen();};$('fhPark').onclick=()=>{closeModal();hfGo();};$('fhTown').onclick=()=>{closeModal();twOpen();};}
+$('bFarm')&&($('bFarm').onclick=farmHub);
 
 // ---------- FARM WORLD (9x bigger): mountain & mine, orchard, rice fields, forest, ranch, meadow, village, lake & beach ----------
 const FMZ=[['mount',-12,-12,'⛰️','Mountain & Mine','山和矿洞','ภูเขาและเหมือง','#c2b59b'],['orch',0,-12,'🍎','Orchard','果园','สวนผลไม้','#97d06b'],['rice',12,-12,'🌾','Rice Fields','稻田','ทุ่งนา','#a9d46c'],
@@ -10008,8 +10058,8 @@ function gbOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=
   GB={on:true,S:gbLoad(),state:'menu',cv:$('gbCv'),cx:$('gbCv').getContext('2d'),tt:0,last:0,slot:0,score:[0,0],key:'',fx:[],proj:[],conf:[],deco:[],spr:new Map(),pl:null,time:0,fall:1,ff:getComputedStyle(document.body).fontFamily||'sans-serif',sat:0,sab:0};
   document.body.classList.add('gbon');gbResize();gbMenu();cancelAnimationFrame(gbRAF);gbRAF=requestAnimationFrame(gbLoop);gbSay('เพชรปะทะ','Gem Battle','宝石大作战');}
 function gbClose(){if(!GB)return;GB.on=false;cancelAnimationFrame(gbRAF);gbSave();GB.pl=null;$('gbMenu').className='';$('gb').classList.remove('play');document.body.classList.remove('gbon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
-function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><div class="gbhub"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button><button id="ghTown"><span>🏘️</span><b>เฮย์เดือน</b><i>${LZ('Hay Deuan · farm & town','Hay Deuan 农场小镇')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghFarm"><span>🚜</span><b>ฟาร์มของหนู</b><i>${LZ('My Farm · plant, feed, bake','我的农场 · 种植 喂养 烘焙')}</i></button><button id="ghWm"><span>🗺️</span><b>แผนที่ธงโลก</b><i>${LZ('World Flag Map','世界国旗地图')}</i></button></div><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
-  $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghTown').onclick=()=>{closeModal();twOpen();};$('ghAmath').onclick=()=>{closeModal();amOpen();};$('ghMn').onclick=()=>{closeModal();mnOpen();};$('ghDd').onclick=()=>{closeModal();ddOpen();};$('ghWm').onclick=()=>{closeModal();wmOpen();};$('ghFarm').onclick=()=>{hfGo();};$('ghX').onclick=closeModal;}
+function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><h4 class="hubh">🏁 แข่งและสู้กัน <i>${LZ('Race & battle','比赛对战')}</i></h4><div class="gbhub g2"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button></div><h4 class="hubh">🎲 ผจญภัยและเกมกระดาน <i>${LZ('Adventure & board games','冒险和棋盘游戏')}</i></h4><div class="gbhub"><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><p class="hubn">🌾 ${LZ('Farms are on the Farm button · World map is in Learn → Science & World','农场在「农场」按钮里 · 世界地图在「学习 → 科学和世界」')}</p><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
+  $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghAmath').onclick=()=>{closeModal();amOpen();};$('ghMn').onclick=()=>{closeModal();mnOpen();};$('ghDd').onclick=()=>{closeModal();ddOpen();};$('ghX').onclick=closeModal;}
 $('bKart')&&($('bKart').onclick=gamesHub);
 
 // ---------- ARCADE SHELL (Bubble Tanks + Splash Balloons): menu, pads, keys, loop, results ----------
