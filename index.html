@@ -1042,8 +1042,8 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 #mgHud{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:62px;right:8px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;pointer-events:none;z-index:5}
 .mgchip{background:rgba(255,255,255,.93);border-radius:16px;padding:5px 11px;font-weight:900;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#33304a;white-space:nowrap}
 #mgPad{position:absolute;left:0;right:0;bottom:0;z-index:5;pointer-events:none}
-#mgPad button{pointer-events:auto;touch-action:none;border:0;font:inherit;font-weight:900;color:#33304a;background:rgba(255,255,255,.9);box-shadow:0 5px 0 rgba(60,30,120,.28);border-radius:22px}
-#mgPad button.on{transform:translateY(4px);box-shadow:0 1px 0 rgba(60,30,120,.28);background:#ffe066}
+#mgPad button{pointer-events:auto;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border:0;font:inherit;font-weight:900;color:#33304a;background:rgba(255,255,255,.9);box-shadow:0 5px 0 rgba(60,30,120,.28);border-radius:22px}
+#mgPad button.on{box-shadow:0 1px 0 rgba(60,30,120,.28),inset 0 0 0 4px #ffb703;background:#ffe066}
 .mgdpad{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,66px);grid-template-rows:repeat(3,58px);gap:4px}
 .mgdpad button{font-size:26px}.mgdpad #mgU{grid-column:2;grid-row:1}.mgdpad #mgL{grid-column:1;grid-row:2}.mgdpad #mgR{grid-column:3;grid-row:2}.mgdpad #mgD{grid-column:2;grid-row:3}
 #mg.land .mgdpad{left:auto;right:16px;transform:none}
@@ -11902,8 +11902,11 @@ function mgResize(){const c=MG.cv,r=c.getBoundingClientRect(),dpr=Math.min(2,win
   MG.sat=Math.max(0,$('mgSA').getBoundingClientRect().top-r.top);MG.land=MG.W>MG.H*1.05;if(MG.G&&MG.def.resize)MG.def.resize(MG.G,MG.W,MG.H);}
 function mgHud(arr){const s=arr.map(t=>'<span class="mgchip">'+t+'</span>').join('');if(s!==MG.hudS){MG.hudS=s;$('mgHud').innerHTML=s;}}
 function mgPad(html){$('mgPad').innerHTML=html||'';}
-function mgHold(id,dn,upf){const b=$(id);if(!b)return;const on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}b.classList.add('on');if(MG.state==='play')dn&&dn();},off=()=>{if(!b.classList.contains('on'))return;b.classList.remove('on');upf&&upf();};
-  b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,off));b.addEventListener('contextmenu',e=>e.preventDefault());}
+const MGHP=new Map();function mgHoldInit(){if(window.__mgHI)return;window.__mgHI=1;const rel=e=>{const f=MGHP.get(e.pointerId);if(f)f(e);};window.addEventListener('pointerup',rel,true);window.addEventListener('pointercancel',rel,true);window.addEventListener('blur',()=>{for(const f of [...MGHP.values()])f({});});}
+function mgHold(id,dn,upf){const b=$(id);if(!b)return;mgHoldInit();let pid=null;
+  const off=e=>{if(pid===null||(e&&e.pointerId!==undefined&&e.pointerId!==pid))return;MGHP.delete(pid);pid=null;b.classList.remove('on');upf&&upf();};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(pid!==null)off({});pid=e.pointerId;MGHP.set(pid,off);try{b.setPointerCapture(pid);}catch(_){}b.classList.add('on');if(MG.state==='play')dn&&dn();});
+  b.addEventListener('contextmenu',e=>e.preventDefault());}
 function mgMenu(){const D=MG.def,O=mgOpt(),m=$('mgMenu');MG.state='menu';$('mg').classList.remove('play');mgPad('');mgHud([]);if(MG.G&&D.stop)try{D.stop(MG.G);}catch(e){}
   m.innerHTML=`<div class="ktpan gbpan mgpan"><h2>${D.e} ${LZ(D.en,D.zh)}<small>${D.th}</small></h2><p class="mghow">${D.how[0]}<br><i>${LZ(D.how[1],D.how[2]||D.how[1])}</i></p>
    ${D.two?`<div class="gbseg"><button data-pl="1" class="${O.pl===1?'on':''}"><span>🧒🤖</span><b>1 คน</b><i>${LZ('vs computer','对电脑')}</i></button><button data-pl="2" class="${O.pl===2?'on':''}"><span>🧒🧒</span><b>2 คน</b><i>${LZ('2 players','2人')}</i></button></div>`:''}
@@ -12093,12 +12096,12 @@ MGG.volley={e:'🏐',th:'วอลเลย์ชายหาด',en:'Beach Voll
   G.spr=['§kid_book',G.cpu?'§ch_coolpig':'§kid_miguel'];G.nm=[['Nong Book','น้องบุ๊ค','小布克'],G.cpu?['Cool Piggy','หมูเท่','酷猪猪']:['Miguel','มิเกล','米格尔']];
   const two=G.pl===2,SV={'◀':'<path d="M70 16 L24 50 L70 84Z" fill="#3a86ff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>','▶':'<path d="M30 16 L76 50 L30 84Z" fill="#3a86ff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>','⤴':'<path d="M50 10 L88 50 L64 50 L64 88 L36 88 L36 50 L12 50Z" fill="#ff6b35" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>'},b=(id,t)=>'<button id="'+id+'"><svg viewBox="0 0 100 100" width="62%" height="62%">'+SV[t]+'</svg></button>';
   mgPad('<div class="vbpad vbl'+(two?' two':'')+'">'+b('vb0l','◀')+b('vb0r','▶')+(two?b('vb0j','⤴'):'')+'</div><div class="vbpad vbr'+(two?' two':'')+'">'+(two?b('vb1l','◀')+b('vb1r','▶'):'')+b(two?'vb1j':'vb0j','⤴')+'</div>');
-  const H=(id,p,k)=>mgHold(id,()=>{G.in[p][k]=1;G.in[p][k+'t']=k==='j'?.25:.28;},()=>{G.in[p][k]=0;});H('vb0l',0,'l');H('vb0r',0,'r');H('vb0j',0,'j');if(two){H('vb1l',1,'l');H('vb1r',1,'r');H('vb1j',1,'j');}
+  const H=(id,p,k)=>mgHold(id,()=>{G.in[p][k]=1;G.in[p][k+'t']=k==='j'?.25:.28;G.in[p].man=G.t;},()=>{G.in[p][k]=0;G.in[p].man=G.t;});H('vb0l',0,'l');H('vb0r',0,'r');H('vb0j',0,'j');if(two){H('vb1l',1,'l');H('vb1r',1,'r');H('vb1j',1,'j');}
   this.reset(G);mgSay('Beach volley! Hit the ball over the net!','วอลเลย์ชายหาด ตีลูกข้ามตาข่ายนะ','沙滩排球！把球打过网！');},
  resize(G,W,H){const land=W>H*1.05;G.W=W;G.H=H;G.gy=land?H-98:H-200;G.r=Math.max(24,Math.min(40,Math.min(W,H)*.075));G.rb=G.r*.62;G.nh=Math.min(G.gy*.36,Math.min(W,H)*.3);G.nw=10;G.top=G.gy-G.nh;
   G.gb=G.gy*(G.lv?1.55:1.1);G.gp=G.gy*3.2;G.vj=Math.sqrt(2*G.gp*G.r*2.6);G.ps=W*(G.lv?.5:.5);G.hs=Math.sqrt(2*G.gb*G.gy*.62);$('mg').classList.toggle('land',land);if(!G.P)this.reset(G);},
  reset(G){if(!G.gy)return;const W=G.W;G.P=[{x:W*.25,y:0,vy:0,cd:0,sq:0},{x:W*.75,y:0,vy:0,cd:0,sq:0}];const sx=G.serve?W*.75:W*.25;G.B={x:sx,y:G.gy*.32+G.sat*.5,vx:0,vy:0,rot:0};G.pause=1.1;G.touch=0;},
- key(G,k,dn){const v=dn?1:0;const one=!(G.pl===2);const m={a:[0,'l'],A:[0,'l'],d:[0,'r'],D:[0,'r'],w:[0,'j'],W:[0,'j'],' ':[0,'j'],ArrowLeft:[one?0:1,'l'],ArrowRight:[one?0:1,'r'],ArrowUp:[one?0:1,'j'],Enter:[1,'j']}[k];if(!m)return false;G.in[m[0]][m[1]]=v;if(dn)G.in[m[0]][m[1]+'t']=m[1]==='j'?.25:.2;return true;},
+ key(G,k,dn){const v=dn?1:0;const one=!(G.pl===2);const m={a:[0,'l'],A:[0,'l'],d:[0,'r'],D:[0,'r'],w:[0,'j'],W:[0,'j'],' ':[0,'j'],ArrowLeft:[one?0:1,'l'],ArrowRight:[one?0:1,'r'],ArrowUp:[one?0:1,'j'],Enter:[1,'j']}[k];if(!m)return false;G.in[m[0]][m[1]]=v;if(dn)G.in[m[0]][m[1]+'t']=m[1]==='j'?.25:.2;G.in[m[0]].man=G.t;return true;},
  update(G,dt){if(!G.P)return;const W=G.W,r=G.r,rb=G.rb,B=G.B,n=4,h=dt/n;
   if(G.pause>0){G.pause-=dt;}
   // CPU
@@ -12107,7 +12110,7 @@ MGG.volley={e:'🏐',th:'วอลเลย์ชายหาด',en:'Beach Voll
    if(mine&&Math.abs(B.x-P.x)<r*1.6&&B.y>G.gy-r*6.5&&B.y<G.gy-r*2.4&&B.vy>0&&P.y===0&&Math.random()<(G.lv?.35:.08))I.j=1;}
   for(let s=0;s<n;s++){
    for(let i=0;i<2;i++){const P=G.P[i],I=G.in[i],sp=G.ps*(i===1&&G.cpu?(P.cpuF||1):1);I.lt=Math.max(0,(I.lt||0)-h);I.rt=Math.max(0,(I.rt||0)-h);I.jt=Math.max(0,(I.jt||0)-h);const hu=!(i===1&&G.cpu),Rr=I.r||I.rt>0,Ll=I.l||I.lt>0;let vx=(Rr?1:0)-(Ll?1:0);
-    if(hu&&!G.lv&&!vx&&P.y===0){const onMe=i?B.x>W/2:B.x<W/2;if(onMe&&B.vy>0&&G.pause<=0){const tx=B.x+(i?1:-1)*r*.35,d=tx-P.x;if(Math.abs(d)>r*.2)vx=Math.sign(d)*.38;}}
+    if(hu&&!G.lv&&!vx&&P.y===0&&!I.l&&!I.r&&G.t-(I.man==null?-9:I.man)>1.5){const onMe=i?B.x>W/2:B.x<W/2;if(onMe&&B.vy>0&&G.pause<=0){const tx=B.x+(i?1:-1)*r*.35,d=tx-P.x;if(Math.abs(d)>r*.2)vx=Math.sign(d)*.38;}}
     P.x+=vx*sp*h;const lo=i?W/2+G.nw/2+r:r,hi=i?W-r:W/2-G.nw/2-r;P.x=Math.max(lo,Math.min(hi,P.x));P.vx=vx*sp;
     if((I.j||I.jt>0)&&P.y===0){I.jt=0;P.vy=G.vj;P.y=.001;snd(520,.08,'triangle',.06,1.5);}if(P.y>0){P.vy-=G.gp*h;P.y+=P.vy*h;if(P.y<=0){P.y=0;P.vy=0;P.sq=.15;}}P.cd=Math.max(0,P.cd-h);P.sq=Math.max(0,P.sq-h);}
    if(G.pause>0)continue;
