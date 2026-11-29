@@ -1060,8 +1060,8 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 
 .vbpad{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px}
 .vbl{left:12px}.vbr{right:12px}
-.vbpad button{width:76px;height:76px;font-size:30px}
-@media (max-width:420px){.vbpad button{width:68px;height:70px}}
+.vbpad button{width:84px;height:84px;display:flex;align-items:center;justify-content:center;padding:0}
+@media (max-width:420px){.vbpad button{width:80px;height:80px}}
 .vbpad.two button{width:58px;height:64px;font-size:24px}
 @media (max-width:420px){.vbpad.two{gap:5px}.vbpad.two button{width:54px;height:62px}.vbl{left:8px}.vbr{right:8px}}
 .dcpad{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);display:flex;gap:10px}
@@ -12091,30 +12091,32 @@ MGG.volley={e:'🏐',th:'วอลเลย์ชายหาด',en:'Beach Voll
  how:['กด ◀ ▶ เดิน กด ⤴ กระโดด ตีลูกข้ามตาข่าย ลูกตกฝั่งเพื่อนได้แต้ม','Press ◀ ▶ to move and ⤴ to jump. Hit the ball over the net!','按◀▶移动，按⤴跳起来，把球打过网！'],
  start(G){G.sc=[0,0];G.to=G.lv?7:5;G.in=[{l:0,r:0,j:0},{l:0,r:0,j:0}];G.serve=0;G.pause=1.2;G.cpu=G.pl===1;
   G.spr=['§kid_book',G.cpu?'§ch_coolpig':'§kid_miguel'];G.nm=[['Nong Book','น้องบุ๊ค','小布克'],G.cpu?['Cool Piggy','หมูเท่','酷猪猪']:['Miguel','มิเกล','米格尔']];
-  const two=G.pl===2,b=(id,t)=>'<button id="'+id+'">'+t+'</button>';
+  const two=G.pl===2,SV={'◀':'<path d="M70 16 L24 50 L70 84Z" fill="#3a86ff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>','▶':'<path d="M30 16 L76 50 L30 84Z" fill="#3a86ff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>','⤴':'<path d="M50 10 L88 50 L64 50 L64 88 L36 88 L36 50 L12 50Z" fill="#ff6b35" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>'},b=(id,t)=>'<button id="'+id+'"><svg viewBox="0 0 100 100" width="62%" height="62%">'+SV[t]+'</svg></button>';
   mgPad('<div class="vbpad vbl'+(two?' two':'')+'">'+b('vb0l','◀')+b('vb0r','▶')+(two?b('vb0j','⤴'):'')+'</div><div class="vbpad vbr'+(two?' two':'')+'">'+(two?b('vb1l','◀')+b('vb1r','▶'):'')+b(two?'vb1j':'vb0j','⤴')+'</div>');
-  const H=(id,p,k)=>mgHold(id,()=>{G.in[p][k]=1;},()=>{G.in[p][k]=0;});H('vb0l',0,'l');H('vb0r',0,'r');H('vb0j',0,'j');if(two){H('vb1l',1,'l');H('vb1r',1,'r');H('vb1j',1,'j');}
+  const H=(id,p,k)=>mgHold(id,()=>{G.in[p][k]=1;G.in[p][k+'t']=k==='j'?.25:.28;},()=>{G.in[p][k]=0;});H('vb0l',0,'l');H('vb0r',0,'r');H('vb0j',0,'j');if(two){H('vb1l',1,'l');H('vb1r',1,'r');H('vb1j',1,'j');}
   this.reset(G);mgSay('Beach volley! Hit the ball over the net!','วอลเลย์ชายหาด ตีลูกข้ามตาข่ายนะ','沙滩排球！把球打过网！');},
  resize(G,W,H){const land=W>H*1.05;G.W=W;G.H=H;G.gy=land?H-98:H-200;G.r=Math.max(24,Math.min(40,Math.min(W,H)*.075));G.rb=G.r*.62;G.nh=Math.min(G.gy*.36,Math.min(W,H)*.3);G.nw=10;G.top=G.gy-G.nh;
-  G.gb=G.gy*(G.lv?1.55:1.1);G.gp=G.gy*3.2;G.vj=Math.sqrt(2*G.gp*G.r*2.6);G.ps=W*(G.lv?.5:.42);G.hs=Math.sqrt(2*G.gb*G.gy*.62);$('mg').classList.toggle('land',land);if(!G.P)this.reset(G);},
+  G.gb=G.gy*(G.lv?1.55:1.1);G.gp=G.gy*3.2;G.vj=Math.sqrt(2*G.gp*G.r*2.6);G.ps=W*(G.lv?.5:.5);G.hs=Math.sqrt(2*G.gb*G.gy*.62);$('mg').classList.toggle('land',land);if(!G.P)this.reset(G);},
  reset(G){if(!G.gy)return;const W=G.W;G.P=[{x:W*.25,y:0,vy:0,cd:0,sq:0},{x:W*.75,y:0,vy:0,cd:0,sq:0}];const sx=G.serve?W*.75:W*.25;G.B={x:sx,y:G.gy*.32+G.sat*.5,vx:0,vy:0,rot:0};G.pause=1.1;G.touch=0;},
- key(G,k,dn){const v=dn?1:0;const one=!(G.pl===2);const m={a:[0,'l'],A:[0,'l'],d:[0,'r'],D:[0,'r'],w:[0,'j'],W:[0,'j'],' ':[0,'j'],ArrowLeft:[one?0:1,'l'],ArrowRight:[one?0:1,'r'],ArrowUp:[one?0:1,'j'],Enter:[1,'j']}[k];if(!m)return false;G.in[m[0]][m[1]]=v;return true;},
+ key(G,k,dn){const v=dn?1:0;const one=!(G.pl===2);const m={a:[0,'l'],A:[0,'l'],d:[0,'r'],D:[0,'r'],w:[0,'j'],W:[0,'j'],' ':[0,'j'],ArrowLeft:[one?0:1,'l'],ArrowRight:[one?0:1,'r'],ArrowUp:[one?0:1,'j'],Enter:[1,'j']}[k];if(!m)return false;G.in[m[0]][m[1]]=v;if(dn)G.in[m[0]][m[1]+'t']=m[1]==='j'?.25:.2;return true;},
  update(G,dt){if(!G.P)return;const W=G.W,r=G.r,rb=G.rb,B=G.B,n=4,h=dt/n;
   if(G.pause>0){G.pause-=dt;}
   // CPU
-  if(G.cpu){const I=G.in[1],P=G.P[1];I.l=I.r=I.j=0;const f=G.lv?1:.62;let tx=W*.72;const mine=B.x>W/2-r||B.vx>0;if(mine){const tt=Math.max(0,(G.gy-r*1.2-B.y)/Math.max(60,B.vy+G.gb*.3));tx=Math.max(W/2+r,Math.min(W-r,B.x+B.vx*tt*.5+r*.35));}
+  if(G.cpu){const I=G.in[1],P=G.P[1];I.l=I.r=I.j=0;const f=G.lv?1:.5;let tx=W*.72;const mine=B.x>W/2-r||B.vx>0;if(mine){const tt=Math.max(0,(G.gy-r*1.2-B.y)/Math.max(60,B.vy+G.gb*.3));const sd=B.x>W/2;if(sd&&!G.side)G.cpuE=(Math.random()*2-1)*(G.lv?.5+G.touch*.05:1.3+G.touch*.3)*r;G.side=sd;tx=Math.max(W/2+r,Math.min(W-r,B.x+B.vx*tt*.5+r*.35+(G.cpuE||0)));}
    const d=tx-P.x;if(Math.abs(d)>r*.25){if(Math.random()<f+.3){if(d<0)I.l=1;else I.r=1;}}P.cpuF=f;
-   if(mine&&Math.abs(B.x-P.x)<r*1.6&&B.y>G.gy-r*6.5&&B.y<G.gy-r*2.4&&B.vy>0&&P.y===0&&Math.random()<(G.lv?.35:.12))I.j=1;}
+   if(mine&&Math.abs(B.x-P.x)<r*1.6&&B.y>G.gy-r*6.5&&B.y<G.gy-r*2.4&&B.vy>0&&P.y===0&&Math.random()<(G.lv?.35:.08))I.j=1;}
   for(let s=0;s<n;s++){
-   for(let i=0;i<2;i++){const P=G.P[i],I=G.in[i],sp=G.ps*(i===1&&G.cpu?(P.cpuF||1):1);let vx=(I.r?1:0)-(I.l?1:0);P.x+=vx*sp*h;const lo=i?W/2+G.nw/2+r:r,hi=i?W-r:W/2-G.nw/2-r;P.x=Math.max(lo,Math.min(hi,P.x));P.vx=vx*sp;
-    if(I.j&&P.y===0){P.vy=G.vj;P.y=.001;snd(520,.08,'triangle',.06,1.5);}if(P.y>0){P.vy-=G.gp*h;P.y+=P.vy*h;if(P.y<=0){P.y=0;P.vy=0;P.sq=.15;}}P.cd=Math.max(0,P.cd-h);P.sq=Math.max(0,P.sq-h);}
+   for(let i=0;i<2;i++){const P=G.P[i],I=G.in[i],sp=G.ps*(i===1&&G.cpu?(P.cpuF||1):1);I.lt=Math.max(0,(I.lt||0)-h);I.rt=Math.max(0,(I.rt||0)-h);I.jt=Math.max(0,(I.jt||0)-h);const hu=!(i===1&&G.cpu),Rr=I.r||I.rt>0,Ll=I.l||I.lt>0;let vx=(Rr?1:0)-(Ll?1:0);
+    if(hu&&!G.lv&&!vx&&P.y===0){const onMe=i?B.x>W/2:B.x<W/2;if(onMe&&B.vy>0&&G.pause<=0){const tx=B.x+(i?1:-1)*r*.35,d=tx-P.x;if(Math.abs(d)>r*.2)vx=Math.sign(d)*.38;}}
+    P.x+=vx*sp*h;const lo=i?W/2+G.nw/2+r:r,hi=i?W-r:W/2-G.nw/2-r;P.x=Math.max(lo,Math.min(hi,P.x));P.vx=vx*sp;
+    if((I.j||I.jt>0)&&P.y===0){I.jt=0;P.vy=G.vj;P.y=.001;snd(520,.08,'triangle',.06,1.5);}if(P.y>0){P.vy-=G.gp*h;P.y+=P.vy*h;if(P.y<=0){P.y=0;P.vy=0;P.sq=.15;}}P.cd=Math.max(0,P.cd-h);P.sq=Math.max(0,P.sq-h);}
    if(G.pause>0)continue;
    B.vy+=G.gb*h;B.x+=B.vx*h;B.y+=B.vy*h;B.rot+=B.vx*h*.03;
    if(B.x<rb){B.x=rb;B.vx=Math.abs(B.vx)*.8;}if(B.x>W-rb){B.x=W-rb;B.vx=-Math.abs(B.vx)*.8;}if(B.y<G.sat+rb){B.y=G.sat+rb;B.vy=Math.abs(B.vy)*.4;}
    // net
    const nx=W/2;if(Math.abs(B.x-nx)<G.nw/2+rb&&B.y+rb>G.top){if(B.y<G.top&&B.vy>0){B.y=G.top-rb;B.vy=-Math.abs(B.vy)*.6;B.vx+=(B.x<nx?-1:1)*40;}else{B.x=B.x<nx?nx-G.nw/2-rb:nx+G.nw/2+rb;B.vx=(B.x<nx?-1:1)*Math.max(60,Math.abs(B.vx)*.6);}}
    // players
-   for(let i=0;i<2;i++){const P=G.P[i],py=G.gy-r-P.y,dx=B.x-P.x,dy=B.y-py,d=Math.hypot(dx,dy);if(d<r+rb&&P.cd<=0){let nx2=dx/(d||1),ny2=dy/(d||1);if(ny2>-.35){ny2=-.35;}const L=Math.hypot(nx2,ny2);nx2/=L;ny2/=L;
+   for(let i=0;i<2;i++){const P=G.P[i],py=G.gy-r-P.y,dx=B.x-P.x,dy=B.y-py,d=Math.hypot(dx,dy);if(d<r*(!G.lv&&!(i===1&&G.cpu)?1.3:1)+rb&&P.cd<=0){let nx2=dx/(d||1),ny2=dy/(d||1);if(ny2>-.35){ny2=-.35;}const L=Math.hypot(nx2,ny2);nx2/=L;ny2/=L;
      const hs=G.hs*(P.y>0?1.08:1);B.vx=nx2*hs*.8+P.vx*.3;B.vy=Math.min(ny2*hs,-hs*.78);const dir=i?-1:1;if(B.vx*dir<hs*.22)B.vx=dir*hs*.22;B.x=P.x+nx2*(r+rb+1);B.y=py+ny2*(r+rb+1);P.cd=.18;G.touch++;
      snd(P.y>0?700:560,.07,'square',.05,1.2);mgBurst(G,B.x,B.y,'✨',3,90);}}
    // ground
