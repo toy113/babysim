@@ -2956,7 +2956,7 @@ function openPassport(){const L2=LANDMARKS.map(r=>ITEMS[r[0]]);const nC=COUNTRIE
   h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+COUNTRIES.map(c=>PASS['c_'+c[0]]?'<span style="background:#fff3b0;border:2px dashed #e76f51;border-radius:10px;padding:4px 8px;font-weight:700">'+c[1]+' '+(ZHM?c[3]:c[2])+'</span>':'<span style="background:#eee;border-radius:10px;padding:4px 8px;color:#999">❓</span>').join('')+'</div>';
   {const got=FLAGS195.filter(f=>PASS['f_'+f[0]]);h+='<p style="margin:0 0 4px;font-weight:700">🚩 '+(ZHM?'国旗':'Flags')+' / ธงชาติ: '+got.length+'/195</p><div style="font-size:22px;line-height:1.35;margin-bottom:12px;word-break:break-all">'+(got.length?got.map(f=>flEmoji(f[0])).join(' '):'<span style="font-size:13px;color:#999">'+(ZHM?'在 ✋ 模式点国旗来收集！':'Tap a flag in ✋ Play mode to collect it!')+'</span>')+'</div>';}
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px">'+L2.map(i=>PASS[i.id]?'<div style="background:#e8f7ff;border:2px dashed #4895ef;border-radius:10px;padding:4px;text-align:center;font-size:11px;font-weight:700"><img src="'+(i.thumb||'')+'" style="width:44px;height:44px"><br>'+i.flag+' '+esc(i.name)+'</div>':'<div style="background:#eee;border-radius:10px;padding:4px;text-align:center;color:#aaa;font-size:24px;line-height:70px">❓</div>').join('')+'</div>';
-  h+='<p style="font-size:12px;color:#666;margin-top:10px">'+(ZHM?'在 ✋ 看看模式点名胜和地图上的国旗来收集印章！':'Tap landmarks and the flags on the World Map to collect stamps!')+'</p><div class="row" style="margin-top:8px"><button class="btn" onclick="closeModal()">✅ '+(ZHM?'好的':'OK')+'</button></div>';
+  h+='<p style="font-size:12px;color:#666;margin-top:10px">'+(ZHM?'在 ✋ 看看模式点名胜和地图上的国旗来收集印章！':'Tap landmarks and the flags on the World Map to collect stamps!')+'</p><div class="row" style="margin-top:8px"><button class="btn" data-close="1">✅ '+(ZHM?'好的':'OK')+'</button></div>';
   for(const i of L2)if(PASS[i.id]&&!i.thumb)makeThumb(i);openModal(h);}
 const ERAS=[['Dinosaurs','恐龙时代',['🦕','🦖','🌋','🌴'],'#a7c957'],['Cave People','原始人时代',['🔥','🪨','🦣','🏹'],'#bc8a5f'],['Ancient Egypt','古埃及',['🔺','🐫','☀️','🏺'],'#e9c46a'],['Knights & Castles','骑士和城堡',['🏰','🐴','🛡️','⚔️'],'#8ecae6'],['Today','现在',['🏙️','🚗','📱','✈️'],'#adb5bd'],['The Future','未来',['🚀','🤖','🛸','🌌'],'#7b2cbf']];
 function drawTimeTrain(o,t,alpha,blocked,riders){const it=ITEMS[o.id],s=it.s,G=(u,v,z)=>{const p=lpo(o,u,v);return[p[0],p[1]-(z||0)];};ctx.save();ctx.globalAlpha=alpha;const e=4,era=Math.floor(t/6)%ERAS.length,E=ERAS[era];
@@ -6509,7 +6509,7 @@ const CGLAST={};
 function cgOf(id){return CGRP.find(g=>g[5].includes(id))||CGRP[CGRP.length-1];}
 function cgCats(g){const known=new Set(CGRP.flatMap(x=>x[5]));const ids=g[5].slice();if(g===CGRP[CGRP.length-1])for(const c of CATS)if(!known.has(c.id))ids.push(c.id);return ids.map(id=>CATS.find(c=>c.id===id)).filter(Boolean);}
 function cgPick(){const cur=cgOf(curCat)[0];
-  openModal(`<h2>📂 เลือกหมวด · ${LZ('Pick a group','选择类别')} <button class="x" onclick="closeModal()">✕</button></h2><div class="cgrid">${CGRP.map(g=>`<button class="cgc${g[0]===cur?' on':''}" data-g="${g[0]}"><span>${g[1]}</span><b>${g[2]}</b><i>${LZ(g[3],g[4])}</i><small>${cgCats(g).map(c=>c.icon).join('')}</small></button>`).join('')}</div>`);
+  openModal(`<h2>📂 เลือกหมวด · ${LZ('Pick a group','选择类别')} <button class="x" data-close="1">✕</button></h2><div class="cgrid">${CGRP.map(g=>`<button class="cgc${g[0]===cur?' on':''}" data-g="${g[0]}"><span>${g[1]}</span><b>${g[2]}</b><i>${LZ(g[3],g[4])}</i><small>${cgCats(g).map(c=>c.icon).join('')}</small></button>`).join('')}</div>`);
   sayName(LZ('Pick a group','选择类别'));
   $('mbox').querySelectorAll('.cgc').forEach(b=>b.onclick=()=>{const g=CGRP.find(x=>x[0]===b.dataset.g);const cats=cgCats(g);CGLAST[cgOf(curCat)[0]]=curCat;curCat=CGLAST[g[0]]&&cats.some(c=>c.id===CGLAST[g[0]])?CGLAST[g[0]]:cats[0].id;
     if(mode==='wand'||mode==='look'||mode==='remove')setMode('build');closeModal();sayName(LZ(g[3],g[4]));snd(660,.07,'triangle',.08,1.3);renderTabs();renderItems();$('items').scrollLeft=0;$('tabs').scrollLeft=0;});}
@@ -6594,6 +6594,7 @@ function slotInfo(i){const r=LS.get('bpb_slot_'+i);if(!r)return null;try{return 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 let MSEQ=0;function stay(fn,ms){const q=MSEQ;setTimeout(()=>{if(MSEQ===q&&$('modal').classList.contains('show'))fn();},ms);}
 function openModal(html){MSEQ++;html=ZH(html);$('mbox').innerHTML=html;$('modal').classList.add('show');}
+$('mbox').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-close]');if(b){e.preventDefault();e.stopPropagation();try{snd(500,.06,'triangle',.06,.8);}catch(_){}closeModal();}});window.closeModal=closeModal;
 function closeModal(){MSEQ++;$('modal').classList.remove('show');}
 $('modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal();});
 
@@ -8109,7 +8110,7 @@ function fmStall(t,night){const c=FM.cx;const pb=Math.abs(Math.sin(t*2))*2;fmE('
   const [sx,sy]=fmIso(10.8,V0-.15,104);c.fillStyle='#fff8e1';c.strokeStyle='#8d5524';c.lineWidth=2;c.beginPath();c.roundRect(sx-38,sy-12,76,22,8);c.fill();c.stroke();c.fillStyle='#8d5524';c.font='800 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('🐼 '+LZ('MARKET','市场'),sx,sy+4);
   if(fmSunday()){for(let k=0;k<8;k++){const [x,y]=fmIso(A0+k*st,V0-.15,90);c.fillStyle=['#ff595e','#ffca3a','#8ac926','#1982c4'][k%4];c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.lineTo(x,y+9);c.fill();}}
   if(FM.S.tut===3){const b=Math.abs(Math.sin(t*4))*4;c.drawImage(eimg('💬'),sx+30,sy-40-b,26,26);}}
-function farmHub(){openModal(`<h2>🌾 ฟาร์ม · ${LZ('Farms','农场')} <button class="x" onclick="closeModal()">✕</button></h2><div class="fhub">
+function farmHub(){openModal(`<h2>🌾 ฟาร์ม · ${LZ('Farms','农场')} <button class="x" data-close="1">✕</button></h2><div class="fhub">
  <button id="fhBig" style="background:#e9f7d6;border-color:#b5e48c"><span>🐎</span><div><b>ฟาร์มของบุ๊ค</b><i>${LZ('Book’s Farm · ride, explore, level up','小布克的农场 · 骑马 探索 升级')}</i></div></button>
  <button id="fhPark" style="background:#fff3d6;border-color:#ffd166"><span>🚜</span><div><b>ฟาร์มในสวน</b><i>${LZ('Farm in my park · plant, feed, bake','公园里的农场 · 种植 喂养 烘焙')}</i></div></button>
  <button id="fhTown" style="background:#e7f0ff;border-color:#a5c8ff"><span>🏘️</span><div><b>เฮย์เดือน</b><i>${LZ('Hay Deuan · farm & town','Hay Deuan 农场小镇')}</i></div></button></div>`);
@@ -11792,12 +11793,12 @@ function hfHarvest(o){const now=hfNow(),c=hfSt(o).c,fs=hfCluster(o,b=>{const s2=
   const L=hfLoad();L.xp+=n;hfSave();snd(880,.1,'triangle',.1,1.4);setTimeout(()=>snd(1175,.12,'triangle',.08,1.2),90);
   toast('+'+n+' '+HFI[c][0]+' '+HFI[c][1]+' · '+HFI[c][2]);hfSay(hfCnt(n,c)+'!','ได้'+HFI[c][2]+' '+n+' อัน',n+'个'+HFI[c][3]+'！');saveSoon();}
 function hfSeedPick(o){const empty=hfCluster(o,b=>!hfSt(b,true).c).length;
-  openModal(`<h2>🌱 Pick a seed · เลือกเมล็ด <button class="x" onclick="closeModal()">✕</button></h2><p style="margin:0 0 10px;color:#666">${empty>1?'ปลูกแปลงว่างที่ติดกันทั้งหมด '+empty+' แปลง · Plant '+empty+' fields':'Tap a seed to plant · แตะเพื่อปลูก'}</p><div class="hfgrid">${Object.keys(HFC).map(k=>`<button class="hfseed" data-k="${k}"><span>${HFI[k][0]}</span><b>${HFI[k][1]}</b><small>${HFI[k][2]}${ZHM?' · '+HFI[k][3]:''}</small><i>⏳ ${HFC[k]} s</i></button>`).join('')}</div>`);
+  openModal(`<h2>🌱 Pick a seed · เลือกเมล็ด <button class="x" data-close="1">✕</button></h2><p style="margin:0 0 10px;color:#666">${empty>1?'ปลูกแปลงว่างที่ติดกันทั้งหมด '+empty+' แปลง · Plant '+empty+' fields':'Tap a seed to plant · แตะเพื่อปลูก'}</p><div class="hfgrid">${Object.keys(HFC).map(k=>`<button class="hfseed" data-k="${k}"><span>${HFI[k][0]}</span><b>${HFI[k][1]}</b><small>${HFI[k][2]}${ZHM?' · '+HFI[k][3]:''}</small><i>⏳ ${HFC[k]} s</i></button>`).join('')}</div>`);
   document.querySelectorAll('.hfseed').forEach(b=>b.onclick=()=>{const k=b.dataset.k,now=hfNow();const fs=hfCluster(o,b2=>!hfSt(b2,true).c);for(const f of fs){const s2=hfSt(f,true);s2.c=k;s2.t=now+HFC[k];const p=lpo(f,.5,.5);for(let i=0;i<4;i++)P({k:'emo',e:'🟤',x:p[0],y:p[1]-20,vx:(Math.random()-.5)*40,vy:-30,g:300,life:.5,max:.5,s:6,rot:0,vr:0});}
     closeModal();snd(420,.12,'triangle',.1,1.5);toast('🌱 '+HFI[k][1]+' · '+HFI[k][2]+' ×'+fs.length);hfSay('We plant '+hfPl(k,2)+'.','ปลูก'+HFI[k][2],'种'+HFI[k][3]+'。');saveSoon();});}
 // ---- pen (drag feed / drag basket) ----
 function hfPenOpen(o){const it=ITEMS[o.id],A=HFA[it.ak],st=hfSt(o,true);hfIcons();
-  openModal(`<h2>${A.e} ${A.en} · ${A.th}${ZHM?' · '+A.zh:''} <button class="x" onclick="closeModal()">✕</button></h2>
+  openModal(`<h2>${A.e} ${A.en} · ${A.th}${ZHM?' · '+A.zh:''} <button class="x" data-close="1">✕</button></h2>
    <div class="hfpen"><canvas id="hfPenCv" width="600" height="440"></canvas><div class="hftools"><div class="hftool" id="hfFeedT">${hfIc(A.feed,46)}<b id="hfFeedN">${hfInv(A.feed)}</b><small>${HFI[A.feed][1]}<br>${HFI[A.feed][2]}</small></div><div class="hftool" id="hfBaskT"><span style="font-size:42px">🧺</span><b id="hfProdN">${hfInv(A.prod)}</b><small>Basket<br>ตะกร้า</small></div><button id="hfFeedAll">🍽️ Feed all<br>ให้อาหารทั้งหมด</button><button id="hfCollAll">🧺 Collect all<br>เก็บทั้งหมด</button></div></div>
    <p class="hfhint">👆 ${'ลาก'+HFI[A.feed][2]+'ไปที่สัตว์ แล้วลากตะกร้าไปเก็บ'+HFI[A.prod][2]} · Drag the feed to the animals, then drag the basket to collect!</p>
    <p class="hfsent">📖 <b>${A.sent[0]}</b><br>${A.sent[1]}${ZHM?' · '+A.sent[2]:''}</p><div id="hfNoFeed"></div>`);
@@ -11831,7 +11832,7 @@ function hfMachOpen(o){const it=ITEMS[o.id],M=HFM[it.mk],st=hfSt(o,true);const M
     $('mbox').querySelector('.hfslots').innerHTML=slots.join('');$('mbox').querySelectorAll('.hfrec').forEach(b=>{const r=M.R[+b.dataset.i],ok=Object.entries(r[1]).every(([k,n])=>hfInv(k)>=n)&&st.q.length<MAXQ;b.classList.toggle('no',!ok);b.querySelectorAll('[data-need]').forEach(sp=>{const k=sp.dataset.need;sp.classList.toggle('lack',hfInv(k)<r[1][k]);sp.querySelector('em').textContent=hfInv(k);});});
     $('mbox').querySelectorAll('.hfslot.ok').forEach(b=>b.onclick=()=>{const now2=hfNow();const ds=st.q.filter(j=>j.t<=now2);if(!ds.length)return;const cnt={};for(const j of ds){const r=M.R.find(r2=>r2[0]===j.r);hfAdd(j.r,r[3]);cnt[j.r]=(cnt[j.r]||0)+r[3];}st.q=st.q.filter(j=>j.t>now2);const L=hfLoad();L.xp+=ds.length*3;hfSave();
       const k=Object.keys(cnt)[0],n=cnt[k];snd(990,.1,'triangle',.1,1.3);toast('+'+n+' '+HFI[k][0]+' '+HFI[k][1]+' · '+HFI[k][2]);hfSay(hfCnt(n,k)+'!','ได้'+HFI[k][2]+' '+n+' อัน',n+'个'+HFI[k][3]+'！');render();saveSoon();});};
-  openModal(`<h2>${M.e} ${M.en} · ${M.th}${ZHM?' · '+M.zh:''} <button class="x" onclick="closeModal()">✕</button></h2>
+  openModal(`<h2>${M.e} ${M.en} · ${M.th}${ZHM?' · '+M.zh:''} <button class="x" data-close="1">✕</button></h2>
    <div class="hfslots"></div><p class="hfhint">👆 แตะสูตรเพื่อทำของ · Tap a recipe to make it!</p>
    <div class="hfrecs">${M.R.map((r,i)=>`<button class="hfrec" data-i="${i}"><span class="hfout">${hfIc(r[0],44)}${r[3]>1?'<u>×'+r[3]+'</u>':''}</span><b>${HFI[r[0]][1]}</b><small>${HFI[r[0]][2]}${ZHM?' · '+HFI[r[0]][3]:''}</small><span class="hfneed">${Object.entries(r[1]).map(([k,n])=>`<span data-need="${k}">${hfIc(k,20)}<em>0</em>/<i>${n}</i></span>`).join('')}</span><small>⏳ ${r[2]} s</small></button>`).join('')}</div>`);
   hfSay(M.en,M.th,M.zh);
@@ -11844,7 +11845,7 @@ function hfMachOpen(o){const it=ITEMS[o.id],M=HFM[it.mk],st=hfSt(o,true);const M
 // ---- barn ----
 function hfBarnOpen(){const S=hfLoad();const G2=[['crop','🌱 Crops · ผลผลิต'],['ani','🐾 From animals · จากสัตว์'],['feed','🌾 Animal feed · อาหารสัตว์'],['good','🍰 Goods · ของที่ทำ']];
   const tot=Object.values(S.inv).reduce((a,b)=>a+b,0);
-  openModal(`<h2>🏚️ Barn · โรงนา <button class="x" onclick="closeModal()">✕</button></h2><p class="hfstat">🪙 ${S.coins} coins · ⭐ ${S.xp} XP · 📦 ${tot} items</p>
+  openModal(`<h2>🏚️ Barn · โรงนา <button class="x" data-close="1">✕</button></h2><p class="hfstat">🪙 ${S.coins} coins · ⭐ ${S.xp} XP · 📦 ${tot} items</p>
    ${G2.map(([g,lab])=>{const ks=Object.keys(HFI).filter(k=>HFI[k][4]===g&&S.inv[k]);return ks.length?`<h4 class="hfh4">${lab}</h4><div class="hfinv">${ks.map(k=>`<button class="hfitem" data-k="${k}">${hfIc(k,40)}<u>${S.inv[k]}</u><b>${HFI[k][1]}</b><small>${HFI[k][2]}${ZHM?' · '+HFI[k][3]:''}</small></button>`).join('')}</div>`:'';}).join('')||'<p>โรงนายังว่างอยู่ ไปเก็บผักกันเถอะ · The barn is empty. Let\'s harvest!</p>'}
    <p class="hfsent">📖 <b>This is the barn. We keep our things here.</b><br>นี่คือโรงนา เราเก็บของไว้ที่นี่</p>`);
   hfSay('This is the barn.','นี่คือโรงนา','这是谷仓。');
@@ -11858,7 +11859,7 @@ function hfNewOrder(){const pool=hfPool(),n=Math.random()<.55?1:2,items={};const
 function hfCanDeliver(O){return Object.entries(O.items).every(([k,n])=>hfInv(k)>=n);}
 function hfOrderEn(O){return'Please bring '+hfJoinEn(Object.entries(O.items).map(([k,n])=>hfCnt(n,k)))+'.';}
 function hfBoardOpen(){const S=hfLoad();while(S.orders.length<3)S.orders.push(hfNewOrder());hfSave();
-  openModal(`<h2>📋 Orders · ออเดอร์ <button class="x" onclick="closeModal()">✕</button></h2><p class="hfstat">🪙 ${S.coins} coins · ⭐ ${S.xp} XP</p><div class="hford">${S.orders.map((O,i)=>{const ok=hfCanDeliver(O);return`<div class="hfo ${ok?'ok':''}"><div class="hfwho">${O.who}</div><div class="hfoi">${Object.entries(O.items).map(([k,n])=>`<span class="${hfInv(k)>=n?'':'lack'}">${hfIc(k,30)}<b>${hfInv(k)}/${n}</b><small>${HFI[k][1]}</small></span>`).join('')}</div><p class="hfoen">“${hfOrderEn(O)}”</p><div class="hforw">🪙 ${O.coins} · ⭐ ${O.xp}</div><button class="hfdel" data-i="${i}" ${ok?'':'disabled'}>🚚 Deliver · ส่งของ</button><button class="hfskip" data-i="${i}">🔄</button></div>`;}).join('')}</div>`);
+  openModal(`<h2>📋 Orders · ออเดอร์ <button class="x" data-close="1">✕</button></h2><p class="hfstat">🪙 ${S.coins} coins · ⭐ ${S.xp} XP</p><div class="hford">${S.orders.map((O,i)=>{const ok=hfCanDeliver(O);return`<div class="hfo ${ok?'ok':''}"><div class="hfwho">${O.who}</div><div class="hfoi">${Object.entries(O.items).map(([k,n])=>`<span class="${hfInv(k)>=n?'':'lack'}">${hfIc(k,30)}<b>${hfInv(k)}/${n}</b><small>${HFI[k][1]}</small></span>`).join('')}</div><p class="hfoen">“${hfOrderEn(O)}”</p><div class="hforw">🪙 ${O.coins} · ⭐ ${O.xp}</div><button class="hfdel" data-i="${i}" ${ok?'':'disabled'}>🚚 Deliver · ส่งของ</button><button class="hfskip" data-i="${i}">🔄</button></div>`;}).join('')}</div>`);
   hfSay('Orders! '+hfOrderEn(S.orders[0]),'มีออเดอร์มาแล้ว','有订单啦！');
   $('mbox').querySelectorAll('.hfo').forEach((d,i)=>d.querySelector('.hfoen').onclick=()=>hfSay(hfOrderEn(S.orders[i]),'ช่วยนำ'+hfJoinTh(Object.entries(S.orders[i].items).map(([k,n])=>HFI[k][2]+' '+n))+' มาส่งหน่อย',''));
   $('mbox').querySelectorAll('.hfdel').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,O=S.orders[i];if(!hfCanDeliver(O))return;for(const [k,n] of Object.entries(O.items))hfAdd(k,-n);S.coins+=O.coins;S.xp+=O.xp;S.orders[i]=hfNewOrder();hfSave();chime();
