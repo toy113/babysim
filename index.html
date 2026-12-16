@@ -2026,6 +2026,19 @@ ROOMS.slice().reverse().forEach(it=>{if(it.pit)it.balls=makeBalls(it);ITEMS[it.i
 
 
 
+
+ITEMS.pinkdolphin={id:'pinkdolphin',e:'🐬',name:'Giant Pink Dolphin & Ball',zh:'巨型粉红海豚玩球',cat:'mega',s:4,kind:'pinkdolphin',col:'#ff8fab',anim:'none'};LIST.unshift(ITEMS.pinkdolphin);
+
+ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรียนอนุบาลดวงใจ (8×8)',zh:'ดวงใจ幼儿园 (8×8)',cat:'mega',s:8,kind:'duangjai',col:'#ffccd5',anim:'none'};LIST.unshift(ITEMS.duangjai_school);
+[
+  ['nongnat','👧','น้องนัท (Nong Nat)','农纳','chars','nongnat','#ff8fab',"สวัสดีค่ะ น้องนัทเอง! Hello, I am Nong Nat!"],
+  ['akin','👦','อคิน (Akin)','阿金','chars','akin','#4cc9f0',"สวัสดีครับ อคินเอง! Hi, I am Akin!"],
+  ['kruben','👩‍🏫','ครูเบญ (Kru Ben)','本老师','chars','kruben','#80ed99',"สวัสดีค่ะเด็กๆ ครูเบญเองนะคะ! Hello kids, I am Kru Ben!"]
+].forEach(([id,e,name,zh,cat,cid,col,say])=>{
+  const it={id,e,name,zh,cat,s:1,kind:'pathani',sz:44,col,anim:'none',customId:cid,say};
+  ITEMS[id]=it;LIST.unshift(it);ANI[id]=it;
+});
+ITEMS.megawaterfall={id:'megawaterfall',e:'🌊',name:'Giant Fish Waterfall',zh:'巨型鱼儿大瀑布',cat:'mega',s:5,kind:'megawaterfall',col:'#00b4d8',anim:'none'};LIST.unshift(ITEMS.megawaterfall);
 ITEMS.cookzone={id:'cookzone',e:'🍳',name:'Cooking Kitchen (ทำกับข้าว)',zh:'小小厨房',cat:'mega',s:3,kind:'cookzone',col:'#ff595e',anim:'none'};LIST.unshift(ITEMS.cookzone);
 ITEMS.p1zone={id:'p1zone',e:'🎓',name:'P.1 Prep Zone (ป.1)',zh:'幼小衔接乐园',cat:'mega',s:3,kind:'p1zone',col:'#ff9f1c',anim:'none'};LIST.unshift(ITEMS.p1zone);
 ITEMS.codingzone={id:'codingzone',e:'💻',name:'Coding Zone',zh:'编程乐园',cat:'mega',s:3,kind:'codingzone',col:'#00b4d8',anim:'none'};LIST.unshift(ITEMS.codingzone);
@@ -2342,6 +2355,9 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='codingzone'){drawCodingZone(o,t,alpha,blocked);return;}
   if(it.kind==='p1zone'){drawP1Zone(o,t,alpha,blocked);return;}
   if(it.kind==='cookzone'){drawCookZone(o,t,alpha,blocked);return;}
+  if(it.kind==='pinkdolphin'){drawPinkDolphin(o,t,alpha,blocked);return;}
+  if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
+  if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
   if(it.palace){drawPalace(o,t,alpha,blocked);return;}
   if(it.fut){drawFuture(o,t,alpha,blocked,riders);return;}
@@ -3101,6 +3117,298 @@ function codeSave(){try{LS.set('bpb_code',JSON.stringify(CODEP));}catch(e){}}
 function codeUnlocked(n){return n===1||CODEP[n-1]||CWORLDS.some(w=>w[0]===n);}
 
 
+
+
+
+// ---------- CUSTOM CHARACTERS (NONG NAT, AKIN, KRU BEN) & DUANGJAI KINDERGARTEN (8x8) ----------
+function drawCustomChar(c,cx,cy,cid,t,g){
+  const walk=g.state==='walk'||g.state==='go';
+  const bob=walk?Math.abs(Math.sin(t*9+g.ph))*4:Math.sin(t*3+g.ph)*1.2;
+  c.save();c.translate(cx,cy-bob);
+  // Shadow
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,bob,11,4.5,0,0,7);c.fill();
+  const swing=walk?Math.sin(t*9+g.ph)*4:0;
+  // Legs / Shoes
+  c.fillStyle='#ffe0bd';
+  c.fillRect(-5,-10+swing*.4,4,8);c.fillRect(1,-10-swing*.4,4,8);
+  c.fillStyle=cid==='nongnat'?'#ff5d8f':cid==='akin'?'#3a86ff':'#f8f9fa';
+  c.beginPath();c.ellipse(-3,-1+swing*.4,4,2.5,0,0,7);c.fill();
+  c.beginPath();c.ellipse(3,-1-swing*.4,4,2.5,0,0,7);c.fill();
+  if(cid==='nongnat'){
+    // Pink dress with cute white dots
+    c.fillStyle='#ff70a6';
+    c.beginPath();c.moveTo(-8,-26);c.lineTo(8,-26);c.lineTo(13,-8);c.lineTo(-13,-8);c.closePath();c.fill();
+    c.fillStyle='#fff';c.beginPath();c.arc(-4,-15,1.4,0,7);c.arc(4,-18,1.4,0,7);c.arc(1,-12,1.4,0,7);c.fill();
+    // Arms
+    c.strokeStyle='#ffe0bd';c.lineWidth=3.5;c.lineCap='round';
+    c.beginPath();c.moveTo(-7,-24);c.lineTo(-12,-16);c.moveTo(7,-24);c.lineTo(12,-16);c.stroke();
+    // Hair & Head
+    c.fillStyle='#4a3228';c.beginPath();c.arc(0,-36,13,0,7);c.fill();
+    c.fillStyle='#ffe0bd';c.beginPath();c.arc(0,-35,10.5,0,7);c.fill();
+    // Bangs
+    c.fillStyle='#4a3228';c.beginPath();c.arc(0,-39,10.5,Math.PI,0);c.fill();
+    // Eyes & Smile
+    c.fillStyle='#2b2d42';c.beginPath();c.arc(-3.8,-35,1.6,0,7);c.arc(3.8,-35,1.6,0,7);c.fill();
+    c.fillStyle='#ff8fab';c.beginPath();c.arc(-6,-32,2,0,7);c.arc(6,-32,2,0,7);c.fill();
+    c.strokeStyle='#c9184a';c.lineWidth=1.4;c.beginPath();c.arc(0,-32,3,.2,2.9);c.stroke();
+    // Cute Pink Sun Hat + Bow!
+    c.fillStyle='#ff8fab';c.beginPath();c.ellipse(0,-43,17,5,0,0,7);c.fill();
+    c.fillStyle='#ff5d8f';c.beginPath();c.arc(0,-44,10,Math.PI,0);c.fill();
+    c.fillStyle='#ffccd5';c.fillRect(-9,-45,18,2.5);
+    c.fillStyle='#e63946';c.beginPath();c.arc(7,-45,2.6,0,7);c.fill();
+  }else if(cid==='akin'){
+    // Yellow shorts & Blue t-shirt
+    c.fillStyle='#ffca3a';c.fillRect(-7,-15,14,7);
+    c.fillStyle='#3a86ff';c.beginPath();c.roundRect(-8,-27,16,13,4);c.fill();
+    c.fillStyle='#ffca3a';c.beginPath();c.arc(0,-21,2.6,0,7);c.fill();
+    // Arms
+    c.strokeStyle='#ffe0bd';c.lineWidth=3.5;c.lineCap='round';
+    c.beginPath();c.moveTo(-8,-24);c.lineTo(-13,-16);c.moveTo(8,-24);c.lineTo(14,-29);c.stroke();
+    // Spiky hair & Head
+    c.fillStyle='#2f241f';c.beginPath();c.arc(0,-37,12,0,7);c.fill();
+    c.fillStyle='#ffe0bd';c.beginPath();c.arc(0,-35,10.5,0,7);c.fill();
+    c.fillStyle='#2f241f';c.beginPath();c.moveTo(-11,-39);c.lineTo(-5,-48);c.lineTo(0,-42);c.lineTo(6,-49);c.lineTo(11,-39);c.closePath();c.fill();
+    // Eyes & Smile
+    c.fillStyle='#2b2d42';c.beginPath();c.arc(-3.8,-35,1.6,0,7);c.arc(3.8,-35,1.6,0,7);c.fill();
+    c.strokeStyle='#9d0208';c.lineWidth=1.5;c.beginPath();c.arc(0,-31.5,3.2,.2,2.9);c.stroke();
+  }else{
+    // Kru Ben (Teacher - taller! Pastel mint dress + story book)
+    c.fillStyle='#95d5b2';
+    c.beginPath();c.moveTo(-8,-33);c.lineTo(8,-33);c.lineTo(13,-8);c.lineTo(-13,-8);c.closePath();c.fill();
+    c.fillStyle='#d8f3dc';c.beginPath();c.roundRect(-9,-34,18,12,4);c.fill();
+    // Book held in front
+    c.fillStyle='#4cc9f0';c.fillRect(-5,-25,11,10);c.strokeStyle='#0077b6';c.lineWidth=1.2;c.strokeRect(-5,-25,11,10);
+    // Hair & Head (taller)
+    c.fillStyle='#3d2b24';c.beginPath();c.arc(0,-45,13,0,7);c.fill();
+    c.fillRect(-12,-46,24,14);
+    c.fillStyle='#ffe0bd';c.beginPath();c.arc(0,-44,10.5,0,7);c.fill();
+    c.fillStyle='#3d2b24';c.beginPath();c.arc(0,-48,10.5,Math.PI,0);c.fill();
+    // Hairpin
+    c.fillStyle='#ff8fab';c.fillRect(5,-49,5,2);
+    // Kind Eyes & Smile
+    c.fillStyle='#2b2d42';c.beginPath();c.arc(-3.6,-44,1.6,0,7);c.arc(3.6,-44,1.6,0,7);c.fill();
+    c.strokeStyle='#c9184a';c.lineWidth=1.4;c.beginPath();c.arc(0,-40.5,3,.2,2.9);c.stroke();
+  }
+  c.restore();
+}
+
+function drawDuangjaiSchool(o,t,alpha,blocked){
+  const s=8,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  // Campus base (grass + colorful paved courtyard)
+  const h=10,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#e76f51';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#c1121f';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#a7e8bd';ctx.fill();
+  // Pastel school courtyard tiles
+  poly([G(.4,3.4,h),G(7.6,3.4,h),G(7.6,7.6,h),G(.4,7.6,h)]);ctx.fillStyle='#fff3b0';ctx.fill();
+  poly([G(2.6,4.2,h),G(5.4,4.2,h),G(5.4,7.5,h),G(2.6,7.5,h)]);ctx.fillStyle='#ffd6e0';ctx.fill();
+  // Colorful low school fence around front
+  ctx.strokeStyle='#ff8fab';ctx.lineWidth=4;
+  ctx.beginPath();const f0=G(.3,7.7,h+10),f1=G(3.3,7.7,h+10),f2=G(4.7,7.7,h+10),f3=G(7.7,7.7,h+10);
+  ctx.moveTo(f0[0],f0[1]);ctx.lineTo(f1[0],f1[1]);ctx.moveTo(f2[0],f2[1]);ctx.lineTo(f3[0],f3[1]);ctx.stroke();
+  // Grand 2-story Main Kindergarten Building (back half: u=0.6..7.4, v=0.5..3.1)
+  const BH=96;
+  const b0=G(.6,.5,h),b1=G(7.4,.5,h),b2=G(7.4,3.1,h),b3=G(.6,3.1,h);
+  const r0=G(.6,.5,h+BH),r1=G(7.4,.5,h+BH),r2=G(7.4,3.1,h+BH),r3=G(.6,3.1,h+BH);
+  poly([r3,r2,b2,b3]);ctx.fillStyle='#ffe5ec';ctx.fill(); // front pastel pink wall
+  poly([r2,r1,b1,b2]);ctx.fillStyle='#ffc2d1';ctx.fill(); // side wall
+  // Cute windows on 2 floors
+  for(let fl=0;fl<2;fl++)for(let wi=0;wi<5;wi++){
+    const wu=1.0+wi*1.25,wz=h+18+fl*42;
+    poly([G(wu,3.1,wz+22),G(wu+.75,3.1,wz+22),G(wu+.75,3.1,wz),G(wu,3.1,wz)]);
+    ctx.fillStyle='#90e0ef';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+  // Big colorful pitched roof + clock tower!
+  const pkL=G(1.1,1.8,h+BH+46),pkR=G(6.9,1.8,h+BH+46);
+  poly([r3,r2,pkR,pkL]);ctx.fillStyle='#ff5d8f';ctx.fill();
+  poly([r2,r1,pkR]);ctx.fillStyle='#e05780';ctx.fill();
+  poly([r0,r1,pkR,pkL]);ctx.fillStyle='#ff8fab';ctx.fill();
+  // Center gable clock
+  const ck=G(4,3.1,h+BH+16);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ck[0],ck[1],15,0,7);ctx.fill();
+  ctx.strokeStyle='#ffb703';ctx.lineWidth=3;ctx.stroke();
+  ctx.drawImage(eimg('🕒'),ck[0]-12,ck[1]-12,24,24);
+  // Playground Slide & Seesaw on left courtyard + School Bus on right
+  const pl=G(1.5,5.5,h+4);ctx.drawImage(eimg('🛝'),pl[0]-26,pl[1]-48,52,52);
+  const tr=G(1.2,4.1,h+4);ctx.drawImage(eimg('🌳'),tr[0]-22,tr[1]-46,44,44);
+  const flg=G(4.0,5.2,h);
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(flg[0],flg[1]);ctx.lineTo(flg[0],flg[1]-64);ctx.stroke();
+  ctx.drawImage(eimg('🇹🇭'),flg[0]+2,flg[1]-66,26,22);
+  const bs=G(6.4,5.7,h+4);ctx.drawImage(eimg('🚌'),bs[0]-28,bs[1]-44,56,56);
+  const tr2=G(6.8,4.0,h+4);ctx.drawImage(eimg('🌸'),tr2[0]-20,tr2[1]-40,40,40);
+  // Draw Nong Nat, Akin, and Kru Ben welcoming in front of the school!
+  const pNat=G(3.3,6.6,h+2),pAkin=G(4.7,6.6,h+2),pBen=G(4.0,5.8,h+2);
+  drawCustomChar(ctx,pBen[0],pBen[1],'kruben',t,{state:'idle',ph:0});
+  drawCustomChar(ctx,pNat[0],pNat[1],'nongnat',t,{state:'walk',ph:1});
+  drawCustomChar(ctx,pAkin[0],pAkin[1],'akin',t,{state:'walk',ph:2.5});
+  // Giant Rainbow School Sign
+  const sn=G(4,1.8,h+BH+66+Math.sin(t*2)*3);
+  ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'🏫 ดวงใจ幼儿园':'🏫 โรงเรียนอนุบาลดวงใจ · DUANGJAI';
+  const tw=ctx.measureText(lbl).width+24;
+  ctx.fillStyle='#ff5d8f';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-15,tw,30,15);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
+
+// ---------- GIANT PINK DOLPHIN & BALL (4x4) + GIANT FISH WATERFALL (5x5) ----------
+function drawPinkDolphin(o,t,alpha,blocked){
+  const s=4,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  // Turquoise pool base with pink rim
+  const h=12,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#ff70a6';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#e05780';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#ffb3c6';ctx.fill();
+  const w0=G(.25,.25,h),w1=G(3.75,.25,h),w2=G(3.75,3.75,h),w3=G(.25,3.75,h);
+  poly([w0,w1,w2,w3]);ctx.fillStyle='#38b6ff';ctx.fill();
+  // Animated water ripples
+  const rp=G(2,2.1,h);
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2.5;
+  for(let i=0;i<3;i++){
+    const k=((t*.7+i*.33)%1);
+    ctx.globalAlpha=alpha*(1-k)*.7;
+    ctx.beginPath();ctx.ellipse(rp[0],rp[1],28+k*72,14+k*36,0,0,7);ctx.stroke();
+  }
+  ctx.globalAlpha=alpha;
+  // Giant Pink Dolphin (custom vector art + playful leap)
+  const leap=Math.sin(t*2.4)*14+(o.bn>0?Math.sin(o.bn*Math.PI)*24:0);
+  const dx=rp[0],dy=rp[1]-48-leap;
+  ctx.save();ctx.translate(dx,dy);ctx.rotate(Math.sin(t*2.4)*.12);
+  // Shadow on water
+  ctx.fillStyle='rgba(0,40,90,.2)';ctx.beginPath();ctx.ellipse(0,50+leap,46,18,0,0,7);ctx.fill();
+  // Tail flukes
+  ctx.fillStyle='#ff4d8d';
+  ctx.beginPath();ctx.moveTo(-48,26);ctx.quadraticCurveTo(-78,10,-72,34);ctx.quadraticCurveTo(-60,36,-48,26);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-48,26);ctx.quadraticCurveTo(-72,54,-52,48);ctx.quadraticCurveTo(-45,42,-48,26);ctx.fill();
+  // Main pink dolphin body
+  const grad=ctx.createLinearGradient(-40,-45,45,35);
+  grad.addColorStop(0,'#ff8fab');grad.addColorStop(.55,'#ff5d8f');grad.addColorStop(1,'#ffc2d1');
+  ctx.fillStyle=grad;
+  ctx.beginPath();
+  ctx.moveTo(-52,26);
+  ctx.bezierCurveTo(-35,-48,28,-56,56,-10); // arched back to snout
+  ctx.quadraticCurveTo(72,-2,62,8); // cute snout
+  ctx.bezierCurveTo(36,16,8,8,-48,28); // belly curve
+  ctx.closePath();ctx.fill();
+  // Soft cream/light-pink belly highlight
+  ctx.fillStyle='#ffe5ec';
+  ctx.beginPath();ctx.moveTo(46,6);ctx.quadraticCurveTo(10,16,-32,20);ctx.quadraticCurveTo(5,2,-4,1);ctx.closePath();ctx.fill();
+  // Dorsal fin & side flipper
+  ctx.fillStyle='#ff4d8d';
+  ctx.beginPath();ctx.moveTo(-8,-34);ctx.quadraticCurveTo(-24,-64,-2,-50);ctx.quadraticCurveTo(8,-38,6,-29);ctx.fill();
+  ctx.beginPath();ctx.moveTo(10,8);ctx.quadraticCurveTo(-6,36,16,28);ctx.quadraticCurveTo(24,18,16,8);ctx.fill();
+  // Cute big eye + rosy cheek + happy smile
+  ctx.fillStyle='#2b2d42';ctx.beginPath();ctx.arc(38,-12,4.5,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(39.5,-13.5,1.8,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,100,140,.5)';ctx.beginPath();ctx.ellipse(32,-4,6,3.5,0,0,7);ctx.fill();
+  ctx.strokeStyle='#9d0208';ctx.lineWidth=2;ctx.beginPath();ctx.arc(48,-2,7,.1,1.6);ctx.stroke();
+  ctx.restore();
+  // Bouncing Colorful Beach Ball on the dolphin's nose!
+  const ballBounce=Math.abs(Math.sin(t*3.8))*34;
+  const bx=dx+66,by=dy-18-ballBounce;
+  ctx.save();ctx.translate(bx,by);ctx.rotate(t*2.5);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.fill();
+  const bcols=['#ff595e','#ffca3a','#1982c4','#8ac926'];
+  for(let k=0;k<4;k++){
+    ctx.fillStyle=bcols[k];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,18,k*1.57,(k+1)*1.57);ctx.closePath();ctx.fill();
+  }
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.stroke();
+  ctx.restore();
+  // Banner
+  const sn=G(2,.4,h+106+Math.sin(t*2)*3);
+  ctx.font='900 12px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'🐬 粉红海豚玩球':'🐬 PINK DOLPHIN';
+  const tw=ctx.measureText(lbl).width+18;
+  ctx.fillStyle='#ff5d8f';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-12,tw,24,12);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
+
+function drawMegaWaterfall(o,t,alpha,blocked){
+  const s=5,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  // Huge turquoise lagoon base
+  const h=10,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#0077b6';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#023e8a';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#00b4d8';ctx.fill();
+  const l0=G(.2,.2,h),l1=G(4.8,.2,h),l2=G(4.8,4.8,h),l3=G(.2,4.8,h);
+  poly([l0,l1,l2,l3]);ctx.fillStyle='#48cae4';ctx.fill();
+  // Massive towering rocky cliff at back
+  const H=165;
+  const cL=G(.25,1.2,h),cM=G(.4,.3,h),cR=G(4.6,.3,h),cF=G(4.75,1.3,h);
+  const tL=G(.6,1.1,H),tM=G(.9,.4,H+22),tR=G(4.1,.4,H+18),tF=G(4.4,1.1,H-10);
+  poly([cL,cM,tM,tL]);ctx.fillStyle='#6c584c';ctx.fill();
+  poly([cM,cR,tR,tM]);ctx.fillStyle='#7f6a5c';ctx.fill();
+  poly([cR,cF,tF,tR]);ctx.fillStyle='#58473c';ctx.fill();
+  poly([cL,cF,tF,tL]);ctx.fillStyle='#8d7969';ctx.fill();
+  poly([tL,tM,tR,tF]);ctx.fillStyle='#52b788';ctx.fill(); // lush green cliff top!
+  // Trees on top of the cliff
+  ctx.drawImage(eimg('🌴'),tL[0]-12,tL[1]-34,28,28);
+  ctx.drawImage(eimg('🌳'),tR[0]-16,tR[1]-34,30,30);
+  // Giant cascading waterfall sheet
+  const wfL0=G(1.3,1.1,H-6),wfR0=G(3.7,1.1,H-6),wfL1=G(1.2,1.6,h+2),wfR1=G(3.8,1.6,h+2);
+  const wg=ctx.createLinearGradient(0,wfL0[1],0,wfL1[1]);
+  wg.addColorStop(0,'#caf0f8');wg.addColorStop(.5,'#48cae4');wg.addColorStop(1,'#90e0ef');
+  poly([wfL0,wfR0,wfR1,wfL1]);ctx.fillStyle=wg;ctx.fill();
+  // Animated falling white water streaks
+  ctx.strokeStyle='rgba(255,255,255,.78)';ctx.lineWidth=3.5;ctx.lineCap='round';
+  for(let i=0;i<9;i++){
+    const f=.1+i*.1,x0=wfL0[0]+(wfR0[0]-wfL0[0])*f,x1=wfL1[0]+(wfR1[0]-wfL1[0])*f;
+    const y0=wfL0[1]+(wfR0[1]-wfL0[1])*f,y1=wfL1[1]+(wfR1[1]-wfL1[1])*f;
+    const p0=(t*.9+i*.23)%1,p1=Math.min(1,p0+.26);
+    ctx.beginPath();ctx.moveTo(x0+(x1-x0)*p0,y0+(y1-y0)*p0);ctx.lineTo(x0+(x1-x0)*p1,y0+(y1-y0)*p1);ctx.stroke();
+  }
+  // Frothy white splash foam at waterfall base
+  for(let i=0;i<7;i++){
+    const sp=G(1.2+i*.42,1.7+Math.sin(t*4+i)*.12,h+4+Math.abs(Math.sin(t*5+i))*8);
+    ctx.fillStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.arc(sp[0],sp[1],11+Math.sin(t*6+i)*3,0,7);ctx.fill();
+  }
+  // Rainbow arc over the waterfall mist
+  const rbC=G(2.5,2.0,h+55);
+  [['#ff595e',54],['#ffca3a',49],['#8ac926',44],['#1982c4',39]].forEach(([rc,rr])=>{
+    ctx.strokeStyle=rc;ctx.globalAlpha=alpha*.45;ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(rbC[0],rbC[1],rr,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+  });
+  ctx.globalAlpha=alpha;
+  // Swimming colorful fish in the big lagoon!
+  const fishList=[
+    ['🐠',2.5,2.7,1.4,.9,30],
+    ['🐟',2.2,3.4,1.6,.7,28],
+    ['🐡',3.1,3.1,1.1,.8,26],
+    ['🐠',1.8,4.0,1.3,.65,26],
+    ['🐟',3.4,4.1,1.1,.75,28],
+    ['🦈',2.6,3.8,1.5,.55,34]
+  ];
+  fishList.forEach(([fe,cu,cv,rx,ry,sz],i)=>{
+    const ang=t*(.7+i*.15)*(i%2?1:-1)+i*1.2;
+    const fu=cu+Math.cos(ang)*rx,fv=cv+Math.sin(ang)*ry;
+    const fp=G(fu,fv,h+3+Math.sin(t*4+i)*2);
+    const dir=Math.sin(ang)*(i%2?1:-1)>0?1:-1;
+    ctx.save();ctx.translate(fp[0],fp[1]);ctx.scale(dir,1);
+    ctx.drawImage(eimg(fe),-sz/2,-sz/2,sz,sz);ctx.restore();
+  });
+  // Banner
+  const sn=G(2.5,.7,H+38+Math.sin(t*2+1)*3);
+  ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'🌊 巨型鱼儿瀑布':'🌊 GIANT FISH WATERFALL';
+  const tw=ctx.measureText(lbl).width+20;
+  ctx.fillStyle='#0096c7';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-13,tw,26,13);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
 
 // ---------- COOKING KITCHEN ZONE (50 MENUS + ENGLISH VOCABULARY + COOKING SKILLS) ----------
 function drawCookZone(o,t,alpha,blocked){
@@ -5699,6 +6007,7 @@ function drawFuture(o,t,alpha,blocked,riders){const it=ITEMS[o.id],s=it.s,T=tp(o
 function drawGuest(g,t){
   const x=g.px+(g.tx-g.px)*g.t,y=g.py+(g.ty-g.py)*g.t;
   const _p=tp(x+.5,y+.5),cx=_p[0]+g.ox,cy=_p[1]+g.oy-(g.lift>0?Math.sin(Math.PI*Math.min(1,(2.4-g.lift)/2.4))*95:0);
+  if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){drawCustomChar(ctx,cx,cy,ANI[g.ani].customId,t,g);if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-68,g.chatTxt);}else if(g.sayOn>0){g.sayOn-=gdt;bubble(cx,cy-68,ANI[g.ani].say);}return;}
   if(g.ani){const A=ANI[g.ani],S=A.sz,dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];if(Math.abs(dx)>1)g.face=dx>0?1:-1;const f=((g.face||1)>0)!==nativeRight(A.e)?-1:1,b=Math.abs(Math.sin(t*8*Math.min(1.4,g.sp*1.6)+g.ph))*S*.07,wob=Math.sin(t*8+g.ph)*.06;
     ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx,cy,S*.32,S*.11,0,0,7);ctx.fill();
     const wk=g.state==='walk',bb=wk?b:g.state==='eat'?Math.abs(Math.sin(t*7+g.ph))*2:0;
@@ -7810,6 +8119,26 @@ function tap(sx,sy){
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
+  if(mode==='look'&&!quest){
+    const w0=s2w(sx,sy);
+    for(const g of guests){
+      if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){
+        const [gx,gy]=guestWorld(g);
+        if(Math.hypot(w0.x-gx,w0.y-(gy-22))<28){
+          const cid=ANI[g.ani].customId;
+          const lines={
+            nongnat:["สวัสดีค่ะ น้องนัทเอง! 🎀","I like my pink hat and dress! 🌸","ไปเล่นที่อนุบาลดวงใจกันเถอะ! 🏫","Let's play together! 💖"],
+            akin:["สวัสดีครับ อคินเอง! ⚽","I am Akin! Let's run and play! 🚀","ไปขึ้นสไลเดอร์กันไหม! 🛝","High five, my friend! 🙌"],
+            kruben:["สวัสดีค่ะเด็กๆ ครูเบญเองค่ะ 📚","Good job today, everyone! 🌟","อย่าลืมล้างมือก่อนกินข้าวนะคะ 🧼","Let's read a fun story! 📖"]
+          }[cid]||["Hello!"];
+          const ln=lines[Math.floor(Math.random()*lines.length)];
+          g.chatTxt=ln;g.chatT=3.2;snd(700,.1,'triangle',.12,1.4);toast(ANI[g.ani].e+' '+ln,3000);
+          try{kidSay(ln,ln,ln);}catch(e){sayName(ln);}
+          return;
+        }
+      }
+    }
+  }
   if(mode==='look'&&!quest){const pg=personAt(sx,sy);if(pg){chatPerson(pg);return;}}
   if(mode==='look'){const D=describeAt(sx,sy);if(quest){questTap(D,sx,sy);return;}if(D){if(!fxLook(fxTarget(sx,sy),D))showWord(D.e,D.parts);muteToast=true;setTimeout(()=>{muteToast=false;},0);}}
   if(mode==='look'){const fm=residentAt(sx,sy,true);if(fm&&fm.ani&&ANI[fm.ani]&&ANI[fm.ani].kid){kidTap(fm);return;}if(fm&&fm.ani&&ANI[fm.ani]&&ANI[fm.ani].famous){fm.sayOn=2;famTap(ANI[fm.ani]);return;}const rr=residentAt(sx,sy);if(rr){const J=JOBI[rr.job];rr.fxT=0;rr.sayOn=2;toast(J.head+' '+J.name+' — “'+J.say+'”');return;}
@@ -7818,6 +8147,9 @@ function tap(sx,sy){
       
       toast((B.sp==='dog'?'🐕 ':'🐈 ')+B.name);return;}}
     const o=objAt(tt.x,tt.y);if(o&&ITEMS[o.id].kind==='zoo'){const it=ITEMS[o.id],st=zooState.get(key(o.x,o.y));if(st)st.forEach((a,i)=>{a.fx=i*.25;});toast(it.e+' '+it.name+' — SHOWTIME! 🎉');return;}
+    if(o&&ITEMS[o.id].kind==='pinkdolphin'){o.bn=1;const c=tp(o.x+2,o.y+2);for(let i=0;i<24;i++){const a=-Math.random()*Math.PI;P({k:'drop',x:c[0],y:c[1]-30,vx:Math.cos(a)*200,vy:Math.sin(a)*320,g:650,life:1.1,max:1.1,r:3});}snd(780,.12,'triangle',.14,1.6);toast('🐬 Pink Dolphin bounced the ball! 🏐✨');return;}
+    if(o&&ITEMS[o.id].kind==='duangjai'){o.bn=1;const c=tp(o.x+4,o.y+4);for(let i=0;i<40;i++){const a=Math.random()*6.283,sp=120+Math.random()*260;P({k:'emo',e:['⭐','🌸','💖','📚','🎈'][i%5],x:c[0],y:c[1]-120,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-160,g:420,life:1.5,max:1.5,s:16,rot:0,vr:0});}chime();toast('🏫 ยินดีต้อนรับสู่โรงเรียนอนุบาลดวงใจ! Welcome to Duangjai Kindergarten! 🎉',3800);try{kidSay('ยินดีต้อนรับสู่โรงเรียนอนุบาลดวงใจค่ะ','Welcome to Duangjai Kindergarten!','欢迎来到ดวงใจ幼儿园！');}catch(e){}return;}
+    if(o&&ITEMS[o.id].kind==='megawaterfall'){o.bn=1;const c=tp(o.x+2.5,o.y+2.5);for(let i=0;i<36;i++){const a=-Math.random()*Math.PI;P({k:'drop',x:c[0]+(Math.random()-.5)*80,y:c[1],vx:Math.cos(a)*220,vy:Math.sin(a)*360,g:650,life:1.3,max:1.3,r:3.5});}snd(520,.15,'sine',.12,1.4);toast('🌊 Giant Waterfall! Look at all the swimming fish! 🐠🐟');return;}
     if(o&&ITEMS[o.id].kind==='volcano'){getRoom(o).eT=0;toast('🌋 ERUPTION!!!');return;}
     if(o&&ITEMS[o.id].kind==='giant'){const it=ITEMS[o.id],st=giantState.get(key(o.x,o.y));if(st){st.happy=2.5;st.pause=0;}toast(it.e+' '+it.name+' says hi! 💚');[200,160,240].forEach((f,i)=>setTimeout(()=>snd(f,.3,'triangle',.14,.7),i*220));return;}
     if(o&&ITEMS[o.id].kind==='mslide'){const it=ITEMS[o.id],k=key(o.x,o.y);let n=0;for(const g of guests)if(g.state==='mslide'&&g.ms===k)n++;toast(it.e+' '+it.name+' · '+n+' sliding 🙌');return;}
@@ -7915,6 +8247,12 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 // ---------- KID-FRIENDLY ENGLISH DESCRIPTIONS ----------
 const ITEM_DESC_EN={
   // MEGA!
+  pinkdolphin:'Giant Pink Dolphin! Watch the cute pink dolphin bounce a colorful beach ball!',
+  duangjai_school:'Duangjai Kindergarten! A super giant school with a playground, school bus, and happy friends!',
+  nongnat:'Nong Nat! A cute girl wearing a pink dress and a pretty pink hat!',
+  akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
+  kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
+  megawaterfall:'Giant Fish Waterfall! A huge sparkling waterfall with colorful fish swimming below!',
   cookzone:'Cooking Kitchen! Cook fifty yummy dishes and learn English kitchen words!',
   p1zone:'Primary One Prep Zone! Fun brainteasers, logic, and school readiness games!',
   codingzone:'Coding Zone! Tap here to play fun coding games with robots!',
