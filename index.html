@@ -9024,8 +9024,9 @@ function load(d){
   cars=[];(d.c||[]).forEach(a=>{if(RVI[a[2]])spawnCar(a[2],a[0],a[1]);});
   trLoad(d.T);
   if(ANI.santa&&!guests.some(g=>g.ani==='santa')){
-    const p=paths.length?paths[Math.floor(Math.random()*paths.length)]:{x:0,y:0};
-    spawnAni('santa',p.x,p.y);
+    const pts=[];ground.forEach((v,k)=>{if(v==='path'||v==='road'){const [x,y]=k.split(',').map(Number);if(!isNaN(x)&&!isNaN(y))pts.push([x,y]);}});
+    const p=pts.length?pts[Math.floor(Math.random()*pts.length)]:[0,0];
+    spawnAni('santa',p[0],p[1]);
   }
   if(ITEMS.superzone&&![...objs.values()].some(o=>o.id==='superzone')){
     const spots=[[8,3],[-8,-2],[-4,7],[11,1],[4,-4],[-8,5],[11,-3],[-7,-4]];
