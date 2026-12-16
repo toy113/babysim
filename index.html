@@ -1119,6 +1119,9 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
 <div id="top">
   <button class="kbtn home" id="bGoHome"><span class="ki">🏠</span><small data-l="Home|首页">Home</small></button>
   <button class="kbtn learn" id="bLearn"><span class="ki">🎓</span><small data-l="Learn|学习">Learn</small></button>
+  <button class="kbtn" id="bCoding" style="background:#00b4d8;color:#fff"><span class="ki">💻</span><small data-l="Coding|编程">Coding</small></button>
+  <button class="kbtn" id="bP1Zone" style="background:#ff9f1c;color:#fff"><span class="ki">🎓</span><small data-l="P.1 Prep|幼小衔接">ป.1</small></button>
+  <button class="kbtn" id="bCookZone" style="background:#ff595e;color:#fff"><span class="ki">🍳</span><small data-l="Cook|做饭">ทำครัว</small></button>
   <button class="kbtn quest qbtn" id="bQuest"><span class="ki">🎯</span><small data-l="Quest|任务">Quest</small></button>
   <button class="kbtn drive" id="bDrive"><span class="ki">🚗</span><small data-l="Drive|开车">Drive</small></button>
   <button class="kbtn photo" id="bCam"><span class="ki">📷</span><small data-l="Photo|拍照">Photo</small></button>
@@ -1164,6 +1167,9 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
  <button class="hmT" data-h="farm" style="--c:#80b918;--d:#5a8a0f"><span>🌾</span><b data-l="Farm|农场">Farm</b><em id="hmFarmB"></em></button>
  <button class="hmT" data-h="drive" style="--c:#2ec4b6;--d:#1a9a8f"><span>🚗</span><b data-l="Drive|开车">Drive</b></button>
  <button class="hmT" data-h="photo" style="--c:#ff5a8a;--d:#d13b69"><span>📷</span><b data-l="Photo|拍照">Photo</b></button>
+ <button class="hmT" data-h="coding" style="--c:#00b4d8;--d:#0077b6"><span>💻</span><b data-l="Coding Zone|编程乐园">Coding Zone</b></button>
+ <button class="hmT" data-h="p1zone" style="--c:#ff9f1c;--d:#d97706"><span>🎓</span><b data-l="P.1 Prep|幼小衔接">P.1 Prep (ป.1)</b></button>
+ <button class="hmT" data-h="cookzone" style="--c:#ff595e;--d:#c9184a;grid-column:1/-1;min-height:80px;flex-direction:row;gap:14px"><span>🍳</span><b data-l="Cooking Kitchen (ทำกับข้าว)|小小厨房">Cooking Kitchen (ทำกับข้าว)</b></button>
 </div></div>
 <div id="mapctl"><button id="zIn" title="Zoom in">➕</button><button id="zOut" title="Zoom out">➖</button><button id="bHome" title="Go to park">🎯</button></div>
 <div id="quest"><button id="qSpeak">🔊</button><div id="qText"></div><span class="qstar" id="qStars">⭐ 0</span><button id="qHint">💡</button><button id="qClose">✖</button></div>
@@ -2017,6 +2023,12 @@ ROOMS.push(
  {id:'hedgemaze_big',e:'🌳',name:'Giant Hedge Maze',zh:'巨型树篱迷宫',cat:'town',s:9,kind:'hedgemaze',col:'#2d6a4f',anim:'none'});
 ROOMS.unshift({id:'volcano',e:'🌋',name:'MEGA Volcano',cat:'mega',s:5,kind:'volcano',H:290,col:'#5d4037',anim:'none'},{id:'minivolcano',e:'🌋',name:'Mini Volcano',cat:'mega',s:3,kind:'volcano',H:150,col:'#6d4c41',anim:'none'});
 ROOMS.slice().reverse().forEach(it=>{if(it.pit)it.balls=makeBalls(it);ITEMS[it.id]=it;LIST.unshift(it);});
+
+
+
+ITEMS.cookzone={id:'cookzone',e:'🍳',name:'Cooking Kitchen (ทำกับข้าว)',zh:'小小厨房',cat:'mega',s:3,kind:'cookzone',col:'#ff595e',anim:'none'};LIST.unshift(ITEMS.cookzone);
+ITEMS.p1zone={id:'p1zone',e:'🎓',name:'P.1 Prep Zone (ป.1)',zh:'幼小衔接乐园',cat:'mega',s:3,kind:'p1zone',col:'#ff9f1c',anim:'none'};LIST.unshift(ITEMS.p1zone);
+ITEMS.codingzone={id:'codingzone',e:'💻',name:'Coding Zone',zh:'编程乐园',cat:'mega',s:3,kind:'codingzone',col:'#00b4d8',anim:'none'};LIST.unshift(ITEMS.codingzone);
 ITEMS.icepalace={id:'icepalace',e:'🍨',name:'Ice Cream Palace',cat:'food',s:3,col:'#ff8fab',kind:'shop',anim:'none',palace:true};LIST.unshift(ITEMS.icepalace);
 DECOR.forEach(([id,e,name])=>{const it={id,e,name,cat:'decor',s:1,col:'#7cc36b',anim:'none',kind:'decor'};ITEMS[id]=it;LIST.push(it);});
 GROUNDS.forEach(([id,name,col,edge])=>{const it={id,e:'',name,cat:'ground',s:1,col,edge,kind:'ground'};ITEMS[id]=it;LIST.push(it);});
@@ -2327,6 +2339,9 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='dentist'){drawDentist(o,t,alpha,blocked,riders);return;}
   if(it.kind==='buffet'){drawBuffet(o,t,alpha,blocked,riders);return;}
   if(it.kind==='hedgemaze'){drawHedgeMaze(o,t,alpha,blocked,riders);return;}
+  if(it.kind==='codingzone'){drawCodingZone(o,t,alpha,blocked);return;}
+  if(it.kind==='p1zone'){drawP1Zone(o,t,alpha,blocked);return;}
+  if(it.kind==='cookzone'){drawCookZone(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
   if(it.palace){drawPalace(o,t,alpha,blocked);return;}
   if(it.fut){drawFuture(o,t,alpha,blocked,riders);return;}
@@ -3084,6 +3099,1139 @@ function codeLevel(n){const r=srng(n*31+7),N=n<=10?4:n<=30?5:6;const kind=n<=6?'
 let CS=null;
 function codeSave(){try{LS.set('bpb_code',JSON.stringify(CODEP));}catch(e){}}
 function codeUnlocked(n){return n===1||CODEP[n-1]||CWORLDS.some(w=>w[0]===n);}
+
+
+
+// ---------- COOKING KITCHEN ZONE (50 MENUS + ENGLISH VOCABULARY + COOKING SKILLS) ----------
+function drawCookZone(o,t,alpha,blocked){
+  const s=3,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  const h=14,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#e63946';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#c1121f';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#ffe5ec';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.strokeStyle='#ff595e';ctx.lineWidth=2.5;ctx.stroke();
+  // Kitchen counter
+  const c0=G(.35,.4,h),c1=G(2.65,.4,h),c2=G(2.65,1.3,h),c3=G(.35,1.3,h);
+  const d0=G(.35,.4,h+28),d1=G(2.65,.4,h+28),d2=G(2.65,1.3,h+28),d3=G(.35,1.3,h+28);
+  poly([d3,d2,c2,c3]);ctx.fillStyle='#ffd166';ctx.fill();
+  poly([d2,d1,c1,c2]);ctx.fillStyle='#f4a261';ctx.fill();
+  poly([d0,d1,d2,d3]);ctx.fillStyle='#fff';ctx.fill();
+  // Chef & sizzling pan
+  const ch=G(1.5,2.05,h+4),bob=Math.abs(Math.sin(t*3))*5;
+  ctx.fillStyle='rgba(0,0,0,.14)';ctx.beginPath();ctx.ellipse(ch[0],ch[1]+2,22,9,0,0,7);ctx.fill();
+  ctx.drawImage(eimg('👨‍🍳'),ch[0]-24,ch[1]-48-bob,48,48);
+  const p1=G(.8,.85,h+32),p2=G(2.1,.85,h+32);
+  ctx.drawImage(eimg('🍳'),p1[0]-18,p1[1]-18,36,36);
+  ctx.drawImage(eimg('🍲'),p2[0]-18,p2[1]-18,36,36);
+  // Steam / aroma
+  const st1=G(.8,.85,h+52+((t*18)%18)),st2=G(2.1,.85,h+50+((t*18+9)%18));
+  ctx.globalAlpha=alpha*.7;
+  ctx.drawImage(eimg('💨'),st1[0]-10,st1[1]-10,20,20);
+  ctx.drawImage(eimg('✨'),st2[0]-10,st2[1]-10,20,20);
+  ctx.globalAlpha=alpha;
+  // Floating bright banner
+  const sn=G(1.5,.8,h+86+Math.sin(t*2+2)*3);
+  ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'🍳 小小厨房':'🍳 ทำกับข้าว · COOKING';
+  const tw=ctx.measureText(lbl).width+20;
+  ctx.fillStyle='#ff595e';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-13,tw,26,13);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
+
+const CK_CATS=[
+  ['all','🍽️ ทั้งหมด (50)','All (50)'],
+  ['bf','🍳 อาหารเช้า (10)','Breakfast'],
+  ['asia','🍜 ไทย & เอเชีย (10)','Thai & Asian'],
+  ['west','🍔 ฟาสต์ฟู้ด (10)','Western'],
+  ['hlth','🥗 เพื่อสุขภาพ (10)','Healthy'],
+  ['swt','🧁 ขนม & น้ำ (10)','Sweets & Drinks']
+];
+// Skill actions: id -> [emoji, enVerb, thVerb, zhVerb, enSentence]
+const CK_ACT={
+  wash:['🚿','Wash','ล้าง','洗','Wash it clean!'],
+  chop:['🔪','Chop','หั่น','切','Chop, chop, chop!'],
+  crack:['🥚','Crack','ตอกไข่','打蛋','Crack the egg!'],
+  mix:['🥣','Mix','คนผสม','搅拌','Mix it well!'],
+  fry:['🍳','Fry','ทอด/ผัด','煎炒','Sizzle and fry in the pan!'],
+  boil:['♨️','Boil','ต้ม','煮','Boil in hot water!'],
+  bake:['🔥','Bake','อบ','烤','Bake in the warm oven!'],
+  grill:['🔥','Grill','ย่าง','烧烤','Grill until yummy!'],
+  blend:['🌪️','Blend','ปั่น','榨汁','Blend it smooth!'],
+  chill:['❄️','Chill','แช่เย็น','冰镇','Make it cool and fresh!'],
+  spread:['🧈','Spread','ทา','涂抹','Spread it nicely!'],
+  plate:['🍽️','Plate','จัดจาน','装盘','Put it on the plate!']
+};
+// 50 Menus: [id, cat, emoji, enName, thName, zhName, [step1_act, step2_act, step3_act], [[wordEn, wordTh, emoji], ...]]
+const CK_MENUS=[
+  // 1-10 Breakfast
+  ['ck01','bf','🍳','Fried Egg','ไข่ดาว','煎蛋',['crack','fry','plate'],[['Egg','ไข่','🥚'],['Pan','กระทะ','🍳'],['Fry','ทอด','🔥']]],
+  ['ck02','bf','🥚','Omelette','ไข่เจียว','煎蛋卷',['crack','mix','fry'],[['Crack','ตอก','🥚'],['Mix','ตี/ผสม','🥣'],['Oil','น้ำมัน','🫗']]],
+  ['ck03','bf','🥚','Boiled Egg','ไข่ต้ม','水煮蛋',['wash','boil','plate'],[['Water','น้ำ','💧'],['Boil','ต้ม','♨️'],['Egg','ไข่','🥚']]],
+  ['ck04','bf','🥣','Scrambled Eggs','ไข่คน','炒滑蛋',['crack','mix','fry'],[['Milk','นม','🥛'],['Butter','เนย','🧈'],['Stir','คน','🥄']]],
+  ['ck05','bf','🥞','Pancake','แพนเค้ก','松饼',['mix','fry','plate'],[['Flour','แป้ง','🌾'],['Honey','น้ำผึ้ง','🍯'],['Flip','พลิก','🥞']]],
+  ['ck06','bf','🍞','Toast & Butter','ขนมปังทาเนย','黄油吐司',['bake','spread','plate'],[['Bread','ขนมปัง','🍞'],['Butter','เนย','🧈'],['Toast','ปิ้ง','🔥']]],
+  ['ck07','bf','🌭','Sausage & Egg','ไส้กรอกไข่ดาว','香肠煎蛋',['chop','fry','plate'],[['Sausage','ไส้กรอก','🌭'],['Pan','กระทะ','🍳'],['Plate','จาน','🍽️']]],
+  ['ck08','bf','🥣','Cereal & Milk','ซีเรียลใส่นม','牛奶麦片',['mix','chill','plate'],[['Cereal','ซีเรียล','🥣'],['Milk','นม','🥛'],['Spoon','ช้อน','🥄']]],
+  ['ck09','bf','🧇','Waffle','วาฟเฟิล','华夫饼',['mix','bake','plate'],[['Batter','แป้งผสม','🥣'],['Bake','อบ','🔥'],['Sweet','หวาน','🍯']]],
+  ['ck10','bf','🥓','Bacon & Eggs','เบคอนไข่ดาว','培根煎蛋',['crack','fry','plate'],[['Bacon','เบคอน','🥓'],['Crispy','กรอบ','✨'],['Egg','ไข่','🥚']]],
+  // 11-20 Thai & Asian
+  ['ck11','asia','🍜','Pad Thai','ผัดไทย','泰式炒河粉',['wash','fry','plate'],[['Noodles','เส้นก๋วยเตี๋ยว','🍜'],['Shrimp','กุ้ง','🍤'],['Lime','มะนาว','🍋']]],
+  ['ck12','asia','🍚','Fried Rice','ข้าวผัด','炒饭',['chop','fry','plate'],[['Rice','ข้าว','🍚'],['Garlic','กระเทียม','🧄'],['Fry','ผัด','🍳']]],
+  ['ck13','asia','🍲','Tom Yum Soup','ต้มยำกุ้ง','冬阴功汤',['wash','boil','plate'],[['Soup','ซุป','🍲'],['Shrimp','กุ้ง','🍤'],['Boil','ต้ม','♨️']]],
+  ['ck14','asia','🍜','Noodle Soup','ก๋วยเตี๋ยวน้ำ','汤面',['boil','chop','plate'],[['Noodles','เส้น','🍜'],['Broth','น้ำซุป','🥣'],['Hot','ร้อน','♨️']]],
+  ['ck15','asia','🍛','Curry & Rice','ข้าวแกงกะหรี่','咖喱饭',['chop','boil','plate'],[['Curry','แกง','🍛'],['Carrot','แครอท','🥕'],['Rice','ข้าว','🍚']]],
+  ['ck16','asia','🥭','Mango Sticky Rice','ข้าวเหนียวมะม่วง','芒果糯米饭',['chop','mix','plate'],[['Mango','มะม่วง','🥭'],['Coconut','กะทิ','🥥'],['Rice','ข้าวเหนียว','🍚']]],
+  ['ck17','asia','🥟','Dumplings','เกี๊ยวนึ่ง','蒸饺',['chop','mix','boil'],[['Pork','หมู','🥩'],['Wrap','ห่อ','🥟'],['Steam','นึ่ง','♨️']]],
+  ['ck18','asia','🍣','Sushi Roll','ซูชิโรล','寿司卷',['chop','mix','plate'],[['Fish','ปลา','🐟'],['Seaweed','สาหร่าย','🌿'],['Roll','ม้วน','🍣']]],
+  ['ck19','asia','🍜','Ramen','ราเม็ง','日式拉面',['boil','chop','plate'],[['Egg','ไข่','🥚'],['Noodles','เส้นราเม็ง','🍜'],['Bowl','ชาม','🥣']]],
+  ['ck20','asia','🍢','Pork Satay','หมูสะเต๊ะ','沙爹烤肉',['chop','grill','plate'],[['Skewer','ไม้เสียบ','🍢'],['Grill','ย่าง','🔥'],['Sauce','น้ำจิ้ม','🥣']]],
+  // 21-30 Western & Fast Food
+  ['ck21','west','🍔','Cheeseburger','ชีสเบอร์เกอร์','芝士汉堡',['grill','spread','plate'],[['Cheese','ชีส','🧀'],['Bun','ขนมปัง','🍔'],['Patty','เนื้อ','🥩']]],
+  ['ck22','west','🍕','Pepperoni Pizza','พิซซ่า','披萨',['spread','bake','chop'],[['Dough','แป้ง','🫓'],['Cheese','ชีส','🧀'],['Slice','ตัดแบ่ง','🍕']]],
+  ['ck23','west','🍝','Spaghetti','สปาเกตตี','意大利面',['boil','mix','plate'],[['Pasta','เส้นพาสต้า','🍝'],['Tomato','มะเขือเทศ','🍅'],['Sauce','ซอส','🥣']]],
+  ['ck24','west','🍟','French Fries','เฟรนช์ฟรายส์','炸薯条',['wash','chop','fry'],[['Potato','มันฝรั่ง','🥔'],['Cut','หั่นแท่ง','🔪'],['Fry','ทอด','🍟']]],
+  ['ck25','west','🌭','Hot Dog','ฮอตดอก','热狗',['grill','spread','plate'],[['Sausage','ไส้กรอก','🌭'],['Mustard','มัสตาร์ด','💛'],['Bun','ขนมปัง','🍞']]],
+  ['ck26','west','🥪','Grilled Sandwich','แซนด์วิชปิ้ง','烤三明治',['chop','spread','grill'],[['Bread','ขนมปัง','🍞'],['Cheese','ชีส','🧀'],['Ham','แฮม','🍖']]],
+  ['ck27','west','🌮','Taco','ทาโก้','玉米卷',['chop','fry','plate'],[['Shell','แป้งทาโก้','🌮'],['Corn','ข้าวโพด','🌽'],['Meat','เนื้อ','🥩']]],
+  ['ck28','west','🧀','Mac & Cheese','มักกะโรนีชีส','芝士通心粉',['boil','mix','bake'],[['Pasta','มักกะโรนี','🍝'],['Cheese','ชีส','🧀'],['Melt','ละลาย','🔥']]],
+  ['ck29','west','🍗','Roast Chicken','ไก่อบ','烤鸡',['wash','bake','plate'],[['Chicken','ไก่','🍗'],['Oven','เตาอบ','🔥'],['Herb','สมุนไพร','🌿']]],
+  ['ck30','west','🥔','Mashed Potatoes','มันบด','土豆泥',['boil','mix','plate'],[['Potato','มันฝรั่ง','🥔'],['Mash','บด','🥣'],['Butter','เนย','🧈']]],
+  // 31-40 Healthy & Soups
+  ['ck31','hlth','🥗','Fruit Salad','สลัดผลไม้','水果沙拉',['wash','chop','mix'],[['Apple','แอปเปิล','🍎'],['Strawberry','สตรอว์เบอร์รี','🍓'],['Fresh','สดใหม่','✨']]],
+  ['ck32','hlth','🥗','Veggie Salad','สลัดผัก','蔬菜沙拉',['wash','chop','mix'],[['Lettuce','ผักกาด','🥬'],['Tomato','มะเขือเทศ','🍅'],['Healthy','สุขภาพดี','💚']]],
+  ['ck33','hlth','🌽','Corn Soup','ซุปข้าวโพด','玉米汤',['chop','boil','blend'],[['Corn','ข้าวโพด','🌽'],['Cream','ครีม','🥛'],['Warm','อุ่นๆ','♨️']]],
+  ['ck34','hlth','🎃','Pumpkin Soup','ซุปฟักทอง','南瓜汤',['chop','boil','blend'],[['Pumpkin','ฟักทอง','🎃'],['Boil','ต้ม','♨️'],['Soup','ซุป','🍲']]],
+  ['ck35','hlth','🥑','Avocado Toast','ขนมปังอะโวคาโด','牛油果吐司',['bake','chop','spread'],[['Avocado','อะโวคาโด','🥑'],['Toast','ขนมปังปิ้ง','🍞'],['Spread','ทา','🧈']]],
+  ['ck36','hlth','🐟','Grilled Fish','ปลาย่าง','烤鱼',['wash','grill','plate'],[['Fish','ปลา','🐟'],['Lemon','เลมอน','🍋'],['Grill','ย่าง','🔥']]],
+  ['ck37','hlth','🥦','Steamed Broccoli','บรอกโคลีนึ่ง','蒸西兰花',['wash','chop','boil'],[['Broccoli','บรอกโคลี','🥦'],['Green','สีเขียว','💚'],['Steam','นึ่ง','♨️']]],
+  ['ck38','hlth','🍅','Tomato Soup','ซุปมะเขือเทศ','番茄汤',['wash','boil','blend'],[['Tomato','มะเขือเทศ','🍅'],['Bowl','ชาม','🥣'],['Soup','ซุป','🍲']]],
+  ['ck39','hlth','🥪','Tuna Sandwich','แซนด์วิชทูน่า','金枪鱼三明治',['mix','spread','plate'],[['Tuna','ทูน่า','🐟'],['Bread','ขนมปัง','🍞'],['Mix','ผสม','🥣']]],
+  ['ck40','hlth','🫐','Yogurt Bowl','โยเกิร์ตผลไม้','酸奶水果碗',['wash','chop','chill'],[['Yogurt','โยเกิร์ต','🥛'],['Blueberry','บลูเบอร์รี','🫐'],['Cool','เย็นชื่นใจ','❄️']]],
+  // 41-50 Sweets & Drinks
+  ['ck41','swt','🎂','Chocolate Cake','เค้กช็อกโกแลต','巧克力蛋糕',['crack','mix','bake'],[['Chocolate','ช็อกโกแลต','🍫'],['Flour','แป้ง','🌾'],['Bake','อบ','🔥']]],
+  ['ck42','swt','🧁','Strawberry Cupcake','คัพเค้กสตรอว์เบอร์รี','草莓纸杯蛋糕',['mix','bake','plate'],[['Cupcake','คัพเค้ก','🧁'],['Sugar','น้ำตาล','🍬'],['Cream','ครีม','🍦']]],
+  ['ck43','swt','🍌','Banana Smoothie','สมูทตี้กล้วย','香蕉奶昔',['chop','blend','chill'],[['Banana','กล้วย','🍌'],['Milk','นม','🥛'],['Blend','ปั่น','🌪️']]],
+  ['ck44','swt','🍋','Fresh Lemonade','น้ำมะนาว','柠檬水',['chop','mix','chill'],[['Lemon','มะนาว','🍋'],['Ice','น้ำแข็ง','🧊'],['Squeeze','บีบ','💧']]],
+  ['ck45','swt','🍨','Fruit Ice Cream','ไอศกรีมผลไม้','水果冰淇淋','mix chill plate'.split(' '),[['Ice Cream','ไอศกรีม','🍨'],['Cherry','เชอร์รี','🍒'],['Cold','เย็น','❄️']]],
+  ['ck46','swt','🥧','Apple Pie','พายแอปเปิล','苹果派',['chop','mix','bake'],[['Apple','แอปเปิล','🍎'],['Pie','พาย','🥧'],['Oven','เตาอบ','🔥']]],
+  ['ck47','swt','🍪','Choco Cookie','คุกกี้ช็อกโกแลต','巧克力饼干',['mix','bake','plate'],[['Cookie','คุกกี้','🍪'],['Butter','เนย','🧈'],['Bake','อบ','🔥']]],
+  ['ck48','swt','🥤','Milkshake','มิลค์เชค','奶昔',['blend','chill','plate'],[['Milk','นม','🥛'],['Ice Cream','ไอศกรีม','🍦'],['Straw','หลอด','🥤']]],
+  ['ck49','swt','🍓','Fruit Tart','ทาร์ตผลไม้','水果挞',['bake','spread','plate'],[['Tart','ทาร์ต','🥧'],['Berry','เบอร์รี','🍓'],['Sweet','หวาน','✨']]],
+  ['ck50','swt','🧋','Bubble Milk Tea','ชานมไข่มุก','珍珠奶茶',['boil','mix','chill'],[['Tea','ชา','🍵'],['Pearls','ไข่มุก','⚫'],['Ice','น้ำแข็ง','🧊']]]
+];
+let CK_DONE={};try{CK_DONE=JSON.parse(LS.get('bpb_ckdone')||'{}');}catch(e){}
+let CK_CAT='all',CK_CUR=null;
+function openCookZone(){
+  const cnt=Object.keys(CK_DONE).length;
+  let h='<h2>🍳 '+LZ('โซนทำกับข้าว (Cooking Kitchen)','小小厨房')+' <small>⭐ '+cnt+'/50</small><button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;margin:2px 0 8px;font-size:13px;color:#555">'+LZ('เลือกเมนูทำกับข้าว พร้อมฝึกคำศัพท์ภาษาอังกฤษ 50 เมนู!','选一道菜来做，顺便学英语单词吧！')+'</p>';
+  h+='<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px">';
+  CK_CATS.forEach(([id,th,zh])=>{
+    const on=CK_CAT===id;
+    h+='<button class="ckcat" data-c="'+id+'" style="flex:none;padding:6px 12px;border-radius:14px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:'+(on?'#ff595e':'#f1f3f5')+';color:'+(on?'#fff':'#333')+'">'+LZ(th,zh)+'</button>';
+  });
+  h+='</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;max-height:55vh;overflow-y:auto;padding:2px">';
+  const list=CK_CAT==='all'?CK_MENUS:CK_MENUS.filter(m=>m[1]===CK_CAT);
+  list.forEach(m=>{
+    const done=!!CK_DONE[m[0]];
+    h+='<button class="ckm" data-id="'+m[0]+'" style="background:'+(done?'#d8f3dc':'#fff')+';border:2px solid '+(done?'#52b788':'#ffd6a5')+';border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px">';
+    h+='<span style="font-size:34px;line-height:1">'+(done?'⭐ ':'')+m[2]+'</span>';
+    h+='<b style="font-size:13px;color:#222">'+m[3]+'</b>';
+    h+='<small style="font-size:11px;color:#666">'+LZ(m[4],m[5])+'</small></button>';
+  });
+  h+='</div>';
+  openModal(h);$('mx').onclick=closeModal;
+  sayName(LZ('Welcome to the Cooking Kitchen! Pick a yummy dish to cook!','欢迎来到小小厨房！选一道美味的菜来做吧！'));
+  $('mbox').querySelectorAll('.ckcat').forEach(b=>b.onclick=()=>{CK_CAT=b.dataset.c;snd(620,.06,'triangle',.08,1.2);openCookZone();});
+  $('mbox').querySelectorAll('.ckm').forEach(b=>b.onclick=()=>{const m=CK_MENUS.find(x=>x[0]===b.dataset.id);if(m){snd(720,.08,'triangle',.12,1.4);startCookMenu(m);}});
+}
+function startCookMenu(m){
+  CK_CUR={m,step:0,done:0};
+  renderCookStep();
+  sayName(LZ('Let\'s cook '+m[3]+'!','我们来做'+m[5]+'吧！'));
+}
+function renderCookStep(){
+  const S=CK_CUR,m=S.m,steps=m[6],vocab=m[7];
+  let h='<h2><button class="x" id="ckBk" style="margin-right:6px">◀</button>'+m[2]+' '+m[3]+' <small>('+LZ(m[4],m[5])+')</small><button class="x" id="mx">✕</button></h2>';
+  // Vocab chips (tap to hear English word!)
+  h+='<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0">';
+  vocab.forEach(([wEn,wTh,ic])=>{
+    h+='<button class="ckv" data-w="'+wEn+'" style="background:#fff3b0;border:2px solid #ffb703;border-radius:14px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer">'+ic+' '+wEn+' <small style="color:#666">('+wTh+')</small> 🔊</button>';
+  });
+  h+='</div>';
+  if(S.done){
+    h+='<div style="text-align:center;background:#d8f3dc;border-radius:20px;padding:18px;margin:12px 0"><div style="font-size:64px">🎉'+m[2]+'✨</div><h3 style="margin:6px 0;color:#2d6a4f">'+LZ('ทำสำเร็จแล้ว! Yummy '+m[3]+'!','做好啦！美味的'+m[5]+'！')+'</h3>';
+    h+='<div style="display:flex;justify-content:center;gap:10px;margin-top:12px"><button id="ckNext" class="btn g">🍳 '+LZ('ทำเมนูถัดไป','下一道菜')+'</button><button id="ckList" class="btn y">📋 '+LZ('ดูเมนูทั้งหมด','全部菜单')+'</button></div></div>';
+    openModal(h);$('mx').onclick=closeModal;$('ckBk').onclick=openCookZone;
+    $('ckList').onclick=openCookZone;
+    $('ckNext').onclick=()=>{const idx=(CK_MENUS.indexOf(m)+1)%CK_MENUS.length;startCookMenu(CK_MENUS[idx]);};
+    $('mbox').querySelectorAll('.ckv').forEach(b=>b.onclick=()=>{snd(680,.06,'triangle',.08,1.3);sayName(b.dataset.w);});
+    return;
+  }
+  const needId=steps[S.step],need=CK_ACT[needId];
+  // Step progress bar
+  h+='<div style="display:flex;justify-content:center;gap:8px;margin:10px 0">';
+  steps.forEach((sid,i)=>{
+    const a=CK_ACT[sid],ok=i<S.step,cur=i===S.step;
+    h+='<div style="padding:6px 12px;border-radius:14px;background:'+(ok?'#d8f3dc':cur?'#ffe5ec':'#f1f3f5')+';border:2px solid '+(ok?'#52b788':cur?'#ff595e':'#dee2e6')+';font-weight:800;font-size:13px">'+(ok?'✅ ':'')+a[0]+' '+a[1]+'</div>';
+  });
+  h+='</div>';
+  h+='<div style="text-align:center;background:#fff8e1;border-radius:18px;padding:12px;margin:8px 0"><div style="font-size:44px;margin-bottom:4px">'+need[0]+'</div><div style="font-weight:900;font-size:17px;color:#d62828">'+LZ('ขั้นตอนที่ '+(S.step+1)+': '+need[2]+' ('+need[1]+')','第'+(S.step+1)+'步：'+need[3]+' ('+need[1]+')')+'</div><div style="font-size:13px;color:#555;margin-top:2px">🗣️ “'+need[4]+'”</div></div>';
+  // Build 3 choices (1 correct + 2 distractors)
+  const keys=Object.keys(CK_ACT).filter(k=>k!==needId).sort(()=>Math.random()-.5).slice(0,2);
+  const opts=[needId,...keys].sort(()=>Math.random()-.5);
+  h+='<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0">';
+  opts.forEach(k=>{
+    const a=CK_ACT[k];
+    h+='<button class="cka" data-k="'+k+'" style="min-width:104px;padding:12px 10px;border-radius:18px;border:3px solid #ff595e;background:#fff;cursor:pointer;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.1)"><div style="font-size:34px">'+a[0]+'</div><div style="font-size:15px">'+a[1]+'</div><small style="color:#666">'+LZ(a[2],a[3])+'</small></button>';
+  });
+  h+='</div>';
+  openModal(h);$('mx').onclick=closeModal;$('ckBk').onclick=openCookZone;
+  $('mbox').querySelectorAll('.ckv').forEach(b=>b.onclick=()=>{snd(680,.06,'triangle',.08,1.3);sayName(b.dataset.w);});
+  $('mbox').querySelectorAll('.cka').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===needId){
+      snd(580+S.step*130,.12,'triangle',.14,1.4);sayName(need[4]);
+      S.step++;
+      if(S.step>=steps.length){
+        S.done=1;CK_DONE[m[0]]=1;try{LS.set('bpb_ckdone',JSON.stringify(CK_DONE));}catch(e){}
+        chime();toast('🍳 '+m[3]+' '+LZ('พร้อมเสิร์ฟแล้ว!','做好啦！'));
+        setTimeout(()=>{if(CK_CUR===S)sayName('Yum! You cooked '+m[3]+'!');},500);
+      }
+      renderCookStep();
+    }else{
+      snd(200,.2,'square',.08,.7);b.style.opacity='.35';sayName('Try '+need[1]+'!');
+    }
+  });
+}
+
+// ---------- P.1 PREP ZONE (สอบเข้า ป.1) : 8 BRAINTEASER & READINESS GAMES ----------
+function drawP1Zone(o,t,alpha,blocked){
+  const s=3,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  // Warm golden school-park platform
+  const h=14,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#e07a5f';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#bc4749';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#fff3b0';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.strokeStyle='#ff9f1c';ctx.lineWidth=2.5;ctx.stroke();
+  // Cute schoolhouse pavilion at back
+  const w0=G(.35,.35,h),w1=G(2.65,.35,h),w2=G(2.65,1.2,h),w3=G(.35,1.2,h);
+  const t0=G(.35,.35,h+46),t1=G(2.65,.35,h+46),t2=G(2.65,1.2,h+46),t3=G(.35,1.2,h+46);
+  poly([t3,t2,w2,w3]);ctx.fillStyle='#ffd166';ctx.fill();
+  poly([t2,t1,w1,w2]);ctx.fillStyle='#f4a261';ctx.fill();
+  const pk=G(1.5,.77,h+74);
+  poly([t3,t2,pk]);ctx.fillStyle='#e63946';ctx.fill();
+  poly([t2,t1,pk]);ctx.fillStyle='#d62828';ctx.fill();
+  // Owl teacher & books in front courtyard
+  const oc=G(1.5,2.05,h+4),bob=Math.abs(Math.sin(t*2.8))*6;
+  ctx.fillStyle='rgba(0,0,0,.14)';ctx.beginPath();ctx.ellipse(oc[0],oc[1]+2,22,9,0,0,7);ctx.fill();
+  ctx.drawImage(eimg('🦉'),oc[0]-24,oc[1]-48-bob,48,48);
+  const b1=G(.65,2.1,h+4),b2=G(2.35,2.1,h+4);
+  ctx.drawImage(eimg('📚'),b1[0]-16,b1[1]-30,32,32);
+  ctx.drawImage(eimg('✏️'),b2[0]-15,b2[1]-30,30,30);
+  // Floating bright banner
+  const sn=G(1.5,.8,h+92+Math.sin(t*2+1)*3);
+  ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'🎓 幼小衔接':'🎓 สอบเข้า ป.1 · P.1 PREP';
+  const tw=ctx.measureText(lbl).width+20;
+  ctx.fillStyle='#ff9f1c';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-13,tw,26,13);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
+
+const P1_GAMES=[
+  ['seq','🧩','อนุกรมภาพ','Pattern Logic','หาภาพถัดไปในลำดับ','Find the next picture!','#ff9f1c'],
+  ['odd','👀','หาสิ่งไม่เข้าพวก','Odd One Out','สังเกตหมวดหมู่และแยกแยะ','Spot what does not belong!','#ef476f'],
+  ['comp','⚖️','เปรียบเทียบขนาด','Compare & Size','ใหญ่กว่า หนักกว่า สูงกว่า','Bigger, heavier, taller!','#8338ec'],
+  ['math','🔢','คณิตคิดเร็ว ป.1','P.1 Math','นับจำนวน บวก-ลบเลข 1-10','Count, add & subtract!','#06d6a0'],
+  ['shadow','🪞','จับคู่เงาและรูปทรง','Shapes & Shadow','มิติสัมพันธ์ สังเกตเงา','Match shapes & shadows!','#3a86ff'],
+  ['mem','🧠','ฝึกความจำและสมาธิ','Memory Focus','จำภาพที่หายไปให้แม่น','Remember what disappeared!','#e76f51'],
+  ['world','🌿','ความรู้รอบตัว','General Knowledge','สัตว์ ธรรมชาติ อาชีพ','Animals, nature & jobs!','#2a9d8f'],
+  ['eq','💖','ไหวพริบ & มารยาท','Life Skills & EQ','การแก้ปัญหาในชีวิตประจำวัน','Smart choices & manners!','#f72585']
+];
+let P1S=null;
+function openP1Zone(){
+  let h='<h2>🎓 '+LZ('โซนสอบเข้า ป.1 (P.1 Prep)','幼小衔接乐园')+' <button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;margin:2px 0 10px;font-size:14px;color:#555">'+LZ('รวมเกมปัญหาเชาว์และทักษะเตรียมพร้อมเข้า ป.1 เลือกเล่นได้เลย!','选一个幼小衔接思维游戏来挑战吧！')+'</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;max-height:60vh;overflow-y:auto;padding:2px">';
+  P1_GAMES.forEach(([id,ic,th,en,dth,den,col])=>{
+    h+='<button class="p1c" data-g="'+id+'" style="background:'+col+';color:#fff;border:none;border-radius:18px;padding:12px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:4px">';
+    h+='<span style="font-size:36px;line-height:1">'+ic+'</span>';
+    h+='<b style="font-size:15px">'+LZ(th,en)+'</b>';
+    h+='<small style="font-size:11px;opacity:.95;line-height:1.2">'+LZ(dth,den)+'</small></button>';
+  });
+  h+='</div>';
+  openModal(h);$('mx').onclick=closeModal;
+  sayName(LZ('Welcome to Primary One Prep Zone! Pick a brainteaser game!','欢迎来到幼小衔接乐园！'));
+  $('mbox').querySelectorAll('.p1c').forEach(b=>b.onclick=()=>{snd(700,.09,'triangle',.12,1.4);openP1Game(b.dataset.g,0);});
+}
+function p1Head(ic,th,en,lv,tot){
+  return '<h2><button class="x" id="p1Bk" style="margin-right:6px">◀</button>'+ic+' '+LZ(th,en)+' <small>('+(lv+1)+'/'+tot+')</small><button class="x" id="mx">✕</button></h2>';
+}
+function p1Bind(){$('mx').onclick=closeModal;$('p1Bk').onclick=openP1Zone;}
+function p1Win(g,lv,en,th,zh){
+  chime();toast('🎉 '+LZ(th,zh));
+  try{kidSay(th,en,zh);}catch(e){sayName(LZ(en,zh));}
+  setTimeout(()=>openP1Game(g,lv+1),1600);
+}
+function openP1Game(g,lv){
+  lv=lv||0;
+  const QZ={
+    seq:[
+      {q:'รูปต่อไปควรเป็นรูปใด?',en:'Which picture comes next?',seq:['🍎','🍌','🍎','🍌','🍎'],ans:'🍌',opts:['🍎','🍌','🍇']},
+      {q:'สังเกตขนาด: เล็ก ใหญ่ เล็ก ใหญ่ ต่อไปคือ?',en:'Small, big, small, big... next?',seq:['🐥','🐔','🐥','🐔','🐥'],ans:'🐔',opts:['🐥','🐔','🥚']},
+      {q:'1, 2, 3, 1, 2, ... ตัวต่อไปคือ?',en:'One, two, three, one, two... next?',seq:['1️⃣','2️⃣','3️⃣','1️⃣','2️⃣'],ans:'3️⃣',opts:['1️⃣','2️⃣','3️⃣']},
+      {q:'กลางวัน กลางคืน สลับกัน ต่อไปคือ?',en:'Sun, moon, sun, moon... next?',seq:['☀️','🌙','☀️','🌙','☀️'],ans:'🌙',opts:['☀️','🌙','⭐']},
+      {q:'วงกลม 2 อัน ตามด้วยสี่เหลี่ยม 1 อัน ต่อไปคือ?',en:'Circle, circle, square, circle, circle... next?',seq:['🔴','🔴','🟦','🔴','🔴'],ans:'🟦',opts:['🔴','🟦','🔺']}
+    ],
+    odd:[
+      {q:'ข้อใด "ไม่เข้าพวก" (ไม่ใช่ผลไม้)?',en:'Which one is NOT a fruit?',ans:'👟',opts:['🍎','🍌','👟','🍓']},
+      {q:'ข้อใด "ไม่เข้าพวก" (บินไม่ได้)?',en:'Which one CANNOT fly?',ans:'🐢',opts:['🦅','🦋','🐝','🐢']},
+      {q:'ข้อใด "ไม่เข้าพวก" (อยู่ในน้ำไม่ได้)?',en:'Which one does NOT live in water?',ans:'🐘',opts:['🐟','🐬','🐙','🐘']},
+      {q:'ข้อใด "ไม่เข้าพวก" (ไม่ใช่เครื่องเขียน)?',en:'Which one is NOT for school?',ans:'🍔',opts:['✏️','📏','📒','🍔']},
+      {q:'ข้อใด "ไม่เข้าพวก" (ไม่ใช่ยานพาหนะ)?',en:'Which one is NOT a vehicle?',ans:'🌳',opts:['🚗','🚌','✈️','🌳']}
+    ],
+    comp:[
+      {q:'สัตว์ตัวใด "ตัวใหญ่ที่สุด"?',en:'Which animal is the BIGGEST?',ans:'🐘',opts:['🐭','🐱','🐘']},
+      {q:'สิ่งใด "หนักที่สุด"?',en:'Which one is the HEAVIEST?',ans:'🪨',opts:['🪶','🎈','🪨']},
+      {q:'สัตว์ตัวใด "คอยาวและสูงที่สุด"?',en:'Which animal is the TALLEST?',ans:'🦒',opts:['🐰','🦒','🐢']},
+      {q:'สิ่งใด "เคลื่อนที่เร็วที่สุด"?',en:'Which one is the FASTEST?',ans:'🚀',opts:['🐌','🚲','🚀']},
+      {q:'อันไหนมี "จำนวนมากที่สุด"?',en:'Which group has the MOST?',ans:'⭐⭐⭐⭐⭐',opts:['⭐⭐','⭐⭐⭐⭐⭐','⭐⭐⭐']}
+    ],
+    math:[
+      {q:'🍎🍎 + 🍎 = มีแอปเปิลทั้งหมดกี่ลูก?',en:'Two apples plus one apple equals?',ans:'3',opts:['2','3','4']},
+      {q:'⭐⭐⭐ + ⭐⭐ = มีดาวทั้งหมดกี่ดวง?',en:'Three stars plus two stars equals?',ans:'5',opts:['4','5','6']},
+      {q:'มีลูกอม 5 เม็ด กินไป 2 เม็ด เหลือกี่เม็ด?',en:'Five candies minus two equals?',ans:'3',opts:['2','3','4']},
+      {q:'มีรถ 4 คัน มาเพิ่มอีก 2 คัน รวมเป็นกี่คัน?',en:'Four cars plus two more equals?',ans:'6',opts:['5','6','7']},
+      {q:'มีลูกโป่ง 6 ลูก ลอยหายไป 1 ลูก เหลือกี่ลูก?',en:'Six balloons minus one equals?',ans:'5',opts:['4','5','7']}
+    ],
+    shadow:[
+      {q:'เงา 🦕 คู่กับสัตว์ตัวใด?',en:'Which dinosaur matches this?',ans:'🦕',opts:['🦖','🦕','🐊']},
+      {q:'รูปทรงใดมี "3 มุม 3 ด้าน" (สามเหลี่ยม)?',en:'Which shape is a triangle with three sides?',ans:'🔺',opts:['🟦','🔴','🔺']},
+      {q:'สิ่งของใดมีรูปทรง "วงกลม"?',en:'Which thing is round like a circle?',ans:'⚽',opts:['📦','⚽','📐']},
+      {q:'คู่ของ 🧤 (ถุงมือ) คือสิ่งใด?',en:'Which one goes with gloves?',ans:'🧣',opts:['🧣','🩴','🕶️']},
+      {q:'อะไรใช้คู่กับ 🔑 (กุญแจ)?',en:'What goes with a key?',ans:'🔒',opts:['🔒','🥄','✏️']}
+    ],
+    world:[
+      {q:'เวลาฝนตกหนัก เราควรพกสิ่งใด?',en:'What do we use when it rains?',ans:'☂️',opts:['☂️','🕶️','🍦']},
+      {q:'เมื่อเกิดไฟไหม้ รถคันใดมาช่วยดับไฟ?',en:'Which truck helps put out fires?',ans:'🚒',opts:['🚑','🚒','🚕']},
+      {q:'ผึ้ง 🐝 ทำน้ำหวานแสนอร่อยเรียกว่าอะไร?',en:'What yummy sweet do bees make?',ans:'🍯',opts:['🍯','🧀','🥛']},
+      {q:'ถ้าเราปวดฟัน เราควรไปหาใคร?',en:'Who helps us when we have a toothache?',ans:'🦷',opts:['🦷','👨‍🍳','👮']},
+      {q:'ตอนกลางคืนบนท้องฟ้ามักจะเห็นอะไร?',en:'What do we see in the night sky?',ans:'🌙',opts:['☀️','🌙','🌈']}
+    ],
+    eq:[
+      {q:'ถ้าเพื่อนหกล้ม เราควรทำอย่างไร?',en:'If a friend falls down, what should you do?',ans:'🤝 ช่วยพยุงเพื่อน',opts:['🤝 ช่วยพยุงเพื่อน','😝 หัวเราะใส่เพื่อน']},
+      {q:'ก่อนรับประทานอาหารทุกครั้ง ควรทำสิ่งใด?',en:'What should we do before eating?',ans:'🧼 ล้างมือให้สะอาด',opts:['🧼 ล้างมือให้สะอาด','📺 ดูทีวีทันที']},
+      {q:'เมื่อคุณครูให้ขนม เราควรพูดว่าอะไร?',en:'When someone gives you a gift, what do you say?',ans:'🙏 ขอบคุณครับ/ค่ะ',opts:['🙏 ขอบคุณครับ/ค่ะ','😠 ไม่เอา']},
+      {q:'เวลาจะข้ามถนน ต้องรอสัญญาณไฟสีอะไร?',en:'What light color means safe to cross?',ans:'🟢 ไฟเขียว',opts:['🔴 ไฟแดง','🟢 ไฟเขียว']},
+      {q:'เล่นของเล่นเสร็จแล้ว ควรทำอย่างไร?',en:'After playing with toys, what should you do?',ans:'📦 เก็บเข้าที่ให้เรียบร้อย',opts:['📦 เก็บเข้าที่ให้เรียบร้อย','🛋️ ทิ้งไว้บนพื้น']}
+    ]
+  };
+  // Special game 6: Memory Focus (show 3 items -> hide 1 -> ask which disappeared!)
+  if(g==='mem'){
+    const SETS=[
+      ['🍎','🚗','🐶'],['⭐','🌙','🎈'],['🐸','🍦','⚽'],['🦋','🌸','🔑']
+    ];
+    const row=SETS[lv%SETS.length],missIdx=Math.floor(Math.random()*3),ans=row[missIdx];
+    P1S={g,lv,phase:'show',row,missIdx,ans};
+    const draw=()=>{
+      let h=p1Head('🧠','ฝึกความจำ','Memory Focus',lv%SETS.length,SETS.length);
+      if(P1S.phase==='show'){
+        h+='<p style="text-align:center;font-weight:800;font-size:17px;margin:8px 0">จำภาพทั้ง 3 รูปนี้ไว้นะ! (Remember these 3!)</p>';
+        h+='<div style="display:flex;justify-content:center;gap:14px;margin:16px 0">';
+        row.forEach(ic=>{h+='<div style="width:74px;height:74px;border-radius:18px;background:#fff3b0;border:3px solid #e76f51;display:flex;align-items:center;justify-content:center;font-size:42px">'+ic+'</div>';});
+        h+='</div>';
+      }else{
+        h+='<p style="text-align:center;font-weight:800;font-size:17px;margin:8px 0">รูปไหนหายไปเอ่ย? (Which one disappeared?)</p>';
+        h+='<div style="display:flex;justify-content:center;gap:14px;margin:12px 0">';
+        row.forEach((ic,i)=>{h+='<div style="width:70px;height:70px;border-radius:18px;background:'+(i===missIdx?'#ffe5ec':'#f8f9fa')+';border:3px '+(i===missIdx?'dashed #e63946':'solid #dee2e6')+';display:flex;align-items:center;justify-content:center;font-size:38px">'+(i===missIdx?'❓':ic)+'</div>';});
+        h+='</div><div style="display:flex;justify-content:center;gap:12px;margin:14px 0">';
+        row.slice().sort(()=>Math.random()-.5).forEach(o=>{h+='<button class="p1o" data-o="'+o+'" style="width:72px;height:72px;border-radius:18px;border:3px solid #e76f51;background:#fff;font-size:38px;cursor:pointer">'+o+'</button>';});
+        h+='</div>';
+      }
+      openModal(h);p1Bind();
+      if(P1S.phase==='ask'){
+        $('mbox').querySelectorAll('.p1o').forEach(b=>b.onclick=()=>{
+          if(b.dataset.o===ans)p1Win(g,lv,'Great memory!','เก่งมาก ความจำดีสุดๆ!','记忆力真棒！');
+          else{snd(200,.2,'square',.08,.7);sayName(LZ('Try again!','再想想！'));}
+        });
+      }
+    };
+    draw();
+    try{kidSay('จำภาพทั้ง 3 รูปนี้ไว้นะคะ','Remember these three pictures!','记住这三个图案！');}catch(e){}
+    setTimeout(()=>{if(P1S&&P1S.g==='mem'&&P1S.lv===lv){P1S.phase='ask';draw();try{kidSay('รูปไหนหายไปคะ','Which one disappeared?','哪个不见了？');}catch(e){}}},2600);
+    return;
+  }
+  const list=QZ[g]||QZ.seq;const Q=list[lv%list.length];
+  const meta=P1_GAMES.find(x=>x[0]===g)||['','🎓','P.1 Prep','P.1 Prep','','','#ff9f1c'];
+  let h=p1Head(meta[1],meta[2],meta[3],lv%list.length,list.length);
+  h+='<p style="text-align:center;font-weight:800;font-size:17px;margin:6px 0 10px">'+Q.q+'<br><small style="color:#666;font-weight:600">'+Q.en+'</small></p>';
+  if(Q.seq){
+    h+='<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0">';
+    Q.seq.forEach(x=>{h+='<div style="width:46px;height:46px;border-radius:12px;background:#f8f9fa;border:2px solid #dee2e6;display:flex;align-items:center;justify-content:center;font-size:26px">'+x+'</div>';});
+    h+='<div style="width:46px;height:46px;border-radius:12px;background:#fff3b0;border:3px dashed '+meta[6]+';display:flex;align-items:center;justify-content:center;font-size:26px">❓</div></div>';
+  }
+  h+='<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0">';
+  Q.opts.forEach(o=>{
+    const isTxt=o.length>4;
+    h+='<button class="p1o" data-o="'+esc(o)+'" style="'+(isTxt?'padding:12px 18px;font-size:16px':'min-width:74px;height:74px;font-size:34px')+';border-radius:18px;border:3px solid '+meta[6]+';background:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.1)">'+o+'</button>';
+  });
+  h+='</div>';
+  openModal(h);p1Bind();
+  try{kidSay(Q.q,Q.en,Q.en);}catch(e){sayName(Q.en);}
+  $('mbox').querySelectorAll('.p1o').forEach(b=>b.onclick=()=>{
+    if(b.dataset.o===Q.ans)p1Win(g,lv,'Great job! That is right!','เก่งมาก ถูกต้องค่ะ!','太棒了，答对了！');
+    else{snd(200,.2,'square',.08,.7);b.style.opacity='.35';try{kidSay('ลองดูใหม่อีกทีนะคะ','Almost! Try another one!','再试试看！');}catch(e){}}
+  });
+}
+
+// ---------- CODING ZONE BUILDING & 5 KIDS CODING GAMES ----------
+function drawCodingZone(o,t,alpha,blocked){
+  const s=3,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+  // Glowing tech platform
+  const h=14,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle='#3a0ca3';ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#240046';ctx.fill();
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#1d3557';ctx.fill();
+  // Grid lines on tech floor
+  ctx.strokeStyle='rgba(0,245,255,.35)';ctx.lineWidth=1.5;
+  for(let i=1;i<3;i++){
+    const a=G(i,0,h),b=G(i,3,h);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    const c=G(0,i,h),d=G(3,i,h);ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();
+  }
+  // Neon border
+  poly([u(T),u(R),u(B),u(L)]);ctx.strokeStyle='#00f5ff';ctx.lineWidth=2.5;ctx.stroke();
+  // Colorful coding block pillars at back corners
+  const bcols=['#ff595e','#ffca3a','#8ac926','#00f5ff'];
+  [[.25,.25],[2.35,.25],[.25,2.35]].forEach(([bx,by],i)=>{
+    const bh=28+Math.sin(t*2.5+i)*4;
+    const p0=G(bx,by,h),p1=G(bx+.4,by,h),p2=G(bx+.4,by+.4,h),p3=G(bx,by+.4,h);
+    const q0=G(bx,by,h+bh),q1=G(bx+.4,by,h+bh),q2=G(bx+.4,by+.4,h+bh),q3=G(bx,by+.4,h+bh);
+    poly([q3,q2,p2,p3]);ctx.fillStyle=sh(bcols[i],-.2);ctx.fill();
+    poly([q2,q1,p1,p2]);ctx.fillStyle=sh(bcols[i],-.35);ctx.fill();
+    poly([q0,q1,q2,q3]);ctx.fillStyle=bcols[i];ctx.fill();
+  });
+  // Giant glowing holographic screen at back
+  const scL=G(.45,.35,h+18),scR=G(2.55,.35,h+18),scRT=G(2.55,.35,h+74),scLT=G(.45,.35,h+74);
+  poly([scLT,scRT,scR,scL]);ctx.fillStyle='#0b132b';ctx.fill();
+  ctx.strokeStyle='#00f5ff';ctx.lineWidth=3;ctx.stroke();
+  const scMid=[(scLT[0]+scR[0])/2,(scLT[1]+scR[1])/2];
+  ctx.drawImage(eimg('💻'),scMid[0]-18,scMid[1]-18,36,36);
+  // Bouncing friendly coding robot in the center
+  const rc=G(1.5,1.6,h+4),bob=Math.abs(Math.sin(t*3.5))*10;
+  ctx.fillStyle='rgba(0,245,255,.28)';ctx.beginPath();ctx.ellipse(rc[0],rc[1]+2,24,10,0,0,7);ctx.fill();
+  ctx.drawImage(eimg('🤖'),rc[0]-26,rc[1]-52-bob,52,52);
+  // Floating arrow/code icons around robot
+  const f1=G(.6,1.6,h+32+Math.sin(t*3)*6),f2=G(2.4,1.6,h+34+Math.cos(t*3)*6);
+  ctx.drawImage(eimg('⬆️'),f1[0]-12,f1[1]-12,24,24);
+  ctx.drawImage(eimg('🔁'),f2[0]-12,f2[1]-12,24,24);
+  // Floating bright CODING ZONE banner sign
+  const sn=G(1.5,.8,h+92+Math.sin(t*2)*3);
+  ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const lbl=ZHM?'💻 编程乐园':'💻 CODING ZONE';
+  const tw=ctx.measureText(lbl).width+20;
+  ctx.fillStyle='#00b4d8';ctx.beginPath();ctx.roundRect(sn[0]-tw/2,sn[1]-13,tw,26,13);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillText(lbl,sn[0],sn[1]+1);
+  ctx.restore();
+}
+
+const CZ_GAMES=[
+  ['path','🤖','Robot Path','机器人寻路','Guide the robot with arrows!','用方向箭头带机器人走迷宫！','#4361ee'],
+  ['loop','🔁','Loop Hop','循环跳跳乐','Use Repeat loops to hop fast!','用重复循环让小兔快快跳！','#2ec4b6'],
+  ['pattern','🚀','Pattern Rocket','规律火箭','Complete the code pattern!','找出规律密码发射火箭！','#ff6b35'],
+  ['ifthen','🔀','If-Then Bot','如果那么机器人','Teach the robot smart rules!','教机器人学会如果…那么！','#9d4edd'],
+  ['debug','🐛','Bug Hunter','小小捉虫师','Find and fix the silly bug!','找出错误指令并修好它！','#e63946'],
+  ['countdown','📋','Step Order','步骤排序','Put steps in the right order!','按正确顺序排好步骤！','#3a86ff'],
+  ['compass','🧭','Compass Bot','方向小指南','Tap Up, Down, Left, Right!','点上下左右带机器人走！','#00b4d8'],
+  ['anipath','🐾','Animal Path','动物寻路','Guide animals to yummy food!','带小动物找到美味食物！','#52b788'],
+  ['pixelart','🧱','Pixel Art','像素画编码','Tap grid squares to draw!','点亮格子画出像素画！','#f72585'],
+  ['bridgecode','🌉','Bridge Coder','桥梁长度码','Pick the right block length!','选对长度搭好小桥！','#fb8500'],
+  ['beatloop','🎵','Beat Loop','音乐循环','Make a 4-beat robot song!','编一段4拍机器人音乐！','#8338ec'],
+  ['fruitcount','🍎','Count Var','变量数一数','Count and set the variable!','数一数填进变量框！','#ef476f'],
+  ['binary','💡','Binary Lamps','二进制小灯','Match 1 (ON) and 0 (OFF)!','按0和1点亮小灯！','#ffd166'],
+  ['dance','💃','Dance Coder','舞蹈编程','Code a 3-move robot dance!','编3个动作让机器人跳舞！','#ff006e'],
+  ['trainloop','🚂','Train Loop','火车循环','Load the repeating train!','按规律装好火车车厢！','#06d6a0'],
+  ['sorter','🗂️','Robot Sorter','分类机器人','Sort items into smart bins!','把东西分进正确的箱子！','#118ab2'],
+  ['oddone','🔍','Odd One Out','找不同逻辑','Find the one that does not fit!','找出不一样的那一个！','#ff9f1c'],
+  ['compare','⚖️','More or Less','比大小逻辑','Tap which side has MORE!','点出数量更多的那一边！','#7209b7'],
+  ['codelock','🔐','Secret Lock','密码解码锁','Decode symbols to numbers!','把图案翻译成数字开锁！','#2a9d8f'],
+  ['mirror','🦋','Mirror Code','对称镜像','Copy the left side to right!','把左边的图案对称画到右边！','#e76f51'],
+  ['colormix','🎨','Color Input','颜色输入输出','Mix 2 colors for the output!','输入两种颜色猜猜输出！','#ff595e'],
+  ['roboparts','⚙️','Build Robot','拼装机器人','Snap robot parts in place!','把机器人零件拼装好！','#4cc9f0'],
+  ['circuit','⚡','Circuit Fix','电路连接','Rotate wires to light the bulb!','转好电线点亮小灯泡！','#f4a261'],
+  ['stacker','📦','Tower Stack','顺序叠叠乐','Stack blocks 1, 2, 3, 4!','按1到4的顺序叠高高！','#6a4c93'],
+  ['codequiz','🌟','Code Quiz','编程小问答','Fun picture coding quiz!','有趣的看图编程小测验！','#0077b6']
+];
+function openCodingZone(){
+  let h='<h2>💻 '+LZ('Coding Zone','编程乐园')+' <button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;margin:2px 0 10px;font-size:14px;color:#555">'+LZ('25 fun coding games! Pick any game to play!','25个有趣的编程小游戏！随便选一个玩吧！')+'</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;max-height:60vh;overflow-y:auto;padding:2px">';
+  CZ_GAMES.forEach(([id,ic,en,zh,de,dz,col])=>{
+    h+='<button class="czc" data-g="'+id+'" style="background:'+col+';color:#fff;border:none;border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:4px">';
+    h+='<span style="font-size:38px;line-height:1">'+ic+'</span>';
+    h+='<b style="font-size:16px">'+LZ(en,zh)+'</b>';
+    h+='<small style="font-size:12px;opacity:.92;line-height:1.25">'+LZ(de,dz)+'</small></button>';
+  });
+  h+='</div>';
+  openModal(h);
+  $('mx').onclick=closeModal;
+  sayName(LZ('Welcome to the Coding Zone! Pick a coding game!','欢迎来到编程乐园！选一个编程游戏吧！'));
+  $('mbox').querySelectorAll('.czc').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.g;snd(700,.09,'triangle',.12,1.4);
+    if(g==='path')openCode();
+    else if(g==='loop')openCodeLoop(0);
+    else if(g==='pattern')openCodePattern(0);
+    else if(g==='ifthen')openCodeIf(0);
+    else if(g==='debug')openCodeDebug(0);
+    else openCZExtra(g,0);
+  });
+}
+
+// --- GAME 2: LOOP HOP (Repeat xN) ---
+const CZ_LOOPS=[
+  {n:3,dir:'R',hero:'🐰',goal:'🥕',en:'Hop right 3 times to get the carrot!',zh:'向右跳3次拿到胡萝卜！'},
+  {n:4,dir:'R',hero:'🤖',goal:'⭐',en:'Move right 4 times to get the star!',zh:'向右走4次拿到星星！'},
+  {n:2,dir:'R',hero:'🐸',goal:'🍓',en:'Jump right 2 times to eat the strawberry!',zh:'向右跳2次吃草莓！'},
+  {n:5,dir:'R',hero:'🐶',goal:'🦴',en:'Run right 5 times to get the bone!',zh:'向右跑5次拿到骨头！'},
+  {n:3,dir:'R',hero:'🐱',goal:'🐟',en:'Walk right 3 times to catch the fish!',zh:'向右走3次抓小鱼！'},
+  {n:4,dir:'R',hero:'🦄',goal:'🌈',en:'Fly right 4 times to reach the rainbow!',zh:'向右飞4次到达彩虹！'}
+];
+let CZL=null;
+function openCodeLoop(lv){
+  lv=(lv||0)%CZ_LOOPS.length;
+  CZL={lv,L:CZ_LOOPS[lv],pick:0,pos:0,run:0};
+  renderCodeLoop();
+  sayName(LZ(CZL.L.en,CZL.L.zh));
+}
+function renderCodeLoop(){
+  const S=CZL,L=S.L,cols=L.n+1;
+  let h='<h2><button class="x" id="czBk" style="margin-right:6px">◀</button>🔁 '+LZ('Loop Hop','循环跳跳乐')+' <small>('+(S.lv+1)+'/'+CZ_LOOPS.length+')</small><button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;font-weight:700;margin:4px 0 10px">'+LZ(L.en,L.zh)+'</p>';
+  h+='<div style="display:flex;justify-content:center;gap:6px;margin:12px 0">';
+  for(let i=0;i<cols;i++){
+    const isH=i===S.pos,isG=i===L.n;
+    h+='<div style="width:48px;height:48px;border-radius:14px;background:'+(isH?'#caf0f8':isG?'#fff3b0':'#f1f3f5')+';border:2px solid '+(isH?'#00b4d8':'#dee2e6')+';display:flex;align-items:center;justify-content:center;font-size:28px">'+(isH?L.hero:isG?L.goal:i)+'</div>';
+  }
+  h+='</div>';
+  h+='<div style="text-align:center;background:#e0fbfc;border-radius:16px;padding:10px;margin:10px 0;font-weight:800;font-size:17px">🔁 '+LZ('Repeat','重复')+' ➡️ × <span style="color:#0077b6;font-size:22px">'+(S.pick||'?')+'</span></div>';
+  h+='<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0">';
+  [1,2,3,4,5].forEach(n=>{
+    h+='<button class="czn" data-n="'+n+'" style="width:52px;height:52px;border-radius:14px;border:none;font-size:22px;font-weight:900;cursor:pointer;background:'+(S.pick===n?'#00b4d8':'#e9ecef')+';color:'+(S.pick===n?'#fff':'#333')+'">×'+n+'</button>';
+  });
+  h+='</div>';
+  h+='<div style="text-align:center;margin-top:10px"><button id="czGo" class="btn g" style="font-size:18px;padding:10px 26px">▶ '+LZ('Run Loop!','运行循环！')+'</button></div>';
+  openModal(h);
+  $('mx').onclick=closeModal;$('czBk').onclick=openCodingZone;
+  $('mbox').querySelectorAll('.czn').forEach(b=>b.onclick=()=>{if(S.run)return;S.pick=+b.dataset.n;snd(520+S.pick*70,.08,'triangle',.1,1.3);sayName(LZ('Repeat '+S.pick+' times','重复'+S.pick+'次'));renderCodeLoop();});
+  $('czGo').onclick=()=>{
+    if(S.run||!S.pick){sayName(LZ('Pick a number first!','先选一个数字！'));return;}
+    S.run=1;S.pos=0;let step=0;
+    const nums=LZ(['One!','Two!','Three!','Four!','Five!'],['一！','二！','三！','四！','五！']);
+    const tick=()=>{
+      if(!CZL||CZL!==S)return;
+      if(step<S.pick){
+        step++;S.pos=Math.min(L.n+1,step);snd(500+step*90,.1,'triangle',.12,1.3);sayName(nums[step-1]||String(step));renderCodeLoop();
+        setTimeout(tick,550);
+      }else{
+        S.run=0;
+        if(S.pick===L.n){chime();toast('🎉 '+LZ('Great Loop!','循环太棒了！'));sayName(LZ('Awesome loop! You did it!','循环太棒了！你做到了！'));setTimeout(()=>openCodeLoop(S.lv+1),1600);}
+        else{snd(200,.25,'square',.08,.7);sayName(S.pick<L.n?LZ('Almost! Try a bigger number!','差一点！试试大一点的数字！'):LZ('Oops, too far! Try a smaller number!','跳太远啦！试试小一点的数字！'));S.pos=0;renderCodeLoop();}
+      }
+    };
+    tick();
+  };
+}
+
+// --- GAME 3: PATTERN ROCKET ---
+const CZ_PATS=[
+  {seq:['🔴','🔵','🔴','🔵','🔴'],ans:'🔵',opts:['🔴','🔵','🟡'],en:'Red, blue, red, blue, red... what comes next?',zh:'红、蓝、红、蓝、红……下一个是什么？'},
+  {seq:['⭐','🌙','⭐','🌙','⭐'],ans:'🌙',opts:['☀️','🌙','⭐'],en:'Star, moon, star, moon, star... what comes next?',zh:'星星、月亮、星星、月亮、星星……下一个是什么？'},
+  {seq:['🍎','🍎','🍌','🍎','🍎'],ans:'🍌',opts:['🍎','🍌','🍇'],en:'Apple, apple, banana, apple, apple... what comes next?',zh:'苹果、苹果、香蕉、苹果、苹果……下一个是什么？'},
+  {seq:['🐶','🐱','🐰','🐶','🐱'],ans:'🐰',opts:['🐶','🐱','🐰'],en:'Dog, cat, bunny, dog, cat... what comes next?',zh:'小狗、小猫、小兔、小狗、小猫……下一个是什么？'},
+  {seq:['🟢','🟡','🟢','🟡','🟢'],ans:'🟡',opts:['🟢','🟡','🟣'],en:'Green, yellow, green, yellow, green... what comes next?',zh:'绿、黄、绿、黄、绿……下一个是什么？'},
+  {seq:['🚗','🚀','🚀','🚗','🚀'],ans:'🚀',opts:['🚗','🚀','🚲'],en:'Car, rocket, rocket, car, rocket... what comes next?',zh:'汽车、火箭、火箭、汽车、火箭……下一个是什么？'}
+];
+let CZP=null;
+function openCodePattern(lv){
+  lv=(lv||0)%CZ_PATS.length;
+  CZP={lv,P:CZ_PATS[lv],done:0};
+  renderCodePattern();
+  sayName(LZ(CZP.P.en,CZP.P.zh));
+}
+function renderCodePattern(){
+  const S=CZP,P=S.P;
+  let h='<h2><button class="x" id="czBk" style="margin-right:6px">◀</button>🚀 '+LZ('Pattern Rocket','规律火箭')+' <small>('+(S.lv+1)+'/'+CZ_PATS.length+')</small><button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;font-weight:700;margin:4px 0 12px">'+LZ('Tap the next block to launch the rocket!','点选下一个积木来发射火箭！')+'</p>';
+  h+='<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0">';
+  P.seq.forEach(e=>{h+='<div style="width:46px;height:46px;border-radius:12px;background:#f8f9fa;border:2px solid #dee2e6;display:flex;align-items:center;justify-content:center;font-size:28px">'+e+'</div>';});
+  h+='<div style="width:46px;height:46px;border-radius:12px;background:'+(S.done?'#d8f3dc':'#fff3b0')+';border:3px dashed #ff6b35;display:flex;align-items:center;justify-content:center;font-size:28px">'+(S.done?P.ans:'❓')+'</div></div>';
+  h+='<div style="display:flex;justify-content:center;gap:14px;margin:16px 0">';
+  P.opts.forEach(o=>{
+    h+='<button class="czp" data-o="'+o+'" style="width:68px;height:68px;border-radius:18px;border:3px solid #ff6b35;background:#fff;font-size:36px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)">'+o+'</button>';
+  });
+  h+='</div>';
+  openModal(h);
+  $('mx').onclick=closeModal;$('czBk').onclick=openCodingZone;
+  $('mbox').querySelectorAll('.czp').forEach(b=>b.onclick=()=>{
+    if(S.done)return;
+    if(b.dataset.o===P.ans){
+      S.done=1;chime();renderCodePattern();sayName(LZ('Blast off! Great pattern!','发射！规律找得太棒了！'));toast('🚀 '+LZ('Blast off!','发射成功！'));
+      setTimeout(()=>openCodePattern(S.lv+1),1500);
+    }else{
+      snd(200,.2,'square',.08,.7);b.style.opacity='.35';sayName(LZ('Hmm, look closely at the pattern!','嗯，再仔细看看规律！'));
+    }
+  });
+}
+
+// --- GAME 4: IF-THEN BOT (Conditionals) ---
+const CZ_IFS=[
+  {cond:'🔴',cEn:'Red Light',cZh:'红灯',ans:'✋',opts:[['✋','Stop','停'],['🚗','Go','走']],qEn:'IF the light is red, THEN what should the robot do?',qZh:'如果是红灯，那么机器人应该怎么做？',okEn:'Yes! If red light, then stop!',okZh:'对！红灯停！'},
+  {cond:'🟢',cEn:'Green Light',cZh:'绿灯',ans:'🚗',opts:[['✋','Stop','停'],['🚗','Go','走']],qEn:'IF the light is green, THEN what should the robot do?',qZh:'如果是绿灯，那么机器人应该怎么做？',okEn:'Yes! If green light, then go!',okZh:'对！绿灯行！'},
+  {cond:'🌧️',cEn:'Rainy',cZh:'下雨了',ans:'☂️',opts:[['☂️','Umbrella','打伞'],['🕶️','Sunglasses','墨镜']],qEn:'IF it is raining, THEN what should the robot use?',qZh:'如果下雨了，那么机器人应该用什么？',okEn:'Yes! If rainy, then open an umbrella!',okZh:'对！下雨要打伞！'},
+  {cond:'🪨',cEn:'Big Rock',cZh:'大石头',ans:'🦘',opts:[['🦘','Jump','跳过去'],['😴','Sleep','睡觉']],qEn:'IF there is a big rock on the path, THEN what should the robot do?',qZh:'如果路上有大石头，那么机器人应该怎么做？',okEn:'Yes! If there is a rock, then jump over it!',okZh:'对！有石头就跳过去！'},
+  {cond:'🌙',cEn:'Dark Night',cZh:'黑夜',ans:'🔦',opts:[['🔦','Flashlight','手电筒'],['🍦','Ice Cream','冰淇淋']],qEn:'IF it is dark outside, THEN what should the robot turn on?',qZh:'如果外面天黑了，那么机器人应该打开什么？',okEn:'Yes! If it is dark, then turn on the flashlight!',okZh:'对！天黑要开手电筒！'},
+  {cond:'❄️',cEn:'Cold Snow',cZh:'下雪好冷',ans:'🧥',opts:[['🧥','Warm Coat','暖和外套'],['🩱','Swimsuit','泳衣']],qEn:'IF it is snowy and cold, THEN what should the robot wear?',qZh:'如果下雪很冷，那么机器人应该穿什么？',okEn:'Yes! If it is cold, then wear a warm coat!',okZh:'对！天冷要穿暖和的外套！'}
+];
+let CZI=null;
+function openCodeIf(lv){
+  lv=(lv||0)%CZ_IFS.length;
+  CZI={lv,Q:CZ_IFS[lv],done:0};
+  renderCodeIf();
+  sayName(LZ(CZI.Q.qEn,CZI.Q.qZh));
+}
+function renderCodeIf(){
+  const S=CZI,Q=S.Q;
+  let h='<h2><button class="x" id="czBk" style="margin-right:6px">◀</button>🔀 '+LZ('If-Then Bot','如果那么机器人')+' <small>('+(S.lv+1)+'/'+CZ_IFS.length+')</small><button class="x" id="mx">✕</button></h2>';
+  h+='<div style="display:flex;align-items:center;justify-content:center;gap:10px;background:#f3e8ff;border-radius:18px;padding:14px;margin:10px 0;font-weight:800;font-size:17px">';
+  h+='<span style="background:#7b2cbf;color:#fff;padding:4px 10px;border-radius:10px">IF</span>';
+  h+='<span style="font-size:34px">'+Q.cond+'</span><span>'+LZ(Q.cEn,Q.cZh)+'</span>';
+  h+='<span style="background:#ff6b35;color:#fff;padding:4px 10px;border-radius:10px">THEN</span>';
+  h+='<span style="font-size:34px">'+(S.done?Q.ans:'❓')+'</span></div>';
+  h+='<div style="display:flex;justify-content:center;gap:14px;margin:16px 0">';
+  Q.opts.forEach(([ic,en,zh])=>{
+    h+='<button class="czi" data-o="'+ic+'" style="min-width:120px;padding:14px;border-radius:18px;border:3px solid #9d4edd;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800"><span style="font-size:38px">'+ic+'</span><span>'+LZ(en,zh)+'</span></button>';
+  });
+  h+='</div>';
+  openModal(h);
+  $('mx').onclick=closeModal;$('czBk').onclick=openCodingZone;
+  $('mbox').querySelectorAll('.czi').forEach(b=>b.onclick=()=>{
+    if(S.done)return;
+    if(b.dataset.o===Q.ans){
+      S.done=1;chime();renderCodeIf();sayName(LZ(Q.okEn,Q.okZh));
+      setTimeout(()=>openCodeIf(S.lv+1),1700);
+    }else{
+      snd(200,.2,'square',.08,.7);b.style.opacity='.35';sayName(LZ('Hmm, try the other choice!','嗯，试试另一个选项！'));
+    }
+  });
+}
+
+// --- GAME 5: BUG HUNTER (Debugging) ---
+const CZ_BUGS=[
+  {start:[0,1],goal:[3,1],code:['R','U','R'],bugIdx:1,fix:'R',en:'Find the silly bug! Tap the wrong arrow to fix it!',zh:'找出错误的箭头，点一下修好它！'},
+  {start:[1,0],goal:[1,3],code:['D','D','L'],bugIdx:2,fix:'D',en:'Oh no, a bug! Fix the wrong arrow so the robot gets the gift!',zh:'哎呀有Bug！修好错误的箭头拿到礼物！'},
+  {start:[0,0],goal:[2,1],code:['R','L','D'],bugIdx:1,fix:'R',en:'One arrow goes the wrong way! Tap it to fix the bug!',zh:'有一个箭头指错方向了！点一下修好它！'},
+  {start:[2,2],goal:[0,1],code:['L','D','U'],bugIdx:1,fix:'L',en:'Spot the bug and help the robot reach the treasure!',zh:'找到Bug，帮机器人拿到宝箱！'}
+];
+const CZ_DIR={U:'⬆️',D:'⬇️',L:'⬅️',R:'➡️'};
+const CZ_CYCLE=['R','D','L','U'];
+let CZB=null;
+function openCodeDebug(lv){
+  lv=(lv||0)%CZ_BUGS.length;
+  const B=CZ_BUGS[lv];
+  CZB={lv,B,code:B.code.slice(),pos:B.start.slice(),run:0};
+  renderCodeDebug();
+  sayName(LZ(B.en,B.zh));
+}
+function renderCodeDebug(){
+  const S=CZB,B=S.B;
+  let h='<h2><button class="x" id="czBk" style="margin-right:6px">◀</button>🐛 '+LZ('Bug Hunter','小小捉虫师')+' <small>('+(S.lv+1)+'/'+CZ_BUGS.length+')</small><button class="x" id="mx">✕</button></h2>';
+  h+='<p style="text-align:center;font-weight:700;margin:4px 0 10px">'+LZ('Tap any arrow below to change it, then press Run!','点下面的箭头修改方向，然后按运行！')+'</p>';
+  h+='<div style="display:grid;grid-template-columns:repeat(4,46px);gap:5px;justify-content:center;margin:10px 0">';
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+    const isH=S.pos[0]===x&&S.pos[1]===y,isG=B.goal[0]===x&&B.goal[1]===y;
+    h+='<div style="width:46px;height:46px;border-radius:12px;background:'+(isH?'#caf0f8':isG?'#fff3b0':'#f1f3f5')+';border:2px solid '+(isH?'#00b4d8':'#dee2e6')+';display:flex;align-items:center;justify-content:center;font-size:26px">'+(isH?'🤖':isG?'🎁':'')+'</div>';
+  }
+  h+='</div>';
+  h+='<div style="display:flex;justify-content:center;gap:10px;margin:12px 0">';
+  S.code.forEach((d,i)=>{
+    h+='<button class="czd" data-i="'+i+'" style="width:58px;height:58px;border-radius:16px;border:3px solid #e63946;background:#fff;font-size:30px;cursor:pointer">'+CZ_DIR[d]+'</button>';
+  });
+  h+='</div>';
+  h+='<div style="text-align:center"><button id="czDGo" class="btn g" style="font-size:18px;padding:10px 26px">▶ '+LZ('Run Code!','运行代码！')+'</button></div>';
+  openModal(h);
+  $('mx').onclick=closeModal;$('czBk').onclick=openCodingZone;
+  $('mbox').querySelectorAll('.czd').forEach(b=>b.onclick=()=>{
+    if(S.run)return;
+    const i=+b.dataset.i;S.code[i]=CZ_CYCLE[(CZ_CYCLE.indexOf(S.code[i])+1)%4];
+    snd(600+i*80,.07,'triangle',.1,1.3);renderCodeDebug();
+  });
+  $('czDGo').onclick=()=>{
+    if(S.run)return;
+    S.run=1;S.pos=B.start.slice();let step=0;
+    const tick=()=>{
+      if(!CZB||CZB!==S)return;
+      if(step<S.code.length){
+        const d=S.code[step++];
+        const nx=S.pos[0]+(d==='R'?1:d==='L'?-1:0),ny=S.pos[1]+(d==='D'?1:d==='U'?-1:0);
+        if(nx>=0&&nx<4&&ny>=0&&ny<4)S.pos=[nx,ny];
+        snd(520+step*90,.08,'triangle',.1,1.3);renderCodeDebug();
+        setTimeout(tick,480);
+      }else{
+        S.run=0;
+        if(S.pos[0]===B.goal[0]&&S.pos[1]===B.goal[1]){
+          chime();toast('🐛 '+LZ('Bug fixed! Great job!','Bug修好啦！真棒！'));sayName(LZ('Bug fixed! You are a super coder!','Bug修好啦！你是超级小程序员！'));
+          setTimeout(()=>openCodeDebug(S.lv+1),1600);
+        }else{
+          snd(200,.25,'square',.08,.7);sayName(LZ('Still a bug! Tap an arrow to fix it!','还有Bug哦！点箭头改一改！'));
+          setTimeout(()=>{if(CZB===S){S.pos=B.start.slice();renderCodeDebug();}},700);
+        }
+      }
+    };
+    tick();
+  };
+}
+
+
+// ---------- 20 EXTRA KIDS CODING GAMES ----------
+let CZE=null;
+function czHead(ic,en,zh,lv,tot){
+  return '<h2><button class="x" id="czBk" style="margin-right:6px">◀</button>'+ic+' '+LZ(en,zh)+(tot?' <small>('+(lv+1)+'/'+tot+')</small>':'')+'<button class="x" id="mx">✕</button></h2>';
+}
+function czBind(){$('mx').onclick=closeModal;$('czBk').onclick=openCodingZone;}
+function czWin(game,lv,en,zh){
+  chime();toast('🎉 '+LZ(en,zh));sayName(LZ(en,zh));
+  setTimeout(()=>openCZExtra(game,lv+1),1450);
+}
+function openCZExtra(g,lv){
+  lv=lv||0;
+  // 6. Step Order (Sequence)
+  if(g==='countdown'){
+    const LVS=[
+      {tEn:'Launch the Rocket!',tZh:'发射火箭！',steps:[['⛽','Fuel','加油'],['👩‍🚀','Helmet','戴头盔'],['🔥','Fire','点火'],['🚀','Blast Off','发射']]},
+      {tEn:'Grow a Flower!',tZh:'种一朵花！',steps:[['🌰','Seed','播种'],['💧','Water','浇水'],['☀️','Sun','晒太阳'],['🌸','Flower','开花']]},
+      {tEn:'Make a Sandwich!',tZh:'做三明治！',steps:[['🍞','Bread','面包'],['🧀','Cheese','奶酪'],['🥬','Lettuce','生菜'],['🥪','Eat!','开吃！']]}
+    ];
+    const L=LVS[lv%LVS.length],shuf=L.steps.map((s,i)=>({s,i})).sort(()=>Math.random()-.5);
+    CZE={g,lv,L,shuf,got:[]};
+    const draw=()=>{
+      let h=czHead('📋','Step Order','步骤排序',lv%LVS.length,LVS.length);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ(L.tEn,L.tZh)+' — '+LZ('Tap steps in order 1, 2, 3, 4!','按1、2、3、4顺序点！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;gap:6px;margin:10px 0">';
+      for(let i=0;i<4;i++){const x=CZE.got[i];h+='<div style="width:62px;height:62px;border-radius:14px;background:'+(x?'#d8f3dc':'#f1f3f5')+';border:2px solid '+(x?'#52b788':'#dee2e6')+';display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px">'+(x?x[0]:'<small style="color:#999">'+(i+1)+'</small>')+'</div>';}
+      h+='</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0">';
+      CZE.shuf.forEach(({s,i})=>{
+        const used=CZE.got.includes(s);
+        h+='<button class="czx" data-i="'+i+'" '+(used?'disabled style="opacity:.3"':'')+' style="min-width:74px;padding:10px;border-radius:16px;border:3px solid #3a86ff;background:#fff;cursor:pointer;font-weight:800"><div style="font-size:30px">'+s[0]+'</div><small>'+LZ(s[1],s[2])+'</small></button>';
+      });
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const idx=+b.dataset.i;
+        if(idx===CZE.got.length){CZE.got.push(L.steps[idx]);snd(550+idx*100,.09,'triangle',.12,1.3);sayName(LZ(L.steps[idx][1],L.steps[idx][2]));draw();if(CZE.got.length===4)czWin(g,lv,'Great order!','顺序完全正确！');}
+        else{snd(200,.2,'square',.08,.7);sayName(LZ('Try step '+(CZE.got.length+1)+' first!','先找第'+(CZE.got.length+1)+'步！'));}
+      });
+    };
+    draw();sayName(LZ(L.tEn+' Tap step one first!',L.tZh+' 先点第一步！'));return;
+  }
+  // 7. Compass Bot (Directions)
+  if(g==='compass'){
+    const DIRS=[['U','⬆️','Up','上',1,0],['D','⬇️','Down','下',1,2],['L','⬅️','Left','左',0,1],['R','➡️','Right','右',2,1]];
+    const t=DIRS[lv%4];
+    CZE={g,lv,pos:[1,1]};
+    const draw=()=>{
+      let h=czHead('🧭','Compass Bot','方向小指南',lv%4,4);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ('Move '+t[2]+' to get the star!','向'+t[3]+'走拿到星星！')+'</p>';
+      h+='<div style="display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:10px 0">';
+      for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+        const isH=CZE.pos[0]===x&&CZE.pos[1]===y,isG=t[4]===x&&t[5]===y;
+        h+='<div style="width:54px;height:54px;border-radius:14px;background:'+(isH?'#caf0f8':isG?'#fff3b0':'#f1f3f5')+';display:flex;align-items:center;justify-content:center;font-size:30px">'+(isH?'🤖':isG?'⭐':'')+'</div>';
+      }
+      h+='</div><div style="display:flex;justify-content:center;gap:10px;margin:12px 0">';
+      DIRS.forEach(d=>{h+='<button class="czx" data-d="'+d[0]+'" style="width:62px;height:62px;border-radius:16px;border:3px solid #00b4d8;background:#fff;font-size:30px;cursor:pointer">'+d[1]+'</button>';});
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        if(b.dataset.d===t[0]){CZE.pos=[t[4],t[5]];draw();czWin(g,lv,'Yes! '+t[2]+'!','对了！向'+t[3]+'！');}
+        else{snd(200,.2,'square',.08,.7);sayName(LZ('Try going '+t[2]+'!','试试向'+t[3]+'走！'));}
+      });
+    };
+    draw();sayName(LZ('Go '+t[2]+' to get the star!','向'+t[3]+'走拿到星星！'));return;
+  }
+  // 8. Animal Path (2-step combo)
+  if(g==='anipath'){
+    const LVS=[
+      {h:'🐶',f:'🦴',s:[0,0],g:[1,1],en:'Help the puppy reach the bone!',zh:'帮小狗拿到骨头！'},
+      {h:'🐱',f:'🐟',s:[2,0],g:[1,1],en:'Help the kitty reach the fish!',zh:'帮小猫吃到小鱼！'},
+      {h:'🐒',f:'🍌',s:[0,2],g:[1,1],en:'Help the monkey get the banana!',zh:'帮小猴拿到香蕉！'},
+      {h:'🐝',f:'🌸',s:[2,2],g:[1,1],en:'Help the bee fly to the flower!',zh:'帮小蜜蜂飞向花朵！'}
+    ];
+    const L=LVS[lv%LVS.length];CZE={g,lv,pos:L.s.slice()};
+    const draw=()=>{
+      let h=czHead('🐾','Animal Path','动物寻路',lv%LVS.length,LVS.length);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ(L.en,L.zh)+'</p>';
+      h+='<div style="display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:10px 0">';
+      for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+        const isH=CZE.pos[0]===x&&CZE.pos[1]===y,isG=L.g[0]===x&&L.g[1]===y;
+        h+='<div style="width:54px;height:54px;border-radius:14px;background:'+(isH?'#d8f3dc':isG?'#fff3b0':'#f1f3f5')+';display:flex;align-items:center;justify-content:center;font-size:30px">'+(isH?L.h:isG?L.f:'')+'</div>';
+      }
+      h+='</div><div style="display:flex;justify-content:center;gap:8px;margin:12px 0">';
+      [['U','⬆️'],['D','⬇️'],['L','⬅️'],['R','➡️']].forEach(([d,ic])=>{h+='<button class="czx" data-d="'+d+'" style="width:58px;height:58px;border-radius:16px;border:3px solid #52b788;background:#fff;font-size:28px;cursor:pointer">'+ic+'</button>';});
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const d=b.dataset.d,nx=CZE.pos[0]+(d==='R'?1:d==='L'?-1:0),ny=CZE.pos[1]+(d==='D'?1:d==='U'?-1:0);
+        if(nx>=0&&nx<3&&ny>=0&&ny<3){CZE.pos=[nx,ny];snd(600,.08,'triangle',.1,1.3);draw();if(nx===L.g[0]&&ny===L.g[1])czWin(g,lv,'Yum! You found it!','太棒了！找到了！');}
+        else snd(200,.15,'square',.07,.7);
+      });
+    };
+    draw();sayName(LZ(L.en,L.zh));return;
+  }
+  // 9. Pixel Art Coder (3x3 Grid)
+  if(g==='pixelart'){
+    const LVS=[
+      {nEn:'Plus Sign',nZh:'加号',col:'#f72585',pat:[0,1,0,1,1,1,0,1,0]},
+      {nEn:'X Shape',nZh:'叉号',col:'#4361ee',pat:[1,0,1,0,1,0,1,0,1]},
+      {nEn:'Square Frame',nZh:'方框',col:'#2ec4b6',pat:[1,1,1,1,0,1,1,1,1]},
+      {nEn:'Smiley Face',nZh:'笑脸',col:'#ff9f1c',pat:[1,0,1,0,0,0,1,1,1]}
+    ];
+    const L=LVS[lv%LVS.length];CZE={g,lv,grid:Array(9).fill(0)};
+    const draw=()=>{
+      let h=czHead('🧱','Pixel Art','像素画编码',lv%LVS.length,LVS.length);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ('Copy the '+L.nEn+'! Tap squares to turn them ON!','照着画出'+L.nZh+'！点格子涂色！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;align-items:center;gap:22px;margin:10px 0">';
+      h+='<div><div style="text-align:center;font-size:12px;font-weight:700;margin-bottom:4px">'+LZ('Goal','目标')+'</div><div style="display:grid;grid-template-columns:repeat(3,24px);gap:3px">';
+      L.pat.forEach(v=>{h+='<div style="width:24px;height:24px;border-radius:6px;background:'+(v?L.col:'#e9ecef')+'"></div>';});
+      h+='</div></div><div><div style="text-align:center;font-size:12px;font-weight:700;margin-bottom:4px">'+LZ('Your Code','你的画')+'</div><div style="display:grid;grid-template-columns:repeat(3,50px);gap:6px">';
+      CZE.grid.forEach((v,i)=>{h+='<button class="czx" data-i="'+i+'" style="width:50px;height:50px;border-radius:12px;border:2px solid #ccc;background:'+(v?L.col:'#f8f9fa')+';cursor:pointer;font-weight:900;color:'+(v?'#fff':'#adb5bd')+'">'+(v?'1':'0')+'</button>';});
+      h+='</div></div></div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;CZE.grid[i]=CZE.grid[i]?0:1;snd(CZE.grid[i]?720:420,.07,'triangle',.1,1.3);draw();
+        if(CZE.grid.every((v,k)=>v===L.pat[k]))czWin(g,lv,'Awesome pixel art!','像素画太棒了！');
+      });
+    };
+    draw();sayName(LZ('Copy the '+L.nEn+'!', '照着画出'+L.nZh+'！'));return;
+  }
+  // 10. Bridge Coder (Length)
+  if(g==='bridgecode'){
+    const gaps=[2,3,4,1];const gap=gaps[lv%gaps.length];
+    let h=czHead('🌉','Bridge Coder','桥梁长度码',lv%gaps.length,gaps.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Count the water blocks! Pick the right plank length!','数数有几格水，选对木板长度！')+'</p>';
+    h+='<div style="display:flex;justify-content:center;gap:4px;margin:14px 0;font-size:28px"><div>🚗</div>';
+    for(let i=0;i<gap;i++)h+='<div style="width:42px;height:42px;border-radius:10px;background:#48cae4;display:flex;align-items:center;justify-content:center">🌊</div>';
+    h+='<div>🏁</div></div><div style="display:flex;justify-content:center;gap:10px;margin:14px 0">';
+    [1,2,3,4].forEach(n=>{h+='<button class="czx" data-n="'+n+'" style="padding:12px 18px;border-radius:16px;border:3px solid #fb8500;background:#fff;font-size:20px;font-weight:900;cursor:pointer">🪵 '+n+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('How many water blocks? Pick the matching bridge!','有几格水？选一样长的木板！'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.n===gap)czWin(g,lv,'Perfect bridge! Zoom!','桥搭得刚刚好！出发！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Count the blue water blocks again!','再数一数有几格水！'));}
+    });return;
+  }
+  // 11. Beat Loop (Music Loop)
+  if(g==='beatloop'){
+    const INS=[['🥁',220,'Drum','鼓'],['🎹',440,'Piano','钢琴'],['🎸',330,'Guitar','吉他'],['🔔',660,'Bell','铃铛']];
+    CZE={g,lv,beats:[0,1,2,3]};
+    const draw=()=>{
+      let h=czHead('🎵','Beat Loop','音乐循环',0,0);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Tap any beat to change the sound, then Play Loop!','点下面方块换乐器，再按播放循环！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;gap:10px;margin:14px 0">';
+      CZE.beats.forEach((bi,i)=>{h+='<button class="czx" data-i="'+i+'" style="width:66px;height:66px;border-radius:18px;border:3px solid #8338ec;background:#f3e8ff;font-size:34px;cursor:pointer">'+INS[bi][0]+'</button>';});
+      h+='</div><div style="text-align:center"><button id="czPlay" class="btn g" style="font-size:18px;padding:10px 26px">🔁 '+LZ('Play Loop ×2!','循环播放×2！')+'</button></div>';
+      openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;CZE.beats[i]=(CZE.beats[i]+1)%INS.length;snd(INS[CZE.beats[i]][1],.14,'triangle',.16,1.2);draw();});
+      $('czPlay').onclick=()=>{
+        let k=0;const play=()=>{if(!CZE||CZE.g!=='beatloop'||k>=8)return;const ins=INS[CZE.beats[k%4]];snd(ins[1],.18,'triangle',.18,1.15);k++;setTimeout(play,320);};
+        play();toast('🎵 '+LZ('Robot music loop!','机器人音乐循环！'));
+      };
+    };
+    draw();sayName(LZ('Make your own music loop!','编一段你自己的音乐循环！'));return;
+  }
+  // 12. Count Variable
+  if(g==='fruitcount'){
+    const LVS=[['🍎',3],['⭐',5],['🍌',2],['🍓',4],['🍪',6]];
+    const [ic,ans]=LVS[lv%LVS.length];
+    let h=czHead('🍎','Count Var','变量数一数',lv%LVS.length,LVS.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ('Count and save the number in count!','数一数，把数字存进变量里！')+'</p>';
+    h+='<div style="text-align:center;font-size:40px;background:#fff0f3;border-radius:18px;padding:14px;margin:10px 0;letter-spacing:6px">'+ic.repeat(ans)+'</div>';
+    h+='<div style="text-align:center;font-weight:900;font-size:18px;margin:8px 0">📦 count = ?</div>';
+    h+='<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0">';
+    [1,2,3,4,5,6].forEach(n=>{h+='<button class="czx" data-n="'+n+'" style="width:52px;height:52px;border-radius:14px;border:3px solid #ef476f;background:#fff;font-size:22px;font-weight:900;cursor:pointer">'+n+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('How many do you see? Set count!','你看到几个？选出数字！'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.n===ans)czWin(g,lv,'Yes! Count equals '+ans+'!','对了！数量是'+ans+'！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Let\'s count again!','再数一次吧！'));}
+    });return;
+  }
+  // 13. Binary Lamps
+  if(g==='binary'){
+    const LVS=[[1,0,1],[0,1,1],[1,1,0],[0,1,0],[1,1,1]];
+    const target=LVS[lv%LVS.length];CZE={g,lv,bits:[0,0,0]};
+    const draw=()=>{
+      let h=czHead('💡','Binary Lamps','二进制小灯',lv%LVS.length,LVS.length);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Match the binary code: ','照着点亮二进制密码：')+'<b style="font-size:22px;color:#0077b6">'+target.join(' ')+'</b></p>';
+      h+='<div style="display:flex;justify-content:center;gap:16px;margin:16px 0">';
+      CZE.bits.forEach((b,i)=>{
+        h+='<button class="czx" data-i="'+i+'" style="width:74px;height:90px;border-radius:18px;border:3px solid #f4a261;background:'+(b?'#fff3b0':'#e9ecef')+';cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span style="font-size:36px">'+(b?'💡':'🌑')+'</span><b style="font-size:20px">'+b+'</b></button>';
+      });
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;CZE.bits[i]=CZE.bits[i]?0:1;snd(CZE.bits[i]?800:350,.08,'triangle',.12,1.2);draw();
+        if(CZE.bits.every((v,k)=>v===target[k]))czWin(g,lv,'Binary code unlocked!','二进制密码解开啦！');
+      });
+    };
+    draw();sayName(LZ('One means light on! Zero means light off!','1是开灯，0是关灯！'));return;
+  }
+  // 14. Dance Coder
+  if(g==='dance'){
+    const MOV=[['🙌','Jump','跳'],['🌀','Spin','转圈'],['👏','Clap','拍手'],['🕺','Wiggle','摇摆']];
+    CZE={g,lv,seq:[],act:'🤖'};
+    const draw=()=>{
+      let h=czHead('💃','Dance Coder','舞蹈编程',0,0);
+      h+='<div style="text-align:center;font-size:56px;margin:6px 0">'+CZE.act+'</div>';
+      h+='<div style="display:flex;justify-content:center;gap:8px;margin:8px 0">';
+      for(let i=0;i<3;i++)h+='<div style="width:54px;height:54px;border-radius:14px;background:#ffe5ec;border:2px solid #ff006e;display:flex;align-items:center;justify-content:center;font-size:28px">'+(CZE.seq[i]?CZE.seq[i][0]:'?')+'</div>';
+      h+='</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0">';
+      MOV.forEach((m,i)=>{h+='<button class="czx" data-i="'+i+'" style="padding:10px 14px;border-radius:16px;border:3px solid #ff006e;background:#fff;cursor:pointer;font-weight:800"><div style="font-size:26px">'+m[0]+'</div><small>'+LZ(m[1],m[2])+'</small></button>';});
+      h+='</div><div style="text-align:center;display:flex;justify-content:center;gap:10px"><button id="czClr" class="btn w">🧹 '+LZ('Clear','清空')+'</button><button id="czGo" class="btn g">▶ '+LZ('Dance!','跳舞！')+'</button></div>';
+      openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{if(CZE.seq.length<3){const m=MOV[+b.dataset.i];CZE.seq.push(m);snd(650,.08,'triangle',.1,1.3);sayName(LZ(m[1],m[2]));draw();}});
+      $('czClr').onclick=()=>{CZE.seq=[];CZE.act='🤖';draw();};
+      $('czGo').onclick=()=>{
+        if(!CZE.seq.length){sayName(LZ('Pick dance moves first!','先选舞蹈动作！'));return;}
+        let i=0;const step=()=>{if(!CZE||CZE.g!=='dance')return;if(i<CZE.seq.length){const m=CZE.seq[i++];CZE.act='🤖'+m[0];snd(520+i*120,.12,'triangle',.14,1.3);sayName(LZ(m[1]+'!',m[2]+'！'));draw();setTimeout(step,650);}else{chime();CZE.act='🤖🎉';draw();sayName(LZ('Awesome robot dance!','机器人跳得真棒！'));}};
+        step();
+      };
+    };
+    draw();sayName(LZ('Pick 3 dance moves for the robot!','帮机器人选3个舞蹈动作！'));return;
+  }
+  // 15. Train Loop
+  if(g==='trainloop'){
+    const LVS=[
+      {cars:['🚂','📦','🍎','📦'],ans:'🍎',opts:['🍎','📦','🍌']},
+      {cars:['🚂','⭐','⭐','🌙','⭐','⭐'],ans:'🌙',opts:['⭐','🌙','☀️']},
+      {cars:['🚂','🚗','🚕','🚗'],ans:'🚕',opts:['🚗','🚕','🚌']}
+    ];
+    const L=LVS[lv%LVS.length];
+    let h=czHead('🚂','Train Loop','火车循环',lv%LVS.length,LVS.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Finish the train loop!','完成火车车厢规律！')+'</p>';
+    h+='<div style="display:flex;justify-content:center;gap:4px;font-size:32px;background:#e9f5db;border-radius:16px;padding:12px;margin:10px 0">'+L.cars.join(' ')+' ❓</div>';
+    h+='<div style="display:flex;justify-content:center;gap:12px;margin:14px 0">';
+    L.opts.forEach(o=>{h+='<button class="czx" data-o="'+o+'" style="width:66px;height:66px;border-radius:16px;border:3px solid #06d6a0;background:#fff;font-size:34px;cursor:pointer">'+o+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('Which train car comes next?','下一节车厢是什么？'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===L.ans)czWin(g,lv,'Choo choo! Great loop!','呜呜！规律太棒了！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Look at the repeating train cars!','再看看重复的车厢！'));}
+    });return;
+  }
+  // 16. Robot Sorter (If-Else Classification)
+  if(g==='sorter'){
+    const LVS=[
+      {item:'🍎',a:['🍎','Fruit','水果'],b:['🚗','Vehicle','交通工具'],ans:'a'},
+      {item:'🚒',a:['🍎','Fruit','水果'],b:['🚗','Vehicle','交通工具'],ans:'b'},
+      {item:'🐶',a:['🐾','Animal','动物'],b:['🧸','Toy','玩具'],ans:'a'},
+      {item:'🪀',a:['🐾','Animal','动物'],b:['🧸','Toy','玩具'],ans:'b'},
+      {item:'🐬',a:['🌊','Ocean','海洋'],b:['☁️','Sky','天空'],ans:'a'},
+      {item:'✈️',a:['🌊','Ocean','海洋'],b:['☁️','Sky','天空'],ans:'b'}
+    ];
+    const L=LVS[lv%LVS.length];
+    let h=czHead('🗂️','Robot Sorter','分类机器人',lv%LVS.length,LVS.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 6px">'+LZ('Sort this into the right bin!','把它放进正确的分类箱！')+'</p>';
+    h+='<div style="text-align:center;font-size:62px;margin:8px 0">'+L.item+'</div>';
+    h+='<div style="display:flex;justify-content:center;gap:14px;margin:14px 0">';
+    [['a',L.a],['b',L.b]].forEach(([k,B])=>{h+='<button class="czx" data-k="'+k+'" style="min-width:125px;padding:14px;border-radius:18px;border:3px solid #118ab2;background:#fff;cursor:pointer;font-weight:800"><div style="font-size:36px">'+B[0]+'</div><div>'+LZ(B[1],B[2])+'</div></button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('Which bin does it belong to?','它应该放进哪个箱子？'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.k===L.ans)czWin(g,lv,'Great sorting!','分类真棒！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Try the other bin!','试试另一个箱子！'));}
+    });return;
+  }
+  // 17. Odd One Out
+  if(g==='oddone'){
+    const LVS=[
+      {items:['🍎','🍌','🍇','🚗'],ans:'🚗'},
+      {items:['🐶','🐱','🐰','🍕'],ans:'🍕'},
+      {items:['🔴','🔴','🔵','🔴'],ans:'🔵'},
+      {items:['✈️','🚀','🚁','🐟'],ans:'🐟'},
+      {items:['⚽','🏀','🎾','🎂'],ans:'🎂'}
+    ];
+    const L=LVS[lv%LVS.length];
+    let h=czHead('🔍','Odd One Out','找不同逻辑',lv%LVS.length,LVS.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 12px">'+LZ('Tap the one that does NOT belong!','找出不一样的那一个！')+'</p>';
+    h+='<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0">';
+    L.items.forEach(ic=>{h+='<button class="czx" data-o="'+ic+'" style="width:70px;height:70px;border-radius:18px;border:3px solid #ff9f1c;background:#fff;font-size:38px;cursor:pointer">'+ic+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('Which one is different?','哪一个不一样？'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===L.ans)czWin(g,lv,'Sharp eyes! You found it!','好眼力！找对了！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Look again! Which one does not match?','再看看，哪一个不一样？'));}
+    });return;
+  }
+  // 18. More or Less (Comparison > / <)
+  if(g==='compare'){
+    const LVS=[['🍓',4,2],['⭐',2,5],['🍪',5,3],['🎈',1,4]];
+    const [ic,a,b]=LVS[lv%LVS.length],ans=a>b?'a':'b';
+    let h=czHead('⚖️','More or Less','比大小逻辑',lv%LVS.length,LVS.length);
+    h+='<p style="text-align:center;font-weight:800;margin:4px 0 12px">'+LZ('Tap the side that has MORE!','点出数量更多的那一边！')+'</p>';
+    h+='<div style="display:flex;justify-content:center;gap:14px;margin:14px 0">';
+    h+='<button class="czx" data-k="a" style="flex:1;max-width:150px;padding:16px;border-radius:18px;border:3px solid #7209b7;background:#fff;font-size:28px;cursor:pointer">'+ic.repeat(a)+'</button>';
+    h+='<button class="czx" data-k="b" style="flex:1;max-width:150px;padding:16px;border-radius:18px;border:3px solid #7209b7;background:#fff;font-size:28px;cursor:pointer">'+ic.repeat(b)+'</button>';
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('Which side has more?','哪一边更多？'));
+    $('mbox').querySelectorAll('.czx').forEach(btn=>btn.onclick=()=>{
+      if(btn.dataset.k===ans)czWin(g,lv,'Yes! That side has more!','对了！这边更多！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Count both sides and try again!','数一数两边再试试！'));}
+    });return;
+  }
+  // 19. Secret Code Lock (Decoding)
+  if(g==='codelock'){
+    const LVS=[
+      {code:['⭐','❤️'],ans:'12',opts:['12','21','13']},
+      {code:['🌙','⭐'],ans:'31',opts:['13','31','32']},
+      {code:['❤️','🌙'],ans:'23',opts:['23','32','21']},
+      {code:['⭐','🌙','❤️'],ans:'132',opts:['123','132','312']}
+    ];
+    const L=LVS[lv%LVS.length];
+    let h=czHead('🔐','Secret Lock','密码解码锁',lv%LVS.length,LVS.length);
+    h+='<div style="text-align:center;background:#e0fbfc;border-radius:14px;padding:8px;font-weight:900;font-size:18px;margin:6px 0">⭐ = 1 &nbsp;|&nbsp; ❤️ = 2 &nbsp;|&nbsp; 🌙 = 3</div>';
+    h+='<div style="text-align:center;font-size:40px;margin:10px 0">'+L.code.join(' ')+' = ?</div>';
+    h+='<div style="display:flex;justify-content:center;gap:12px;margin:12px 0">';
+    L.opts.forEach(o=>{h+='<button class="czx" data-o="'+o+'" style="padding:12px 22px;border-radius:16px;border:3px solid #2a9d8f;background:#fff;font-size:24px;font-weight:900;cursor:pointer">'+o+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('Decode the symbols to unlock the chest!','把图案翻译成数字打开宝箱！'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===L.ans)czWin(g,lv,'Click! Treasure unlocked!','咔哒！密码解开啦！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Check the code key at the top!','看一看上面的密码表！'));}
+    });return;
+  }
+  // 20. Mirror Code (Symmetry)
+  if(g==='mirror'){
+    const LVS=[[1,0,1,1],[1,1,0,1],[0,1,1,0]];
+    const pat=LVS[lv%LVS.length];CZE={g,lv,r:[0,0,0,0]};
+    const draw=()=>{
+      let h=czHead('🦋','Mirror Code','对称镜像',lv%LVS.length,LVS.length);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Tap the right wing to match the left wing!','点右边的格子，和左边对称！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0"><div style="display:grid;grid-template-columns:repeat(2,44px);gap:5px">';
+      pat.forEach(v=>{h+='<div style="width:44px;height:44px;border-radius:10px;background:'+(v?'#e76f51':'#e9ecef')+'"></div>';});
+      h+='</div><div style="font-size:28px">🪞</div><div style="display:grid;grid-template-columns:repeat(2,44px);gap:5px">';
+      CZE.r.forEach((v,i)=>{h+='<button class="czx" data-i="'+i+'" style="width:44px;height:44px;border-radius:10px;border:2px solid #ccc;background:'+(v?'#e76f51':'#f8f9fa')+';cursor:pointer"></button>';});
+      h+='</div></div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;CZE.r[i]=CZE.r[i]?0:1;snd(660,.07,'triangle',.1,1.3);draw();
+        const mirrorGoal=[pat[1],pat[0],pat[3],pat[2]];
+        if(CZE.r.every((v,k)=>v===mirrorGoal[k]))czWin(g,lv,'Beautiful mirror symmetry!','对称太漂亮啦！');
+      });
+    };
+    draw();sayName(LZ('Match the mirror side!','画出对称的一边！'));return;
+  }
+  // 21. Color Input-Output
+  if(g==='colormix'){
+    const LVS=[
+      {a:'🔴',b:'🟡',ans:'🟠',opts:['🟠','🟢','🟣'],ok:'Red and yellow make orange!'},
+      {a:'🔵',b:'🟡',ans:'🟢',opts:['🟠','🟢','🟣'],ok:'Blue and yellow make green!'},
+      {a:'🔴',b:'🔵',ans:'🟣',opts:['🟠','🟢','🟣'],ok:'Red and blue make purple!'}
+    ];
+    const L=LVS[lv%LVS.length];
+    let h=czHead('🎨','Color Input','颜色输入输出',lv%LVS.length,LVS.length);
+    h+='<div style="text-align:center;font-size:44px;margin:14px 0">'+L.a+' + '+L.b+' ➔ ❓</div>';
+    h+='<div style="display:flex;justify-content:center;gap:14px;margin:14px 0">';
+    L.opts.forEach(o=>{h+='<button class="czx" data-o="'+o+'" style="width:68px;height:68px;border-radius:18px;border:3px solid #ff595e;background:#fff;font-size:38px;cursor:pointer">'+o+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ('What color output do we get?','混合后会变成什么颜色？'));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===L.ans)czWin(g,lv,L.ok,'答对啦！颜色真好看！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Try another color!','试试另一个颜色！'));}
+    });return;
+  }
+  // 22. Build Robot (Modular Parts)
+  if(g==='roboparts'){
+    const PARTS=[['🤖','Head','头部'],['🟦','Body','身体'],['🦾','Arms','手臂'],['🛞','Wheels','轮子']];
+    CZE={g,lv,done:0};
+    const draw=()=>{
+      let h=czHead('⚙️','Build Robot','拼装机器人',0,0);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ('Tap the parts in order: Head, Body, Arms, Wheels!','按顺序拼装：头部、身体、手臂、轮子！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;gap:8px;margin:10px 0">';
+      PARTS.forEach((p,i)=>{h+='<div style="width:60px;height:60px;border-radius:14px;background:'+(i<CZE.done?'#caf0f8':'#f1f3f5')+';border:2px solid #4cc9f0;display:flex;align-items:center;justify-content:center;font-size:32px">'+(i<CZE.done?p[0]:'➕')+'</div>';});
+      h+='</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0">';
+      PARTS.forEach((p,i)=>{h+='<button class="czx" data-i="'+i+'" style="padding:10px 14px;border-radius:16px;border:3px solid #4cc9f0;background:#fff;cursor:pointer;font-weight:800;opacity:'+(i<CZE.done?.35:1)+'"><div style="font-size:28px">'+p[0]+'</div><small>'+LZ(p[1],p[2])+'</small></button>';});
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;
+        if(i===CZE.done){CZE.done++;snd(580+i*110,.09,'triangle',.12,1.3);sayName(LZ(PARTS[i][1],PARTS[i][2]));draw();if(CZE.done===4)czWin(g,lv,'Robot built! Beep boop!','机器人拼好啦！哔哔！');}
+        else{snd(200,.2,'square',.08,.7);sayName(LZ('Add the '+PARTS[CZE.done][1]+' next!','接下来拼'+PARTS[CZE.done][2]+'！'));}
+      });
+    };
+    draw();sayName(LZ('Let\'s build a robot! Start with the head!','我们来拼机器人！先选头部！'));return;
+  }
+  // 23. Circuit Fix
+  if(g==='circuit'){
+    CZE={g,lv,wires:[1,0,1]};// 0 = straight horizontal, 1 = vertical (broken)
+    const draw=()=>{
+      const ok=CZE.wires.every(w=>w===0);
+      let h=czHead('⚡','Circuit Fix','电路连接',0,0);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 10px">'+LZ('Tap the wires to make a straight line to the bulb!','点电线把它们连成一条直线点亮灯泡！')+'</p>';
+      h+='<div style="display:flex;justify-content:center;align-items:center;gap:6px;margin:16px 0;font-size:34px"><div>🔋</div>';
+      CZE.wires.forEach((w,i)=>{h+='<button class="czx" data-i="'+i+'" style="width:56px;height:56px;border-radius:14px;border:3px solid '+(w?'#e63946':'#52b788')+';background:#fff;font-size:30px;font-weight:900;cursor:pointer;color:'+(w?'#e63946':'#52b788')+'">'+(w?'┃':'━')+'</button>';});
+      h+='<div>'+(ok?'💡':'⚫')+'</div></div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const i=+b.dataset.i;CZE.wires[i]=CZE.wires[i]?0:1;snd(680,.08,'triangle',.1,1.3);draw();
+        if(CZE.wires.every(w=>w===0))czWin(g,lv,'Zap! The light is on!','通电啦！小灯泡亮了！');
+      });
+    };
+    draw();sayName(LZ('Fix the wires to light up the bulb!','修好电线点亮小灯泡！'));return;
+  }
+  // 24. Tower Stack (1-2-3-4)
+  if(g==='stacker'){
+    const nums=[3,1,4,2];CZE={g,lv,st:[]};
+    const draw=()=>{
+      let h=czHead('📦','Tower Stack','顺序叠叠乐',0,0);
+      h+='<p style="text-align:center;font-weight:800;margin:4px 0 8px">'+LZ('Stack the boxes in order: 1, 2, 3, 4!','按1、2、3、4的顺序叠箱子！')+'</p>';
+      h+='<div style="display:flex;flex-direction:column-reverse;align-items:center;gap:4px;min-height:140px;justify-content:flex-start;margin:8px 0">';
+      CZE.st.forEach(n=>{h+='<div style="width:'+(110-n*12)+'px;padding:6px;border-radius:10px;background:#6a4c93;color:#fff;text-align:center;font-weight:900">📦 '+n+'</div>';});
+      h+='</div><div style="display:flex;justify-content:center;gap:10px;margin:10px 0">';
+      nums.forEach(n=>{const used=CZE.st.includes(n);h+='<button class="czx" data-n="'+n+'" '+(used?'disabled':'')+' style="width:58px;height:58px;border-radius:14px;border:3px solid #6a4c93;background:#fff;font-size:22px;font-weight:900;cursor:pointer;opacity:'+(used?.3:1)+'">'+n+'</button>';});
+      h+='</div>';openModal(h);czBind();
+      $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+        const n=+b.dataset.n;
+        if(n===CZE.st.length+1){CZE.st.push(n);snd(500+n*110,.09,'triangle',.12,1.3);sayName(String(n));draw();if(CZE.st.length===4)czWin(g,lv,'Tall tower complete!','高塔叠好啦！');}
+        else{snd(200,.2,'square',.08,.7);sayName(LZ('Find number '+(CZE.st.length+1)+' next!','找数字'+(CZE.st.length+1)+'！'));}
+      });
+    };
+    draw();sayName(LZ('Stack boxes one, two, three, four!','按一、二、三、四叠箱子！'));return;
+  }
+  // 25. Code Quiz Star
+  if(g==='codequiz'){
+    const QS=[
+      {qEn:'Which symbol means REPEAT (a loop)?',qZh:'哪个符号表示重复循环？',ans:'🔁',opts:['🔁','🛑','🍌']},
+      {qEn:'What do we call a mistake in code?',qZh:'代码里的小错误叫什么？',ans:'🐛',opts:['🐛','🎈','🍦']},
+      {qEn:'Which arrow goes RIGHT?',qZh:'哪个箭头指向右边？',ans:'➡️',opts:['⬅️','⬆️','➡️']},
+      {qEn:'What does a Robot follow?',qZh:'机器人按什么来行动？',ans:'💻',opts:['💻','🧦','🪨']}
+    ];
+    const Q=QS[lv%QS.length];
+    let h=czHead('🌟','Code Quiz','编程小问答',lv%QS.length,QS.length);
+    h+='<p style="text-align:center;font-weight:800;font-size:17px;margin:10px 0 14px">'+LZ(Q.qEn,Q.qZh)+'</p>';
+    h+='<div style="display:flex;justify-content:center;gap:14px;margin:14px 0">';
+    Q.opts.forEach(o=>{h+='<button class="czx" data-o="'+o+'" style="width:74px;height:74px;border-radius:18px;border:3px solid #0077b6;background:#fff;font-size:38px;cursor:pointer">'+o+'</button>';});
+    h+='</div>';openModal(h);czBind();
+    sayName(LZ(Q.qEn,Q.qZh));
+    $('mbox').querySelectorAll('.czx').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o===Q.ans)czWin(g,lv,'Super coding star!','超级编程小明星！');
+      else{snd(200,.2,'square',.08,.7);sayName(LZ('Oops, try another one!','哎呀，再试试另一个！'));}
+    });return;
+  }
+}
+
 function openCode(){let tot=0;for(const k in CODEP)tot+=CODEP[k];
   let h='<h2>🤖 '+LZ('Coding Games','编程游戏')+' <button class="x" id="mx">✕</button></h2><p style="margin:0 0 8px">⭐ '+tot+'/150 · '+LZ('Tell the friend where to go with arrows!','用箭头告诉小伙伴怎么走！')+'</p>';
   for(const w of CWORLDS){h+='<div class="lbl">'+w[2]+' '+LZ(w[3],w[4])+'</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">';
@@ -4564,7 +5712,7 @@ function drawGuest(g,t){
   ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx,cy,7,3,0,0,7);ctx.fill();
   if(g.balloon){const bx=cx+9+Math.sin(t*1.5+g.ph)*3,by=cy-50;ctx.strokeStyle='rgba(60,60,60,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx+6,cy-12-b);ctx.lineTo(bx,by+8);ctx.stroke();ctx.drawImage(eimg('🎈'),bx-9,by-9,18,18);}
   if(g.hair){const P5=[[-6,-23],[0,-27],[6,-23],[-8,-16],[8,-16]],RB=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'];P5.forEach((p,i)=>{ctx.fillStyle=g.hair==='rainbow'?RB[i]:g.hair;ctx.beginPath();ctx.arc(cx+p[0],cy+p[1]-b,6.5,0,7);ctx.fill();});}
-  if(g.job||g.dress){drawJob(ctx,cx,cy-(g.alt||0),g.job?JOBI[g.job]:{id:'guest',head:g.e,coat:'#8ecae6',hat:'none',hc:''},t,g);if(g.job&&g.sayOn>0)bubble(cx,cy-62-(g.alt||0),JOBI[g.job].say);if(g.siren>0){const c=Math.floor(t*8)%2?'#ff2d2d':'#2d6bff';ctx.globalCompositeOperation='lighter';ctx.fillStyle=c;ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(cx,cy-50,14,0,7);ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
+  if(g.job||g.dress){drawJob(ctx,cx,cy-(g.alt||0),g.job?JOBI[g.job]:{id:'guest',head:g.e,coat:'#8ecae6',hat:'none',hc:''},t,g);if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-64-(g.alt||0),g.chatTxt);}else if(g.job&&g.sayOn>0)bubble(cx,cy-62-(g.alt||0),JOBI[g.job].say);if(g.siren>0){const c=Math.floor(t*8)%2?'#ff2d2d':'#2d6bff';ctx.globalCompositeOperation='lighter';ctx.fillStyle=c;ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(cx,cy-50,14,0,7);ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
     if(g.carry)drawCone(cx+11,cy-6-b,Math.max(1,Math.ceil(g.carry.n*g.carry.left/g.carry.dur)),g.carry.big,t,g.ph);return;}
   ctx.drawImage(eimg(g.e),cx-11,cy-24-b,22,22);
   if(g.acc)ctx.drawImage(eimg(g.acc),cx+3,cy-37-b,14,14);
@@ -4574,6 +5722,7 @@ function drawGuest(g,t){
     ctx.drawImage(eimg(g.food),cx+4-bite*5,cy-16-b+bite*3-fs/2,fs,fs);
   }
   if(g.think){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx+12,cy-36,10,0,7);ctx.fill();ctx.beginPath();ctx.arc(cx+5,cy-25,2.5,0,7);ctx.fill();ctx.drawImage(eimg(g.think),cx+4,cy-44,16,16);}
+  if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-40,g.chatTxt);}
 }
 
 // ---------- MEGA ZOO ENGINE ----------
@@ -5998,6 +7147,206 @@ function dressFx(g){const [x,y]=guestWorld(g),f=g.dress.fx;
   else if(f==='notes')P({k:'emo',e:Math.random()<.5?'🎵':'🎶',x:x+(Math.random()-.5)*16,y:y-40,vx:(Math.random()-.5)*20,vy:-40,g:0,life:1.2,max:1.2,s:12,rot:0,vr:0});
   else if(f==='rainbow')for(let i=0;i<3;i++)P({k:'rb',x,y:y-6,vx:0,vy:0,g:0,life:1.4,max:1.4,h:(performance.now()/5+i*40)%360});
   else if(f==='bubbles')P({k:'bub',x:x+(Math.random()-.5)*16,y:y-30,vx:(Math.random()-.5)*20,vy:-35,g:-10,life:1.4,max:1.4,r:2+Math.random()*3});}
+
+// ---------- RANDOM WALKING PERSON CHAT (ENGLISH / ZH) ----------
+const PERSON_LINES_EN=[
+  "Hello! What a sunny day!",
+  "Hi friend! Nice to meet you!",
+  "I love this awesome park!",
+  "Wow, look at that big slide!",
+  "Let's go on a fun ride!",
+  "Yum! I want some ice cream!",
+  "Can we play together?",
+  "You built such a cool park!",
+  "I am so happy today!",
+  "Let's go visit the cute animals!",
+  "Look up! The sky is so blue!",
+  "Wheee! This park is so much fun!",
+  "Where should we go next?",
+  "I see a colorful rainbow!",
+  "Let's wave hello to everyone!",
+  "Time for a yummy snack!",
+  "Ooh, I want to ride the Ferris wheel!",
+  "Thank you for making this park!",
+  "Let's go for a little walk!",
+  "I love watching the happy kids!",
+  "That castle looks so magical!",
+  "Let's jump and dance together!",
+  "Excuse me, where is the popcorn?",
+  "I like your favorite color!",
+  "Look! A cute puppy is playing!",
+  "Let's count the stars tonight!",
+  "Having fun is the best!",
+  "Smile! You are doing great!",
+  "Let's explore the whole town!",
+  "Good job! Keep building!",
+  "I am ready for an adventure!",
+  "Splash, splash! The pool looks cool!",
+  "Do you want to ride the train?",
+  "Look at all the pretty flowers!",
+  "Let's share a sweet donut!",
+  "High five! You are awesome!",
+  "What a wonderful day to play!",
+  "I heard music! Let's listen!",
+  "Whoa, that roller coaster is fast!",
+  "See you around the park!",
+  "I am hungry!",
+  "I like eating noodles!",
+  "I like drinking water!",
+  "I love sweet mango!",
+  "Can I have some milk, please?",
+  "I want to eat fried rice!",
+  "Yum! I love crispy chicken!",
+  "I like strawberries and apples!",
+  "I am thirsty. Let's drink water!",
+  "Pizza is my favorite food!",
+  "I like eating hot soup!",
+  "Let's eat lunch together!",
+  "This cake is so sweet!",
+  "I love banana and chocolate!",
+  "My tummy is full now!",
+  "Do you want to play together?",
+  "Come play with me!",
+  "Let's play hide and seek!",
+  "Can I play with your toy?",
+  "Let's take turns!",
+  "Let's build a big tower!",
+  "Come run with me!",
+  "Let's go down the slide!",
+  "Can we swing together?",
+  "Let's draw a pretty picture!",
+  "Good morning, my friend!",
+  "Good afternoon! How are you?",
+  "I am fine, thank you!",
+  "What is your name?",
+  "See you tomorrow!",
+  "Bye-bye! Have a nice day!",
+  "Thank you very much!",
+  "You are welcome!",
+  "I am sorry. Are you okay?",
+  "Excuse me, please!",
+  "I feel so happy!",
+  "I am a little sleepy.",
+  "It is hot today!",
+  "I love my mom and dad!",
+  "Let's wash our hands!",
+  "Time to brush our teeth!",
+  "Look at my new shoes!",
+  "I can count to ten!",
+  "I like the color pink!",
+  "I like the color blue!",
+  "I like cute little cats!",
+  "Look! A friendly dog!",
+  "I love big elephants!",
+  "Look at that pretty butterfly!",
+  "The birds are singing!"
+];
+const PERSON_LINES_ZH=[
+  "你好！今天天气真好！",
+  "嗨，很高兴认识你！",
+  "我好喜欢这个乐园！",
+  "哇，那个大滑梯真好玩！",
+  "我们一起去坐游乐设施吧！",
+  "好想吃甜甜的冰淇淋呀！",
+  "我们一起玩好吗？",
+  "你建的乐园太酷了！",
+  "我今天超级开心！",
+  "去看看可爱的小动物吧！",
+  "快看，天空好蓝呀！",
+  "这里真好玩，呜呼！",
+  "接下来我们去哪里玩呢？",
+  "我看到彩虹啦！",
+  "大家挥挥手打个招呼吧！",
+  "吃点好吃的零食吧！",
+  "真想坐摩天轮呀！",
+  "谢谢你建了这么棒的乐园！",
+  "一起散散步真舒服！",
+  "那座城堡好梦幻呀！",
+  "我饿了！",
+  "我喜欢吃面条！",
+  "我喜欢喝水！",
+  "我爱吃甜甜的芒果！",
+  "我可以喝点牛奶吗？",
+  "我想吃炒饭！",
+  "真香！我喜欢脆脆的炸鸡！",
+  "我喜欢草莓和苹果！",
+  "我口渴了，一起喝水吧！",
+  "披萨是我最喜欢的食物！",
+  "我喜欢喝热汤！",
+  "我们一起吃午饭吧！",
+  "这个蛋糕真甜！",
+  "我喜欢香蕉和巧克力！",
+  "我吃饱啦！",
+  "你想一起玩吗？",
+  "快来和我一起玩吧！",
+  "我们来玩捉迷藏吧！",
+  "我可以玩你的玩具吗？",
+  "我们轮流玩吧！",
+  "我们来搭一座高塔吧！",
+  "快来和我一起跑！",
+  "我们去滑滑梯吧！",
+  "我们一起荡秋千好吗？",
+  "我们来画一幅漂亮的画吧！",
+  "早上好，我的朋友！",
+  "下午好！你好吗？",
+  "我很好，谢谢你！",
+  "你叫什么名字？",
+  "明天见！",
+  "拜拜！祝你今天开心！",
+  "非常感谢你！",
+  "不客气！",
+  "对不起，你没事吧？",
+  "不好意思，请让一下！",
+  "我觉得好开心！",
+  "我有点困了。",
+  "今天好热呀！",
+  "我爱爸爸妈妈！",
+  "我们去洗手吧！",
+  "该刷牙啦！",
+  "快看我的新鞋子！",
+  "我会数到十！",
+  "我喜欢粉红色！",
+  "我喜欢蓝色！",
+  "我喜欢可爱的小猫！",
+  "快看！一只友好的小狗！",
+  "我喜欢大象！",
+  "快看那只漂亮的蝴蝶！",
+  "小鸟在唱歌呢！"
+];
+const _recentLines=[];
+function pickPersonLine(g){
+  const pool=ZHM?PERSON_LINES_ZH:PERSON_LINES_EN;
+  const extras=[];
+  if(!ZHM){
+    if(g.job&&JOBI[g.job]){
+      const J=JOBI[g.job];
+      extras.push("I am a "+J.name+"! "+J.say);
+      extras.push("Hi! I'm the "+J.name+"!");
+    }
+    if(g.state==='eat')extras.push("Mmm, this food is so yummy!","Yum, yum! Delicious!");
+    if(g.balloon)extras.push("Look at my floating balloon!","My balloon is flying high!");
+    if(g.carry)extras.push("Mmm, cold and sweet ice cream!");
+  }
+  const all=extras.length&&Math.random()<.35?extras:pool;
+  let line=all[Math.floor(Math.random()*all.length)];
+  for(let k=0;k<20&&_recentLines.includes(line);k++){
+    line=pool[Math.floor(Math.random()*pool.length)];
+  }
+  _recentLines.push(line);if(_recentLines.length>20)_recentLines.shift();
+  return line;
+}
+function chatPerson(g){
+  const line=pickPersonLine(g);
+  g.chatTxt=line;g.chatT=3.2;
+  if(g.sayOn!==undefined)g.sayOn=0;
+  const [x,y]=guestWorld(g);
+  P({k:'emo',e:'💬',x:x+10,y:y-48,vx:8,vy:-28,g:0,life:1.1,max:1.1,s:14,rot:0,vr:0});
+  P({k:'emo',e:'✨',x:x-10,y:y-42,vx:-8,vy:-32,g:0,life:1.0,max:1.0,s:13,rot:0,vr:0});
+  snd(620+Math.random()*220,.1,'triangle',.11,1.35);
+  toast((g.e||'🙂')+' “'+line+'”',3200);
+  sayName(line);
+}
+
 function personAt(sx,sy){const w=s2w(sx,sy);let best=null,bd=24;for(const g of guests){if(g.ani||!(g.state==='walk'||g.state==='wait'||g.state==='eat'))continue;const [x,y]=guestWorld(g),d=Math.hypot(w.x-x,w.y-(y-16-(g.alt||0)));if(d<bd){bd=d;best=g;}}return best;}
 let dressG=null,dressSlot='hat',dressRAF=0;
 function openDresser(g){dressG=g;if(!g.dress)g.dress={};
@@ -6410,7 +7759,7 @@ function place(it,tx,ty){
   if(!canPlace(it,p.x,p.y)){flash={x:p.x,y:p.y,s:it.s,t:.5};snd(180,.15,'square',.06,.8);toast('Oops! Try an empty spot 🙂');return;}
   const o={x:p.x,y:p.y,id:it.id,bn:1};addObjRaw(o);
   undoStack.push([{t:'o',before:null,after:{x:o.x,y:o.y,id:o.id}}]);
-  burst(p.x,p.y,it.s,it.kind==='ride'?18:8);snd(440+Math.random()*200,.15,'triangle',.16,2);
+  burst(p.x,p.y,it.s,it.kind==='ride'?18:8);snd(440+Math.random()*200,.15,'triangle',.16,2);if(!ZHM)sayItemDesc(it,'place');
   if(it.kind==='coop')setTimeout(()=>{toast(ZHM?'🐔 点鸡舍喂小鸡，点鸡蛋收鸡蛋！':'🐔 Tap the coop to feed the hens. Tap eggs to collect them!',3500);},300);
   if(it.kind==='garden')setTimeout(()=>{toast(ZHM?'🌱 点泥土种种子，再点浇水！':'🌱 Tap the soil to plant a seed, then tap to water it!',3500);},300);
   if(it.kind==='ride'&&!ever.has(it.id)){ever.add(it.id);LS.set('bpb_ever',JSON.stringify([...ever]));setTimeout(()=>{chime();burst(p.x,p.y,it.s,50);},150);toast('🎉 New ride: '+it.e+' '+it.name+' ('+ever.size+'/'+RIDE_TOTAL+')',2600);renderItems();}
@@ -6455,10 +7804,13 @@ function tap(sx,sy){
   if(mode==='wand'){wandTap(sx,sy);return;}
   if((mode==='look'&&!quest)||mode==='build'){const ho=hayPick(sx,sy);if(ho&&(mode==='look'||objAt(tt.x,tt.y))){hayTap(ho);return;}}
   if((mode==='look'&&!quest)||mode==='build'){const fp=flagPick(sx,sy);if(fp&&(mode==='look'||objAt(tt.x,tt.y))){flagTap(fp);return;}}
+  if((mode==='look'&&!quest)||mode==='build'){const czo=objAt(tt.x,tt.y);if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='codingzone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openCodingZone();return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='p1zone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openP1Zone();return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='cookzone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openCookZone();return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
-  if(mode==='look'&&!quest){const pg=personAt(sx,sy);if(pg){openDresser(pg);return;}}
+  if(mode==='look'&&!quest){const pg=personAt(sx,sy);if(pg){chatPerson(pg);return;}}
   if(mode==='look'){const D=describeAt(sx,sy);if(quest){questTap(D,sx,sy);return;}if(D){if(!fxLook(fxTarget(sx,sy),D))showWord(D.e,D.parts);muteToast=true;setTimeout(()=>{muteToast=false;},0);}}
   if(mode==='look'){const fm=residentAt(sx,sy,true);if(fm&&fm.ani&&ANI[fm.ani]&&ANI[fm.ani].kid){kidTap(fm);return;}if(fm&&fm.ani&&ANI[fm.ani]&&ANI[fm.ani].famous){fm.sayOn=2;famTap(ANI[fm.ani]);return;}const rr=residentAt(sx,sy);if(rr){const J=JOBI[rr.job];rr.fxT=0;rr.sayOn=2;toast(J.head+' '+J.name+' — “'+J.say+'”');return;}
     const w=s2w(sx,sy);for(const po of petList){const st=petState.get(key(po.x,po.y));if(!st)continue;const B=ITEMS[po.id].breed,_w=tp(st.x,st.y),px=_w[0],py=_w[1]-14*B.size;if(Math.hypot(w.x-px,w.y-py)<30*Math.max(1,B.size)){st.happy=2.5;st.say=1.6;st.pose='sit';st.timer=2;
@@ -6559,6 +7911,227 @@ document.addEventListener('pointerdown',()=>{if(!AUDIO_OK)unlockAudio();},{captu
 
 function pickVoice(){try{const V=speechSynthesis.getVoices();if(ZHM){ttsVoice=V.find(v=>/^zh[-_]CN/i.test(v.lang)&&/Ting|Xiaoxiao|Google|Female|Yu-shu|Lili/i.test(v.name))||V.find(v=>/^zh[-_](CN|Hans)/i.test(v.lang))||V.find(v=>/^cmn/i.test(v.lang))||V.find(v=>/^zh/i.test(v.lang))||null;return;}ttsVoice=V.find(v=>/^en[-_]US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny|Zira|Female/i.test(v.name))||V.find(v=>/^en[-_]US/i.test(v.lang))||V.find(v=>/^en/i.test(v.lang))||null;}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
+
+// ---------- KID-FRIENDLY ENGLISH DESCRIPTIONS ----------
+const ITEM_DESC_EN={
+  // MEGA!
+  cookzone:'Cooking Kitchen! Cook fifty yummy dishes and learn English kitchen words!',
+  p1zone:'Primary One Prep Zone! Fun brainteasers, logic, and school readiness games!',
+  codingzone:'Coding Zone! Tap here to play fun coding games with robots!',
+  volcano:'Mega Volcano! Watch the giant volcano rumble and erupt!',
+  minivolcano:'Mini Volcano! A little volcano with glowing orange lava!',
+  playroom:'Giant Ball Pit and Lego Room! Jump into colorful balls and build!',
+  ballpit:'Ball Pit! Dive and play in a pool of soft colorful balls!',
+  salon:'Bath, Hair and Dress-Up! Wash, style hair, and pick cute outfits!',
+  fishpond:'Fishing Pond! Cast your fishing rod and catch a big fish!',
+  crocfeed:'Crocodile Feeding Zone! Feed the hungry green crocodiles!',
+  megaslide:'Mega Spiral Slide! Twist and zoom all the way down!',
+  rainbowslide:'Rainbow Mega Slide! Slide down a giant colorful rainbow!',
+  tubeslide:'Twister Tube Slide! Spin fast inside the blue water tube!',
+  giantturtle:'Giant Turtle! Ride on the back of a big friendly turtle!',
+  turtleking:'Turtle King! The biggest royal turtle wearing a golden crown!',
+  galaxyslide:'Galaxy Mega Slide! Zoom down a glowing starry space slide!',
+  lavaslide:'Lava Mega Slide! A super fast fiery orange and red slide!',
+  candyslide:'Candy Mega Slide! A sweet pink and blue candy slide!',
+  // Classic & New Rides
+  coaster:'Roller Coaster! Zoom super fast up and down the big track!',
+  dragon:'Dragon Coaster! Fly high on a friendly green dragon!',
+  rocket:'Rocket Launcher! Blast off high into the sky! Three, two, one!',
+  ufo:'UFO Spinner! Spin around in a glowing alien spaceship!',
+  drop:'Drop Tower! Go way up high, then drop down fast! Wheee!',
+  karts:'Go-Karts! Steer your little race car around the track!',
+  ferris:'Ferris Wheel! Go up slowly and see the whole park!',
+  carousel:'Carousel! Ride a pretty horse going round and round!',
+  train:'Mini Train! Choo choo! All aboard the little park train!',
+  bumper:'Bumper Cars! Drive and gently bump your friends!',
+  teacups:'Spinning Teacups! Spin around inside giant colorful cups!',
+  haunted:'Haunted House! A spooky house with funny little ghosts!',
+  circus:'Circus Tent! Watch funny clowns and amazing tricks!',
+  zipline:'Sky Zipline! Fly through the air on a super fast cable!',
+  bungee:'Bungee Jump Tower! Jump and bounce high up in the sky!',
+  pendulum:'Giant Pendulum! Swing super high back and forth!',
+  hotair:'Hot Air Balloon! Float gently up into the clouds!',
+  monorail:'Park Monorail! A smooth sky train gliding around the park!',
+  puppet:'Puppet Show Theater! Watch cute puppets tell a fun story!',
+  jetski:'Jet Ski Lagoon! Zoom and splash across the blue water!',
+  trampoline:'Trampoline Park! Jump and bounce as high as you can!',
+  bouncehouse:'Air Bounce House! Jump and giggle in a soft bouncy house!',
+  moonbuggy:'Moon Buggy Track! Drive a cool rover across the moon!',
+  blackhole:'Black Hole Spinner! Spin fast in a mysterious purple galaxy!',
+  pegasus:'Pegasus Flight! Soar through the clouds on a winged horse!',
+  phoenix:'Phoenix Coaster! Fly fast with the glowing fire bird!',
+  // Pools & Zoo
+  pool_mega:'Mega Swimming Pool! Dive in, swim, and splash with friends!',
+  pool_lagoon:'Tropical Lagoon Pool! Swim under the sunny palm trees!',
+  pool_kid:'Kiddie Splash Pool! Splash and play with cute yellow ducks!',
+  pool_pirate:'Pirate Ship Pool! Splash and slide on a fun pirate ship!',
+  pool_coral:'Coral Reef Pool! Swim in a pretty pink and blue reef!',
+  z_redpanda:'Red Panda Bamboo Park! Cute red pandas playing in the bamboo!',
+  z_capybara:'Capybara Onsen Pond! Happy capybaras relaxing in warm water!',
+  // Places & Castles
+  school:'School! A happy place to learn, read, and make friends!',
+  hospital:'Hospital! Kind doctors and nurses help people feel better!',
+  dentist:'Happy Teeth Dental! Keep your teeth sparkly clean and healthy!',
+  hedgemaze:'Hedge Maze! Find the secret path through the green bushes!',
+  tw_firestation:'Fire Station! Brave firefighters rush out in red fire trucks!',
+  tw_policestation:'Police Station! Helpful police officers keep our town safe!',
+  tw_catcafe:'Cat Café! Sip a yummy drink and pet cute fluffy cats!',
+  tw_bubbletea:'Bubble Tea Shop! Sweet milk tea with chewy tapioca pearls!',
+  tw_arcade_mall:'Game Center! Play fun video games and win prizes!',
+  tw_iceskating:'Ice Skating Rink! Glide and twirl on the shiny cool ice!',
+  tw_waterpark:'Indoor Water Park! Splash and play under a rainbow dome!',
+  tw_treehouse:'Treehouse Villa! A cozy little house high up in a tree!',
+  tw_houseboat:'Houseboat! A floating home right on the blue water!',
+  tw_subway:'Subway Station! Catch a fast underground train across town!',
+  tw_artstudio:'Art School! Paint colorful pictures and make fun crafts!',
+  tw_bakery_factory:'Bread Factory! Warm, soft bread baked fresh every day!',
+  castle_mermaid:'Mermaid Coral Castle! A magical underwater castle full of bubbles!',
+  castle_sakura:'Sakura Blossom Castle! A pretty pink castle with falling cherry blossoms!',
+  castle_dino:'Dino Jungle Castle! A wild green castle where friendly dinosaurs live!',
+  r_boba:'Boba and Waffle Café! Crispy warm waffles and sweet bubble tea!',
+  r_matcha_bar:'Matcha Dessert Bar! Yummy green tea treats and ice cream!',
+  // Shops & Decor & Toys
+  icecream:'Ice Cream! A cold, sweet, and yummy treat!',
+  icepalace:'Ice Cream Palace! A giant palace full of colorful ice cream!',
+  popcorn:'Popcorn! Warm, crunchy popcorn that goes pop, pop, pop!',
+  burger:'Burger Stand! A juicy burger inside a soft bun!',
+  pizza:'Pizza Place! Hot, cheesy pizza with yummy toppings!',
+  candy:'Candy Shop! Colorful lollipops and sweet candies!',
+  juice:'Juice Bar! Fresh, healthy fruit juice to drink!',
+  donut:'Donut Shop! Sweet, round donuts with colorful sprinkles!',
+  gift:'Gift Shop! Pick a fun souvenir to take home!',
+  cottoncandy:'Cotton Candy Cart! Fluffy pink sugar clouds that melt in your mouth!',
+  boba_stall:'Milk Tea Stand! Cool sweet milk tea with chewy bubbles!',
+  crepe:'Crepe and Waffle Stand! Warm sweet crepes folded with fruit!',
+  balloon_shop:'Balloon Shop! Bright colorful balloons that float up high!',
+  toy_kiosk:'Plushie Kiosk! Soft and cuddly stuffed animals to hug!',
+  sakura_tree:'Sakura Tree! A pretty tree covered in soft pink blossoms!',
+  bench:'Park Bench! A nice seat to rest your feet and look around!',
+  archway:'Rainbow Arch! Walk under a bright and colorful rainbow!',
+  clock_post:'Park Clock Tower! Check the time on the tall park clock!',
+  bonsai:'Bonsai Tree! A tiny, cute tree growing in a little pot!',
+  toy_100:'Dinosaur Plush! A soft and cuddly green dinosaur to hug!',
+  toy_101:'RC Helicopter! Fly a cool toy helicopter up in the air!',
+  toy_102:'Rainbow Kite! Fly a colorful kite high in the wind!',
+  toy_103:'Sandcastle Bucket! Scoop soft sand and build a castle!',
+  toy_104:'Kids Microscope! Look closely at tiny things like a scientist!'
+};
+function artA(w){return /^[aeiou]/i.test(String(w||'').trim())?'an':'a';}
+function itemDescEn(it){
+  if(!it)return '';
+  if(ITEM_DESC_EN[it.id])return ITEM_DESC_EN[it.id];
+  const nm=String(it.name||'').replace(/\(.*?\)/g,'').trim();
+  if(it.kind==='lego')return 'A '+legoCol+' '+it.say+'! Let\'s stack and build something cool!';
+  if(it.kind==='landmark'&&it.fe)return nm+'! '+it.fe;
+  if(it.kind==='person'&&it.job)return nm+'! '+it.job.say;
+  if(it.kind==='critter')return nm+'! '+((it.say&&it.say!=='...')?'It says, '+it.say:'A cute animal friend for your park!');
+  if(it.kind==='pet'&&it.breed)return nm+'! A cute friendly '+(it.breed.sp==='dog'?'puppy':'kitty')+' who loves to play!';
+  if(it.kind==='pathani')return nm+'! A big animal walking around your park!';
+  if(it.kind==='vehicle')return nm+'! Beep beep! Put it on the road to drive!';
+  if(it.kind==='ground')return nm==='Grass'?'Grass! Brush here to clear back to green grass!':nm+'! Drag on the grass to paint '+nm.toLowerCase()+'!';
+  if(it.kind==='pool')return nm+'! Jump in, splash, and swim in the cool water!';
+  if(it.kind==='zoo')return nm+'! Visit the amazing animals in their big home!';
+  if(it.kind==='castle')return nm+'! A '+(it.adj||'magical')+' castle fit for a prince or princess!';
+  if(it.kind==='buffet')return nm+'! A giant restaurant with so many yummy foods to eat!';
+  if(it.resto)return nm+'! A delicious restaurant serving yummy '+nm+'!';
+  if(it.kind==='shop')return nm+'! Stop by here for something fun and yummy!';
+  if(it.kind==='mslide')return nm+'! Climb to the top and slide all the way down!';
+  if(it.kind==='place'){
+    const g=typeof twGrp==='function'?twGrp(it):'fun';
+    const tm={
+      shop:nm+'! A friendly shop where people come to buy things!',
+      help:nm+'! A helpful place that takes care of our town!',
+      go:nm+'! A busy travel station for going on adventures!',
+      fun:nm+'! A fun place for everyone to visit and enjoy!',
+      home:nm+'! A cozy home where people live and rest!',
+      work:nm+'! A busy place where people work and make things!'
+    };
+    return tm[g]||nm+'! A cool place to add to your town!';
+  }
+  if(it.kind==='ride'){
+    const cm={
+      thrill:nm+'! Hold on tight for a super fast, exciting ride!',
+      family:nm+'! A fun ride the whole family can enjoy together!',
+      water:nm+'! Splash, splash! Get ready for a cool water adventure!',
+      kids:nm+'! A cute and gentle ride made just for kids!',
+      space:nm+'! Blast off on an exciting outer space adventure!',
+      animals:nm+'! Come meet cute animals on this fun ride!',
+      fantasy:nm+'! Step into a magical fairy tale adventure!',
+      future:nm+'! A super cool glowing ride from the future!',
+      mega:nm+'! A giant mega attraction for your park!'
+    };
+    return cm[it.cat]||nm+'! A super fun ride for your park!';
+  }
+  if(it.toy){
+    const gm={
+      cuddly:nm+'! A soft and cuddly friend to hug and play with!',
+      vehicles:nm+'! Vroom vroom! A fun toy vehicle to zoom around!',
+      games:nm+'! A fun game to play and solve with friends!',
+      baby:nm+'! A colorful toy for stacking and playing!',
+      pretend:nm+'! Use your imagination and pretend to play!',
+      outdoor:nm+'! A fun toy for playing outside in the sunshine!',
+      music:nm+'! Make fun sounds and explore how things work!'
+    };
+    return gm[it.grp]||nm+'! A fun toy to play with!';
+  }
+  if(it.thing){
+    const sm={
+      home:nm+'! Something useful we see inside our house!',
+      kitchen:nm+'! We use this in the kitchen for cooking and eating!',
+      fruit:nm+'! A fresh, healthy fruit or vegetable to eat!',
+      food:nm+'! Yum! A tasty food to fill your tummy!',
+      clothes:nm+'! Something nice to wear when we get dressed!',
+      school:nm+'! A helpful tool we use at school for learning!',
+      toys:nm+'! Let\'s play and have fun with '+artA(nm)+' '+nm.toLowerCase()+'!',
+      tools:nm+'! A handy tool for fixing and building things!',
+      tech:nm+'! A clever gadget that helps us every day!',
+      bath:nm+'! This helps keep our body clean and healthy!',
+      nature:nm+'! Something pretty we find outside in nature!',
+      weather:nm+'! Look up at the sky to see this weather!',
+      shapes:nm+'! Look at the bright color and shape: '+nm+'!',
+      music:nm+'! Listen to the lovely musical sound!',
+      party:nm+'! Yay! Let\'s celebrate and have a fun party!',
+      sea:nm+'! Something cool we find at the sunny beach and ocean!',
+      buildings:nm+'! A building you can see around the city!',
+      money:nm+'! We use this when we go shopping at the store!',
+      sweets:nm+'! A sweet and yummy snack or drink!',
+      body:nm+'! A part of our amazing human body!',
+      science:nm+'! Explore science and the wonders of space!',
+      outdoor:nm+'! Something handy when we go outside!'
+    };
+    return sm[it.sub]||nm+'! A neat thing to place in your park!';
+  }
+  if(it.kind==='decor')return nm+'! A pretty decoration to make your park look nice!';
+  if(it.kind==='coop'||it.kind==='garden'||it.kind==='hay')return nm+'! A fun farm spot to grow and care for nature!';
+  return nm+'! Tap the grass to put it in your park!';
+}
+let _lastDescId=null,_lastDescT=0;
+function sayItemDesc(it,stage){
+  if(!it)return;
+  if(ZHM){
+    if(stage==='pick')sayName(it.kind==='lego'?ZT(legoCol)+'的'+it.say:it.name);
+    return;
+  }
+  const now=Date.now();
+  const full=itemDescEn(it);
+  if(stage==='pick'){
+    _lastDescId=it.id;_lastDescT=now;
+    sayName(full);
+    return full;
+  }
+  if(stage==='place'){
+    if(_lastDescId===it.id&&now-_lastDescT<6000){
+      const nm=String(it.name||'').replace(/\(.*?\)/g,'').trim();
+      const shortLine=it.kind==='ride'?'Awesome! You built '+artA(nm)+' '+nm+'!':it.kind==='place'?'Nice! '+nm+' is open!':'Great job! '+nm+'!';
+      sayName(shortLine);
+      return shortLine;
+    }
+    _lastDescId=it.id;_lastDescT=now;
+    sayName(full);
+    return full;
+  }
+}
+
 function sayName(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;
   const u=new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g,'').replace(/&/g,' and ').replace(/MEGA/g,'Mega').replace(/LEGO/g,'Lego').trim());
   u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.92;u.pitch=1.15;u.volume=1;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;ttsSpeak(u,1);}catch(e){}}
@@ -6635,7 +8208,7 @@ function renderItems(){
     const st=i.kind==='ride'&&ever.has(i.id)?'<span class="st">⭐</span>':'';
     return'<button class="card'+(i.id===sel?' on':'')+'" data-id="'+i.id+'">'+sz+st+icon+'<span class="nm">'+i.name+'</span></button>';
   }).join('');
-  $('items').querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(b.id==='hfStartBtn'){snd(700,.08,'triangle',.1,1.3);hfGo();renderItems();return;}if(ITEMS[b.dataset.id]&&ITEMS[b.dataset.id].kind==='track'){trEnter(ITEMS[b.dataset.id].trk);return;}sel=b.dataset.id;setMode('build');renderItems();const it=ITEMS[sel];sayName(it.kind==='lego'?(ZHM?ZT(legoCol)+'的'+it.say:legoCol+' '+it.say):it.name);snd(700,.08,'triangle',.1,1.3);toast(it.kind==='ground'?'Drag on the grass to paint '+it.name:'Tap the grass to build '+it.e+' '+it.name);if(it.kind==='musician'&&soundOn)setTimeout(()=>{if(sel===it.id)msSing(null,it,true);},900);});
+  $('items').querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(b.id==='hfStartBtn'){snd(700,.08,'triangle',.1,1.3);hfGo();renderItems();return;}if(ITEMS[b.dataset.id]&&ITEMS[b.dataset.id].kind==='track'){trEnter(ITEMS[b.dataset.id].trk);return;}sel=b.dataset.id;setMode('build');renderItems();const it=ITEMS[sel];const _d=sayItemDesc(it,'pick');snd(700,.08,'triangle',.1,1.3);toast(ZHM?(it.kind==='ground'?'Drag on the grass to paint '+it.name:'Tap the grass to build '+it.e+' '+it.name):(it.e+' '+(_d||it.name)),3400);if(it.kind==='musician'&&soundOn)setTimeout(()=>{if(sel===it.id)msSing(null,it,true);},900);});
 }
 function updateStats(){$('stGuests').textContent='👥 '+guests.length;$('stCollect').textContent='⭐ '+ever.size;$('title').textContent='🎡 '+parkName;}
 setInterval(updateStats,500);
@@ -6653,6 +8226,18 @@ function load(d){
   legos=(d.L||[]).filter(a=>LSH[a[6]]).map(a=>({x:a[0],y:a[1],w:a[2],d:a[3],z:a[4],h:a[5],id:a[6],col:a[7],rot:a[8]||0}));legoSort();
   cars=[];(d.c||[]).forEach(a=>{if(RVI[a[2]])spawnCar(a[2],a[0],a[1]);});
   trLoad(d.T);
+  if(ITEMS.cookzone&&![...objs.values()].some(o=>o.id==='cookzone')){
+    const spots=[[-8,1],[4,-4],[3,7],[-7,-4],[8,-4],[-8,5],[11,-3],[-8,-3]];
+    for(const [kx,ky] of spots){if(canPlace(ITEMS.cookzone,kx,ky)){addObjRaw({x:kx,y:ky,id:'cookzone'});break;}}
+  }
+  if(ITEMS.p1zone&&![...objs.values()].some(o=>o.id==='p1zone')){
+    const spots=[[8,-2],[4,-4],[-8,1],[3,7],[-7,-4],[8,-4],[-8,5],[11,-3]];
+    for(const [px,py] of spots){if(canPlace(ITEMS.p1zone,px,py)){addObjRaw({x:px,y:py,id:'p1zone'});break;}}
+  }
+  if(ITEMS.codingzone&&![...objs.values()].some(o=>o.id==='codingzone')){
+    const spots=[[4,0],[4,-4],[-8,1],[3,7],[-7,-4],[8,-4],[-8,5]];
+    for(const [cx,cy] of spots){if(canPlace(ITEMS.codingzone,cx,cy)){addObjRaw({x:cx,y:cy,id:'codingzone'});break;}}
+  }
   for(const o of objs.values())if(ITEMS[o.id].kind==='ride')ever.add(o.id);
   LS.set('bpb_ever',JSON.stringify([...ever]));
   parkName=d.name||'My Park';
@@ -6672,6 +8257,9 @@ function starter(){
   d.o.push([1,-5,'z_dragon'],[-4,-5,'z_whale']);
   d.o.push([8,1,'icepalace'],[8,5,'pool_mega'],[12,1,'pool_kid']);
   d.o.push([-9,5,'rainbowslide'],[6,-5,'giantturtle']);
+  d.o.push([4,0,'codingzone']);
+  d.o.push([8,-2,'p1zone']);
+  d.o.push([-8,1,'cookzone']);
   d.cam={x:-30,y:20,z:clampZ(Math.min(W,H)/760)};
   return d;
 }
@@ -13173,7 +14761,10 @@ function hideHome(){if(!HOMEON)return;HOMEON=false;document.body.classList.remov
 document.querySelectorAll('#home .hmT').forEach(b=>b.onclick=()=>{const k=b.dataset.h,l=b.querySelector('b');snd(660,.08,'triangle',.1,1.3);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(l&&k!=='build')sayName(l.textContent);
   if(k==='build'){hideHome();setMode('build');sayName(l.textContent);if(window.__firstBuildHint){window.__firstBuildHint=0;setTimeout(()=>toast(ZHM?'选一个游乐设施，再点草地来建造！🎡':'Pick a ride below, then tap the grass to build! 🎡',3200),300);}}
   else if(k==='games')gamesHub();else if(k==='learn'){LBOX=null;openLearn();}else if(k==='farm')farmHub();
-  else if(k==='drive'){hideHome();$('bDrive').click();}else if(k==='photo'){hideHome();$('bCam').click();}});
+  else if(k==='drive'){hideHome();$('bDrive').click();}else if(k==='photo'){hideHome();$('bCam').click();}else if(k==='coding'){hideHome();openCodingZone();}else if(k==='p1zone'){hideHome();openP1Zone();}else if(k==='cookzone'){hideHome();openCookZone();}});
+if($('bCookZone'))$('bCookZone').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openCookZone();};
+if($('bP1Zone'))$('bP1Zone').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openP1Zone();};
+if($('bCoding'))$('bCoding').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openCodingZone();};
 $('hmStar').onclick=()=>{snd(660,.08,'triangle',.1,1.3);openCollection();};
 $('bGoHome').onclick=()=>{snd(520,.08,'triangle',.08,1.2);showHome();};
 {const fb0=fmBadge;fmBadge=function(){const r=fb0.apply(this,arguments);if(HOMEON)hmSync();return r;};}
