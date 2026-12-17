@@ -3597,29 +3597,31 @@ const SM_FLOORS=[["market", "🛒", "1F Supermarket", "ชั้น 1 ซูเ�
 const SM_AISLES=SM_FLOORS[0][6];
 
 const SM_CART={};
-let smRAF=0,SM_CUR_FL=0;
-function openSuperZone(floorIdx){
-  if(typeof floorIdx==='number')SM_CUR_FL=floorIdx;
+let smRAF=0;
+function openSuperZone(){
   if(smRAF)cancelAnimationFrame(smRAF);
-  const fl=SM_FLOORS[SM_CUR_FL]||SM_FLOORS[0];
-  const aisles=fl[6];
-  // Build flat items for current floor (2 shelves per aisle walkway)
+  // Flatten all 40 aisles (1,200 unique words) onto ONE giant single-floor Mega Supermarket!
+  const allAisles=[], zoneStarts=[];
+  SM_FLOORS.forEach((fl,fi)=>{
+    zoneStarts.push({fi,e:fl[1],th:fl[3],zh:fl[4],col:fl[5],aisleStart:allAisles.length});
+    fl[6].forEach(a=>allAisles.push({a,flId:fl[0],flCol:fl[5]}));
+  });
   const items=[];
   let maxCols=20;
-  aisles.forEach((a,ai)=>{
+  allAisles.forEach(({a,flId},ai)=>{
     if(a[6].length>maxCols)maxCols=a[6].length;
     const aisleIdx=Math.floor(ai/2);
     const side=ai%2;
     const y=115+aisleIdx*220+(side===0?-58:58);
     const pos=a[7]||'Noun';
     a[6].forEach((it,ii)=>{
-      const x=115+ii*108;
-      items.push({id:fl[0]+'_'+ai+'_'+ii,ai,e:it[0],en:it[1],th:it[2],zh:it[3],x,y,col:a[5],pos,aisleName:a[2],aisleTh:a[3]});
+      const x=195+ii*108;
+      items.push({id:flId+'_'+ai+'_'+ii,ai,e:it[0],en:it[1],th:it[2],zh:it[3],x,y,col:a[5],pos,aisleName:a[2],aisleTh:a[3]});
     });
   });
-  const numWalkways=Math.ceil(aisles.length/2);
-  const WORLD_W=Math.max(1200,maxCols*108+180),WORLD_H=numWalkways*220+60;
-  const cart={x:220,y:115,tx:null,ty:null,dir:1,bob:0};
+  const numWalkways=Math.ceil(allAisles.length/2);
+  const WORLD_W=Math.max(1200,maxCols*108+260),WORLD_H=numWalkways*220+60;
+  const cart={x:235,y:115,tx:null,ty:null,dir:1,bob:0};
   const keys={};
   const pickList=()=>{
     const un=items.filter(it=>!SM_CART[it.id]);
@@ -3632,22 +3634,22 @@ function openSuperZone(floorIdx){
   const posLabel=p=>p==='Verb'?LZ('Verb · กริยา','动词'):p==='Adj'?LZ('Adj · คุณศัพท์','形容词'):LZ('Noun · คำนาม','名词');
 
   let h='<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;flex-wrap:wrap">';
-  h+='<h2 style="margin:0;font-size:17px">🛒 '+LZ('Supermarket (1,200 Words)','超级超市 (1200词)')+' <small id="smCnt" style="color:#059669">('+Object.keys(SM_CART).length+'/1200)</small></h2>';
-  h+='<div style="display:flex;gap:6px"><button id="smBook" style="padding:6px 10px;border-radius:12px;border:none;background:#e0fbfc;font-weight:800;font-size:12px;cursor:pointer">📖 '+LZ('1,200 Words','1200词表')+'</button>';
-  h+='<button id="smPay" style="padding:6px 10px;border-radius:12px;border:none;background:#ffd166;font-weight:800;font-size:12px;cursor:pointer">🧾 '+LZ('Checkout','结账')+'</button>';
+  h+='<div style="display:flex;align-items:center;gap:8px"><button id="smBackTop" style="padding:7px 12px;border-radius:14px;border:2px solid #94a3b8;background:#f1f5f9;color:#1e293b;font-weight:900;font-size:13px;cursor:pointer">⬅ '+LZ('กลับ','返回')+'</button><h2 style="margin:0;font-size:17px">🛒 '+LZ('Supermarket (1,200 Words)','超级超市 (1200词)')+' <small id="smCnt" style="color:#059669">('+Object.keys(SM_CART).length+'/1200)</small></h2></div>';
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap"><button id="smBook" style="padding:7px 11px;border-radius:13px;border:none;background:#e0fbfc;font-weight:800;font-size:12px;cursor:pointer">📖 '+LZ('1,200 คำ','1200词表')+'</button>';
+  h+='<button id="smPay" style="padding:7px 14px;border-radius:14px;border:2px solid #d97706;background:#ffd166;color:#1e293b;font-weight:900;font-size:13px;box-shadow:0 3px 0 #d97706;cursor:pointer">🧾 '+LZ('ที่จ่ายตังสอนเลข · Checkout','收银台学数学')+'</button>';
   h+='<button class="x" id="mx" style="position:static">✕</button></div></div>';
 
-  // Floor selector tabs (4 Floors = 1,200 words)
-  h+='<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px">';
-  SM_FLOORS.forEach((f,fi)=>{
-    const on=fi===SM_CUR_FL;
-    h+='<button class="smFl" data-fi="'+fi+'" style="flex:none;padding:6px 12px;border-radius:14px;border:2px solid '+f[5]+';background:'+(on?f[5]:'#fff')+';color:'+(on?'#fff':'#222')+';font-weight:900;font-size:12px;cursor:pointer">'+f[1]+' '+LZ(f[3],f[4])+'</button>';
+  // Quick-jump section buttons (all on the same floor!)
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px;padding:2px 0 6px">';
+  zoneStarts.forEach(z=>{
+    const lbl=z.th.replace(/^ชั้น \d+ /,'');
+    h+='<button class="smZone" data-as="'+z.aisleStart+'" style="padding:6px 10px;border-radius:12px;border:2px solid '+z.col+';background:#fff;color:#1e293b;font-weight:900;font-size:12px;cursor:pointer">'+z.e+' '+LZ('วาร์ปไป '+lbl,z.zh)+'</button>';
   });
   h+='</div>';
 
-  // Aisle quick-jump bar
+  // Aisle quick-jump bar (all 40 aisles)
   h+='<div id="smBar" style="display:flex;gap:5px;overflow-x:auto;padding:2px 0 6px">';
-  aisles.forEach((a,ai)=>{
+  allAisles.forEach(({a},ai)=>{
     h+='<button class="smAisle" data-ai="'+ai+'" style="flex:none;padding:4px 9px;border-radius:11px;border:1.5px solid '+a[5]+';background:#fff;font-weight:800;font-size:11px;cursor:pointer">'+a[1]+' '+LZ(a[3],a[4])+'</button>';
   });
   h+='</div>';
@@ -3655,12 +3657,13 @@ function openSuperZone(floorIdx){
   // Shopping list mission bar
   h+='<div id="smList" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:12px;padding:5px 10px;margin-bottom:6px;font-size:12px;font-weight:800"></div>';
 
-  // Interactive Canvas
-  h+='<div style="position:relative;width:100%;height:48vh;min-height:260px;border-radius:16px;overflow:hidden;border:3px solid '+fl[5]+';background:#f8fafc">';
-  h+='<canvas id="smCv" style="width:100%;height:100%;display:block;touch-action:none"></canvas>';
-  h+='<button id="smPickBtn" style="position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:18px;border:none;background:#ff595e;color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 0 #c1121f;cursor:pointer;display:none">🛒 หยิบเลย!</button>';
+  // Interactive Canvas (all 1,200 words on 1 floor)
+  h+='<div style="position:relative;width:100%;height:48vh;min-height:260px;border-radius:16px;overflow:hidden;border:3px solid #06d6a0;background:#f8fafc">';
+  h+='<canvas id="smCv" style="position:relative;inset:auto;width:100%;height:100%;display:block;touch-action:none"></canvas>';
+  h+='<button id="smPayFloat" style="position:absolute;left:12px;bottom:12px;padding:10px 16px;border-radius:18px;border:2px solid #b45309;background:#fbbf24;color:#1e293b;font-weight:900;font-size:14px;box-shadow:0 4px 0 #b45309;cursor:pointer;z-index:4">🧾 '+LZ('ที่จ่ายตังสอนเลข','收银台')+'</button>';
+  h+='<button id="smPickBtn" style="position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:18px;border:none;background:#ff595e;color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 0 #c1121f;cursor:pointer;display:none;z-index:4">🛒 หยิบเลย!</button>';
   h+='</div>';
-  h+='<p style="text-align:center;margin:5px 0 0;font-size:11.5px;color:#555">👆 '+LZ('Tap/drag the floor or use arrow keys to push your cart! Switch floors above for Verbs, Adjectives & 1,200 Words!','点击地面或用方向键推购物车！切换上方楼层学习动词、形容词和1200个单词！')+'</p>';
+  h+='<p style="text-align:center;margin:5px 0 0;font-size:11.5px;color:#555">👆 '+LZ('เข็นรถเข็นเดินเชื่อมถึงกันหมดทั้ง 1,200 คำในชั้นเดียว! แตะของเพื่อหยิบ หรือแตะเคาน์เตอร์สีเหลืองด้านซ้ายเพื่อจ่ายตังสอนเลข','1200个单词全在同一层！推动购物车挑选商品，点击左侧黄色收银台学习数学！')+'</p>';
 
   openModal(h);
   const mbox=$('mbox');
@@ -3668,8 +3671,11 @@ function openSuperZone(floorIdx){
 
   const renderList=()=>{
     const el=$('smList');if(!el)return;
-    el.innerHTML='<span style="color:#065f46">📋 '+LZ('Find:','购物清单:')+'</span>'+targets.map(t=>'<span data-say="'+t.en+'" style="background:#fff;padding:3px 9px;border-radius:10px;border:1.5px solid #6ee7b7;cursor:pointer">'+t.e+' '+t.en+' <small style="color:#666">('+LZ(t.th,t.zh)+')</small></span>').join('');
-    el.querySelectorAll('[data-say]').forEach(s=>s.onclick=()=>mgEn(s.dataset.say));
+    el.innerHTML='<span style="color:#065f46">📋 '+LZ('Find:','购物清单:')+'</span>'+targets.map(t=>'<span data-id="'+t.id+'" style="background:#fff;padding:3px 9px;border-radius:10px;border:1.5px solid #6ee7b7;cursor:pointer">'+t.e+' '+t.en+' <small style="color:#666">('+LZ(t.th,t.zh)+')</small></span>').join('');
+    el.querySelectorAll('[data-id]').forEach(s=>s.onclick=()=>{
+      const t=items.find(q=>q.id===s.dataset.id);
+      if(t){mgEn(t.en);const ay=115+Math.floor(t.ai/2)*220;cart.x=t.x;cart.y=ay;cart.tx=null;cart.ty=null;}
+    });
   };
   renderList();
 
@@ -3695,22 +3701,26 @@ function openSuperZone(floorIdx){
   };
 
   const cleanup=()=>{if(smRAF)cancelAnimationFrame(smRAF);window.removeEventListener('keydown',onKD);window.removeEventListener('keyup',onKU);};
-  $('mx').onclick=()=>{cleanup();if(mbox){mbox.style.maxWidth='';mbox.style.width='';}closeModal();};
+  const doClose=()=>{cleanup();if(mbox){mbox.style.maxWidth='';mbox.style.width='';}closeModal();};
+  $('mx').onclick=doClose;if($('smBackTop'))$('smBackTop').onclick=doClose;
   const onKD=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){keys[e.key]=1;cart.tx=null;}};
   const onKU=e=>{keys[e.key]=0;};
   window.addEventListener('keydown',onKD);window.addEventListener('keyup',onKU);
 
-  mbox.querySelectorAll('.smFl').forEach(b=>b.onclick=()=>{
-    cleanup();snd(680,.07,'triangle',.08,1.3);openSuperZone(+b.dataset.fi);
+  mbox.querySelectorAll('.smZone').forEach(b=>b.onclick=()=>{
+    const ai=+b.dataset.as,aisleIdx=Math.floor(ai/2);
+    cart.x=235;cart.y=115+aisleIdx*220;cart.tx=null;cart.ty=null;
+    snd(680,.07,'triangle',.08,1.3);
   });
 
   mbox.querySelectorAll('.smAisle').forEach(b=>b.onclick=()=>{
     const ai=+b.dataset.ai,aisleIdx=Math.floor(ai/2);
-    cart.x=180;cart.y=115+aisleIdx*220;cart.tx=null;cart.ty=null;
-    snd(640,.06,'sine',.07,1.2);mgEn(aisles[ai][2]+'!');
+    cart.x=235;cart.y=115+aisleIdx*220;cart.tx=null;cart.ty=null;
+    snd(640,.06,'sine',.07,1.2);mgEn(allAisles[ai].a[2]+'!');
   });
 
   $('smPickBtn').onclick=()=>{if(nearItem)pickItem(nearItem);};
+  if($('smPayFloat'))$('smPayFloat').onclick=()=>{if($('smPay'))$('smPay').click();};
 
   $('smBook').onclick=()=>{
     cleanup();
@@ -3720,21 +3730,21 @@ function openSuperZone(floorIdx){
       bh+='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">';
       bh+='<button class="smBTab" data-fi="-1" style="padding:5px 10px;border-radius:11px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:'+(tabFi===-1?'#1e293b':'#e2e8f0')+';color:'+(tabFi===-1?'#fff':'#222')+'">All (1200)</button>';
       SM_FLOORS.forEach((f,fi)=>{
-        bh+='<button class="smBTab" data-fi="'+fi+'" style="padding:5px 10px;border-radius:11px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:'+(tabFi===fi?f[5]:'#e2e8f0')+';color:'+(tabFi===fi?'#fff':'#222')+'">'+f[1]+' '+LZ(f[3],f[4])+'</button>';
+        bh+='<button class="smBTab" data-fi="'+fi+'" style="padding:5px 10px;border-radius:11px;border:none;font-weight:800;font-size:12px;cursor:pointer;background:'+(tabFi===fi?f[5]:'#e2e8f0')+';color:'+(tabFi===fi?'#fff':'#222')+'">'+f[1]+' '+LZ(f[3].replace(/^ชั้น \d+ /,''),f[4])+'</button>';
       });
       bh+='<input id="smSearch" value="'+(q||'').replace(/"/g,'&quot;')+'" placeholder="🔍 Search word / ค้นหาคำศัพท์..." style="flex:1;min-width:160px;padding:5px 10px;border-radius:11px;border:2px solid #cbd5e1;font-size:12px;font-weight:700">';
       bh+='</div><div style="max-height:56vh;overflow-y:auto;padding-right:4px">';
       const flList=tabFi===-1?SM_FLOORS:[SM_FLOORS[tabFi]];
       let shown=0;
       flList.forEach(f=>{
-        f[6].forEach((a,ai)=>{
-          const matched=a[6].map((it,ii)=>[it,ii]).filter(([it])=>!qLow||it[1].toLowerCase().includes(qLow)||it[2].toLowerCase().includes(qLow)||it[3].includes(qLow));
+        f[6].forEach((a)=>{
+          const matched=a[6].filter(it=>!qLow||it[1].toLowerCase().includes(qLow)||it[2].toLowerCase().includes(qLow)||it[3].includes(qLow));
           if(!matched.length)return;
           shown+=matched.length;
           bh+='<h4 style="margin:10px 0 5px;color:'+a[5]+'">'+a[1]+' '+a[2]+' · '+a[3]+' <small style="color:#64748b">['+posLabel(a[7])+']</small></h4>';
           bh+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px">';
-          matched.forEach(([it,ii])=>{
-            const got=!!SM_CART[f[0]+'_'+ai+'_'+ii];
+          matched.forEach(it=>{
+            const got=Object.values(SM_CART).some(c=>c.en===it[1]);
             bh+='<button class="smW" data-en="'+it[1]+'" style="padding:6px 5px;border-radius:12px;border:2px solid '+(got?'#06d6a0':'#e2e8f0')+';background:'+(got?'#ecfdf5':'#fff')+';text-align:center;cursor:pointer"><div style="font-size:22px">'+it[0]+'</div><b style="font-size:12px;color:#1e293b">'+(got?'✅ ':'')+it[1]+'</b><br><small style="font-size:11px;color:#64748b">'+LZ(it[2],it[3])+'</small></button>';
           });
           bh+='</div>';
@@ -3743,20 +3753,19 @@ function openSuperZone(floorIdx){
       if(!shown)bh+='<p style="text-align:center;color:#888;padding:24px">No matching words found</p>';
       bh+='</div>';
       openModal(bh);
-      $('smBkBack').onclick=()=>openSuperZone(SM_CUR_FL);
+      $('smBkBack').onclick=()=>openSuperZone();
       $('mbox').querySelectorAll('.smBTab').forEach(b=>b.onclick=()=>renderBook(+b.dataset.fi,$('smSearch')?$('smSearch').value:''));
       const inp=$('smSearch');
       if(inp){inp.oninput=()=>renderBook(tabFi,inp.value);inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}
       $('mbox').querySelectorAll('.smW').forEach(b=>b.onclick=()=>{snd(740,.05,'sine',.06,1.2);mgEn(b.dataset.en);});
     };
-    renderBook(SM_CUR_FL,'');
+    renderBook(-1,'');
   };
 
   $('smPay').onclick=()=>{
     cleanup();
-    const allItems=SM_FLOORS.flatMap(f=>f[6].flatMap((a,ai)=>a[6].map((it,ii)=>({id:f[0]+'_'+ai+'_'+ii,e:it[0],en:it[1],th:it[2],zh:it[3]}))));
     let payMode='add',payStars=0,payCoins=0,curQ=null;
-    const getPool=()=>{const g=Object.values(SM_CART);return g.length>=3?g:allItems;};
+    const getPool=()=>{const g=Object.values(SM_CART);return g.length>=3?g:items;};
     const makeQ=()=>{
       const pool=getPool().slice().sort(()=>Math.random()-.5);
       if(payMode==='add'){
@@ -3826,8 +3835,8 @@ function openSuperZone(floorIdx){
       rh+='</div>';
       rh+='<div style="margin-top:8px;text-align:center;font-size:12px;color:#64748b">🛒 '+LZ('ของในรถเข็นสะสมแล้ว','购物车已收集')+': <b>'+got.length+'/1,200</b> · <button id="smKeep" style="padding:5px 12px;border-radius:10px;border:none;background:#e0fbfc;font-weight:800;cursor:pointer">🛒 '+LZ('กลับไปเข็นรถเข็น','继续购物')+'</button></div>';
       openModal(rh);
-      $('smPayBack').onclick=()=>openSuperZone(SM_CUR_FL);
-      $('smKeep').onclick=()=>openSuperZone(SM_CUR_FL);
+      $('smPayBack').onclick=()=>openSuperZone();
+      $('smKeep').onclick=()=>openSuperZone();
       $('mbox').querySelectorAll('.smPM').forEach(b=>b.onclick=()=>{payMode=b.dataset.m;curQ=null;snd(660,.06,'sine',.07,1.2);renderPay();});
       $('mbox').querySelectorAll('.smAns').forEach(b=>b.onclick=()=>{
         const v=+b.dataset.v;
@@ -3872,6 +3881,7 @@ function openSuperZone(floorIdx){
   };
 
   const handleTap=(wx,wy)=>{
+    if(wx<=125){snd(880,.08,'triangle',.1,1.3);if($('smPay'))$('smPay').click();return;}
     let hit=null,best=46;
     for(const it of items){
       const d=Math.hypot(wx-it.x,wy-it.y);
@@ -3891,7 +3901,7 @@ function openSuperZone(floorIdx){
   cv.addEventListener('pointermove',e=>{if(!drag)return;const [wx,wy]=toWorld(e.clientX,e.clientY);cart.tx=Math.max(50,Math.min(WORLD_W-50,wx));cart.ty=Math.max(40,Math.min(WORLD_H-40,wy));});
   window.addEventListener('pointerup',()=>{drag=false;});
 
-  if(floorIdx===undefined)sayName(LZ('Welcome to the Supermarket! Explore four floors with one thousand two hundred English words!','欢迎来到超级超市！探索四层楼学习1200个英语单词吧！'));
+  sayName(LZ('Welcome to the Mega Supermarket! One thousand two hundred English words all on one floor!','欢迎来到超级超市！1200个英语单词全在同一层！'));
 
   let lastT=performance.now();
   const loop=now=>{
@@ -3905,7 +3915,7 @@ function openSuperZone(floorIdx){
     if(keys.ArrowRight||keys.d||keys.D)dx+=1;
     if(keys.ArrowUp||keys.w||keys.W)dy-=1;
     if(keys.ArrowDown||keys.s||keys.S)dy+=1;
-    const spd=360;
+    const spd=380;
     if(dx||dy){
       const l=Math.hypot(dx,dy);cart.x+=dx/l*spd*dt;cart.y+=dy/l*spd*dt;
       if(dx)cart.dir=dx>0?1:-1;
@@ -3927,6 +3937,7 @@ function openSuperZone(floorIdx){
 
     nearItem=null;let nearD=105;
     for(const it of items){
+      if(Math.abs(it.y-cart.y)>120||Math.abs(it.x-cart.x)>120)continue;
       const d=Math.hypot(it.x-cart.x,it.y-cart.y);
       if(d<nearD){nearD=d;nearItem=it;}
     }
@@ -3938,22 +3949,38 @@ function openSuperZone(floorIdx){
 
     gx.clearRect(0,0,cw,ch);
     gx.save();gx.translate(-camX,-camY);
-    gx.fillStyle='#f8fafc';gx.fillRect(0,0,WORLD_W,WORLD_H);
+    gx.fillStyle='#f8fafc';gx.fillRect(camX,camY,cw,ch);
     gx.fillStyle='#eef2f7';
-    for(let x=0;x<WORLD_W;x+=60)for(let y=0;y<WORLD_H;y+=60)if(((x+y)/60)%2===0)gx.fillRect(x,y,60,60);
+    const x0=Math.floor(camX/60)*60,y0=Math.floor(camY/60)*60;
+    for(let x=x0;x<camX+cw+60;x+=60)for(let y=y0;y<camY+ch+60;y+=60)if(((x+y)/60)%2===0)gx.fillRect(x,y,60,60);
 
-    for(let a=0;a<numWalkways;a++){
+    const aMin=Math.max(0,Math.floor((camY-140)/220));
+    const aMax=Math.min(numWalkways-1,Math.ceil((camY+ch+140)/220));
+    for(let a=aMin;a<=aMax;a++){
       const ay=115+a*220;
       gx.fillStyle='rgba(6,214,160,.07)';gx.fillRect(40,ay-30,WORLD_W-80,60);
       [ay-58,ay+58].forEach((sy,side)=>{
-        const ai=a*2+side;if(ai>=aisles.length)return;
-        const aisle=aisles[ai];
+        const ai=a*2+side;if(ai>=allAisles.length)return;
+        const aisle=allAisles[ai].a;
+        const shelfW=aisle[6].length*108+80;
         gx.fillStyle='#fff';gx.strokeStyle=aisle[5];gx.lineWidth=3;
-        gx.beginPath();gx.roundRect(55,sy-34,WORLD_W-110,68,14);gx.fill();gx.stroke();
-        gx.fillStyle=aisle[5];gx.beginPath();gx.roundRect(55,sy-34,38,68,10);gx.fill();
+        gx.beginPath();gx.roundRect(135,sy-34,shelfW,68,14);gx.fill();gx.stroke();
+        gx.fillStyle=aisle[5];gx.beginPath();gx.roundRect(135,sy-34,38,68,10);gx.fill();
         gx.font='20px "Apple Color Emoji","Segoe UI Emoji",sans-serif';gx.textAlign='center';gx.textBaseline='middle';
-        gx.fillText(aisle[1],74,sy);
+        gx.fillText(aisle[1],154,sy);
       });
+      // Checkout counter at left of each walkway
+      if(camX<140){
+        gx.fillStyle='#fef3c7';gx.strokeStyle='#f59e0b';gx.lineWidth=3.5;
+        gx.beginPath();gx.roundRect(14,ay-56,104,112,16);gx.fill();gx.stroke();
+        gx.fillStyle='#f59e0b';gx.beginPath();gx.roundRect(14,ay-56,104,26,12);gx.fill();
+        gx.font='900 11px system-ui,sans-serif';gx.fillStyle='#fff';gx.textAlign='center';gx.textBaseline='middle';
+        gx.fillText('CHECKOUT',66,ay-43);
+        gx.font='30px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+        gx.fillText('👩‍💼🧾',66,ay-4);
+        gx.font='900 12px system-ui,sans-serif';gx.fillStyle='#b45309';
+        gx.fillText('ที่จ่ายตัง 🪙',66,ay+32);
+      }
     }
 
     for(const it of items){
