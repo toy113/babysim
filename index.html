@@ -12921,7 +12921,7 @@ function gbOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=
   GB={on:true,S:gbLoad(),state:'menu',cv:$('gbCv'),cx:$('gbCv').getContext('2d'),tt:0,last:0,slot:0,score:[0,0],key:'',fx:[],proj:[],conf:[],deco:[],spr:new Map(),pl:null,time:0,fall:1,ff:getComputedStyle(document.body).fontFamily||'sans-serif',sat:0,sab:0};
   document.body.classList.add('gbon');gbResize();gbMenu();cancelAnimationFrame(gbRAF);gbRAF=requestAnimationFrame(gbLoop);gbSay('เพชรปะทะ','Gem Battle','宝石大作战');}
 function gbClose(){if(!GB)return;GB.on=false;cancelAnimationFrame(gbRAF);gbSave();GB.pl=null;$('gbMenu').className='';$('gb').classList.remove('play');document.body.classList.remove('gbon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
-function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><h4 class="hubh">🧸 เล่นสนุก <i>${LZ('Fun games','趣味游戏')}</i></h4><div class="gbhub"><button data-mg="hide"><span>${MGG.hide.e}</span><b>${MGG.hide.th}</b><i>${LZ(MGG.hide.en,MGG.hide.zh)}</i></button><button data-mg="color"><span>${MGG.color.e}</span><b>${MGG.color.th}</b><i>${LZ(MGG.color.en,MGG.color.zh)}</i></button><button data-mg="jigsaw"><span>${MGG.jigsaw.e}</span><b>${MGG.jigsaw.th}</b><i>${LZ(MGG.jigsaw.en,MGG.jigsaw.zh)}</i></button><button data-mg="spot"><span>${MGG.spot.e}</span><b>${MGG.spot.th}</b><i>${LZ(MGG.spot.en,MGG.spot.zh)}</i></button><button data-mg="bubble"><span>${MGG.bubble.e}</span><b>${MGG.bubble.th}</b><i>${LZ(MGG.bubble.en,MGG.bubble.zh)}</i></button><button data-mg="rocket"><span>${MGG.rocket.e}</span><b>${MGG.rocket.th}</b><i>${LZ(MGG.rocket.en,MGG.rocket.zh)}</i></button><button data-mg="claw"><span>${MGG.claw.e}</span><b>${MGG.claw.th}</b><i>${LZ(MGG.claw.en,MGG.claw.zh)}</i></button><button data-mg="slide"><span>${MGG.slide.e}</span><b>${MGG.slide.th}</b><i>${LZ(MGG.slide.en,MGG.slide.zh)}</i></button></div><h4 class="hubh">🕹️ เกมคลาสสิก <i>${LZ('Classic games','经典游戏')}</i></h4><div class="gbhub"><button data-mg="fish"><span>${MGG.fish.e}</span><b>${MGG.fish.th}</b><i>${LZ(MGG.fish.en,MGG.fish.zh)}</i></button><button data-mg="maze"><span>${MGG.maze.e}</span><b>${MGG.maze.th}</b><i>${LZ(MGG.maze.en,MGG.maze.zh)}</i></button><button data-mg="toss"><span>${MGG.toss.e}</span><b>${MGG.toss.th}</b><i>${LZ(MGG.toss.en,MGG.toss.zh)}</i></button><button data-mg="volley"><span>${MGG.volley.e}</span><b>${MGG.volley.th}</b><i>${LZ(MGG.volley.en,MGG.volley.zh)}</i></button><button data-mg="cook"><span>${MGG.cook.e}</span><b>${MGG.cook.th}</b><i>${LZ(MGG.cook.en,MGG.cook.zh)}</i></button><button data-mg="snake"><span>${MGG.snake.e}</span><b>${MGG.snake.th}</b><i>${LZ(MGG.snake.en,MGG.snake.zh)}</i></button><button data-mg="dance"><span>${MGG.dance.e}</span><b>${MGG.dance.th}</b><i>${LZ(MGG.dance.en,MGG.dance.zh)}</i></button></div><h4 class="hubh">🏁 แข่งและสู้กัน <i>${LZ('Race & battle','比赛对战')}</i></h4><div class="gbhub g2"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button></div><h4 class="hubh">🎲 ผจญภัยและเกมกระดาน <i>${LZ('Adventure & board games','冒险和棋盘游戏')}</i></h4><div class="gbhub"><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><p class="hubn">🌾 ${LZ('Farms are on the Farm button · World map is in Learn → Science & World','农场在「农场」按钮里 · 世界地图在「学习 → 科学和世界」')}</p><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
+function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><h4 class="hubh">🧸 เล่นสนุก <i>${LZ('Fun games','趣味游戏')}</i></h4><div class="gbhub"><button data-mg="hide"><span>${MGG.hide.e}</span><b>${MGG.hide.th}</b><i>${LZ(MGG.hide.en,MGG.hide.zh)}</i></button><button data-mg="color"><span>${MGG.color.e}</span><b>${MGG.color.th}</b><i>${LZ(MGG.color.en,MGG.color.zh)}</i></button><button data-mg="jigsaw"><span>${MGG.jigsaw.e}</span><b>${MGG.jigsaw.th}</b><i>${LZ(MGG.jigsaw.en,MGG.jigsaw.zh)}</i></button><button data-mg="spot"><span>${MGG.spot.e}</span><b>${MGG.spot.th}</b><i>${LZ(MGG.spot.en,MGG.spot.zh)}</i></button><button data-mg="fishpond"><span>${MGG.fishpond.e}</span><b>${MGG.fishpond.th}</b><i>${LZ(MGG.fishpond.en,MGG.fishpond.zh)}</i></button><button data-mg="santagift"><span>${MGG.santagift.e}</span><b>${MGG.santagift.th}</b><i>${LZ(MGG.santagift.en,MGG.santagift.zh)}</i></button><button data-mg="studio"><span>${MGG.studio.e}</span><b>${MGG.studio.th}</b><i>${LZ(MGG.studio.en,MGG.studio.zh)}</i></button><button data-mg="piano"><span>${MGG.piano.e}</span><b>${MGG.piano.th}</b><i>${LZ(MGG.piano.en,MGG.piano.zh)}</i></button><button data-mg="bubble"><span>${MGG.bubble.e}</span><b>${MGG.bubble.th}</b><i>${LZ(MGG.bubble.en,MGG.bubble.zh)}</i></button><button data-mg="rocket"><span>${MGG.rocket.e}</span><b>${MGG.rocket.th}</b><i>${LZ(MGG.rocket.en,MGG.rocket.zh)}</i></button><button data-mg="claw"><span>${MGG.claw.e}</span><b>${MGG.claw.th}</b><i>${LZ(MGG.claw.en,MGG.claw.zh)}</i></button><button data-mg="slide"><span>${MGG.slide.e}</span><b>${MGG.slide.th}</b><i>${LZ(MGG.slide.en,MGG.slide.zh)}</i></button></div><h4 class="hubh">🕹️ เกมคลาสสิก <i>${LZ('Classic games','经典游戏')}</i></h4><div class="gbhub"><button data-mg="fish"><span>${MGG.fish.e}</span><b>${MGG.fish.th}</b><i>${LZ(MGG.fish.en,MGG.fish.zh)}</i></button><button data-mg="maze"><span>${MGG.maze.e}</span><b>${MGG.maze.th}</b><i>${LZ(MGG.maze.en,MGG.maze.zh)}</i></button><button data-mg="toss"><span>${MGG.toss.e}</span><b>${MGG.toss.th}</b><i>${LZ(MGG.toss.en,MGG.toss.zh)}</i></button><button data-mg="volley"><span>${MGG.volley.e}</span><b>${MGG.volley.th}</b><i>${LZ(MGG.volley.en,MGG.volley.zh)}</i></button><button data-mg="cook"><span>${MGG.cook.e}</span><b>${MGG.cook.th}</b><i>${LZ(MGG.cook.en,MGG.cook.zh)}</i></button><button data-mg="snake"><span>${MGG.snake.e}</span><b>${MGG.snake.th}</b><i>${LZ(MGG.snake.en,MGG.snake.zh)}</i></button><button data-mg="dance"><span>${MGG.dance.e}</span><b>${MGG.dance.th}</b><i>${LZ(MGG.dance.en,MGG.dance.zh)}</i></button></div><h4 class="hubh">🏁 แข่งและสู้กัน <i>${LZ('Race & battle','比赛对战')}</i></h4><div class="gbhub g2"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button></div><h4 class="hubh">🎲 ผจญภัยและเกมกระดาน <i>${LZ('Adventure & board games','冒险和棋盘游戏')}</i></h4><div class="gbhub"><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><p class="hubn">🌾 ${LZ('Farms are on the Farm button · World map is in Learn → Science & World','农场在「农场」按钮里 · 世界地图在「学习 → 科学和世界」')}</p><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
   $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghAmath').onclick=()=>{closeModal();amOpen();};$('ghMn').onclick=()=>{closeModal();mnOpen();};$('ghDd').onclick=()=>{closeModal();ddOpen();};$('ghX').onclick=closeModal;document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{closeModal();mgOpen(b.dataset.mg);});}
 $('bKart')&&($('bKart').onclick=gamesHub);
 
@@ -15145,6 +15145,672 @@ MGG.spot={e:'🔎',th:'จับผิดภาพคำศัพท์',en:'Spo
   }
  },
  idle(x,W,H,t){x.fillStyle='#fff8e7';x.fillRect(0,0,W,H);mgE(x,'🔎',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
+
+// 10c) Spinning Fishing Pond — 10 spinning items from a 200-word pool, drop the hook to catch!
+MGG.fishpond={e:'🎣',th:'ตกปลาหมุน 200 คำ',en:'Spin Fishing',zh:'旋转钓鱼200词',bg:'#caf0f8',unit:'🎣',
+ how:['ของสุ่มจาก 200 ชิ้นจะหมุนวนอยู่ 10 ชิ้นในบ่อ แตะวางเบ็ดให้ตรงของเพื่อตกขึ้นมาพร้อมฟังคำศัพท์!','10 items from 200 spin in the pond! Tap to drop your fishing hook right onto an item!','200种物品随机10个在池里旋转！点击放下鱼钩钓起它们并学单词！'],
+ start(G){
+  // Build 200-item pool from Supermarket Floor 1 (200 unique items)
+  const raw=(typeof SM_FLOORS!=='undefined'&&SM_FLOORS[0])?SM_FLOORS[0][6].flatMap(a=>a[6]):[['🍎','Apple','แอปเปิล','苹果'],['🍌','Banana','กล้วย','香蕉'],['🐟','Fish','ปลา','鱼'],['🍕','Pizza','พิซซ่า','披萨'],['🧸','Teddy Bear','ตุ๊กตาหมี','泰迪熊'],['🚗','Toy Car','รถของเล่น','玩具车'],['🍩','Donut','โดนัท','甜甜圈'],['🍦','Ice Cream','ไอศกรีม','冰淇淋'],['🍓','Strawberry','สตรอว์เบอร์รี','草莓'],['⚽','Ball','ลูกบอล','球']];
+  G.all200=raw.slice(0,200);
+  G.bag=G.all200.slice().sort(()=>Math.random()-.5);
+  G.goal=G.lv?15:10;
+  G.caught=0;G.miss=0;G.ang=0;G.dir=1;G.revT=8;
+  G.aim={x:0,y:0};G.hook=null;G.banner=null;G.lastW=null;G.words=[];
+  G.slots=[];
+  const nextItem=()=>{if(!G.bag.length)G.bag=G.all200.slice().sort(()=>Math.random()-.5);return G.bag.pop();};
+  G.nextItem=nextItem;
+  for(let i=0;i<10;i++)G.slots.push({i,item:nextItem(),respawn:0,pop:1});
+  G.target=G.lv?G.slots[Math.floor(Math.random()*10)].item:null;
+  this.pad(G);
+  mgSay('Drop your hook on the spinning items!','วางเบ็ดให้ตรงของที่หมุนอยู่เลย!','把鱼钩放到旋转的物品上吧！');
+ },
+ pad(G){
+  mgPad(`<div style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);display:flex;gap:10px;z-index:6">
+   <button id="fpSay" style="padding:8px 16px;font-size:15px;border-radius:18px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)">🔊 ${LZ('Hear Word','听单词')}</button>
+  </div>`);
+  const bs=$('fpSay');
+  if(bs)bs.onclick=()=>{const w=G.target||G.lastW||(G.slots[0]&&G.slots[0].item);if(w)mgEn(w[1]);};
+ },
+ resize(G,W,H){
+  G.W=W;G.H=H;
+  const topY=G.sat+62,botH=66,avH=H-topY-botH,avW=W-24;
+  G.cx=W/2;G.cy=topY+avH/2;
+  G.R=Math.max(105,Math.min(avW,avH)*.45);
+  G.ringR=G.R*.68;
+  if(!G.aim.x){G.aim.x=G.cx;G.aim.y=G.cy-G.ringR;}
+ },
+ move(G,x,y){G.aim.x=x;G.aim.y=y;},
+ down(G,x,y){
+  G.aim.x=x;G.aim.y=y;
+  if(G.hook)return;
+  // Drop hook at tapped point
+  G.hook={x,y,ph:'drop',t:0,caught:null};
+  snd(520,.06,'sine',.07,.85);
+ },
+ slotPos(G,idx){
+  const a=G.ang+idx*(Math.PI*2/10);
+  return [G.cx+Math.cos(a)*G.ringR,G.cy+Math.sin(a)*G.ringR,a];
+ },
+ update(G,dt){
+  const spd=G.lv?1.15:.68;
+  G.ang+=dt*spd*G.dir;
+  if(G.lv){G.revT-=dt;if(G.revT<=0){G.dir*=-1;G.revT=6+Math.random()*5;snd(440,.06,'triangle',.06,1.2);}}
+  for(const s of G.slots){
+   if(s.respawn>0){s.respawn-=dt;if(s.respawn<=0){s.item=G.nextItem();s.pop=0;}}
+   if(s.pop<1)s.pop=Math.min(1,s.pop+dt*4);
+  }
+  if(G.banner){G.banner.t-=dt;if(G.banner.t<=0)G.banner=null;}
+  if(G.hook){
+   const Hk=G.hook;
+   if(Hk.ph==='drop'){
+    Hk.t+=dt/.24;
+    if(Hk.t>=1){
+     Hk.t=1;
+     // Check collision with the 10 spinning slots!
+     let hit=null,bestD=Math.max(30,G.R*.22);
+     for(const s of G.slots){
+      if(!s.item||s.respawn>0)continue;
+      const [sx,sy]=this.slotPos(G,s.i);
+      const d=Math.hypot(Hk.x-sx,Hk.y-sy);
+      if(d<bestD){bestD=d;hit=s;}
+     }
+     if(hit){
+      const it=hit.item;
+      Hk.caught=it;Hk.ph='reel';Hk.t=0;
+      hit.item=null;hit.respawn=1.1;
+      const isBonus=G.target&&it[1]===G.target[1];
+      G.caught+=(isBonus?2:1);
+      G.lastW=it;
+      if(!G.words.includes(it[1]))G.words.push(it[1]);
+      G.banner={t:2.6,txt:(isBonus?'⭐ BONUS! ':'🎣 ')+it[0]+' '+it[1]+' · '+it[2]+' ('+it[3]+')'};
+      snd(isBonus?1175:920,.1,'triangle',.1,1.35);
+      mgBurst(G,Hk.x,Hk.y,'💦',8,150);
+      mgPop(G,Hk.x,Hk.y-20,it[0]+' '+it[1],'#ffd60a',22);
+      mgEn((isBonus?'Bonus! ':'')+it[1]+'!');
+      if(G.lv){
+       const alive=G.slots.filter(q=>q.item&&q.respawn<=0);
+       G.target=alive.length?alive[Math.floor(Math.random()*alive.length)].item:null;
+      }
+     }else{
+      G.miss++;Hk.ph='miss';Hk.t=0;
+      snd(260,.08,'sine',.06,.75);
+      mgBurst(G,Hk.x,Hk.y,'💧',5,90);
+     }
+    }
+   }else if(Hk.ph==='reel'){
+    Hk.t+=dt/.38;
+    if(Hk.t>=1){
+     G.hook=null;
+     if(G.caught>=G.goal){
+      mgPad('');
+      const st=G.miss<=2?3:G.miss<=6?2:1;
+      mgEnd(st,G.caught,['Super fisher! You caught '+G.caught+' items & learned words!','เก่งมาก! ตกของได้ '+G.caught+' ชิ้นแถมได้คำศัพท์ด้วย','钓鱼高手！钓到 '+G.caught+' 个物品并学会了单词！']);
+      return;
+     }
+    }
+   }else if(Hk.ph==='miss'){
+    Hk.t+=dt/.26;
+    if(Hk.t>=1)G.hook=null;
+   }
+  }
+  const hud=['🎣 '+Math.min(G.caught,G.goal)+'/'+G.goal];
+  if(G.lv&&G.target)hud.push('🎯 '+G.target[0]+' '+G.target[1]);
+  else if(G.lastW)hud.push('📖 '+G.lastW[0]+' '+G.lastW[1]);
+  else hud.push('🌀 10 / 200');
+  mgHud(hud);
+ },
+ draw(G,x,W,H){
+  // Background deck
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#caf0f8');bg.addColorStop(1,'#90e0ef');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+
+  // Outer colorful toy pond rim
+  x.save();
+  x.shadowColor='rgba(0,60,120,.22)';x.shadowBlur=18;x.shadowOffsetY=8;
+  x.fillStyle='#ff9f1c';x.beginPath();x.arc(G.cx,G.cy,G.R+16,0,7);x.fill();
+  x.restore();
+  x.fillStyle='#ffd166';x.beginPath();x.arc(G.cx,G.cy,G.R+8,0,7);x.fill();
+
+  // Rotating water pond
+  const wg=x.createRadialGradient(G.cx,G.cy,G.R*.1,G.cx,G.cy,G.R);
+  wg.addColorStop(0,'#48cae4');wg.addColorStop(.75,'#0096c7');wg.addColorStop(1,'#0077b6');
+  x.fillStyle=wg;x.beginPath();x.arc(G.cx,G.cy,G.R,0,7);x.fill();
+
+  // Water swirl lines rotating with pond
+  x.save();x.translate(G.cx,G.cy);x.rotate(G.ang);
+  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=3;
+  for(let k=0;k<5;k++){
+   const a=k*(Math.PI*2/5);
+   x.beginPath();x.arc(0,0,G.R*.38,a,a+.7);x.stroke();
+   x.beginPath();x.arc(0,0,G.R*.86,a+.3,a+.9);x.stroke();
+  }
+  x.restore();
+
+  // Center toy island hub
+  x.fillStyle='#06d6a0';x.beginPath();x.arc(G.cx,G.cy,G.R*.25,0,7);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=4;x.stroke();
+  mgE(x,'🐟',G.cx,G.cy,G.R*.24,Math.sin(G.ang*2)*.15);
+
+  // Draw the 10 spinning item slots
+  const slotR=Math.max(22,G.R*.165);
+  for(const s of G.slots){
+   const [sx,sy]=this.slotPos(G,s.i);
+   // Slot pocket hole
+   x.fillStyle='#023e8a';x.beginPath();x.arc(sx,sy,slotR,0,7);x.fill();
+   if(!s.item||s.respawn>0)continue;
+   const sc=s.pop,isT=G.target&&s.item[1]===G.target[1];
+   x.save();x.translate(sx,sy);x.scale(sc,sc);
+   x.fillStyle=isT?'#ffd166':'#ffffff';
+   x.strokeStyle=isT?'#ff006e':'#90e0ef';x.lineWidth=isT?4:2.5;
+   x.beginPath();x.arc(0,0,slotR*.92,0,7);x.fill();x.stroke();
+   x.drawImage(eimg(s.item[0]),-slotR*.62,-slotR*.7,slotR*1.24,slotR*1.24);
+   x.font='900 '+Math.max(9,Math.round(slotR*.34))+'px system-ui,sans-serif';
+   x.fillStyle='#1d3557';x.textAlign='center';x.textBaseline='middle';
+   x.fillText(s.item[1].slice(0,11),0,slotR*.58);
+   x.restore();
+  }
+
+  // Aim reticle + Fishing Rod & Hook
+  const rodBaseX=W*.88,rodBaseY=H-20;
+  const tipX=G.hook?G.hook.x:G.aim.x, tipY=G.hook?G.hook.y:G.aim.y;
+  // Target ring on water when aiming
+  if(!G.hook){
+   x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=3;x.setLineDash([5,5]);
+   x.beginPath();x.arc(tipX,tipY,slotR*.8,0,7);x.stroke();x.setLineDash([]);
+  }
+  // Fishing rod pole
+  const poleTipX=tipX+(rodBaseX-tipX)*.18, poleTipY=Math.max(G.sat+40,tipY-95);
+  x.strokeStyle='#8d5524';x.lineWidth=7;x.lineCap='round';
+  x.beginPath();x.moveTo(rodBaseX,rodBaseY);x.quadraticCurveTo(rodBaseX-40,poleTipY+40,poleTipX,poleTipY);x.stroke();
+  // Fishing line & hook depth
+  let hookX=tipX,hookY=poleTipY+26;
+  if(G.hook){
+   if(G.hook.ph==='drop'){hookY=poleTipY+26+(tipY-(poleTipY+26))*G.hook.t;}
+   else if(G.hook.ph==='reel'){hookY=tipY+(poleTipY+18-tipY)*G.hook.t;}
+   else{hookY=tipY+(poleTipY+26-tipY)*G.hook.t;}
+  }else{
+   hookY=tipY-26;
+  }
+  x.strokeStyle='#ffffff';x.lineWidth=2.5;
+  x.beginPath();x.moveTo(poleTipX,poleTipY);x.lineTo(hookX,hookY);x.stroke();
+  // Red/White bobber
+  x.fillStyle='#ef476f';x.beginPath();x.arc(hookX,hookY-12,7,Math.PI,0);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(hookX,hookY-12,7,0,Math.PI);x.fill();
+  // Hook emoji
+  mgE(x,'🪝',hookX,hookY+2,26,0);
+  if(G.hook&&G.hook.caught){
+   x.drawImage(eimg(G.hook.caught[0]),hookX-24,hookY+6,48,48);
+  }
+
+  // Banner when item caught
+  if(G.banner){
+   x.save();x.globalAlpha=Math.min(1,G.banner.t*2.2);
+   const bw=Math.min(W-24,400),bx=(W-bw)/2,by=G.sat+54;
+   mgRR(x,bx,by,bw,38,19,'rgba(15,23,42,.92)');
+   mgT(x,G.banner.txt,W/2,by+19,15,'#ffd60a');
+   x.restore();
+  }
+ },
+ idle(x,W,H,t){x.fillStyle='#caf0f8';x.fillRect(0,0,W,H);mgE(x,'🎣',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
+
+// 10d) Santa Gift Surprise — tap gift boxes to unbox 200 random items & hear their names!
+MGG.santagift={e:'🎅',th:'ซานต้าแจกของขวัญ',en:'Santa Gifts',zh:'圣诞老人送礼物',bg:'#1d3557',unit:'🎁',
+ how:['ซานตาคลอสสุ่มแจกของขวัญ 200 ชิ้น! แตะที่กล่องของขวัญเพื่อเปิดดูและฟังชื่อสิ่งของ','Santa brings 200 surprise gifts! Tap a gift box to open it and hear its name!','圣诞老人带来200种惊喜礼物！点击礼盒打开并听听它的名字！'],
+ start(G){
+  const raw=(typeof SM_FLOORS!=='undefined'&&SM_FLOORS[0])?SM_FLOORS[0][6].flatMap(a=>a[6]):[['🧸','Teddy Bear','ตุ๊กตาหมี','泰迪熊'],['🚗','Toy Car','รถของเล่น','玩具车'],['🍎','Apple','แอปเปิล','苹果'],['🍕','Pizza','พิซซ่า','披萨'],['🎂','Cake','เค้ก','蛋糕']];
+  G.all200=raw.slice(0,200);
+  G.bag=G.all200.slice().sort(()=>Math.random()-.5);
+  G.goal=G.lv?20:12;
+  G.opened=0;G.got=[];G.reveal=null;G.lastW=null;G.snow=[];
+  for(let i=0;i<36;i++)G.snow.push({x:Math.random(),y:Math.random(),r:2+Math.random()*3.5,sp:.04+Math.random()*.08,ph:Math.random()*6});
+  G.nextItem=()=>{if(!G.bag.length)G.bag=G.all200.slice().sort(()=>Math.random()-.5);return G.bag.pop();};
+  this.spawnBoxes(G);
+  this.pad(G);
+  mgSay('Ho ho ho! Tap a gift box for a surprise!','โฮ่ โฮ่ โฮ่! แตะกล่องของขวัญเปิดดูเลย!','呵呵呵！点开礼盒看看惊喜礼物吧！');
+ },
+ spawnBoxes(G){
+  const n=G.lv?4:3;
+  const cols=[['#e63946','#ffd166'],['#2a9d8f','#ffbe0b'],['#8338ec','#ff8fab'],['#f77f00','#90e0ef']];
+  G.boxes=[];
+  for(let i=0;i<n;i++){
+   const gold=G.lv&&i===Math.floor(Math.random()*n);
+   G.boxes.push({i,col:gold?['#f59e0b','#fef08a']:cols[i%cols.length],gold,ph:i*1.7,open:0,item:G.nextItem()});
+  }
+ },
+ pad(G){
+  mgPad(`<div style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);display:flex;gap:10px;z-index:6">
+   <button id="sgSay" style="padding:8px 16px;font-size:15px;border-radius:18px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)">🔊 ${LZ('Hear Name','听名称')}</button>
+   <button id="sgMore" style="padding:8px 16px;font-size:15px;border-radius:18px;background:#ffd166;color:#1d3557;box-shadow:0 3px 0 #d97706">🎁 ${LZ('New Boxes','换新礼盒')}</button>
+  </div>`);
+  const bs=$('sgSay'),bm=$('sgMore');
+  if(bs)bs.onclick=()=>{if(G.lastW){if(ZHM)sayName(G.lastW[3]);else mgEn(G.lastW[1]+'!');}};
+  if(bm)bm.onclick=()=>{G.reveal=null;this.spawnBoxes(G);snd(680,.06,'triangle',.07,1.25);};
+ },
+ resize(G,W,H){G.W=W;G.H=H;},
+ boxRect(G,b){
+  const n=G.boxes.length,W=G.W,H=G.H;
+  const bw=Math.min(115,(W-40)/n-14),bh=bw;
+  const gap=Math.min(22,(W-n*bw)/(n+1));
+  const sx=(W-(n*bw+(n-1)*gap))/2;
+  const cy=H*.66;
+  return {x:sx+b.i*(bw+gap)+bw/2,y:cy,w:bw,h:bh};
+ },
+ down(G,x,y){
+  for(const b of G.boxes){
+   if(b.open)continue;
+   const r=this.boxRect(G,b);
+   if(Math.abs(x-r.x)<r.w*.62&&Math.abs(y-r.y)<r.h*.62){
+    b.open=1;
+    const it=b.item;
+    const pts=b.gold?2:1;
+    G.opened+=pts;
+    G.lastW=it;
+    G.got.unshift(it);if(G.got.length>12)G.got.pop();
+    G.reveal={item:it,t:2.6,gold:b.gold,x:r.x,y:r.y};
+    snd(b.gold?1175:920,.12,'triangle',.11,1.35);
+    mgBurst(G,r.x,r.y-10,'✨',10,180);
+    mgBurst(G,r.x,r.y-10,'⭐',6,140);
+    mgPop(G,r.x,r.y-r.h*.6,it[0]+' '+it[1],'#ffd166',24);
+    if(ZHM)sayName('呵呵呵！'+it[3]);else mgEn('Ho ho ho! '+it[1]+'!');
+    if(G.opened>=G.goal){
+     setTimeout(()=>{
+      if(MG&&MG.G===G&&MG.state==='play'){
+       mgPad('');
+       mgEnd(3,G.opened,['Ho ho ho! Merry Gift Time! You opened '+G.opened+' surprises!','โฮ่ โฮ่ โฮ่! เก่งมาก เปิดกล่องของขวัญครบ '+G.opened+' ชิ้นแล้ว!','呵呵呵！太棒了，打开了 '+G.opened+' 个惊喜礼物！']);
+      }
+     },1400);
+    }else if(G.boxes.every(q=>q.open)){
+     setTimeout(()=>{if(MG&&MG.G===G&&MG.state==='play')this.spawnBoxes(G);},950);
+    }
+    return;
+   }
+  }
+ },
+ update(G,dt){
+  for(const s of G.snow){s.y+=dt*s.sp;s.x+=Math.sin(G.t*1.5+s.ph)*dt*.015;if(s.y>1){s.y=0;s.x=Math.random();}}
+  if(G.reveal){G.reveal.t-=dt;if(G.reveal.t<=0)G.reveal=null;}
+  mgHud(['🎁 '+Math.min(G.opened,G.goal)+'/'+G.goal,G.lastW?G.lastW[0]+' '+G.lastW[1]:'🎅 200 Gifts']);
+ },
+ draw(G,x,W,H){
+  // Festive winter night sky
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0f172a');bg.addColorStop(.6,'#1d3557');bg.addColorStop(1,'#457b9d');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // Falling snowflakes
+  x.fillStyle='rgba(255,255,255,.85)';
+  for(const s of G.snow){x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();}
+  // Snowy ground hill
+  x.fillStyle='#f1f5f9';x.beginPath();x.ellipse(W/2,H*.94,W*.85,H*.32,0,0,7);x.fill();
+  x.fillStyle='#e2e8f0';x.beginPath();x.ellipse(W*.22,H*.88,W*.35,H*.14,0,0,7);x.fill();
+
+  // Christmas trees & Cheerful Santa Claus
+  mgE(x,'🎄',W*.16,H*.44,Math.min(W,H)*.18,0);
+  mgE(x,'🎄',W*.84,H*.44,Math.min(W,H)*.18,0);
+  const santaBounce=Math.sin(G.t*3)*6;
+  mgE(x,'🎅',W/2,H*.30+santaBounce,Math.min(W,H)*.22,Math.sin(G.t*2)*.07);
+
+  // Gift boxes
+  for(const b of G.boxes){
+   const r=this.boxRect(G,b);
+   const wig=b.open?0:Math.sin(G.t*4.5+b.ph)*.07;
+   const hop=b.open?0:Math.abs(Math.sin(G.t*3.2+b.ph))*7;
+   x.save();x.translate(r.x,r.y-hop);x.rotate(wig);
+   if(b.open){
+    x.globalAlpha=.32;
+   }
+   // Shadow
+   x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(0,r.h*.52,r.w*.45,10,0,0,7);x.fill();
+   // Box body
+   mgRR(x,-r.w/2,-r.h/2+10,r.w,r.h-10,14,b.col[0]);
+   // Ribbon vertical & horizontal
+   x.fillStyle=b.col[1];
+   x.fillRect(-r.w*.11,-r.h/2+10,r.w*.22,r.h-10);
+   x.fillRect(-r.w/2,-r.h*.08,r.w,r.h*.18);
+   // Box lid
+   mgRR(x,-r.w*.54,-r.h/2,r.w*1.08,r.h*.24,10,b.col[0]);
+   x.fillStyle=b.col[1];x.fillRect(-r.w*.11,-r.h/2,r.w*.22,r.h*.24);
+   // Bow on top
+   mgE(x,b.gold?'🌟':'🎀',0,-r.h/2-6,r.w*.38,0);
+   x.restore();
+   if(b.open){
+    x.drawImage(eimg(b.item[0]),r.x-r.w*.3,r.y-r.h*.35,r.w*.6,r.w*.6);
+   }
+  }
+
+  // Big Reveal Card when a gift pops out!
+  if(G.reveal){
+   const it=G.reveal.item;
+   const sc=Math.min(1,(2.6-G.reveal.t)*6+.3);
+   x.save();x.translate(W/2,H*.39);x.scale(sc,sc);
+   mgRR(x,-148,-82,296,164,26,'rgba(255,255,255,.97)');
+   x.strokeStyle=G.reveal.gold?'#f59e0b':'#e63946';x.lineWidth=5;
+   x.beginPath();x.roundRect(-148,-82,296,164,26);x.stroke();
+   x.drawImage(eimg(it[0]),-44,-70,88,88);
+   mgT(x,it[1],0,34,26,'#1d3557');
+   mgT(x,it[2]+' · '+it[3],0,62,16,'#e63946');
+   x.restore();
+  }
+
+  // Shelf of recently unboxed gifts
+  if(G.got.length){
+   const n=Math.min(G.got.length,8),sz=30,sx=W/2-(n*sz)/2+sz/2,sy=H-64;
+   G.got.slice(0,n).forEach((it,i)=>{x.drawImage(eimg(it[0]),sx+i*sz-13,sy-13,26,26);});
+  }
+ },
+ idle(x,W,H,t){x.fillStyle='#1d3557';x.fillRect(0,0,W,H);mgE(x,'🎅',W/2,H*.34,Math.min(W,H)*.28,Math.sin(t*2)*.1);mgE(x,'🎁',W/2,H*.56,Math.min(W,H)*.18,0);}};
+
+// 10e) Mix & Match Creature Studio — Creativity & English Vocabulary
+MGG.studio={e:'🦄',th:'สร้างสัตว์มหัศจรรย์',en:'Creature Studio',zh:'魔法造物室',bg:'#fff0f6',unit:'🎨',
+ how:['ออกแบบสัตว์มหัศจรรย์ในจินตนาการ! เลือกสี รูปร่าง ตา หู ปีก หมวก และฉากหลัง พร้อมฟังคำศัพท์ภาษาอังกฤษ','Design your own magical creature! Mix colors, eyes, ears, wings, hats & scenes!','设计你自己的魔法小怪兽！自由搭配颜色、眼睛、耳朵、翅膀、帽子和背景！'],
+ start(G){
+  G.bodies=[['round','Round Body','ตัวกลม'],['tall','Tall Body','ตัวยาว'],['star','Star Body','ตัวรูปดาว'],['cloud','Fluffy Body','ตัวปุยเมฆ']];
+  G.cols=[['#ff758f','Pink','สีชมพู'],['#4cc9f0','Sky Blue','สีฟ้า'],['#ffd166','Yellow','สีเหลือง'],['#80ed99','Mint Green','สีเขียว'],['#c77dff','Purple','สีม่วง'],['#ff9f1c','Orange','สีส้ม'],['#ff595e','Red','สีแดง']];
+  G.eyes=[['cute','Big Cute Eyes','ตาโตน่ารัก'],['star','Star Eyes','ตาเป็นดาว'],['sleepy','Sleepy Eyes','ตาปรือง่วงๆ'],['cool','Cool Glasses','แว่นกันแดดเท่ๆ'],['one','One Big Eye','ตาเดียวสุดน่ารัก']];
+  G.mouths=[['smile','Big Smile','ยิ้มกว้าง'],['cat','Cat Mouth','ปากแมว'],['open','Happy Laugh','หัวเราะร่า'],['tongue','Silly Tongue','แลบลิ้นซนๆ']];
+  G.ears=[['none','No Ears','ไม่มีหู'],['bunny','Bunny Ears','หูกระต่าย'],['cat','Cat Ears','หูแมว'],['bear','Bear Ears','หูหมี'],['uni','Unicorn Horn','เขายูนิคอร์น']];
+  G.wings=[['none','No Wings','ไม่มีปีก'],['fairy','Fairy Wings','ปีกนางฟ้า'],['dragon','Dragon Wings','ปีกมังกร'],['angel','Angel Wings','ปีกเทวดา']];
+  G.hats=[['none','No Hat','ไม่ใส่หมวก'],['👑','Golden Crown','มงกุฎทอง'],['🎀','Pink Bow','โบว์สีชมพู'],['🎩','Magic Hat','หมวกมายากล'],['🧢','Cool Cap','หมวกแก๊ป'],['🌸','Flower','ดอกไม้']];
+  G.bgs=[['#fff0f6','#ffd6e0','Candy Land','ดินแดนขนมหวาน'],['#caf0f8','#90e0ef','Ocean Sky','ท้องฟ้าทะเล'],['#d8f3dc','#95d5b2','Magic Forest','ป่ามหัศจรรย์'],['#240046','#5a189a','Starry Space','อวกาศดวงดาว']];
+  G.c={body:0,col:0,eye:0,mouth:0,ear:4,wing:1,hat:1,bg:0};
+  G.dance=0;G.changes=0;G.banner=null;
+  this.pad(G);
+  mgSay('Create your own magical friend!','มาออกแบบสัตว์มหัศจรรย์ของคุณกันเถอะ!','来创造你的魔法小伙伴吧！');
+ },
+ pad(G){
+  const btn=(id,em,lbl)=>`<button id="${id}" style="padding:7px 10px;font-size:13px;border-radius:14px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;min-width:62px"><span style="font-size:20px">${em}</span><small style="font-size:10px">${lbl}</small></button>`;
+  mgPad(`<div style="position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;z-index:6">
+   <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+    ${btn('stBody','🫧',LZ('Body','体型'))}${btn('stCol','🎨',LZ('Color','颜色'))}${btn('stEye','👀',LZ('Eyes','眼睛'))}${btn('stMouth','😊',LZ('Mouth','嘴巴'))}
+    ${btn('stEar','🐰',LZ('Ears','耳朵'))}${btn('stWing','🦋',LZ('Wings','翅膀'))}${btn('stHat','👑',LZ('Hat','帽子'))}${btn('stBg','🌈',LZ('Scene','背景'))}
+   </div>
+   <div style="display:flex;gap:8px;justify-content:center">
+    <button id="stRand" style="padding:7px 14px;font-size:14px;border-radius:16px;background:#ffd166;color:#1d3557;box-shadow:0 3px 0 #d97706">🎲 ${LZ('Random','随机')}</button>
+    <button id="stDance" style="padding:7px 14px;font-size:14px;border-radius:16px;background:#ff595e;color:#fff;box-shadow:0 3px 0 #c1121f">💃 ${LZ('Dance & Talk','跳舞说话')}</button>
+    <button id="stDone" style="padding:7px 14px;font-size:14px;border-radius:16px;background:#06d6a0;color:#fff;box-shadow:0 3px 0 #059669">⭐ ${LZ('Finish','完成')}</button>
+   </div>
+  </div>`);
+  const cyc=(k,arr,enIdx,thIdx)=>{
+   G.c[k]=(G.c[k]+1)%arr.length;G.changes++;
+   const v=arr[G.c[k]];
+   snd(740+G.c[k]*40,.06,'triangle',.08,1.3);
+   G.banner={t:2.2,txt:v[enIdx]+' · '+v[thIdx]};
+   mgBurst(G,G.W/2,G.H*.4,'✨',6,140);
+   mgEn(v[enIdx]+'!');
+  };
+  $('stBody').onclick=()=>cyc('body',G.bodies,1,2);
+  $('stCol').onclick=()=>cyc('col',G.cols,1,2);
+  $('stEye').onclick=()=>cyc('eye',G.eyes,1,2);
+  $('stMouth').onclick=()=>cyc('mouth',G.mouths,1,2);
+  $('stEar').onclick=()=>cyc('ear',G.ears,1,2);
+  $('stWing').onclick=()=>cyc('wing',G.wings,1,2);
+  $('stHat').onclick=()=>cyc('hat',G.hats,1,2);
+  $('stBg').onclick=()=>cyc('bg',G.bgs,2,3);
+  $('stRand').onclick=()=>{
+   G.c.body=Math.floor(Math.random()*G.bodies.length);G.c.col=Math.floor(Math.random()*G.cols.length);
+   G.c.eye=Math.floor(Math.random()*G.eyes.length);G.c.mouth=Math.floor(Math.random()*G.mouths.length);
+   G.c.ear=Math.floor(Math.random()*G.ears.length);G.c.wing=Math.floor(Math.random()*G.wings.length);
+   G.c.hat=Math.floor(Math.random()*G.hats.length);G.c.bg=Math.floor(Math.random()*G.bgs.length);
+   G.changes++;G.dance=2.0;snd(920,.1,'triangle',.09,1.4);mgBurst(G,G.W/2,G.H*.4,'🌟',12,200);
+   mgEn('Surprise! A '+G.cols[G.c.col][1]+' friend!');
+  };
+  $('stDance').onclick=()=>{
+   G.dance=3.0;snd(1047,.12,'triangle',.1,1.3);mgBurst(G,G.W/2,G.H*.38,'🎵',10,180);
+   const col=G.cols[G.c.col][1],wing=G.c.wing?' with '+G.wings[G.c.wing][1]:'',hat=G.c.hat?' and a '+G.hats[G.c.hat][1]:'';
+   const line='Hello! I am your '+col+' friend'+wing+hat+'!';
+   G.banner={t:3.2,txt:'💃 '+line};
+   mgEn(line);
+  };
+  $('stDone').onclick=()=>{
+   mgPad('');
+   mgEnd(3,Math.max(1,G.changes),['What a creative masterpiece!','เก่งมาก! ออกแบบสัตว์มหัศจรรย์ได้สุดสร้างสรรค์เลย','太有创意啦！你的魔法作品真棒！']);
+  };
+ },
+ resize(G,W,H){G.W=W;G.H=H;},
+ down(G,x,y){if(Math.hypot(x-G.W/2,y-G.H*.4)<110){$('stDance')&&$('stDance').click();}},
+ update(G,dt){
+  if(G.dance>0)G.dance=Math.max(0,G.dance-dt);
+  if(G.banner){G.banner.t-=dt;if(G.banner.t<=0)G.banner=null;}
+  mgHud(['🦄 '+G.cols[G.c.col][1],'🎨 '+G.changes]);
+ },
+ draw(G,x,W,H){
+  const bg=G.bgs[G.c.bg];
+  const gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,bg[0]);gr.addColorStop(1,bg[1]);
+  x.fillStyle=gr;x.fillRect(0,0,W,H);
+  // Decorative stars/clouds
+  x.fillStyle=G.c.bg===3?'rgba(255,255,255,.65)':'rgba(255,255,255,.35)';
+  for(let i=0;i<10;i++){x.beginPath();x.arc((i*137+50)%W,(i*89+60)%(H*.65),G.c.bg===3?3+(i%3):20+(i%3)*12,0,7);x.fill();}
+
+  const cx=W/2,cy=H*.40;
+  const sc=Math.min(W,H)/560;
+  const col=G.cols[G.c.col][0];
+  const hop=G.dance>0?Math.abs(Math.sin(G.t*12))*22:Math.sin(G.t*3)*5;
+  const tilt=G.dance>0?Math.sin(G.t*10)*.14:0;
+
+  x.save();
+  // Shadow
+  x.fillStyle='rgba(0,0,0,.14)';x.beginPath();x.ellipse(cx,cy+96*sc,68*sc,18*sc,0,0,7);x.fill();
+  x.translate(cx,cy-hop);x.rotate(tilt);x.scale(sc,sc);
+
+  // Wings behind body
+  const wType=G.wings[G.c.wing][0],flap=Math.sin(G.t*(G.dance>0?18:6))*10;
+  if(wType==='fairy'){
+   x.fillStyle='rgba(255,200,255,.85)';x.strokeStyle='#f72585';x.lineWidth=4;
+   [-1,1].forEach(d=>{x.beginPath();x.ellipse(d*95,-20+flap,55,34,d*.4,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(d*80,25-flap*.5,38,24,-d*.3,0,7);x.fill();x.stroke();});
+  }else if(wType==='dragon'){
+   x.fillStyle='#7209b7';x.strokeStyle='#3c096c';x.lineWidth=4;
+   [-1,1].forEach(d=>{x.beginPath();x.moveTo(d*50,-10);x.lineTo(d*135,-65+flap);x.lineTo(d*115,35+flap*.5);x.closePath();x.fill();x.stroke();});
+  }else if(wType==='angel'){
+   x.fillStyle='#ffffff';x.strokeStyle='#ffd166';x.lineWidth=4;
+   [-1,1].forEach(d=>{x.beginPath();x.ellipse(d*98,-15+flap,58,28,d*.3,0,7);x.fill();x.stroke();});
+  }
+
+  // Ears / Horn behind/top
+  const eType=G.ears[G.c.ear][0];
+  x.fillStyle=col;x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=4;
+  if(eType==='bunny'){
+   [-1,1].forEach(d=>{x.beginPath();x.ellipse(d*36,-115,18,48,d*.15,0,7);x.fill();x.stroke();x.fillStyle='#ffc8dd';x.beginPath();x.ellipse(d*36,-112,9,32,d*.15,0,7);x.fill();x.fillStyle=col;});
+  }else if(eType==='cat'){
+   [-1,1].forEach(d=>{x.beginPath();x.moveTo(d*22,-75);x.lineTo(d*68,-128);x.lineTo(d*68,-55);x.closePath();x.fill();x.stroke();});
+  }else if(eType==='bear'){
+   [-1,1].forEach(d=>{x.beginPath();x.arc(d*58,-75,26,0,7);x.fill();x.stroke();x.fillStyle='#ffe5ec';x.beginPath();x.arc(d*58,-75,13,0,7);x.fill();x.fillStyle=col;});
+  }else if(eType==='uni'){
+   x.fillStyle='#ffd166';x.beginPath();x.moveTo(-16,-78);x.lineTo(0,-148);x.lineTo(16,-78);x.closePath();x.fill();x.stroke();
+  }
+
+  // Feet & Arms
+  x.fillStyle=col;
+  x.beginPath();x.ellipse(-36,84,22,14,0,0,7);x.ellipse(36,84,22,14,0,0,7);x.fill();x.stroke();
+  const armUp=G.dance>0?-45+Math.sin(G.t*14)*20:10;
+  x.beginPath();x.ellipse(-86,armUp,20,14,-.4,0,7);x.ellipse(86,armUp,20,14,.4,0,7);x.fill();x.stroke();
+
+  // Body shape
+  const bType=G.bodies[G.c.body][0];
+  x.fillStyle=col;
+  if(bType==='round'){x.beginPath();x.arc(0,0,82,0,7);x.fill();x.stroke();}
+  else if(bType==='tall'){x.beginPath();x.roundRect(-64,-92,128,176,58);x.fill();x.stroke();}
+  else if(bType==='cloud'){
+   x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4;x.arc(Math.cos(a)*54,Math.sin(a)*54,40,0,7);}x.fill();
+  }else{
+   x.beginPath();for(let i=0;i<10;i++){const r=i%2?54:96,a=i*Math.PI/5-Math.PI/2;if(i===0)x.moveTo(Math.cos(a)*r,Math.sin(a)*r);else x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();x.fill();x.stroke();
+  }
+  // Cute belly patch
+  x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(0,26,44,32,0,0,7);x.fill();
+
+  // Eyes
+  const ey=G.eyes[G.c.eye][0];
+  if(ey==='one'){
+   x.fillStyle='#fff';x.beginPath();x.arc(0,-20,28,0,7);x.fill();
+   x.fillStyle='#1d3557';x.beginPath();x.arc(0,-20,14,0,7);x.fill();
+   x.fillStyle='#fff';x.beginPath();x.arc(-5,-25,5,0,7);x.fill();
+  }else if(ey==='cool'){
+   x.fillStyle='#1e293b';x.beginPath();x.roundRect(-52,-36,44,28,8);x.roundRect(8,-36,44,28,8);x.fill();
+   x.fillRect(-10,-26,20,6);
+  }else if(ey==='star'){
+   mgE(x,'⭐',-28,-20,34,0);mgE(x,'⭐',28,-20,34,0);
+  }else if(ey==='sleepy'){
+   x.strokeStyle='#1d3557';x.lineWidth=6;x.lineCap='round';
+   x.beginPath();x.arc(-28,-18,14,.2,Math.PI-.2);x.stroke();
+   x.beginPath();x.arc(28,-18,14,.2,Math.PI-.2);x.stroke();
+  }else{
+   [-28,28].forEach(ex=>{
+    x.fillStyle='#fff';x.beginPath();x.arc(ex,-20,18,0,7);x.fill();
+    x.fillStyle='#1d3557';x.beginPath();x.arc(ex,-20,10,0,7);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.arc(ex-4,-24,4,0,7);x.fill();
+   });
+  }
+  // Rosy cheeks
+  x.fillStyle='rgba(255,100,150,.38)';x.beginPath();x.ellipse(-48,2,13,8,0,0,7);x.ellipse(48,2,13,8,0,0,7);x.fill();
+
+  // Mouth
+  const mo=G.mouths[G.c.mouth][0];
+  x.strokeStyle='#1d3557';x.lineWidth=5;x.lineCap='round';
+  if(mo==='smile'){x.beginPath();x.arc(0,8,20,.15,Math.PI-.15);x.stroke();}
+  else if(mo==='cat'){x.beginPath();x.arc(-10,10,10,0,Math.PI);x.arc(10,10,10,0,Math.PI);x.stroke();}
+  else if(mo==='open'){x.fillStyle='#e63946';x.beginPath();x.arc(0,12,18,0,Math.PI);x.closePath();x.fill();x.stroke();}
+  else{x.beginPath();x.arc(0,8,18,.1,Math.PI-.1);x.stroke();x.fillStyle='#ff5d8f';x.beginPath();x.ellipse(6,24,9,11,0,0,7);x.fill();}
+
+  // Hat on top
+  if(G.c.hat>0){mgE(x,G.hats[G.c.hat][0],0,-102,58,0);}
+
+  x.restore();
+
+  if(G.banner){
+   x.save();x.globalAlpha=Math.min(1,G.banner.t*2.2);
+   const bw=Math.min(W-24,420),bx=(W-bw)/2,by=G.sat+54;
+   mgRR(x,bx,by,bw,38,19,'rgba(15,23,42,.9)');
+   mgT(x,G.banner.txt,W/2,by+19,14,'#ffd166');
+   x.restore();
+  }
+ },
+ idle(x,W,H,t){x.fillStyle='#fff0f6';x.fillRect(0,0,W,H);mgE(x,'🦄',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
+
+// 10f) Rainbow Music Studio — Xylophone/Piano Songs + Free Compose & Record!
+MGG.piano={e:'🎹',th:'เปียโนสายรุ้ง',en:'Rainbow Music',zh:'彩虹音乐琴',bg:'#f3e8ff',unit:'🎵',
+ how:['กดคีย์สายรุ้ง Do-Re-Mi ตามดวงดาว ⭐ เพื่อบรรเลงเพลงเด็ก หรือกดอัดเสียงแต่งเพลงเองได้!','Tap the glowing rainbow keys to play kids songs, or record your own melody!','跟着星星点击彩虹琴键演奏儿歌，或者录制自己的原创乐曲！'],
+ start(G){
+  G.notes=[
+   {n:'Do',f:261.63,col:'#ef476f',k:'1'},{n:'Re',f:293.66,col:'#ff9f1c',k:'2'},
+   {n:'Mi',f:329.63,col:'#ffd166',k:'3'},{n:'Fa',f:349.23,col:'#06d6a0',k:'4'},
+   {n:'Sol',f:392.00,col:'#00b4d8',k:'5'},{n:'La',f:440.00,col:'#3a86ff',k:'6'},
+   {n:'Ti',f:493.88,col:'#8338ec',k:'7'},{n:'Do+',f:523.25,col:'#f72585',k:'8'}
+  ];
+  G.insts=[['🎹','Piano','triangle'],['🎵','Xylophone','sine'],['🥁','Synth','square'],['🐱','Cute','sawtooth']];
+  G.inst=0;
+  G.songs=[
+   {name:'Twinkle Star ⭐',seq:[0,0,4,4,5,5,4,3,3,2,2,1,1,0]},
+   {name:'Mary Had a Lamb 🐑',seq:[2,1,0,1,2,2,2,1,1,1,2,4,4]},
+   {name:'Jingle Bells 🔔',seq:[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,1,1,2,1,4]},
+   {name:'Happy Birthday 🎂',seq:[0,0,1,0,3,2,0,0,1,0,4,3]},
+   {name:'Free Play 🎶',seq:[]}
+  ];
+  G.songIdx=0;G.step=0;G.played=0;G.lit=Array(8).fill(0);
+  G.recOn=false;G.rec=[];G.recT0=0;G.pbTimers=[];
+  this.pad(G);
+  mgSay('Let\'s play music! Follow the star!','มาเล่นดนตรีกันเถอะ กดตามรูปดาวเลย!','来弹音乐吧！跟着星星弹！');
+ },
+ stop(G){if(G.pbTimers)G.pbTimers.forEach(t=>clearTimeout(t));},
+ playTone(G,idx){
+  const nt=G.notes[idx];if(!nt)return;
+  G.lit[idx]=1;G.played++;
+  const type=G.insts[G.inst][2];
+  snd(nt.f,G.inst===1?.28:.22,type,G.inst===2?.06:.11,G.inst===3?1.08:1);
+  if(G.keyRects&&G.keyRects[idx]){
+   const r=G.keyRects[idx];
+   mgBurst(G,r.x+r.w/2,r.y,'🎵',4,120);
+   mgPop(G,r.x+r.w/2,r.y-12,nt.n,nt.col,22);
+  }
+  if(G.recOn)G.rec.push({i:idx,t:performance.now()-G.recT0});
+  const s=G.songs[G.songIdx];
+  if(s.seq.length){
+   if(idx===s.seq[G.step]){
+    G.step++;
+    if(G.step>=s.seq.length){
+     G.step=0;
+     snd(1047,.2,'triangle',.1,1.25);
+     mgBurst(G,G.W/2,G.H*.35,'🌟',16,260);
+     mgSay('Bravo! You played '+s.name.replace(/[^\w\s]/g,'')+'!','เก่งมาก เล่นจบเพลงแล้ว!','太棒了！整首歌弹完啦！');
+    }
+   }
+  }
+ },
+ pad(G){
+  const s=G.songs[G.songIdx],inst=G.insts[G.inst];
+  mgPad(`<div style="position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px;z-index:6">
+   <button id="pnSong" style="padding:8px 13px;font-size:13px;border-radius:16px;background:#ffd166;color:#1d3557;box-shadow:0 3px 0 #d97706">🎼 ${s.name}</button>
+   <button id="pnInst" style="padding:8px 13px;font-size:13px;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)">${inst[0]} ${inst[1]}</button>
+   <button id="pnRec" style="padding:8px 13px;font-size:13px;border-radius:16px;background:${G.recOn?'#e63946':'#fff'};color:${G.recOn?'#fff':'#1d3557'};box-shadow:0 3px 0 rgba(0,0,0,.15)">${G.recOn?'⏹️ Stop':'🎙️ Record'}</button>
+   <button id="pnPlay" style="padding:8px 13px;font-size:13px;border-radius:16px;background:#06d6a0;color:#fff;box-shadow:0 3px 0 #059669" ${G.rec.length?'':'disabled'}>▶️ ${LZ('Play Mine','播放我的曲子')}</button>
+  </div>`);
+  $('pnSong').onclick=()=>{G.songIdx=(G.songIdx+1)%G.songs.length;G.step=0;snd(660,.06,'sine',.07,1.2);this.pad(G);};
+  $('pnInst').onclick=()=>{G.inst=(G.inst+1)%G.insts.length;snd(523,.08,G.insts[G.inst][2],.09,1);this.pad(G);};
+  $('pnRec').onclick=()=>{
+   if(!G.recOn){G.recOn=true;G.rec=[];G.recT0=performance.now();G.songIdx=G.songs.length-1;G.step=0;}
+   else{G.recOn=false;}
+   this.pad(G);
+  };
+  $('pnPlay').onclick=()=>{
+   if(!G.rec.length)return;
+   G.pbTimers.forEach(t=>clearTimeout(t));G.pbTimers=[];
+   G.recOn=false;this.pad(G);
+   const t0=G.rec[0].t;
+   G.rec.forEach(ev=>{
+    G.pbTimers.push(setTimeout(()=>{if(MG&&MG.G===G&&MG.state==='play')this.playTone(G,ev.i);},ev.t-t0));
+   });
+  };
+ },
+ resize(G,W,H){
+  G.W=W;G.H=H;
+  const padX=16,gap=8,kw=(W-padX*2-gap*7)/8;
+  const topY=G.sat+115,botY=H-78,maxH=Math.max(120,botY-topY);
+  G.keyRects=G.notes.map((_,i)=>{
+   const kh=maxH*(1-i*.035);
+   return {x:padX+i*(kw+gap),y:botY-kh,w:kw,h:kh};
+  });
+ },
+ down(G,x,y){
+  if(!G.keyRects)return;
+  for(let i=0;i<G.keyRects.length;i++){
+   const r=G.keyRects[i];
+   if(x>=r.x&&x<=r.x+r.w&&y>=r.y-10&&y<=r.y+r.h+10){this.playTone(G,i);return;}
+  }
+ },
+ key(G,k){const i='12345678'.indexOf(k);if(i>=0)this.playTone(G,i);},
+ update(G,dt){
+  for(let i=0;i<8;i++)if(G.lit[i]>0)G.lit[i]=Math.max(0,G.lit[i]-dt*3);
+  const s=G.songs[G.songIdx];
+  mgHud(['🎹 '+s.name,s.seq.length?('⭐ '+G.step+'/'+s.seq.length):('🎵 '+G.played)]);
+ },
+ draw(G,x,W,H){
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fdf2f8');bg.addColorStop(1,'#ede9fe');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // Top song sheet bar
+  const s=G.songs[G.songIdx];
+  mgT(x,s.seq.length?('⭐ '+LZ('Tap the glowing star key!','点击发光的星星琴键！')):('🎶 '+LZ('Free Play! Tap any key to compose!','自由创作！点击任意琴键作曲！')),W/2,G.sat+76,Math.min(18,W/21),'#6a4c93');
+  if(!G.keyRects)return;
+  const nextNote=s.seq.length?s.seq[G.step]:-1;
+  G.keyRects.forEach((r,i)=>{
+   const nt=G.notes[i],lit=G.lit[i],isNext=i===nextNote;
+   const dy=lit*10;
+   x.save();
+   // Shadow
+   x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.roundRect(r.x,r.y+8,r.w,r.h,16);x.fill();
+   // Key bar
+   mgRR(x,r.x,r.y+dy,r.w,r.h-dy*.4,16,nt.col);
+   if(lit>0){x.fillStyle='rgba(255,255,255,'+(lit*.45)+')';x.beginPath();x.roundRect(r.x,r.y+dy,r.w,r.h-dy*.4,16);x.fill();}
+   if(isNext){
+    x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.roundRect(r.x-2,r.y+dy-2,r.w+4,r.h-dy*.4+4,18);x.stroke();
+    mgE(x,'⭐',r.x+r.w/2,r.y-16+Math.sin(G.t*8)*5,30,0);
+   }
+   // Xylophone screw dots
+   x.fillStyle='rgba(255,255,255,.75)';
+   x.beginPath();x.arc(r.x+r.w/2,r.y+dy+18,5,0,7);x.arc(r.x+r.w/2,r.y+r.h-18,5,0,7);x.fill();
+   // Note label
+   mgT(x,nt.n,r.x+r.w/2,r.y+r.h*.52+dy,Math.min(22,r.w*.45),'#fff','#1d3557');
+   mgT(x,nt.k,r.x+r.w/2,r.y+r.h*.72+dy,13,'rgba(255,255,255,.85)');
+   x.restore();
+  });
+ },
+ idle(x,W,H,t){x.fillStyle='#f3e8ff';x.fillRect(0,0,W,H);mgE(x,'🎹',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
 
 // 11) Bubble ABC — pop the bubbles with the target letter (hard: pictures that start with it)
 const BBW={A:[['🍎','Apple','แอปเปิล'],['🐜','Ant','มด'],['✈️','Airplane','เครื่องบิน']],B:[['⚽','Ball','ลูกบอล'],['🍌','Banana','กล้วย'],['🐻','Bear','หมี'],['🚌','Bus','รถบัส']],C:[['🐱','Cat','แมว'],['🚗','Car','รถยนต์'],['🍰','Cake','เค้ก'],['🐮','Cow','วัว']],D:[['🐶','Dog','หมา'],['🦆','Duck','เป็ด'],['🍩','Donut','โดนัท']],E:[['🥚','Egg','ไข่'],['🐘','Elephant','ช้าง'],['👁️','Eye','ตา']],F:[['🐟','Fish','ปลา'],['🐸','Frog','กบ'],['🌸','Flower','ดอกไม้']],G:[['🍇','Grapes','องุ่น'],['🦒','Giraffe','ยีราฟ'],['🎸','Guitar','กีตาร์']],H:[['🎩','Hat','หมวก'],['🐴','Horse','ม้า'],['🏠','House','บ้าน']],I:[['🍦','Ice cream','ไอศกรีม'],['🦎','Iguana','อีกัวน่า']],J:[['🧃','Juice','น้ำผลไม้'],['🕹️','Joystick','จอยสติ๊ก']],K:[['🪁','Kite','ว่าว'],['🔑','Key','กุญแจ'],['🦘','Kangaroo','จิงโจ้']],L:[['🦁','Lion','สิงโต'],['🍋','Lemon','มะนาว'],['🍃','Leaf','ใบไม้']],M:[['🌙','Moon','พระจันทร์'],['🐵','Monkey','ลิง'],['🥛','Milk','นม']],N:[['🪺','Nest','รังนก'],['👃','Nose','จมูก']],O:[['🍊','Orange','ส้ม'],['🐙','Octopus','ปลาหมึก'],['🦉','Owl','นกฮูก']],P:[['🐷','Pig','หมู'],['🍕','Pizza','พิซซ่า'],['🐧','Penguin','เพนกวิน']],Q:[['👑','Queen','ราชินี']],R:[['🐰','Rabbit','กระต่าย'],['🚀','Rocket','จรวด'],['🌈','Rainbow','รุ้ง']],S:[['☀️','Sun','ดวงอาทิตย์'],['⭐','Star','ดาว'],['🐍','Snake','งู']],T:[['🌳','Tree','ต้นไม้'],['🐯','Tiger','เสือ'],['🍅','Tomato','มะเขือเทศ']],U:[['☂️','Umbrella','ร่ม'],['🦄','Unicorn','ยูนิคอร์น']],V:[['🚐','Van','รถตู้'],['🎻','Violin','ไวโอลิน']],W:[['⌚','Watch','นาฬิกา'],['🐋','Whale','ปลาวาฬ'],['🍉','Watermelon','แตงโม']],Y:[['🪀','Yo-yo','โยโย่'],['🧶','Yarn','ไหมพรม']],Z:[['🦓','Zebra','ม้าลาย']]};
