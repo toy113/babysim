@@ -1127,6 +1127,8 @@ body.mgon #mg{display:block}body.mgon #toast{z-index:40}
   <button class="kbtn" id="bP1Zone" style="background:#ff9f1c;color:#fff"><span class="ki">🎓</span><small data-l="P.1 Prep|幼小衔接">ป.1</small></button>
   <button class="kbtn" id="bCookZone" style="background:#ff595e;color:#fff"><span class="ki">🍳</span><small data-l="Cook|做饭">ทำครัว</small></button>
   <button class="kbtn" id="bSuperZone" style="background:#06d6a0;color:#fff"><span class="ki">🛒</span><small data-l="Market|超市">ตลาด</small></button>
+  <button class="kbtn" id="bNature" style="background:#3a86ff;color:#fff"><span class="ki">🌩️</span><small data-l="Nature|自然现象">ธรรมชาติ</small></button>
+  <button class="kbtn" id="bStory" style="background:#4c1d95;color:#fde68a"><span class="ki">🌙</span><small data-l="Stories|睡前故事">นิทาน</small></button>
   <button class="kbtn quest qbtn" id="bQuest"><span class="ki">🎯</span><small data-l="Quest|任务">Quest</small></button>
   <button class="kbtn drive" id="bDrive"><span class="ki">🚗</span><small data-l="Drive|开车">Drive</small></button>
   <button class="kbtn photo" id="bCam"><span class="ki">📷</span><small data-l="Photo|拍照">Photo</small></button>
@@ -8753,6 +8755,448 @@ function updateGuests(dt){
   }
 }
 
+// ---------- 20 FULL-SCENE NATURAL PHENOMENA ----------
+const NAT_LIST=[
+ ['flood','🌊','น้ำท่วม','Flood','洪水','#0096c7','Splash! A big flood is flowing through the park!'],
+ ['tsunami','🌊','สึนามิ','Tsunami','海啸','#023e8a','Whoa! A giant tsunami wave is rolling across!'],
+ ['storm','⛈️','พายุฝน','Thunderstorm','暴风雨','#334155','Whoosh! A big thunderstorm is raining down!'],
+ ['lightning','⚡','ฟ้าผ่า','Lightning','闪电','#f59e0b','Flash! Boom! Bright lightning in the sky!'],
+ ['tornado','🌪️','พายุทอร์นาโด','Tornado','龙卷风','#64748b','Swirl! A spinning tornado is dancing by!'],
+ ['volcano','🌋','ภูเขาไฟระเบิด','Volcano','火山喷发','#dc2626','Boom! Hot glowing volcano sparks!'],
+ ['quake','🫨','แผ่นดินไหว','Earthquake','地震','#92400e','Rumble! Shake, shake! An earthquake!'],
+ ['snow','❄️','พายุหิมะ','Snowstorm','暴风雪','#38bdf8','Brrr! A snowy blizzard is falling!'],
+ ['hail','🧊','พายุลูกเห็บ','Hailstorm','冰雹','#06b6d4','Clink clank! Icy hailstones are bouncing!'],
+ ['rainbow','🌈','รุ้งกินน้ำคู่','Double Rainbow','双彩虹','#ec4899','Look up! A magical double rainbow!'],
+ ['aurora','🌌','แสงเหนือ','Aurora','极光','#10b981','Wow! Glowing green and purple northern lights!'],
+ ['meteor','☄️','ฝนดาวตก','Meteor Shower','流星雨','#4338ca','Make a wish! Shooting stars are flying!'],
+ ['eclipse','🌑','สุริยุปราคา','Solar Eclipse','日食','#1e1b4b','Ooh! The moon is covering the sun!'],
+ ['sakura','🌸','ลมซากุระ','Cherry Blossoms','樱花雨','#f472b6','So pretty! Pink cherry blossoms are dancing!'],
+ ['autumn','🍂','ลมพัดใบไม้ร่วง','Autumn Leaves','秋风落叶','#ea580c','Swish! Golden autumn leaves are blowing!'],
+ ['sand','🏜️','พายุทะเลทราย','Sandstorm','沙尘暴','#d97706','Whoosh! Golden desert sand is swirling!'],
+ ['fog','🌫️','หมอกลงจัด','Dense Fog','大雾','#94a3b8','Ooh! Soft white fog is rolling in!'],
+ ['heat','🔥','คลื่นความร้อน','Heatwave','热浪','#ef4444','Phew! The bright sun is super hot today!'],
+ ['firefly','✨','คืนหิ่งห้อย','Firefly Night','萤火虫之夜','#ca8a04','Twinkle! Glowing fireflies are flying everywhere!'],
+ ['bubbles','🫧','พายุฟองสบู่','Bubble Storm','泡泡风暴','#0ea5e9','Pop! Giant rainbow bubbles everywhere!']
+];
+var NAT_CUR=null;
+
+
+// ================= 100 BEDTIME STORIES MODE =================
+const STORY_CATS=[["all", "🌟", "ทั้งหมด (100)", "All (100)", "全部 (100)"], ["animal", "🐻", "สัตว์น้อย", "Animals", "小动物"], ["princess", "👑", "เจ้าหญิง", "Princess", "公主城堡"], ["dino", "🦕", "ไดโนเสาร์", "Dinosaurs", "恐龙朋友"], ["space", "🚀", "อวกาศ", "Space", "星空太空"], ["magic", "🧚", "เวทมนตร์", "Magic", "魔法精灵"], ["sea", "🌊", "ใต้ทะเล", "Ocean", "海底世界"], ["adventure", "🚂", "ผจญภัย", "Adventure", "快乐冒险"], ["forest", "🌳", "ป่าวิเศษ", "Forest", "魔法森林"], ["sweet", "🧁", "ครัวขนม", "Sweet", "甜品厨房"], ["dream", "🌙", "กล่อมนอน", "Lullaby", "晚安梦境"]];
+const STORIES_100=[["animal", "🐻", "🐻🌲✨🌙", "ลูกหมีตามหาดาวตก", "Little Bear's Falling Star", "小熊找流星", "ออกตามหาดาวดวงเล็กที่ตกลงมาในป่า", "looked for a tiny star that fell in the woods", "寻找掉进森林的小星星", "🦉", "นกฮูกใจดี", "Kind Owl", "善良猫头鹰", "แสงดาวนำทางกลับถึงรังอุ่นๆ", "the starlight guided him safely home", "星光照亮了回家的路", "ความอ่อนโยนส่องสว่างในใจเราเสมอ", "Kindness shines bright in every heart.", "善良的心永远闪闪发光。"], ["animal", "🐰", "🐰🥕🌼🌙", "กระต่ายน้อยกับแครอทสีทอง", "Bunny and the Golden Carrot", "小兔与金胡萝卜", "ตามหาแครอทสีทองมาแบ่งเพื่อนในวันเกิด", "searched for a golden carrot to share", "寻找金胡萝卜和朋友分享", "🐿️", "กระรอกน้อย", "Little Squirrel", "小松鼠", "แครอทหวานฉ่ำแบ่งกันกินอย่างมีความสุข", "everyone shared the sweet crunchy carrot", "大家一起分享香甜的胡萝卜", "การแบ่งปันทำให้ความสุขเพิ่มขึ้นสองเท่า", "Sharing doubles the joy.", "分享让快乐加倍。"], ["animal", "🐱", "🐱🧶🌸🌙", "ลูกแมวขี้อายกับไหมพรมสายรุ้ง", "Shy Kitty's Rainbow Yarn", "害羞小猫的彩虹毛线", "กล้าเดินออกมาทักทายเพื่อนใหม่ในสวน", "wanted to make a new friend in the garden", "想在花园里交新朋友", "🐶", "ลูกหมาใจดี", "Friendly Puppy", "友善小狗", "ทั้งสองเล่นกลิ้งไหมพรมสายรุ้งด้วยกัน", "they rolled the rainbow yarn together", "它们一起滚彩虹毛线球", "แค่ยิ้มให้กันก็เริ่มมิตรภาพที่อบอุ่นได้", "A warm smile starts a great friendship.", "一个微笑就能开启温暖的友谊。"], ["animal", "🐢", "🐢🌻🏁🌙", "เต่าน้อยใจเย็นขึ้นยอดเขา", "Patient Little Turtle", "耐心的小乌龟", "ค่อยๆ เดินขึ้นเนินดอกไม้เพื่อชมพระอาทิตย์ตก", "climbed slowly up Flower Hill to see the sunset", "慢慢爬上花山看日落", "🦋", "ผีเสื้อสีฟ้า", "Blue Butterfly", "蓝蝴蝶", "เต่าน้อยไปถึงยอดเขาและเห็นท้องฟ้าสีชมพูสวยที่สุด", "Turtle reached the top and saw a pink sky", "小乌龟爬到山顶看到了最美的晚霞", "ค่อยๆ ทำทีละก้าวก็สำเร็จได้เสมอ", "Slow and steady reaches the top.", "一步一步慢慢来，终会成功。"], ["animal", "🐘", "🐘🎈☁️🌙", "ลูกช้างน้อยอยากลอยบนก้อนเมฆ", "Baby Elephant's Cloud Dream", "想飞上云端的小象", "อยากลองแตะก้อนเมฆนุ่มๆ บนฟ้า", "wished to touch the soft fluffy clouds", "想摸摸天上软软的白云", "🐦", "นกสีแดง", "Little Red Bird", "小红鸟", "ลูกช้างพ่นฟองน้ำเป็นสายรุ้งแตะขอบฟ้า", "he blew a rainbow mist up to the clouds", "小象喷出彩虹水雾飘向云端", "จินตนาการพาเราไปได้ทุกที่", "Imagination takes us anywhere.", "想象力能带我们去任何地方。"], ["animal", "🦆", "🦆💧🪷🌙", "เป็ดน้อยตามหาเสียงแม่", "Little Duck Finds Mom", "小鸭找妈妈", "หลงทางในสระบัวแล้วค่อยๆ ฟังเสียงร้องของแม่", "listened carefully in the lotus pond for Mom", "在荷花池里仔细听妈妈的声音", "🐸", "กบน้อย", "Friendly Frog", "小青蛙", "เสียงก๊าบๆ นำทางเป็ดน้อยกลับสู่อ้อมกอดแม่", "Mom's gentle quack led him straight to a warm hug", "妈妈温柔的叫声带它回到怀抱", "ตั้งสติและฟังอย่างตั้งใจจะพบทางออก", "Stay calm and listen to find your way.", "保持冷静仔细倾听就能找到路。"], ["animal", "🦊", "🦊🧣❄️🌙", "จิ้งจอกน้อยกับผ้าพันคอสีแดง", "Little Fox's Red Scarf", "小狐狸的红围巾", "ถักผ้าพันคอสีแดงอุ่นๆ ให้เพื่อนในฤดูหนาว", "knitted a warm red scarf for winter", "织了一条温暖的红围巾", "🦔", "เม่นน้อย", "Little Hedgehog", "小刺猬", "ทั้งสองซุกตัวอุ่นๆ ใต้ผ้าห่มในคืนหิมะตก", "they stayed cozy together on the snowy night", "它们在下雪夜里暖暖地依偎着", "ความห่วงใยทำให้คืนหนาวอบอุ่นขึ้น", "Caring makes every cold night warm.", "关心让寒冷的夜晚变得温暖。"], ["animal", "🐼", "🐼🎋🏮🌙", "แพนด้าน้อยกับโคมไฟไผ่", "Panda's Bamboo Lantern", "小熊猫的竹灯笼", "ทำโคมไฟจากไม้ไผ่ให้ป่าสว่างไสว", "made a glowing bamboo lantern for the forest", "做了一盏发光的竹灯笼", "🐒", "ลิงน้อย", "Playful Monkey", "小猴子", "แสงโคมสีทองส่องให้สัตว์ทุกตัวเดินกลับบ้านปลอดภัย", "the golden glow lit every animal's path home", "金色的灯光照亮大家回家的路", "การช่วยเหลือผู้อื่นทำให้ใจเราเป็นสุข", "Helping others fills our heart with peace.", "帮助别人会让心里充满平静。"], ["animal", "🐬", "🐬🌊🫧🌙", "โลมาสีชมพูผู้ใจกล้า", "Brave Pink Dolphin", "勇敢的粉红海豚", "ช่วยลูกปลาเล็กที่ติดอยู่ในสาหร่าย", "helped a tiny fish tangled in seaweed", "帮助被海草缠住的小鱼", "🐙", "ปลาหมึกน้อย", "Baby Octopus", "小章鱼", "ท้องทะเลส่องประกายขอบคุณโลมาสีชมพู", "the whole sea sparkled to thank Pink Dolphin", "整片大海闪闪发光感谢粉红海豚", "ความกล้าหาญและใจดีคือพลังวิเศษ", "Being brave and kind is real magic.", "勇敢和善良是真正的魔法。"], ["animal", "🦉", "🦉🌌💡🌙", "นกฮูกน้อยไม่กลัวความมืดแล้ว", "Little Owl Loves the Night", "不怕黑的小猫头鹰", "เคยกลัวเงามืดแต่ได้เรียนรู้ว่ากลางคืนมีดาวสวย", "discovered that nighttime is full of pretty stars", "发现夜晚其实满是美丽的星星", "🔥", "หิ่งห้อยตัวจิ๋ว", "Tiny Firefly", "小萤火虫", "หิ่งห้อยเต้นระบำเป็นเพลงกล่อมให้นกฮูกหลับสบาย", "fireflies danced gently as Owl fell asleep", "萤火虫跳着舞哄小猫头鹰入睡", "ความมืดคือเวลาพักผ่อนแสนสงบ", "Nighttime is a peaceful time to rest.", "夜晚是安静休息的美好时光。"], ["princess", "👑", "👑🏰🌹🌙", "เจ้าหญิงกับสวนกุหลาบเรืองแสง", "Princess of the Glowing Roses", "发光玫瑰公主", "ดูแลสวนกุหลาบที่บานเฉพาะตอนกลางคืน", "cared for roses that bloom only at night", "照料只在夜晚开放的玫瑰", "🦋", "ผีเสื้อทอง", "Golden Butterfly", "金蝴蝶", "กลิ่นหอมของกุหลาบช่วยให้ทั้งเมืองหลับฝันดี", "the sweet rose scent brought sweet dreams to all", "玫瑰的清香带给大家甜美的梦", "ความเอาใจใส่ทำให้สิ่งรอบตัวงดงาม", "Care makes everything around us bloom.", "用心照顾会让世界更加美丽。"], ["princess", "👸", "👸🦢🏰🌙", "เจ้าหญิงกับหงส์ขาวใจดี", "The Princess and the White Swan", "公主与白天鹅", "ช่วยเช็ดปีกให้หงส์ขาวที่เปียกฝน", "dried the white swan's wings after the rain", "帮淋雨的白天鹅擦干翅膀", "🦢", "หงส์ขาว", "White Swan", "白天鹅", "หงส์ขาวร้องเพลงกล่อมริมสระใต้แสงจันทร์", "Swan sang a soft lullaby by the moonlit pond", "白天鹅在月光池塘边唱起摇篮曲", "ความเมตตานำพาเพื่อนแท้มาเสมอ", "Gentleness brings true friends.", "温柔总会带来真正的朋友。"], ["princess", "🧚‍♀️", "👑🦄🌈🌙", "เจ้าหญิงกับยูนิคอร์นสายรุ้ง", "Princess and the Rainbow Unicorn", "公主与彩虹独角兽", "ตามหาสีที่หายไปของสายรุ้งบนปราสาท", "looked for the missing color of the castle rainbow", "寻找城堡彩虹消失的颜色", "🦄", "ยูนิคอร์น", "Unicorn", "独角兽", "ทั้งสองแต้มสีชมพูลงบนฟ้าจนรุ้งกลับมาครบเจ็ดสี", "they painted pink back into the rainbow sky", "她们把粉色画回天空让彩虹完整", "ร่วมมือกันแก้ปัญหาได้ทุกอย่าง", "Working together solves anything.", "齐心协力就能解决任何问题。"], ["princess", "👸", "👸🎵🎹🌙", "เจ้าหญิงน้อยกับกล่องดนตรี", "The Princess's Music Box", "小公主的音乐盒", "ตามหากุญแจไขลานกล่องดนตรีของคุณยาย", "looked for Grandma's music box key", "寻找奶奶音乐盒的发条钥匙", "🐭", "หนูน้อยในปราสาท", "Castle Mouse", "城堡小老鼠", "เสียงดนตรีไพเราะดังกังวานกล่อมทุกคนในวัง", "sweet melody echoed softly through the palace", "甜美的旋律轻柔地回荡在城堡", "ของขวัญที่ล้ำค่าที่สุดคือความทรงจำดีๆ", "The best treasure is a loving memory.", "最珍贵的宝藏是温暖的回忆。"], ["princess", "👑", "👑🧸🛏️🌙", "เจ้าหญิงกับตุ๊กตาหมีผู้พิทักษ์", "Princess and Her Teddy Guard", "公主的泰迪熊卫士", "จัดที่นอนอุ่นๆ ให้ตุ๊กตาทุกตัวก่อนเข้านอน", "tucked all her plush toys neatly into bed", "把所有毛绒玩具都盖好被子", "🧸", "หมีเท็ดดี้", "Teddy Bear", "泰迪熊", "ห้องนอนอบอุ่นและเงียบสงบพร้อมเข้าสู่ห้วงนิทรา", "the cozy bedroom grew quiet and peaceful", "温暖的卧室安静下来准备入睡", "การจัดเก็บของให้เรียบร้อยทำให้ใจสบาย", "Tidying up makes bedtime peaceful.", "整理好东西会让睡前更舒心。"], ["princess", "👸", "👸🍪🫖🌙", "งานเลี้ยงน้ำชาใต้แสงดาว", "Starlight Tea Party", "星空茶话会", "จัดน้ำชาและคุกกี้นมอุ่นให้เพื่อนๆ ในสวน", "hosted a warm milk and cookie tea party", "举办了温牛奶和饼干茶话会", "🐰", "กระต่ายใส่หมวก", "Hat Bunny", "戴帽小兔", "ทุกคนจิบนมอุ่นๆ และเล่าเรื่องดีๆ ก่อนนอน", "everyone sipped warm milk and shared happy tales", "大家喝着温牛奶分享开心的故事", "การขอบคุณสิ่งดีๆ ก่อนนอนทำให้หลับฝันดี", "Being thankful brings the sweetest sleep.", "睡前感恩会带来最甜的梦。"], ["princess", "👑", "👑⭐👗🌙", "ชุดราตรีทอจากแสงดาว", "The Starlight Dress", "星光礼服", "เย็บผ้าห่มดวงดาวให้เด็กๆ ในหมู่บ้าน", "sewed starry blankets for village children", "为村里的孩子们缝制星空被子", "🐦", "นกกระจอก", "Little Sparrow", "小麻雀", "เด็กทุกคนห่มผ้าดาวแล้วหลับปุ๋ยยิ้มหวาน", "every child smiled warmly under the starry quilt", "每个孩子盖着星空被甜蜜入睡", "การให้โดยไม่หวังผลคือความสุขแท้จริง", "Giving from the heart is true joy.", "发自内心的给予是真正的快乐。"], ["princess", "👸", "👸📚🕯️🌙", "ห้องสมุดลับของเจ้าหญิงน้อย", "The Secret Castle Library", "公主的秘密图书馆", "เปิดหนังสือภาพที่มีตัวละครกระโดดออกมาทักทาย", "opened a picture book that came softly to life", "打开了一本会发光的魔法绘本", "🐉", "มังกรจิ๋วใจดี", "Tiny Dragon", "迷你小龙", "มังกรจิ๋วพ่นประกายอุ่นๆ เป็นไฟอ่านหนังสือ", "Tiny Dragon made a cozy golden reading light", "小龙吐出温暖的金色光亮陪她看书", "การอ่านหนังสือเปิดโลกกว้างให้เรา", "Reading opens magical new worlds.", "阅读为我们打开神奇的新世界。"], ["princess", "👑", "👑🌊🐚🌙", "เจ้าหญิงเงือกกับเปลือกหอยร้องเพลง", "Mermaid Princess's Singing Shell", "人鱼公主的歌唱贝壳", "ตามหาเปลือกหอยที่เก็บเสียงคลื่นทะเล", "found a shell that sang gentle ocean waves", "找到了会唱海浪歌的贝壳", "🐠", "ปลาการ์ตูน", "Clownfish", "小丑鱼", "เสียงคลื่นเบาๆ กล่อมทั้งวังบาดาลให้หลับสบาย", "soft wave sounds lulled the sea palace to sleep", "轻柔的海浪声哄着海底城堡入睡", "เสียงธรรมชาติช่วยให้ใจสงบเสมอ", "Nature's gentle sounds calm our hearts.", "大自然轻柔的声音总能安抚心灵。"], ["princess", "👸", "👸🎈🏰🌙", "เจ้าหญิงกับลูกโป่งความฝัน", "Princess's Dream Balloons", "公主的梦想气球", "ปล่อยลูกโป่งสีพาสเทลที่บรรจุคำอธิษฐานดีๆ", "released pastel balloons filled with kind wishes", "放飞装满美好愿望的彩色气球", "☁️", "คุณเมฆขาว", "Fluffy Cloud", "白云伯伯", "คุณเมฆเก็บคำอธิษฐานไว้เป็นดาวบนฟ้า", "Cloud turned every wish into a twinkling star", "白云伯伯把愿望变成了闪亮的星星", "ขอพรดีๆ ให้ตัวเองและทุกคนก่อนนอนนะ", "Make a sweet wish before you close your eyes.", "闭上眼睛前许一个美好的愿望吧。"], ["dino", "🦕", "🦕🌿🌈🌙", "บราคิโอซอรัสคอยาวเก็บดาว", "Long-Neck Dino Reaches the Stars", "长颈龙摘星星", "ยืดคอยาวช่วยเก็บผลไม้บนยอดไม้ให้เพื่อน", "stretched his long neck to pick high fruit", "伸长脖子帮朋友摘树顶的水果", "🦖", "ทีเร็กซ์น้อย", "Little T-Rex", "小霸王龙", "เพื่อนๆ ขอบคุณและนอนพิงคอยาวอย่างอบอุ่น", "friends thanked him and cuddled close to sleep", "朋友们感谢它并靠着它安心入睡", "จุดเด่นของเรามีไว้ช่วยเหลือผู้อื่น", "Our special gifts help others.", "我们的特长可以用来帮助别人。"], ["dino", "🦖", "🦖🌸🎵🌙", "ทีเร็กซ์น้อยผู้รักเสียงเพลง", "T-Rex Loves Lullabies", "爱听摇篮曲的小霸王龙", "แอบซ้อมร้องเพลงเบาๆ เพราะกลัวเสียงดังเกินไป", "practiced singing softly so he wouldn't roar", "练习轻声唱歌怕吓到大家", "🐦", "นกน้อยนักร้อง", "Songbird", "小歌鸟", "เสียงฮัมเพลงทุ้มนุ่มของทีเร็กซ์กล่อมป่าได้ทั้งป่า", "his gentle hum lulled the whole valley to sleep", "它温柔的哼唱哄睡了整片山谷", "คนตัวใหญ่ก็มีหัวใจที่อ่อนโยนได้", "Even the biggest friend has a gentle heart.", "大个子也能有一颗温柔的心。"], ["dino", "🦕", "🦕🥚✨🌙", "ไข่ไดโนเสาร์สีรุ้ง", "The Rainbow Dino Egg", "彩虹恐龙蛋", "ช่วยกันกกไข่ใบใหญ่ให้อบอุ่นตลอดคืน", "kept a big rainbow egg warm all night", "整晚一起守护温暖的彩虹蛋", "🐢", "เต่าโบราณ", "Wise Turtle", "智慧老龟", "ลูกไดโนเสาร์น้อยฟักออกมาพร้อมรอยยิ้มสดใส", "a smiling baby dino hatched at dawn", "一只微笑的小恐龙破壳而出", "ความอดทนรอคอยนำมาซึ่งสิ่งมหัศจรรย์", "Patience brings wonderful surprises.", "耐心的等待会带来奇迹。"], ["dino", "🦖", "🦖🚂🏞️🌙", "รถไฟไดโนเสาร์พาเที่ยวหุบเขา", "Dinosaur Valley Train", "恐龙山谷小火车", "ขับรถไฟไม้พาเพื่อนไดโนเสาร์ชมทุ่งดอกไม้", "drove a wooden train through Flower Valley", "开着木头小火车穿过花谷", "🦕", "สเตโกซอรัส", "Stegosaurus", "剑龙", "รถไฟจอดที่สถานีฝันดีพร้อมเสียงปู๊นๆ เบาๆ", "the train stopped softly at Dream Station", "小火车轻轻停在美梦车站", "การเดินทางกับเพื่อนสนุกที่สุดเลย", "Every trip is better with good friends.", "和朋友一起旅行最开心了。"], ["dino", "🦕", "🦕💧🛁🌙", "ไดโนเสาร์น้อยอาบน้ำฟองสบู่", "Dino's Bubble Bath", "小恐龙泡泡浴", "เล่นโคลนทั้งวันแล้วมาอาบน้ำฟองสบู่หอมๆ", "washed off mud in a big bubbly waterfall", "在香香的泡泡瀑布里洗得干干净净", "🦆", "เป็ดยางสีเหลือง", "Yellow Duck", "小黄鸭", "ตัวหอมสะอาดสดชื่นพร้อมใส่ชุดนอนลายดาว", "clean and fresh, Dino put on starry pajamas", "香喷喷的小恐龙换上星空睡衣", "อาบน้ำสะอาดก่อนนอนทำให้หลับสบาย", "A warm bath makes bedtime extra cozy.", "睡前洗个暖水澡睡得更香。"], ["dino", "🦖", "🦖🎨🖌️🌙", "ไดโนเสาร์จิตรกรแต้มสีท้องฟ้า", "Dino Paints the Sunset", "恐龙小画家画晚霞", "ใช้หางจุ่มสีส้มและม่วงวาดท้องฟ้ายามเย็น", "painted the evening sky with orange and purple", "用尾巴蘸着橙色和紫色画晚霞", "🦋", "ผีเสื้อสีทอง", "Gold Butterfly", "金蝴蝶", "ท้องฟ้าสวยจนสัตว์ทุกตัวยิ้มก่อนเข้านอน", "the painted sky made everyone smile", "美丽的晚霞让所有动物露出微笑", "ศิลปะทำให้โลกสดใสขึ้น", "Art makes the world brighter.", "艺术让世界变得更加明亮。"], ["dino", "🦕", "🦕🍪🥛🌙", "ไดโนเสาร์น้อยแบ่งคุกกี้ใบไม้", "Dino Shares Leaf Cookies", "小恐龙分享树叶饼干", "อบคุกกี้รูปใบไม้หอมกรุ่นให้เพื่อนทั้งหุบเขา", "baked crisp leaf cookies for the whole valley", "烤了香喷喷的树叶饼干分给大家", "🐿️", "กระรอกจิ๋ว", "Tiny Squirrel", "小花栗鼠", "ทุกคนกินคุกกี้กับนมอุ่นแล้วง่วงนอนพอดี", "warm milk and cookies made everyone sleepy", "温牛奶和饼干让大家有了睡意", "แบ่งปันของอร่อยให้กันยิ่งอร่อยขึ้น", "Treats taste sweeter when shared.", "分享美味会让食物更香甜。"], ["dino", "🦖", "🦖🔭⭐🌙", "ไดโนเสาร์ส่องกล้องดูดาว", "Stargazing Little Dino", "看星星的小恐龙", "ชวนเพื่อนส่องกล้องนับกลุ่มดาวบนฟ้า", "counted constellations through a telescope", "用望远镜数天上的星座", "🦉", "นกฮูกน้อย", "Little Owl", "小猫头鹰", "พบนกฮูกและกลุ่มดาวรูปไดโนเสาร์แสนน่ารัก", "they spotted a glowing dino-shaped star cluster", "它们发现了可爱的恐龙星座", "ความอยากรู้อยากเห็นทำให้เราได้เรียนรู้", "Curiosity helps us discover wonders.", "好奇心帮我们发现奇妙的世界。"], ["dino", "🦕", "🦕🧣🌧️🌙", "ไดโนเสาร์กับร่มใบบัว", "Dino's Lotus Umbrella", "恐龙的荷叶伞", "ถือใบบัวยักษ์บังฝนให้เพื่อนตัวเล็กๆ", "held a giant lotus leaf over tiny friends", "举着大荷叶为小动物遮雨", "🐸", "กบสีเขียว", "Green Frog", "小青蛙", "ฝนหยุดตกแล้วเกิดสายรุ้งพาดผ่านบ้านพอดี", "when rain stopped, a rainbow arched over home", "雨停后一道彩虹挂在家门上", "ช่วยเหลือเพื่อนในวันฝนตกคือสิ่งน่ารัก", "Helping on a rainy day warms every heart.", "在雨天帮助朋友最暖心了。"], ["dino", "🦖", "🦖🛏️💤🌙", "ไดโนเสาร์น้อยหาวแล้วนะ", "Sleepy Little Dino", "打哈欠的小恐龙", "วิ่งเล่นจนเหนื่อยแล้วเริ่มหาวหวอดๆ", "yawned wide after a big day of play", "玩了一整天打起了大大的哈欠", "🦕", "แม่ไดโนเสาร์", "Mama Dino", "恐龙妈妈", "แม่ไดโนเสาร์กอดลูกเบาๆ แล้วร้องเพลงกล่อม", "Mama Dino hugged him tight and sang softly", "恐龙妈妈轻轻抱着它唱摇篮曲", "เล่นเต็มที่แล้วก็ได้เวลาพักผ่อนนะ", "After a fun day, it is time to rest.", "开心玩了一天，该好好休息啦。"], ["space", "🚀", "🚀🌍⭐🌙", "จรวดน้อยบินไปทักทายดวงจันทร์", "Little Rocket Visits the Moon", "小火箭拜访月亮", "บินขึ้นฟ้าไปส่งการ์ดราตรีสวัสดิ์ให้คุณพระจันทร์", "flew up to deliver a goodnight card to the Moon", "飞上太空给月亮送晚安卡片", "🌙", "คุณพระจันทร์", "Mr. Moon", "月亮公公", "คุณพระจันทร์ยิ้มกว้างและส่องแสงนวลลงมา", "Mr. Moon smiled and shone a soft silver glow", "月亮公公笑着洒下温柔的银光", "การส่งความปรารถนาดีทำให้คนรับยิ้มได้", "Sending kind wishes makes others smile.", "送上祝福能让别人开心微笑。"], ["space", "⭐", "⭐☁️✨🌙", "ดาวดวงน้อยที่อยากส่องแสง", "The Little Star Who Tried", "努力发光的小星星", "พยายามกะพริบแสงแม้จะเป็นดาวดวงเล็กที่สุด", "tried her best to twinkle even though she was small", "虽然最小却努力闪烁光芒", "☄️", "ดาวหางใจดี", "Kind Comet", "善良彗星", "แสงเล็กๆ ของดาวน้อยกลายเป็นดาวนำทางที่สวยงาม", "her gentle twinkle became a guiding light", "它温柔的微光变成了美丽的指路星", "ตัวเล็กก็ทำเรื่องยิ่งใหญ่ได้", "Even someone small can shine bright.", "小小个子也能发出大大的光芒。"], ["space", "👩‍🚀", "👩‍🚀🪐🚀🌙", "นักบินอวกาศน้อยกับวงแหวนดาวเสาร์", "Little Astronaut on Saturn's Rings", "小宇航员与土星环", "เล่นสไลเดอร์บนวงแหวนประกายเพชรของดาวเสาร์", "slid gently along Saturn's sparkling rings", "在闪闪发光的土星环上滑滑梯", "👽", "เอเลี่ยนสีเขียว", "Friendly Alien", "友善外星人", "ทั้งสองโบกมือลาแล้วกลับยานอวกาศไปนอน", "they waved goodnight and drifted off to sleep", "它们挥手道晚安回到飞船入睡", "โลกและจักรวาลเต็มไปด้วยความอัศจรรย์", "The universe is full of gentle wonders.", "宇宙充满了温柔的奇迹。"], ["space", "🌙", "🌙🐑☁️🌙", "พระจันทร์เสี้ยวกับฝูงแกะเมฆ", "Crescent Moon and Cloud Sheep", "弯月亮与白云小羊", "นับแกะก้อนเมฆสีขาวที่กระโดดข้ามพระจันทร์", "counted fluffy cloud sheep jumping over the Moon", "数着跳过弯月亮的软绵绵白云羊", "🐑", "ลูกแกะปุยเมฆ", "Cloud Lamb", "云朵小羊", "นับถึงสิบดวงตาก็ค่อยๆ ปรือหลับฝันดี", "by ten sheep, sleepy eyes gently closed", "数到十只，困困的眼睛慢慢闭上了", "การหายใจช้าๆ ช่วยให้หลับสบายขึ้น", "Slow, calm breaths help us fall asleep.", "慢慢深呼吸能帮助我们安稳入睡。"], ["space", "☄️", "☄️🌈🌌🌙", "ดาวหางหางสายรุ้ง", "The Rainbow-Tailed Comet", "彩虹尾巴的彗星", "วาดเส้นสายรุ้งอ่อนๆ ข้ามฟ้ายามค่ำคืน", "painted soft pastel streaks across the night sky", "在夜空中划出柔和的彩虹光带", "⭐", "หมู่ดาวน้อย", "Little Stars", "星星们", "เด็กๆ ที่เงยหน้ามองฟ้าต่างยิ้มและหลับฝันดี", "children watching below smiled and slept soundly", "仰望星空的孩子们都笑着进入梦乡", "แบ่งปันความสวยงามให้โลกน่าอยู่", "Sharing beauty makes the world joyful.", "分享美好让世界更加迷人。"], ["space", "🪐", "🪐🎶🌌🌙", "คอนเสิร์ตดนตรีของดาวเคราะห์", "Planet Lullaby Concert", "行星摇篮曲音乐会", "ดาวแต่ละดวงดีดพิณและเป่าขลุ่ยเป็นเพลงกล่อม", "each planet played a soft lullaby note", "每颗行星都奏响轻柔的晚安音符", "🌍", "โลกสีฟ้า", "Blue Earth", "蓝色地球", "เพลงอวกาศอันแสนไพเราะโอบกอดโลกสีฟ้าไว้", "the gentle cosmic song wrapped Earth in peace", "轻柔的宇宙乐曲温柔地拥抱着地球", "ความสามัคคีสร้างเสียงดนตรีที่ไพเราะ", "Harmony creates the sweetest music.", "和谐齐心能奏出最美的乐章。"], ["space", "👽", "👽🧁🚀🌙", "เอเลี่ยนน้อยชิมเค้กสตาร์เบอร์รี่", "Little Alien's Starberry Cake", "小外星人的星莓蛋糕", "อบเค้กรูปดาวมาแบ่งนักบินอวกาศจากโลก", "baked star-shaped cake for Earth astronauts", "烤了星星蛋糕送给地球宇航员", "🚀", "กัปตันน้อย", "Little Captain", "小船长", "ทั้งสองกลายเป็นเพื่อนรักข้ามกาแล็กซี", "they became best friends across the galaxy", "它们成了跨越星系的好朋友", "แม้จะแตกต่างกันก็เป็นเพื่อนที่ดีต่อกันได้", "Being different makes friendship special.", "即使不一样也能成为好朋友。"], ["space", "🛸", "🛸🔦🌲🌙", "จานบินสีชมพูมาเยี่ยมสวนสนุก", "Pink UFO Visits the Park", "粉色飞碟游乐园", "แอบลงจอดดูม้าหมุนไฟระยิบระยับตอนกลางคืน", "landed quietly to admire the glowing carousel", "悄悄降落欣赏夜晚闪亮的旋转木马", "🎠", "ม้าหมุนไฟดาว", "Star Carousel", "星星木马", "จานบินโปรยละอองดาวอวยพรให้สวนสนุกหลับฝันดี", "the UFO sprinkled sleepy stardust over the park", "飞碟洒下星尘祝游乐园晚安", "ทุกสถานที่มีความงามในแบบของตัวเอง", "Every place has its own quiet magic.", "每个地方都有它独特的安静魔法。"], ["space", "🌌", "🌌🚂⭐🌙", "รถไฟทางช้างเผือก", "The Milky Way Express", "银河晚安特快车", "แล่นผ่านทะเลดาวเพื่อส่งความฝันดีให้เด็กทุกคน", "glided across the starry river delivering sweet dreams", "沿着星河行驶为孩子们送去美梦", "🐻", "นายสถานีหมี", "Bear Conductor", "熊熊列车长", "รถไฟส่งความฝันแสนหวานถึงหมอนใบอุ่นแล้ว", "sweet dreams arrived right on your cozy pillow", "甜蜜的梦已经送到暖暖的枕头边啦", "ความฝันดีรอเราอยู่ทุกค่ำคืน", "Sweet dreams wait for you every night.", "甜美的梦每晚都在等着你。"], ["space", "☀️", "☀️🌙🤝✨", "เมื่อพระอาทิตย์ส่งเวรให้พระจันทร์", "Sun Says Goodnight to Moon", "太阳公公和月亮交接班", "พระอาทิตย์เก็บแสงสีส้มแล้วส่งไม้ต่อให้พระจันทร์", "Sun tucked away the golden light and waved to Moon", "太阳收起金光向月亮挥手道别", "🌙", "คุณพระจันทร์", "Gentle Moon", "温柔月亮", "ท้องฟ้าเปลี่ยนเป็นสีน้ำเงินเข้มแสนสบายตา", "the sky turned calm twilight blue for rest", "天空变成舒缓的深蓝色进入夜晚", "กลางวันไว้เล่นสนุก กลางคืนไว้พักผ่อน", "Day is for play, night is for peaceful rest.", "白天尽情玩耍，夜晚安心休息。"], ["magic", "🧚", "🧚🌸✨🌙", "นางฟ้าดอกไม้กับละอองแสง", "Flower Fairy's Gentle Glow", "花仙子的星光粉", "แตะกลีบดอกไม้ให้หุบลงพักผ่อนยามค่ำคืน", "tucked every flower petal in for the night", "轻轻把每片花瓣盖好进入梦乡", "🐝", "ผึ้งน้อยง่วงนอน", "Sleepy Bee", "困困小蜜蜂", "ทั้งสวนดอกไม้หอมกรุ่นและหลับสนิท", "the whole garden slept peacefully until morning", "整座花园香甜地睡到天亮", "ทุกชีวิตต้องการการพักผ่อนที่เพียงพอ", "Every living thing needs cozy rest.", "每个小生命都需要充足的休息。"], ["magic", "🧙", "🧙‍♂️🪄🫧🌙", "พ่อมดน้อยกับคาถาฟองสบู่", "Little Wizard's Bubble Spell", "小巫师的泡泡魔法", "ฝึกเสกฟองสบู่ยักษ์ที่ลอยเป็นรูปหัวใจ", "practiced casting gentle heart-shaped bubbles", "练习变出温柔的心形大泡泡", "🦉", "นกฮูกขาว", "Snowy Owl", "雪白猫头鹰", "ฟองสบู่ลอยแตะหน้าต่างเป็นแสงสีรุ้งอ่อนๆ", "bubbles floated by with a soft rainbow sheen", "泡泡飘过窗边泛起柔和彩虹光", "ฝึกฝนด้วยความสนุกจะเก่งขึ้นเรื่อยๆ", "Practicing with joy makes magic happen.", "开心地练习就会越来越棒。"], ["magic", "🦄", "🦄💎🌈🌙", "ยูนิคอร์นน้อยกับเขาประกายดาว", "Baby Unicorn's Starry Horn", "小独角兽的星光角", "ใช้แสงจากเขาช่วยส่องทางให้ลูกกวางกลับบ้าน", "used his glowing horn to guide a lost fawn", "用发光的角照亮小鹿回家的路", "🦌", "ลูกกวางน้อย", "Little Fawn", "小梅花鹿", "ลูกกวางถึงบ้านอย่างปลอดภัยและกอดขอบคุณ", "the fawn arrived home safely with a warm hug", "小鹿安全到家给了它大大的拥抱", "ใช้พลังของเราทำความดีในทุกๆ วัน", "Use your light to help others every day.", "每天用自己的光芒去帮助别人。"], ["magic", "🪄", "🪄🧸✨🌙", "ไม้กายสิทธิ์ที่เสกได้แต่รอยยิ้ม", "The Wand of Smiles", "只会变微笑的魔杖", "เสกดอกไม้และเสียงหัวเราะให้ทุกคนที่เศร้าใจ", "turned frowns into bright giggles and flowers", "把难过变成灿烂的笑声和花朵", "🐶", "หมาป่าน้อยขี้เหงา", "Lonely Pup", "孤单小狼", "หมาป่าน้อยยิ้มกว้างและมีเพื่อนใหม่มากมาย", "the pup smiled wide with brand new friends", "小狼开心大笑交到了好多朋友", "รอยยิ้มคือเวทมนตร์ที่วิเศษที่สุด", "A smile is the finest magic of all.", "微笑是最神奇的魔法。"], ["magic", "🧚", "🧚🦷⭐🌙", "นางฟ้าฟันน้ำนมใจดี", "The Kind Tooth Fairy", "善良的牙仙子", "บินมาเก็บฟันน้ำนมที่แปรงสะอาดวิบวับ", "flew softly to visit children with clean shiny teeth", "悄悄飞来拜访认真刷牙的小朋友", "🪥", "แปรงสีฟันน้อย", "Little Toothbrush", "小牙刷", "นางฟ้าทิ้งประกายดาวและฝันดีไว้ใต้หมอน", "Fairy left sparkles and sweet dreams under the pillow", "牙仙子在枕头下留下星光和美梦", "แปรงฟันก่อนนอนทุกคืนฟันจะแข็งแรง", "Brushing teeth before bed keeps smiles bright.", "睡前认真刷牙，牙齿最健康。"], ["magic", "🐉", "🐉🔥🏮🌙", "มังกรน้อยพ่นประกายไฟอุ่นๆ", "Little Dragon's Cozy Spark", "小龙的温暖火花", "ช่วยจุดโคมไฟให้หมู่บ้านในคืนลมหนาว", "lit village lanterns with tiny gentle sparks", "用温柔的小火花点亮村庄的灯笼", "🦊", "จิ้งจอกน้อย", "Little Fox", "小狐狸", "ทั้งหมู่บ้านสว่างอุ่นและขอบคุณมังกรน้อย", "the cozy glowing village cheered for Little Dragon", "温暖明亮的村庄欢呼感谢小龙", "ความใจดีเปลี่ยนพลังให้เป็นสิ่งอบอุ่น", "Kindness turns strength into warmth.", "善良让力量变得温暖。"], ["magic", "🧜‍♀️", "🧜‍♀️✨🐚🌙", "นางเงือกน้อยกับหวีไข่มุก", "Mermaid's Pearl Comb", "小人鱼的珍珠梳", "ตามหาหวีไข่มุกที่หล่นลงไปในสวนปะการัง", "searched the coral garden for her pearl comb", "在珊瑚花园里寻找珍珠梳", "🦀", "ปูเสฉวน", "Hermit Crab", "寄居蟹", "ปูเสฉวนเก็บไว้คืนให้พร้อมรอยยิ้มน่ารัก", "Hermit Crab returned it with a happy smile", "寄居蟹微笑着把梳子还给了她", "ความซื่อสัตย์เป็นสมบัติที่งดงาม", "Honesty is a shining treasure.", "诚实是闪闪发光的宝藏。"], ["magic", "🧚", "🧚🍃💧🌙", "นางฟ้าน้ำค้างยามเช้า", "The Morning Dew Fairy", "晨露小仙女", "วางหยดน้ำค้างใสเหมือนเพชรบนใบไม้ทุกใบ", "placed crystal dewdrops gently on every leaf", "在每片叶子上轻轻放上晶莹的露珠", "🐞", "เต่าทองน้อย", "Little Ladybug", "小瓢虫", "ใบไม้เปล่งประกายสวยงามต้อนรับวันใหม่", "every leaf sparkled softly for a fresh new day", "树叶闪闪发光迎接美好的一天", "เรื่องเล็กๆ ที่ตั้งใจทำมีความหมายเสมอ", "Small thoughtful acts make big beauty.", "用心做的小事总能创造大美好。"], ["magic", "🧙", "🧙‍♀️🧹☁️🌙", "แม่มดน้อยกับไม้กวาดปุยเมฆ", "Little Witch's Cloud Broom", "小女巫的云朵扫帚", "ขี่ไม้กวาดนุ่มๆ กวาดก้อนเมฆฝนให้ฟ้าใส", "swept dark clouds away with her soft broom", "用软绵绵的扫帚把乌云扫开", "🐈‍⬛", "แมวดำตากลม", "Round-Eyed Cat", "圆眼黑猫", "ดวงดาวกลับมาส่องแสงเต็มท้องฟ้าอีกครั้ง", "bright stars shone across the clear night sky", "清澈的夜空再次布满闪亮星星", "ช่วยกันดูแลโลกให้สะอาดสดใส", "Helping tidy up makes everything shine.", "一起爱护环境让世界更清新。"], ["magic", "✨", "✨📖🛏️🌙", "ผ้าห่มวิเศษแห่งความฝัน", "The Magic Dream Blanket", "神奇美梦毯", "ผ้าห่มผืนนุ่มที่พาเด็กๆ เที่ยวในฝันแสนสนุก", "a soft quilt that carries kids to gentle dreamlands", "一条带孩子遨游美梦的柔软毯子", "🧸", "หมีน้อย", "Little Bear", "小熊玩偶", "แค่ห่มผ้าแล้วหลับตาก็พร้อมออกเดินทางในฝัน", "pull up the cozy blanket and drift into sweet dreams", "盖好暖暖的被子就能进入甜美梦乡", "ความอบอุ่นในบ้านคือเวทมนตร์ใกล้ตัว", "Home's warmth is the coziest magic.", "家的温暖是身边最棒的魔法。"], ["sea", "🐋", "🐋🌊🎵🌙", "วาฬสีน้ำเงินกับเพลงกล่อมทะเล", "Blue Whale's Ocean Lullaby", "蓝鲸的大海摇篮曲", "ร้องเพลงเสียงทุ้มนุ่มก้องไปทั่วท้องทะเล", "sang a deep gentle song across the ocean", "在大海里唱起深沉温柔的摇篮曲", "🐠", "ฝูงปลาสีรุ้ง", "Rainbow Fish", "彩虹鱼群", "ลูกปลาทุกตัวว่ายซุกปะการังแล้วหลับสบาย", "little fish nestled in the coral and fell asleep", "小鱼们钻进珊瑚窝安稳睡着了", "เสียงที่อ่อนโยนสร้างความสบายใจ", "A gentle voice brings calm and peace.", "温柔的声音能带来安心与平静。"], ["sea", "🐙", "🐙🎨🌊🌙", "ปลาหมึกน้อยแปดแขนช่วยเพื่อน", "Helpful Eight-Arm Octopus", "热心的八爪小章鱼", "ใช้แปดแขนช่วยเก็บเปลือกหอยและจัดบ้านให้เพื่อน", "used all eight arms to tidy the reef", "用八条手臂帮大家整理珊瑚家", "🦀", "ปูน้อย", "Little Crab", "小螃蟹", "บ้านปะการังสะอาดน่าอยู่และทุกคนปรบมือให้", "the tidy coral reef sparkled with happy cheers", "干净的珊瑚礁响起开心的掌声", "ช่วยงานบ้านทีละนิดสนุกกว่าที่คิด", "Helping tidy up can be lots of fun.", "帮忙整理其实很有趣呢。"], ["sea", "🐢", "🐢🌊⭐🌙", "เต่าทะเลน้อยว่ายตามแสงจันทร์", "Baby Sea Turtle Follows the Moon", "跟着月光游的小海龟", "เดินจากหาดทรายลงสู่ทะเลกว้างตามแสงจันทร์", "followed the silver moonlight down to the sea", "跟着银色月光从沙滩游向大海", "⭐", "ปลาดาวสีส้ม", "Orange Starfish", "橙色海星", "เต่าทะเลว่ายน้ำอย่างมีความสุขในบ้านหลังใหม่", "Little Turtle swam happily in his wide ocean home", "小海龟在宽广的新家里开心畅游", "ก้าวแรกอาจตื่นเต้นแต่ก็น่าภูมิใจ", "The first brave step is something to be proud of.", "勇敢的第一步最值得骄傲。"], ["sea", "🐠", "🐠🫧🌈🌙", "ปลาการ์ตูนกับบ้านดอกไม้ทะเล", "Clownfish's Cozy Sea Anemone", "小丑鱼的海葵小屋", "ชวนเพื่อนมาเล่นซ่อนหาในสวนปะการังสีสวย", "played gentle hide-and-seek in the coral garden", "在彩色珊瑚花园里玩捉迷藏", "🐡", "ปลาปักเป้าน้อย", "Little Pufferfish", "小河豚", "เล่นเสร็จก็กลับบ้านดอกไม้ทะเลอุ่นๆ", "after play, he cuddled into his soft sea home", "玩完后回到软软的海葵小屋休息", "บ้านของเราคือที่ที่อบอุ่นปลอดภัยที่สุด", "Home is the warmest, safest place.", "家是最温暖最安全的地方。"], ["sea", "🦭", "🦭🧊🎵🌙", "แมวน้ำน้อยตบมือเป็นจังหวะ", "Clapping Little Seal", "爱拍手的小海豹", "ตบครีบเป็นจังหวะเพลงให้เพื่อนๆ เต้นรำ", "clapped a cheerful rhythm for ocean friends", "拍着鳍为海洋朋友打节拍", "🐧", "เพนกวินน้อย", "Little Penguin", "小企鹅", "ทุกคนหัวเราะคิกคักก่อนนอนบนก้อนน้ำแข็งนุ่มๆ", "everyone giggled before napping under the aurora", "大家笑嘻嘻地在极光下进入梦乡", "เสียงหัวเราะทำให้ทุกวันสดใส", "Laughter makes every day bright.", "笑声让每一天都充满阳光。"], ["sea", "🐚", "🐚💎🌊🌙", "หอยมุกน้อยผู้ใจเย็น", "The Patient Little Oyster", "耐心的小珍珠贝", "ค่อยๆ ดูแลเม็ดทรายเล็กๆ จนกลายเป็นไข่มุกสีชมพู", "cared gently for a tiny grain until it became a pearl", "细心呵护一粒小沙子变成粉色珍珠", "🦐", "กุ้งน้อย", "Little Shrimp", "小虾米", "ไข่มุกเปล่งแสงนวลเหมือนดวงจันทร์ใต้ทะเล", "the pink pearl glowed like an underwater moon", "粉珍珠像海底月亮一样发出柔和光芒", "ความอดทนเปลี่ยนเรื่องเล็กให้เป็นสิ่งล้ำค่า", "Patience turns tiny things into treasures.", "耐心能把平凡变成珍宝。"], ["sea", "🦀", "🦀🏖️🏰🌙", "ปูน้อยนักสร้างปราสาททราย", "Crab's Sandcastle", "爱建沙堡的小螃蟹", "สร้างปราสาททรายสวยงามริมชายหาด", "built a lovely sandcastle by the shore", "在海边建了一座漂亮的沙堡", "🐦", "นกนางนวล", "Seagull", "海鸥", "เมื่อคลื่นซัดไป ปูน้อยยิ้มเพราะพรุ่งนี้สร้างใหม่ได้", "when waves washed it away, Crab smiled for tomorrow", "海浪冲走沙堡时小螃蟹笑着说明天再建", "ไม่เป็นไรถ้าต้องเริ่มใหม่ เราทำได้ดีขึ้นเสมอ", "It is okay to start again and build anew.", "重新开始没关系，明天会做得更好。"], ["sea", "🐧", "🐧❄️🛷🌙", "เพนกวินน้อยไถลพุงบนหิมะ", "Penguin's Belly Slide", "小企鹅滑雪梯", "ชวนเพื่อนสไลด์พุงลงเนินหิมะสีขาว", "slid happily on his tummy down a snowy hill", "开心地挺着肚子滑下白雪山坡", "🐻‍❄️", "หมีขั้วโลกน้อย", "Polar Bear Cub", "小北极熊", "ทั้งสองนอนดูแสงเหนือสีเขียวม่วงบนท้องฟ้า", "they watched glowing green northern lights together", "它们一起仰望绿紫色的极光", "เพื่อนที่ใจดีทำให้ทุกฤดูอบอุ่น", "Kind friends warm even snowy days.", "善良的朋友让雪天也很温暖。"], ["sea", "🐬", "🐬🌈🫧🌙", "โลมาน้อยกระโดดข้ามคลื่นสีเงิน", "Dolphin's Silver Wave Jump", "跳过银色海浪的小海豚", "กระโดดเล่นกับฟองคลื่นใต้แสงดาว", "leaped playfully through sparkling starlit waves", "在星光闪闪的海浪间开心跳跃", "🐳", "แม่วาฬใจดี", "Kind Mama Whale", "温柔鲸鱼妈妈", "โลมาน้อยว่ายช้าลงและหลับไปพร้อมคลื่นเบาๆ", "Little Dolphin drifted to sleep on gentle swells", "小海豚随着轻柔海浪安心睡着", "สนุกได้เต็มที่แล้วรู้จักผ่อนคลายนะ", "Play joyfully, then relax softly.", "尽情玩耍后要学会放松休息。"], ["sea", "⭐", "⭐🌊💤🌙", "ปลาดาวห้าแฉกบนหมอนทรายนุ่ม", "Starfish on a Soft Sand Pillow", "软沙枕头上的海星", "นอนมองแสงดาวบนฟ้าสะท้อนลงผิวน้ำ", "gazed up at sky stars reflecting on the water", "仰望倒映在水面上的点点星光", "🐠", "ปลาสีทอง", "Golden Fish", "金鱼", "ปลาดาวยิ้มเหมือนได้กอดดาวจากท้องฟ้า", "Starfish smiled as the water rocked him gently", "海星微笑着在水波轻摇中入睡", "ความสุขง่ายๆ อยู่รอบตัวเราเสมอ", "Simple happiness is always around us.", "简单的幸福一直就在我们身边。"], ["adventure", "🚂", "🚂🌄🔔🌙", "รถไฟไอน้ำสีแดงสู่ยอดเขา", "The Little Red Steam Train", "爬山小红蒸汽火车", "ค่อยๆ วิ่งขึ้นเนินสูงพร้อมร้องว่า ฉันทำได้!", "chugged up the tall hill saying I can do it!", "一边爬坡一边喊着“我能行！”", "🐦", "นกสีฟ้า", "Bluebird", "蓝知更鸟", "รถไฟน้อยไปถึงยอดเขาและส่งของขวัญครบทุกบ้าน", "Red Train reached the top and delivered every gift", "小红火车到达山顶送完了所有礼物", "เชื่อมั่นในตัวเองแล้วเราจะทำสำเร็จ", "Believe in yourself and you can do it.", "相信自己就一定能做到。"], ["adventure", "⛵", "⛵🏝️🌅🌙", "เรือใบกระดาษออกเดินทาง", "The Little Paper Boat", "小纸船的旅行", "ล่องไปตามลำธารใสชมดอกไม้สองฝั่ง", "sailed down a clear brook past blooming banks", "顺着清澈小溪欣赏两岸花朵", "🐸", "กบใบไม้", "Leaf Frog", "树叶蛙", "เรือกระดาษจอดพักที่อ่าวสงบใต้แสงจันทร์", "the paper boat anchored in a calm moonlit bay", "小纸船停泊在宁静的月光湾", "การผจญภัยเล็กๆ ก็เติมเต็มหัวใจได้", "Even a tiny journey fills the heart with wonder.", "小小的旅行也能装满大大的惊喜。"], ["adventure", "🎈", "🎈☁️🌈🌙", "บอลลูนลมร้อนสีรุ้ง", "The Rainbow Hot Air Balloon", "彩虹热气球", "ลอยขึ้นเหนือหมู่บ้านชมสวนสนุกจากมุมสูง", "floated gently above the park and village", "缓缓升上天空俯瞰游乐园和村庄", "🐦", "นกพิราบขาว", "White Dove", "白鸽", "บอลลูนลงจอดนุ่มนวลที่สนามหญ้าก่อนค่ำ", "the balloon landed softly on the grass at dusk", "热气球在傍晚轻轻降落在草地上", "มองโลกจากมุมใหม่ๆ ทำให้เห็นความงามมากขึ้น", "A new view shows us fresh beauty.", "换个角度看世界会发现更多美好。"], ["adventure", "🚒", "🚒💧🐱🌙", "รถดับเพลิงน้อยช่วยลูกแมว", "Little Fire Truck Saves Kitty", "小消防车救小猫", "รีบวิ่งเปิดหวอไปช่วยลูกแมวที่ติดบนต้นไม้", "raced gently to help a kitten stuck in a tree", "赶去救爬到树上下不来的小猫", "🐱", "ลูกแมวส้ม", "Orange Kitty", "小橘猫", "ลูกแมวลงมาอย่างปลอดภัยและหอมแก้มขอบคุณ", "Kitty climbed safely down with a happy purr", "小猫安全下来呼噜呼噜表示感谢", "กล้าหาญและพร้อมช่วยเหลือคนอื่นเป็นสิ่งน่ารัก", "Being brave and helpful is wonderful.", "勇敢乐于助人真棒。"], ["adventure", "✈️", "✈️☁️⭐🌙", "เครื่องบินน้อยปีกสีฟ้า", "Little Blue Airplane", "蓝翅膀小飞机", "บินส่งจดหมายรักจากคุณตาถึงหลานสาว", "flew a loving letter from Grandpa across the clouds", "飞越云层送去爷爷充满爱的信", "☁️", "ก้อนเมฆยิ้ม", "Smiling Cloud", "微笑白云", "จดหมายถึงมือหลานพร้อมอ้อมกอดแสนอบอุ่น", "the letter arrived with a warm bedtime hug", "信件顺利送达带来温暖的拥抱", "คำบอกรักส่งถึงกันได้เสมอแม้ห่างไกล", "Love always finds its way to you.", "爱意总能跨越距离来到你身边。"], ["adventure", "🚲", "🚲🌻🏡🌙", "จักรยานสีเหลืองปั่นไปบ้านคุณยาย", "Yellow Bike to Grandma's House", "骑黄色小车去外婆家", "ปั่นจักรยานผ่านทุ่งทานตะวันไปกินขนมฝีมือคุณยาย", "pedaled past sunflowers to Grandma's cozy home", "骑过向日葵田去外婆家吃点心", "🐶", "เจ้าตูบแสนรู้", "Happy Dog", "聪明小狗", "คุณยายต้อนรับด้วยกอดอุ่นๆ และนมอุ่นหนึ่งแก้ว", "Grandma welcomed them with hugs and warm milk", "外婆用拥抱和温牛奶迎接大家", "เวลากับครอบครัวคือเวลาที่มีค่าที่สุด", "Family time is the sweetest treasure.", "和家人在一起的时光最珍贵。"], ["adventure", "🧭", "🧭🗺️💎🌙", "เข็มทิศน้อยกับสมบัติแห่งรอยยิ้ม", "Compass to the Smile Treasure", "寻找微笑宝藏的指南针", "เดินตามแผนที่ลับเพื่อค้นหาหีบสมบัติในสวน", "followed a secret map to find a garden treasure", "跟着藏宝图寻找花园里的宝箱", "🐰", "กระต่ายนักสำรวจ", "Explorer Bunny", "探险小兔", "เปิดหีบออกมาเจอกระจกที่สะท้อนรอยยิ้มของตัวเอง", "inside was a mirror reflecting their own bright smile", "打开宝箱里面是映出自己笑脸的镜子", "สมบัติล้ำค่าที่สุดอยู่ในตัวเราเอง", "The greatest treasure is right inside you.", "最珍贵的宝藏就在我们自己心里。"], ["adventure", "🏕️", "🏕️🔥🌌🌙", "คืนตั้งแคมป์ใต้ต้นสน", "Cozy Pine Tree Campout", "松树下的露营之夜", "กางเต็นท์เล็กๆ ปิ้งมาร์ชเมลโลว์และฟังเสียงจักจั่น", "pitched a cozy tent and toasted sweet marshmallows", "搭起小帐篷烤棉花糖听虫鸣", "🦊", "ลูกจิ้งจอก", "Little Fox", "小狐狸", "นอนในถุงนอนอุ่นๆ มองดาวผ่านหน้าต่างเต็นท์", "snuggled in warm sleeping bags under the stars", "钻进暖暖的睡袋透过帐篷看星星", "ธรรมชาติเป็นห้องนอนที่แสนอบอุ่น", "Nature is full of cozy peace.", "大自然充满了温暖与宁静。"], ["adventure", "🎡", "🎡✨🎶🌙", "ชิงช้าสวรรค์หมุนช้าๆ ยามค่ำ", "The Sleepy Ferris Wheel", "夜晚慢慢转的摩天轮", "หมุนช้าๆ เปิดไฟสีทองกล่อมสวนสนุกทั้งสวน", "turned slowly with warm golden lights at bedtime", "亮着温暖金光慢慢转动哄游乐园入睡", "🧸", "ตุ๊กตาหมี", "Teddy", "泰迪熊", "ไฟค่อยๆ หรี่ลงทีละดวงจนทั้งสวนหลับฝันดี", "lights dimmed one by one into a peaceful night", "灯光一盏盏暗下，游乐园进入梦乡", "ทุกอย่างค่อยๆ ช้าลงเมื่อถึงเวลานอน", "Everything slows down gently at bedtime.", "到了睡前，一切都慢慢安静下来。"], ["adventure", "🚌", "🚌🌈🏫🌙", "รถโรงเรียนสีเหลืองกับเพื่อนใหม่", "Yellow School Bus of Friends", "黄色校车与新朋友", "รับส่งเด็กๆ ด้วยรอยยิ้มและเพลงสนุกทุกเช้า", "carried happy kids with cheerful songs each day", "每天伴着歌声和笑脸接送小朋友", "👧", "เพื่อนใหม่ใจดี", "Kind New Friend", "友善新朋友", "กลับถึงบ้านพร้อมเรื่องราวดีๆ มาเล่าให้คุณแม่ฟัง", "returned home with happy stories to share with Mom", "回到家把开心的故事讲给妈妈听", "ทุกวันใหม่มีเรื่องดีๆ รอเราอยู่เสมอ", "Every new day holds happy surprises.", "崭新的每一天都有美好在等你。"], ["forest", "🌳", "🌳🦉✨🌙", "ต้นไม้ยักษ์ผู้เล่าเรื่อง", "The Storytelling Oak Tree", "会讲故事的大橡树", "กิ่งใบพัดไหวเบาๆ เป็นเสียงนิทานก่อนนอน", "rustled its leaves softly to tell bedtime tales", "树叶沙沙响着讲起睡前故事", "🐿️", "ครอบครัวกระรอก", "Squirrel Family", "松鼠一家", "ลูกกระรอกทุกตัวซุกโพรงไม้หลับตาพริ้ม", "baby squirrels curled up cozy in the warm trunk", "小松鼠们蜷缩在暖暖的树洞里入睡", "ผู้ใหญ่ใจดีมีเรื่องราวดีๆ ให้เราเรียนรู้เสมอ", "Wise elders have warm stories to share.", "长辈总有温暖的故事教给我们。"], ["forest", "🍄", "🍄🧚💡🌙", "หมู่บ้านเห็ดเรืองแสง", "The Glowing Mushroom Village", "发光蘑菇村", "เห็ดสีชมพูและฟ้าส่องแสงนวลเหมือนโคมไฟข้างเตียง", "pink and blue mushrooms glowed like soft nightlights", "粉红和蓝色的蘑菇像小夜灯一样发亮", "🐌", "หอยทากน้อย", "Little Snail", "小蜗牛", "หอยทากเดินกลับบ้านเปลือกหอยอย่างปลอดภัย", "Little Snail crawled safely into his cozy shell", "小蜗牛安心地回到温暖的贝壳家", "แสงไฟดวงเล็กก็ช่วยให้รู้สึกปลอดภัยได้", "Even a small nightlight brings comfort.", "小小一盏夜灯就能带来满满安全感。"], ["forest", "🦌", "🦌🌸💧🌙", "ลูกกวางน้อยกับลำธารใส", "Little Fawn's Clear Stream", "小鹿与清澈小溪", "ก้มดื่มน้ำใสแล้วเห็นเงาเมฆและดาวในน้ำ", "drank clear water and saw stars dancing on it", "喝着清泉看见水面上闪烁的星星", "🦋", "ผีเสื้อขาว", "White Butterfly", "白蝴蝶", "ลูกกวางเดินกลับไปนอนข้างแม่กวางอย่างอบอุ่น", "Fawn walked back to snuggle beside Mama Deer", "小鹿回到鹿妈妈身边暖暖地依偎着", "ความสงบอยู่ตรงหน้าเมื่อเราหยุดมอง", "Peace appears when we pause and look.", "停下脚步细看，宁静就在眼前。"], ["forest", "🌻", "🌻☀️🌙✨", "ดอกทานตะวันที่เฝ้ารอพรุ่งนี้", "Sunflower Waits for Tomorrow", "期待明天的向日葵", "หันหน้าตามแดดทั้งวันแล้วก้มหัวนอนพักตอนค่ำ", "bowed her golden head to rest after a sunny day", "晒了一整天太阳后低下头休息", "🐝", "ผึ้งน้อย", "Little Bee", "小蜜蜂", "ดอกทานตะวันหลับฝันดีรอรับแดดอุ่นในเช้าวันใหม่", "Sunflower slept soundly ready for morning sun", "向日葵安稳入睡等待明天的阳光", "นอนหลับให้เต็มอิ่มเพื่อตื่นมาสดใสพรุ่งนี้", "Good sleep brings bright energy tomorrow.", "睡个好觉明天才会精力充沛。"], ["forest", "🦔", "🦔🍎🍂🌙", "เม่นน้อยเก็บแอปเปิลแดง", "Hedgehog's Red Apples", "小刺猬收红苹果", "เก็บแอปเปิลสุกหวานมาทำพายหอมๆ ให้เพื่อน", "gathered sweet red apples for warm pie", "收集甜红苹果烤香喷喷的苹果派", "🐰", "กระต่ายน้อย", "Little Bunny", "小兔子", "กลิ่นพายแอปเปิลอบอวลไปทั่วป่าในคืนเย็นสบาย", "sweet apple pie scent warmed the whole woods", "苹果派的香气温暖了整片森林", "ความขยันและความมีน้ำใจน่ารักที่สุด", "Working happily and sharing is so sweet.", "勤劳又大方最惹人喜爱。"], ["forest", "🦋", "🦋🌷🌈🌙", "ผีเสื้อน้อยกับปีกสีใหม่", "Butterfly's New Wings", "蝴蝶的新翅膀", "รอคอยอย่างอดทนในดักแด้จนกางปีกสีรุ้งได้", "waited patiently inside her cocoon to bloom", "在茧里耐心等待终于展开彩虹翅膀", "🐞", "เต่าทอง", "Ladybug", "瓢虫", "ผีเสื้อบินทักทายดอกไม้แล้วเกาะกลีบกุหลาบหลับฝันดี", "she danced among flowers then slept on a rose petal", "它和花朵打完招呼便在玫瑰瓣上入睡", "การเติบโตต้องใช้เวลาและสวยงามเสมอ", "Growing takes time and is always beautiful.", "成长需要时间，而且总是很美。"], ["forest", "🐿️", "🐿️🌰🏡🌙", "กระรอกน้อยกับลูกโอ๊คใบโปรด", "Squirrel's Favorite Acorn", "小松鼠最爱的橡果", "แบ่งลูกโอ๊คที่สะสมไว้ให้เพื่อนที่หิวในวันหนาว", "shared his saved acorns on a chilly day", "在冷天把珍藏的橡果分给朋友", "🐦", "นกโรบิน", "Little Robin", "知更鸟", "ทั้งสองอิ่มท้องและนอนอุ่นในโพรงไม้เดียวกัน", "both slept warm and full in the cozy oak tree", "它们吃得饱饱地在树洞里暖暖入睡", "มีน้ำใจแบ่งปัน โลกนี้ก็จะอบอุ่นขึ้น", "Generosity makes the world feel warm.", "慷慨分享让世界充满温暖。"], ["forest", "🐸", "🐸🪷🎶🌙", "วงดนตรีบึงบัว", "The Lotus Pond Band", "荷花池音乐队", "กบ จิ้งหรีด และลมไผ่ร่วมกันเล่นเพลงกล่อม", "Frog, Cricket, and Breeze played a gentle lullaby", "青蛙、蟋蟀和微风合奏晚安曲", "🦗", "จิ้งหรีดน้อย", "Little Cricket", "小蟋蟀", "เสียงเพลงธรรมชาติกล่อมทั้งป่าให้หลับตาพริ้ม", "nature's band lulled the entire forest to sleep", "大自然的乐队哄睡了整片森林", "ฟังเสียงเบาๆ รอบตัวจะพบความสุขสงบ", "Listen softly and feel the calm around you.", "静静聆听身边轻柔的声音会很安心。"], ["forest", "🌈", "🌈🌧️🌲🌙", "สะพานสายรุ้งหลังฝนซา", "Rainbow Bridge After Rain", "雨后的彩虹桥", "ฝนเม็ดเล็กๆ รดน้ำต้นไม้จนเขียวสดชื่น", "gentle rain watered all the thirsty trees", "细雨滋润了所有口渴的大树", "🦌", "กวางน้อย", "Little Deer", "小鹿", "หลังฝนตกมีสายรุ้งโค้งสวยทอดข้ามยอดไม้", "after the rain, a bright rainbow arched the trees", "雨后一道美丽的彩虹挂在树梢", "หลังวันฝนตกจะมีฟ้าใสเสมอ", "After every rain comes a bright sky.", "风雨过后总会有晴朗的天空。"], ["forest", "🔥", "🔥🌿✨🌙", "หิ่งห้อยตัวน้อยกับโคมไฟจิ๋ว", "Tiny Firefly's Lantern", "小萤火虫的迷你灯笼", "บินส่องแสงระยิบระยับเหมือนดาวบนพื้นดิน", "danced with a tiny glow like stars on earth", "像地上的星星一样闪着微光飞舞", "🐰", "ลูกกระต่าย", "Baby Bunny", "小兔宝宝", "ลูกกระต่ายมองแสงหิ่งห้อยจนผล็อยหลับไป", "Baby Bunny watched the soft glow and fell asleep", "小兔看着柔和的微光慢慢睡着了", "แสงสว่างเล็กๆ ในตัวเรามีค่าเสมอ", "Your little light always matters.", "每个人身上的微光都很珍贵。"], ["sweet", "🧁", "🧁🍓✨🌙", "คัพเค้กสตรอว์เบอร์รี่ยิ้มหวาน", "The Smiling Strawberry Cupcake", "微笑草莓纸杯蛋糕", "อยากให้เด็กๆ ยิ้มกว้างเมื่อเปิดเตาอบ", "wished to bring big smiles from the cozy oven", "想让小朋友打开烤箱时开心微笑", "🍪", "คุกกี้ช็อกโกแลต", "Choco Cookie", "巧克力饼干", "กลิ่นหอมวานิลลาลอยอบอวลทั่วครัวแสนอบอุ่น", "warm vanilla aroma filled the cozy kitchen", "香甜的香草味飘满了温暖的厨房", "ทำทุกอย่างด้วยความรักจะออกมาดีเสมอ", "Anything made with love turns out sweet.", "用爱做出来的东西总是特别甜。"], ["sweet", "🍪", "🍪🥛🏡🌙", "คุกกี้นมอุ่นก่อนเข้านอน", "Warm Milk and Cookie", "睡前温牛奶与饼干", "คุกกี้เนยหอมกับแก้วน้อยนมอุ่นเป็นเพื่อนคู่ซี้", "butter cookie and warm milk were best bedtime pals", "黄油饼干和温牛奶是最好的睡前伙伴", "🥛", "แก้วนมอุ่น", "Warm Milk", "温牛奶", "เด็กน้อยดื่มนมอุ่นแล้วรู้สึกสบายท้องพร้อมนอน", "a sip of warm milk made bedtime cozy and calm", "喝一口温牛奶暖暖的好舒服", "ดูแลร่างกายให้อุ่นสบายก่อนเข้านอน", "Keep your tummy warm and cozy at bedtime.", "睡前让身体暖暖的会睡得更香。"], ["sweet", "🍓", "🍓🥞🍯🌙", "แพนเค้กน้ำผึ้งของหมีน้อย", "Little Bear's Honey Pancakes", "小熊的蜂蜜松饼", "ทำแพนเค้กนุ่มๆ ราดน้ำผึ้งให้คุณแม่ในเช้าวันอาทิตย์", "made fluffy honey pancakes as a surprise for Mom", "做松软的蜂蜜松饼给妈妈一个惊喜", "🍯", "คุณโหลน้ำผึ้ง", "Honey Jar", "蜂蜜罐", "คุณแม่ยิ้มกว้างและกอดหมีน้อยแน่นๆ", "Mom smiled bright and gave Bear a big warm hug", "妈妈灿烂地笑着紧紧抱住小熊", "ทำสิ่งเล็กๆ ให้คนที่รักคือความสุขใจ", "Small surprises for loved ones bring big joy.", "给爱的人准备小惊喜最暖心。"], ["sweet", "🍦", "🍦🌈❄️🌙", "ไอศกรีมสายรุ้งไม่ละลาย", "The Never-Melting Rainbow Cone", "不会融化的彩虹冰淇淋", "รถไอศกรีมวิเศษแจกไอศกรีมรสดวงดาวในฝัน", "served starry dream cones to happy children", "给孩子们分发星空美梦冰淇淋", "🍒", "เชอร์รี่แดง", "Red Cherry", "红樱桃", "รสหวานละมุนพาทุกคนลอยเข้าสู่ความฝันสีพาสเทล", "sweet pastel flavors floated everyone to dreamland", "香甜的味道带大家飘进彩色梦乡", "ความฝันดีหอมหวานเหมือนไอศกรีมคำโปรด", "Sweet dreams are as lovely as a favorite treat.", "美梦就像最爱的甜点一样香甜。"], ["sweet", "🍞", "🍞🧈☀️🌙", "ขนมปังนุ่มฟูเหมือนหมอน", "Bread Soft as a Pillow", "像枕头一样软的面包", "คุณขนมปังอบใหม่ฟูนุ่มจนใครๆ ก็อยากกอด", "freshly baked bread puffed up soft as a cloud", "刚出炉的面包蓬松得像云朵一样软", "🥐", "ครัวซองต์น้อย", "Little Croissant", "小牛角包", "ร้านเบเกอรี่ปิดไฟแล้วพักผ่อนอย่างมีความสุข", "the cozy bakery turned off its lights to rest", "温暖的面包店关上灯安心休息", "พักผ่อนให้ฟูนุ่มเต็มพลังเหมือนขนมปังอุ่นๆ", "Rest softly and wake up fresh and warm.", "软软地睡一觉，醒来元气满满。"], ["sweet", "🍉", "🍉🌞🏖️🌙", "แตงโมหวานฉ่ำแบ่งกันกิน", "Sweet Watermelon Picnic", "香甜西瓜野餐", "หั่นแตงโมสีแดงฉ่ำแบ่งเพื่อนสัตว์ในวันอากาศร้อน", "shared juicy red watermelon slices on a sunny day", "在晴天把清甜的西瓜分给小动物们", "🐜", "มดน้อยขยัน", "Busy Ant", "勤劳小蚂蚁", "ทุกคนกินแตงโมเย็นชื่นใจแล้วนอนพักใต้ร่มไม้", "everyone enjoyed cool slices and napped in the shade", "大家吃着甜西瓜在树荫下乘凉小睡", "แบ่งปันความสดชื่นให้กันและกัน", "Sharing refreshes everyone's heart.", "互相分享让每个人都心旷神怡。"], ["sweet", "🍩", "🍩🎀✨🌙", "โดนัทเกล็ดน้ำตาลดวงดาว", "Star-Sprinkle Donut", "星光糖霜甜甜圈", "โรยเกล็ดน้ำตาลสีทองรูปดาวบนโดนัทนุ่ม", "sprinkled tiny golden star sugar on soft donuts", "在软软的甜甜圈上撒满金色星星糖", "🧁", "มัฟฟินน้อย", "Little Muffin", "小玛芬", "กล่องขนมสวยเหมือนท้องฟ้ายามค่ำคืน", "the pastry box sparkled like a cozy night sky", "点心盒像夜晚的星空一样闪亮", "ใส่ใจรายละเอียดเล็กๆ จะได้ผลงานที่งดงาม", "Little caring touches make things shine.", "用心点缀小细节会让作品闪闪发光。"], ["sweet", "🍎", "🍎🥧👵🌙", "พายแอปเปิลสูตรคุณยาย", "Grandma's Apple Pie", "外婆的苹果派", "ช่วยคุณยายปอกแอปเปิลและโรยอบเชยหอมๆ", "helped Grandma sprinkle sweet cinnamon on pie", "帮外婆在苹果派上撒香甜肉桂粉", "🐱", "แมวอ้วนข้างเตา", "Kitchen Cat", "厨房小胖猫", "ทั้งบ้านอบอวลไปด้วยความรักและกลิ่นพายอุ่นๆ", "the whole house smelled of love and warm pie", "整座屋子飘满爱意和苹果派的香味", "ช่วยคุณพ่อคุณแม่ทำอาหารสนุกและอบอุ่นใจ", "Cooking with family fills the home with love.", "和家人一起做饭让家充满爱。"], ["sweet", "🍵", "🍵🌼🫖🌙", "น้ำชาดอกคาโมมายล์แสนสบาย", "Cozy Chamomile Tea", "舒缓洋甘菊茶", "ชงชาดอกไม้สีเหลืองหอมอ่อนๆ กล่อมก่อนนอน", "brewed gentle golden flower tea for bedtime", "泡了一壶清香的金色洋甘菊晚安茶", "🐻", "คุณหมีพ่อครัว", "Chef Bear", "熊熊大厨", "กลิ่นดอกไม้อ่อนๆ ช่วยให้เปลือกตาหนักและหลับสบาย", "soft floral aroma gently closed sleepy eyelids", "淡淡的花香让困困的眼皮轻轻合上", "ความอ่อนโยนทำให้จิตใจผ่อนคลาย", "Gentleness relaxes both body and mind.", "温柔能让身心都放松下来。"], ["sweet", "🍫", "🍫☕❄️🌙", "โกโก้อุ่นกับมาร์ชเมลโลว์ลอยฟ้า", "Hot Cocoa and Cloud Marshmallows", "热可可与云朵棉花糖", "มาร์ชเมลโลว์สีขาวลอยนุ่มเหมือนก้อนเมฆในแก้วโกโก้", "fluffy marshmallows floated like clouds in warm cocoa", "软绵绵的棉花糖像云朵飘在热可可里", "⛄", "ตุ๊กตาหิมะ", "Little Snowman", "小雪人", "จิบโกโก้อุ่นๆ แล้วซุกผ้าห่มหลับฝันดีทั้งคืน", "a warm cozy sip led straight to sweet dreams", "喝口暖暖的可可钻进被窝做好梦", "ความอบอุ่นเล็กๆ ทำให้คืนนี้พิเศษที่สุด", "Little warm moments make nights special.", "小小的温暖时刻让夜晚格外美好。"], ["dream", "🌙", "🌙🛏️⭐💤", "ราตรีสวัสดิ์นะ ตุ๊กตาทุกตัว", "Goodnight, Little Toys", "晚安，所有小玩具", "เดินบอกราตรีสวัสดิ์ตุ๊กตา รถไฟ และหนังสือทุกเล่ม", "said goodnight to every teddy, train, and book", "向每个玩偶、小火车和绘本说晚安", "🧸", "ตุ๊กตาหมี", "Teddy Bear", "泰迪熊", "ของเล่นทุกชิ้นยิ้มและกระซิบว่า พรุ่งนี้มาเล่นกันใหม่นะ", "every toy whispered, Let's play again tomorrow!", "所有玩具轻声说：明天我们再一起玩！", "บอกราตรีสวัสดิ์สิ่งรอบตัวแล้วหลับสบาย", "Saying goodnight brings a peaceful sleep.", "向身边的一切道晚安，安心入睡。"], ["dream", "☁️", "☁️🛏️✨💤", "หมอนก้อนเมฆแสนนุ่ม", "The Fluffy Cloud Pillow", "软绵绵的云朵枕头", "หนุนหมอนนุ่มราวกับนอนอยู่บนก้อนเมฆสีขาว", "rested on a pillow as soft as a white cloud", "枕在像白云一样柔软的枕头上", "⭐", "ดาวน้อย", "Little Star", "小星星", "ก้อนเมฆพาแกว่งไกวเบาๆ จนผล็อยหลับอย่างสุขใจ", "the cloud swayed softly into peaceful dreamland", "云朵轻轻摇晃带你进入甜美梦乡", "วางเรื่องเหนื่อยลงแล้วพักผ่อนให้สบายนะ", "Let go of the day and rest softly.", "放下白天的疲惫，舒舒服服休息吧。"], ["dream", "🐑", "🐑🌿🌙💤", "แกะน้อยกระโดดข้ามรั้วสายรุ้ง", "Counting Rainbow Sheep", "数彩虹小羊", "ลูกแกะขนฟูค่อยๆ กระโดดข้ามรั้วดอกไม้ทีละตัว", "fluffy lambs hopped softly over a flower fence", "毛茸茸的小羊一只只跳过花篱笆", "🐑", "แกะน้อยตัวที่สิบ", "Tenth Lamb", "第十只小羊", "พอแกะตัวที่สิบยิ้มให้ ดวงตาก็หลับปุ๋ยพอดี", "as the tenth lamb smiled, sweet sleep arrived", "第十只小羊微笑时，美梦就悄悄来了", "ใจที่สงบทำให้หลับง่ายและฝันดี", "A calm mind drifts smoothly to sleep.", "平静的心情让人轻松入睡。"], ["dream", "🎵", "🎵🎹🌙💤", "เพลงกล่อมจากกล่องดนตรีดาว", "Starry Music Box Lullaby", "星空音乐盒摇篮曲", "เสียงติ๊งต่องเบาๆ ดังจากกล่องดนตรีข้างหัวเตียง", "soft twinkling notes drifted from the bedside box", "床头音乐盒响起轻柔的叮咚声", "🧚", "นางฟ้าเสียงเพลง", "Melody Fairy", "音乐小仙女", "ตัวโน้ตลอยเป็นผีเสื้อสีทองโอบกอดคนเก่งไว้", "golden notes fluttered softly around your bed", "金色音符化作蝴蝶温柔守护着你", "เสียงเพลงเบาๆ กล่อมหัวใจให้อบอุ่น", "Soft music wraps the heart in warmth.", "轻柔的音乐把心包裹得暖暖的。"], ["dream", "🌬️", "🌬️🍃🌙💤", "สายลมอ่อนๆ ยามค่ำคืน", "The Gentle Night Breeze", "温柔的晚风", "ลมพัดผ่านหน้าต่างเบาๆ พากลิ่นดอกมะลิเข้ามา", "a soft breeze carried sweet jasmine by the window", "微风轻轻吹过窗边带来茉莉花香", "🌼", "ดอกมะลิขาว", "White Jasmine", "白茉莉", "ลมกระซิบเบาๆ ว่า หลับให้สบายนะเด็กดี", "the breeze whispered, Sleep tight, sweet child.", "晚风轻声说：安心睡吧，乖孩子。", "หายใจลึกๆ รับความสงบของค่ำคืน", "Take a deep gentle breath of night peace.", "深吸一口气，感受夜晚的宁静。"], ["dream", "🚂", "🚂☁️⭐💤", "รถไฟสายฝันดีออกเดินทางแล้ว", "The Goodnight Dream Train", "晚安美梦号出发了", "ขบวนรถไฟสีน้ำเงินทองรับเด็กดีขึ้นตู้ขบวนหมอนนุ่ม", "the starry train welcomed sleepy kids on cozy pillows", "星空列车迎着困困的小朋友躺上软枕头", "🐰", "พนักงานกระต่าย", "Bunny Conductor", "兔兔列车员", "รถไฟแล่นช้าๆ นุ่มนวลสู่ดินแดนแห่งความฝัน", "the train glided smoothly into sweet dreamland", "列车缓缓驶向甜美的梦境王国", "หลับตาลงแล้วออกเดินทางสู่ฝันแสนหวาน", "Close your eyes and ride into sweet dreams.", "闭上眼睛，乘着列车去甜美梦乡吧。"], ["dream", "🌟", "🌟🪟🛏️💤", "ดวงดาวที่หน้าต่างห้องนอน", "The Star Outside Your Window", "窗外的小星星", "ดาวดวงเดิมคอยเฝ้าดูและส่งยิ้มให้ทุกคืน", "the same bright star smiled outside the window each night", "同一颗亮亮的星星每晚在窗外微笑守护", "🌙", "พระจันทร์ยิ้ม", "Smiling Moon", "微笑月亮", "ดวงดาวสัญญาว่าจะอยู่เป็นเพื่อนจนถึงเช้า", "the star promised to watch kindly until morning", "小星星约定一直温柔陪你到天亮", "เธอไม่ได้อยู่คนเดียว ความรักอยู่ข้างเธอเสมอ", "You are always loved and safe.", "你永远被爱包围，安心又安全。"], ["dream", "🐻", "🐻❤️🏡💤", "อ้อมกอดอุ่นที่สุดในโลก", "The Warmest Hug in the World", "世界上最温暖的拥抱", "หมีน้อยตามหาว่าอะไรอุ่นที่สุดในโลกนี้", "Little Bear wondered what was warmest in the world", "小熊想知道世界上什么最温暖", "🐻", "คุณแม่หมี", "Mama Bear", "熊妈妈", "คำตอบคืออ้อมกอดก่อนนอนของคุณพ่อคุณแม่นี่เอง", "it was Mom and Dad's cozy bedtime hug", "答案就是爸爸妈妈睡前的温暖拥抱", "ความรักของครอบครัวอบอุ่นที่สุดในโลก", "Family love is the warmest thing in the world.", "家人的爱是世界上最温暖的。"], ["dream", "🌈", "🌈🌙✨💤", "สายรุ้งแห่งความฝันเจ็ดสี", "Seven-Color Dream Rainbow", "七彩美梦彩虹", "สีแดงอบอุ่น สีเหลืองสดใส สีฟ้าสงบ มารวมกันในฝัน", "warm red, sunny yellow, and calm blue painted a dream", "温暖红、阳光黄和宁静蓝画成美梦", "🦄", "ยูนิคอร์นน้อย", "Baby Unicorn", "小独角兽", "ทุกสีสันกลมกลืนเป็นผ้าห่มสายรุ้งห่มให้นอนหลับสบาย", "all seven colors became a soft rainbow blanket", "七种颜色变成柔软的彩虹被盖在身上", "ทุกวันมีสีสันที่งดงามรออยู่เสมอ", "Every day has lovely colors waiting for you.", "每一天都有美丽的色彩在等着你。"], ["dream", "💤", "💤🌙⭐❤️", "ขอบคุณวันนี้และฝันดีนะคนเก่ง", "Thank You Today, Sweet Dreams", "谢谢今天，晚安宝贝", "นึกถึงเรื่องน่ารัก 3 อย่างที่เกิดขึ้นในวันนี้", "thought of three happy little moments from today", "回想今天发生的3件开心小事", "❤️", "หัวใจอบอุ่น", "Warm Heart", "温暖的心", "ยิ้มเบาๆ ห่มผ้าอุ่นๆ แล้วหลับฝันดีนะคนเก่ง", "smile softly, pull up the blanket, and sleep tight", "轻轻微笑，盖好被子，晚安宝贝", "หัวใจที่มีความสุขจะหลับฝันดีที่สุด", "A happy heart sleeps the sweetest sleep.", "快乐的心会做最甜美的梦。"]];
+let ST_CAT='all',ST_Q='',ST_LANG=(LANG==='zh'?'zh':'bi'),ST_LULL=false,ST_LULL_TMR=null,ST_AUTO=false,ST_AUTO_TMR=null,ST_TOK=0;
+function stReadSet(){try{return JSON.parse(localStorage.getItem('bp_st_read')||'{}');}catch(e){return {};}}
+function stMarkRead(idx){try{const s=stReadSet();s[idx]=1;localStorage.setItem('bp_st_read',JSON.stringify(s));}catch(e){}}
+
+function stopStoryAudio(){
+  ST_TOK++;ST_AUTO=false;
+  if(ST_AUTO_TMR){clearTimeout(ST_AUTO_TMR);ST_AUTO_TMR=null;}
+  if(ST_LULL_TMR){clearInterval(ST_LULL_TMR);ST_LULL_TMR=null;}
+  ST_LULL=false;
+  try{speechSynthesis.cancel();}catch(e){}
+}
+
+function toggleStoryLullaby(){
+  if(ST_LULL){
+    ST_LULL=false;
+    if(ST_LULL_TMR){clearInterval(ST_LULL_TMR);ST_LULL_TMR=null;}
+    return false;
+  }
+  ST_LULL=true;
+  const mel=[261.63,261.63,392.00,392.00,440.00,440.00,392.00,0,349.23,349.23,329.63,329.63,293.66,293.66,261.63,0];
+  let i=0;
+  const tick=()=>{
+    if(!ST_LULL)return;
+    const f=mel[i%mel.length];i++;
+    if(f>0&&soundOn)snd(f,.45,'sine',.035,1);
+  };
+  tick();
+  ST_LULL_TMR=setInterval(tick,680);
+  return true;
+}
+
+function storyPages(s){
+  // s: [cat, hero, scenes, thT, enT, zhT, goalTh, goalEn, goalZh, fE, fTh, fEn, fZh, magTh, magEn, magZh, morTh, morEn, morZh]
+  const sc=Array.from(s[2]);
+  return [
+    {
+      e:(sc[0]||s[1])+' ✨ '+(sc[1]||'🌙'),
+      th:'กาลครั้งหนึ่งในค่ำคืนที่ดาวพร่างพราว '+s[3]+' — '+s[1]+' '+s[6]+'อย่างตั้งใจและอ่อนโยน',
+      en:'Once upon a starry night, in "'+s[4]+'", '+s[1]+' '+s[7]+'.',
+      zh:'在一个星光闪闪的夜晚，《'+s[5]+'》开始了——'+s[1]+'温柔而认真地'+s[8]+'。'
+    },
+    {
+      e:s[1]+' 🤝 '+s[9],
+      th:'ระหว่างทาง '+s[1]+' ได้พบกับ'+s[10]+' '+s[9]+' ที่ยิ้มให้อย่างอบอุ่น ทั้งสองจึงชวนกันช่วยดูแลและเดินไปด้วยกันอย่างสนุกสนาน',
+      en:'Along the way, '+s[1]+' met '+s[11]+' '+s[9]+' with a warm smile, and they happily helped each other.',
+      zh:'一路上，'+s[1]+'遇到了微笑着的'+s[12]+' '+s[9]+'，它们开心地互相帮助、一起前行。'
+    },
+    {
+      e:(sc[2]||'✨')+' '+s[1]+' '+s[9],
+      th:'ไม่นานนัก เรื่องมหัศจรรย์ก็เกิดขึ้น! '+s[13]+' ทุกอย่างรอบตัวเต็มไปด้วยความอบอุ่นและรอยยิ้ม',
+      en:'Soon, a gentle wonder happened! '+s[14].charAt(0).toUpperCase()+s[14].slice(1)+', filling the night with smiles.',
+      zh:'不一会儿，温柔的奇迹发生了！'+s[15]+'，周围充满了温暖与笑脸。'
+    },
+    {
+      e:'🌙 '+s[1]+' 💤 ⭐',
+      th:'นิทานเรื่องนี้สอนให้รู้ว่า "'+s[16]+'" ตอนนี้ได้เวลานอนห่มผ้าอุ่นๆ แล้วนะ ราตรีสวัสดิ์ ฝันดีนะคนเก่ง 🌙💤',
+      en:'Moral: "'+s[17]+'" Now pull up your cozy blanket. Good night, sweet dreams! 🌙💤',
+      zh:'小道理：“'+s[18]+'” 现在盖好暖暖的被子吧。晚安，祝你好梦！🌙💤'
+    }
+  ];
+}
+
+function stSpeakPage(p,onDone){
+  if(!soundOn){if(onDone)ST_AUTO_TMR=setTimeout(onDone,2500);return;}
+  const tok=++ST_TOK;
+  try{speechSynthesis.cancel();}catch(e){}
+  const q=[];
+  if(ST_LANG==='th')q.push([p.th,'th-TH',.84]);
+  else if(ST_LANG==='en')q.push([p.en,'en-US',.82]);
+  else if(ST_LANG==='zh')q.push([p.zh,'zh-CN',.82]);
+  else {q.push([p.th,'th-TH',.85]);q.push([p.en,'en-US',.82]);}
+  let idx=0;
+  const next=()=>{
+    if(tok!==ST_TOK)return;
+    if(idx>=q.length){if(onDone)ST_AUTO_TMR=setTimeout(onDone,700);return;}
+    const [txt,lang,rate]=q[idx++];
+    try{
+      const u=new SpeechSynthesisUtterance(txt);
+      u.lang=lang;u.rate=rate;u.pitch=1.05;
+      u.onend=()=>{if(tok===ST_TOK)next();};
+      u.onerror=()=>{if(tok===ST_TOK)next();};
+      speechSynthesis.speak(u);
+    }catch(e){next();}
+  };
+  next();
+}
+
+function openStoryModal(){
+  stopStoryAudio();
+  const readMap=stReadSet();
+  const readCnt=Object.keys(readMap).length;
+  let h='<div style="background:linear-gradient(180deg,#0f172a,#1e1b4b);color:#fef3c7;margin:-18px;padding:16px;border-radius:22px">';
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">';
+  h+='<h2 style="margin:0;font-size:19px;color:#fde68a">🌙 '+LZ('นิทานก่อนนอน 100 เรื่อง','睡前故事 100 篇')+'</h2>';
+  h+='<div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px;background:rgba(253,230,138,.18);color:#fde68a;padding:4px 9px;border-radius:12px;font-weight:800">⭐ '+readCnt+'/100</span><button class="x" id="mx" style="position:static;background:rgba(255,255,255,.15);color:#fff">✕</button></div></div>';
+  // Random + Search
+  h+='<div style="display:flex;gap:7px;margin-bottom:8px">';
+  h+='<button id="stRand" style="padding:9px 13px;border-radius:14px;border:none;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap">🎲 '+LZ('สุ่มเรื่อง','随机听')+'</button>';
+  h+='<input id="stSearch" type="text" value="'+esc(ST_Q)+'" placeholder="'+LZ('ค้นหานิทาน... เช่น หมี, เจ้าหญิง, ดาว','搜索故事... 如 小熊, 公主, 星星')+'" style="flex:1;padding:8px 12px;border-radius:14px;border:1.5px solid rgba(253,230,138,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;outline:none">';
+  h+='</div>';
+  // Category tabs
+  h+='<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px">';
+  STORY_CATS.forEach(c=>{
+    const act=ST_CAT===c[0];
+    h+='<button class="stCat" data-c="'+c[0]+'" style="flex:0 0 auto;padding:6px 11px;border-radius:14px;border:none;background:'+(act?'#fde68a':'rgba(255,255,255,.12)')+';color:'+(act?'#1e1b4b':'#fef3c7')+';font-weight:800;font-size:12px;cursor:pointer">'+c[1]+' '+LZ(c[2],c[4])+'</button>';
+  });
+  h+='</div>';
+  // Filtered list
+  const ql=ST_Q.trim().toLowerCase();
+  const items=[];
+  STORIES_100.forEach((s,i)=>{
+    if(ST_CAT!=='all'&&s[0]!==ST_CAT)return;
+    if(ql&&!(s[3].toLowerCase().includes(ql)||s[4].toLowerCase().includes(ql)||s[5].toLowerCase().includes(ql)))return;
+    items.push([i,s]);
+  });
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;max-height:50vh;overflow-y:auto;padding:2px">';
+  items.forEach(([i,s])=>{
+    const done=!!readMap[i];
+    h+='<button class="stCard" data-i="'+i+'" style="text-align:left;background:rgba(255,255,255,.09);border:1.5px solid '+(done?'#34d399':'rgba(253,230,138,.22)')+';border-radius:15px;padding:9px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:3px">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;line-height:1">'+s[1]+'</span><span style="font-size:11px;color:'+(done?'#34d399':'#94a3b8')+';font-weight:800">'+(done?'✅ ':'')+'#'+(i+1)+'</span></div>';
+    h+='<b style="font-size:12.5px;color:#fef3c7;line-height:1.25">'+LZ(s[3],s[5])+'</b>';
+    h+='<span style="font-size:10.5px;color:#cbd5e1;line-height:1.2">'+s[4]+'</span>';
+    h+='</button>';
+  });
+  if(!items.length)h+='<div style="grid-column:1/-1;text-align:center;padding:24px;color:#cbd5e1">'+LZ('ไม่พบนิทานที่ค้นหา','未找到相关故事')+'</div>';
+  h+='</div></div>';
+  openModal(h);
+  $('mx').onclick=()=>{stopStoryAudio();closeModal();};
+  $('stRand').onclick=()=>{const r=Math.floor(Math.random()*STORIES_100.length);openStoryReader(r,0);};
+  $('stSearch').oninput=e=>{ST_Q=e.target.value;openStoryModal();const inp=$('stSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}};
+  $('mbox').querySelectorAll('.stCat').forEach(b=>b.onclick=()=>{ST_CAT=b.dataset.c;snd(580,.05,'sine',.06,1.1);openStoryModal();});
+  $('mbox').querySelectorAll('.stCard').forEach(b=>b.onclick=()=>{snd(660,.07,'sine',.07,1.2);openStoryReader(parseInt(b.dataset.i,10),0);});
+}
+
+function openStoryReader(idx,page,autoContinue){
+  const s=STORIES_100[idx];if(!s)return;
+  const pages=storyPages(s);
+  const p=pages[page]||pages[0];
+  if(page===pages.length-1)stMarkRead(idx);
+  let h='<div style="background:linear-gradient(180deg,#0f172a,#1e1b4b 60%,#312e81);color:#fef3c7;margin:-18px;padding:16px;border-radius:22px">';
+  // Header
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px">';
+  h+='<button id="stBack" style="padding:6px 11px;border-radius:12px;border:none;background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:12px;cursor:pointer">← '+LZ('รายการ','目录')+'</button>';
+  h+='<div style="text-align:center;flex:1;min-width:0"><div style="font-size:14px;font-weight:900;color:#fde68a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">#'+(idx+1)+' '+LZ(s[3],s[5])+'</div><div style="font-size:11px;color:#cbd5e1">'+s[4]+'</div></div>';
+  h+='<button class="x" id="mx" style="position:static;background:rgba(255,255,255,.15);color:#fff">✕</button></div>';
+  // Cozy Starry Illustration Stage
+  h+='<div style="position:relative;background:radial-gradient(circle at 50% 35%,rgba(253,230,138,.2),rgba(15,23,42,.6));border:1.5px solid rgba(253,230,138,.25);border-radius:18px;padding:22px 12px;text-align:center;margin-bottom:12px">';
+  h+='<div style="font-size:13px;letter-spacing:10px;opacity:.65;margin-bottom:6px">✦ ✧ ★ ✧ ✦</div>';
+  h+='<div style="font-size:48px;line-height:1.15;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))">'+p.e+'</div>';
+  h+='<div style="margin-top:8px;display:flex;justify-content:center;gap:6px">';
+  for(let k=0;k<pages.length;k++)h+='<span style="width:9px;height:9px;border-radius:50%;background:'+(k===page?'#fde68a':'rgba(255,255,255,.25)')+'"></span>';
+  h+='</div></div>';
+  // Story Text
+  h+='<div style="background:rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:12px;min-height:96px">';
+  if(ST_LANG==='th'||ST_LANG==='bi')h+='<p style="margin:0 0 8px;font-size:16.5px;line-height:1.6;color:#fef3c7;font-weight:700">'+p.th+'</p>';
+  if(ST_LANG==='en'||ST_LANG==='bi')h+='<p style="margin:0;font-size:'+(ST_LANG==='en'?'16px':'13.5px')+';line-height:1.55;color:'+(ST_LANG==='en'?'#fef3c7':'#cbd5e1')+'">'+p.en+'</p>';
+  if(ST_LANG==='zh')h+='<p style="margin:0;font-size:16.5px;line-height:1.65;color:#fef3c7;font-weight:700">'+p.zh+'</p>';
+  h+='</div>';
+  // Controls Row 1: Audio & Language
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">';
+  h+='<button id="stSpeak" style="padding:8px 12px;border-radius:14px;border:none;background:#38bdf8;color:#0f172a;font-weight:900;font-size:12.5px;cursor:pointer">🔊 '+LZ('อ่านหน้านี้','朗读本页')+'</button>';
+  h+='<button id="stAuto" style="padding:8px 12px;border-radius:14px;border:none;background:'+(ST_AUTO?'#ef4444':'#10b981')+';color:#fff;font-weight:900;font-size:12.5px;cursor:pointer">'+(ST_AUTO?('⏹️ '+LZ('หยุดอ่าน','停止朗读')):('▶️ '+LZ('อ่านทั้งเรื่อง','自动读完')))+'</button>';
+  h+='<button id="stLull" style="padding:8px 12px;border-radius:14px;border:none;background:'+(ST_LULL?'#f59e0b':'rgba(255,255,255,.16)')+';color:'+(ST_LULL?'#0f172a':'#fef3c7')+';font-weight:900;font-size:12.5px;cursor:pointer">🎵 '+(ST_LULL?LZ('ปิดเพลงกล่อม','关摇篮曲'):LZ('เพลงกล่อม','摇篮曲'))+'</button>';
+  const langLbl={bi:'🇹🇭+🇬🇧',th:'🇹🇭 ไทย',en:'🇬🇧 EN',zh:'🇨🇳 中文'}[ST_LANG];
+  h+='<button id="stLang" style="padding:8px 11px;border-radius:14px;border:none;background:rgba(255,255,255,.16);color:#fde68a;font-weight:800;font-size:12px;cursor:pointer">'+langLbl+'</button>';
+  h+='</div>';
+  // Controls Row 2: Page Nav
+  h+='<div style="display:flex;gap:8px;justify-content:space-between;align-items:center">';
+  h+='<button id="stPrev" '+(page===0?'disabled':'')+' style="flex:1;padding:10px;border-radius:14px;border:none;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:14px;cursor:pointer;opacity:'+(page===0?.4:1)+'">⬅️ '+LZ('ก่อนหน้า','上一页')+'</button>';
+  h+='<span style="font-size:12.5px;color:#fde68a;font-weight:800">'+(page+1)+' / '+pages.length+'</span>';
+  if(page<pages.length-1){
+    h+='<button id="stNext" style="flex:1;padding:10px;border-radius:14px;border:none;background:#fde68a;color:#1e1b4b;font-weight:900;font-size:14px;cursor:pointer">'+LZ('หน้าถัดไป','下一页')+' ➡️</button>';
+  }else{
+    h+='<button id="stNextStory" style="flex:1;padding:10px;border-radius:14px;border:none;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;font-weight:900;font-size:14px;cursor:pointer">🌙 '+LZ('เรื่องถัดไป','下一篇')+'</button>';
+  }
+  h+='</div></div>';
+  openModal(h);
+  $('mx').onclick=()=>{stopStoryAudio();closeModal();};
+  $('stBack').onclick=()=>{stopStoryAudio();openStoryModal();};
+  $('stSpeak').onclick=()=>{ST_AUTO=false;stSpeakPage(p);};
+  $('stAuto').onclick=()=>{
+    if(ST_AUTO){ST_AUTO=false;ST_TOK++;if(ST_AUTO_TMR)clearTimeout(ST_AUTO_TMR);try{speechSynthesis.cancel();}catch(e){}openStoryReader(idx,page);}
+    else{ST_AUTO=true;openStoryReader(idx,page,true);}
+  };
+  $('stLull').onclick=()=>{toggleStoryLullaby();openStoryReader(idx,page);};
+  $('stLang').onclick=()=>{
+    const ord=['bi','th','en','zh'];
+    ST_LANG=ord[(ord.indexOf(ST_LANG)+1)%ord.length];
+    openStoryReader(idx,page);
+  };
+  if($('stPrev'))$('stPrev').onclick=()=>{ST_AUTO=false;ST_TOK++;try{speechSynthesis.cancel();}catch(e){}openStoryReader(idx,page-1);};
+  if($('stNext'))$('stNext').onclick=()=>{ST_AUTO=false;ST_TOK++;try{speechSynthesis.cancel();}catch(e){}openStoryReader(idx,page+1);};
+  if($('stNextStory'))$('stNextStory').onclick=()=>{ST_AUTO=false;ST_TOK++;try{speechSynthesis.cancel();}catch(e){}openStoryReader((idx+1)%STORIES_100.length,0);};
+  if(autoContinue&&ST_AUTO){
+    stSpeakPage(p,()=>{
+      if(!ST_AUTO)return;
+      if(page<pages.length-1)openStoryReader(idx,page+1,true);
+      else{ST_AUTO=false;openStoryReader(idx,page,false);}
+    });
+  }
+}
+
+
+function openNatureModal(){
+  let h='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><h2 style="margin:0;font-size:19px">🌩️ '+LZ('ปรากฏการณ์ธรรมชาติ (20 อย่าง)','自然现象 (20种)')+'</h2><button class="x" id="mx" style="position:static">✕</button></div>';
+  h+='<button id="natRand" style="width:100%;padding:11px;margin-bottom:10px;border-radius:16px;border:none;background:linear-gradient(90deg,#3a86ff,#8338ec);color:#fff;font-weight:900;font-size:15px;box-shadow:0 4px 0 #3c096c;cursor:pointer">🎲 '+LZ('สุ่มปรากฏการณ์ธรรมชาติ! (Random)','随机触发自然现象！')+'</button>';
+  h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:56vh;overflow-y:auto;padding:2px">';
+  NAT_LIST.forEach(n=>{
+    h+='<button class="natB" data-id="'+n[0]+'" style="background:#fff;border:2.5px solid '+n[5]+';border-radius:16px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)"><span style="font-size:32px;line-height:1.1">'+n[1]+'</span><b style="font-size:13px;color:#1e293b">'+LZ(n[2],n[4])+'</b><small style="font-size:11px;color:#64748b">'+n[3]+'</small></button>';
+  });
+  h+='</div>';
+  openModal(h);
+  $('mx').onclick=closeModal;
+  $('natRand').onclick=()=>{const n=NAT_LIST[Math.floor(Math.random()*NAT_LIST.length)];closeModal();triggerNature(n[0]);};
+  $('mbox').querySelectorAll('.natB').forEach(b=>b.onclick=()=>{closeModal();triggerNature(b.dataset.id);});
+}
+
+function triggerNature(id){
+  const def=NAT_LIST.find(n=>n[0]===id)||NAT_LIST[0];
+  const pts=[];
+  const cnt=(id==='snow'||id==='storm'||id==='sakura'||id==='autumn'||id==='sand'||id==='hail')?95:(id==='bubbles'||id==='firefly'||id==='volcano')?55:35;
+  for(let i=0;i<cnt;i++)pts.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5),vy:.4+Math.random()*.9,sz:4+Math.random()*14,ph:Math.random()*6.28,col:['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff8fab'][i%6]});
+  NAT_CUR={id,def,t:0,dur:6.2,pts,shk:0,boltT:0,boltX:.5};
+  if(id==='quake'||id==='volcano'||id==='tsunami')snd(95,.45,'sawtooth',.12,.6);
+  else if(id==='lightning'||id==='storm')snd(130,.35,'square',.1,.5);
+  else if(id==='rainbow'||id==='aurora'||id==='bubbles'||id==='firefly')snd(880,.25,'sine',.09,1.3);
+  else snd(320,.25,'triangle',.09,1.1);
+  toast(def[1]+' '+def[2]+' · '+def[3],3600);
+  try{if(ZHM)sayName(def[4]);else mgEn(def[6]);}catch(e){sayName(def[3]);}
+}
+
+function drawNatureFx(c,W,H,dt,t){
+  const N=NAT_CUR;if(!N)return;
+  N.t+=dt;
+  if(N.t>=N.dur){NAT_CUR=null;return;}
+  const p=N.t/N.dur; // 0..1
+  const fade=p<.12?p/.12:p>.84?(1-p)/.16:1;
+  N.shk=0;
+  c.save();
+
+  if(N.id==='flood'){
+    const lvl=H*(1-.58*Math.sin(Math.min(1,p)*Math.PI));
+    c.globalAlpha=.68*fade;
+    const g=c.createLinearGradient(0,lvl,0,H);g.addColorStop(0,'#38bdf8');g.addColorStop(1,'#0369a1');
+    c.fillStyle=g;c.beginPath();c.moveTo(0,H);
+    for(let x=0;x<=W;x+=30)c.lineTo(x,lvl+Math.sin(x*.02+t*6)*12);
+    c.lineTo(W,H);c.closePath();c.fill();
+    c.globalAlpha=.9*fade;c.font='32px sans-serif';c.textAlign='center';
+    for(let i=0;i<6;i++){const bx=((i*190+t*75)%(W+80))-40;c.fillText(i%2?'🦆':'⛵',bx,lvl+Math.sin(bx*.02+t*6)*12-6);}
+  }else if(N.id==='tsunami'){
+    N.shk=8*fade;
+    const wx=-W*.3+(W*1.6)*p;
+    c.globalAlpha=.86*fade;
+    const g=c.createLinearGradient(wx-220,0,wx+80,H);g.addColorStop(0,'#023e8a');g.addColorStop(.6,'#0096c7');g.addColorStop(1,'#90e0ef');
+    c.fillStyle=g;
+    c.beginPath();c.moveTo(wx-W*.7,H);c.lineTo(wx-W*.7,H*.25);
+    c.quadraticCurveTo(wx-80,H*.04,wx+40,H*.22);
+    c.quadraticCurveTo(wx-35,H*.42,wx+65,H);c.closePath();c.fill();
+    // White foam crest
+    c.fillStyle='rgba(255,255,255,.9)';
+    for(let i=0;i<18;i++){c.beginPath();c.arc(wx+20+Math.sin(t*9+i)*26,H*.18+i*(H*.045),12+i%3*6,0,7);c.fill();}
+  }else if(N.id==='storm'||N.id==='lightning'){
+    c.fillStyle='rgba(15,23,42,'+(.48*fade)+')';c.fillRect(0,0,W,H);
+    // Storm clouds at top
+    c.fillStyle='rgba(51,65,85,'+(.85*fade)+')';
+    for(let i=0;i<9;i++){c.beginPath();c.arc(i*(W/7)+Math.sin(t+i)*20,38,68+i%3*16,0,7);c.fill();}
+    // Diagonal rain
+    c.strokeStyle='rgba(186,230,253,'+(.75*fade)+')';c.lineWidth=2.2;
+    for(const q of N.pts){
+      q.y=(q.y+dt*2.4)%1;q.x=(q.x-dt*.45+1)%1;
+      c.beginPath();c.moveTo(q.x*W,q.y*H);c.lineTo(q.x*W-12,q.y*H+28);c.stroke();
+    }
+    N.boltT-=dt;
+    if(N.boltT<=0){N.boltT=N.id==='lightning'?.55:1.25;N.boltX=.15+Math.random()*.7;snd(110,.22,'sawtooth',.11,.5);}
+    if(N.boltT>(N.id==='lightning'?.32:1.05)){
+      N.shk=10;
+      c.fillStyle='rgba(255,255,220,.35)';c.fillRect(0,0,W,H);
+      c.strokeStyle='#fef08a';c.lineWidth=6;c.shadowColor='#facc15';c.shadowBlur=22;
+      c.beginPath();let bx=N.boltX*W,by=30;c.moveTo(bx,by);
+      for(let k=0;k<7;k++){bx+=(Math.random()-.5)*60;by+=H/7.5;c.lineTo(bx,by);}
+      c.stroke();c.shadowBlur=0;
+    }
+  }else if(N.id==='tornado'){
+    N.shk=5*fade;
+    c.fillStyle='rgba(71,85,105,'+(.28*fade)+')';c.fillRect(0,0,W,H);
+    const tx=W*(.12+.76*p);
+    for(let i=0;i<22;i++){
+      const k=i/21,rw=16+k*125,yy=H*.86-k*H*.78,xx=tx+Math.sin(t*9+i*.6)*(10+k*24);
+      c.strokeStyle='rgba(226,232,240,'+((.45+k*.35)*fade)+')';c.lineWidth=14-k*4;
+      c.beginPath();c.ellipse(xx,yy,rw,12+k*10,0,0,7);c.stroke();
+    }
+    c.font='22px sans-serif';
+    for(let i=0;i<14;i++){const a=t*8+i*1.1,r=30+i*12;c.fillText(i%2?'🍃':'🍂',tx+Math.cos(a)*r,H*.7-i*26+Math.sin(a)*14);}
+  }else if(N.id==='volcano'){
+    N.shk=7*fade;
+    c.fillStyle='rgba(153,27,27,'+(.32*fade)+')';c.fillRect(0,0,W,H);
+    for(const q of N.pts){
+      const age=(N.t*1.1+q.ph)%2.2;
+      const vx=(q.x-.5)*W*1.1,vy=-H*.85*(.6+q.vy*.5);
+      const px=W/2+vx*(age*.55),py=H+vy*age+380*age*age;
+      c.fillStyle=q.ph>3?'#f97316':'#fef08a';c.globalAlpha=Math.max(0,1-age/2.2)*fade;
+      c.beginPath();c.arc(px,py,5+q.sz*.4,0,7);c.fill();
+    }
+  }else if(N.id==='quake'){
+    N.shk=16*fade;
+    c.fillStyle='rgba(180,83,9,'+(.15*fade)+')';c.fillRect(0,0,W,H);
+    c.strokeStyle='rgba(69,26,3,'+(.55*fade)+')';c.lineWidth=4;
+    for(let i=0;i<3;i++){
+      c.beginPath();let x0=W*(.2+i*.3),y0=H*.4+i*60;c.moveTo(x0,y0);
+      for(let k=0;k<5;k++){x0+=(k%2?26:-22);y0+=24;c.lineTo(x0,y0);}c.stroke();
+    }
+  }else if(N.id==='snow'||N.id==='hail'){
+    c.fillStyle='rgba(224,242,254,'+(.28*fade)+')';c.fillRect(0,0,W,H);
+    c.fillStyle='#ffffff';c.globalAlpha=.92*fade;
+    for(const q of N.pts){
+      q.y=(q.y+dt*(N.id==='hail'?1.6:.42)*q.vy)%1;
+      q.x=(q.x+Math.sin(t*2+q.ph)*dt*(N.id==='hail'?.05:.12)+1)%1;
+      c.beginPath();c.arc(q.x*W,q.y*H,N.id==='hail'?5+q.sz*.35:3+q.sz*.3,0,7);c.fill();
+    }
+  }else if(N.id==='rainbow'){
+    const cols=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#6366f1','#a855f7'];
+    const R=Math.min(W,H)*.62;
+    c.globalAlpha=.68*fade;
+    cols.forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=14;c.beginPath();c.arc(W/2,H*.82,R-i*14,Math.PI,0);c.stroke();});
+    c.globalAlpha=.34*fade;
+    cols.forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=9;c.beginPath();c.arc(W/2,H*.82,R+46+i*10,Math.PI,0);c.stroke();});
+  }else if(N.id==='aurora'){
+    c.fillStyle='rgba(15,23,42,'+(.68*fade)+')';c.fillRect(0,0,W,H);
+    ['#10b981','#06b6d4','#a855f7'].forEach((col,idx)=>{
+      c.globalAlpha=.42*fade;
+      const g=c.createLinearGradient(0,0,0,H*.65);g.addColorStop(0,'transparent');g.addColorStop(.5,col);g.addColorStop(1,'transparent');
+      c.fillStyle=g;c.beginPath();c.moveTo(0,H*.65);
+      for(let x=0;x<=W;x+=36)c.lineTo(x,H*(.18+idx*.1)+Math.sin(x*.009+t*2.4+idx*2)*48);
+      c.lineTo(W,H*.65);c.closePath();c.fill();
+    });
+  }else if(N.id==='meteor'){
+    c.fillStyle='rgba(15,23,42,'+(.62*fade)+')';c.fillRect(0,0,W,H);
+    c.globalAlpha=.95*fade;
+    for(let i=0;i<14;i++){
+      const q=N.pts[i];
+      const mp=(N.t*.9+q.ph)%1.4;
+      const mx=(q.x*1.2-mp*.7)*W,my=(q.y*.4+mp*.75)*H;
+      const g=c.createLinearGradient(mx,my,mx+90,my-70);g.addColorStop(0,'#fef08a');g.addColorStop(1,'transparent');
+      c.strokeStyle=g;c.lineWidth=4;c.beginPath();c.moveTo(mx,my);c.lineTo(mx+90,my-70);c.stroke();
+      c.fillStyle='#fff';c.beginPath();c.arc(mx,my,4,0,7);c.fill();
+    }
+  }else if(N.id==='eclipse'){
+    const dark=Math.sin(p*Math.PI);
+    c.fillStyle='rgba(15,23,42,'+(.72*dark)+')';c.fillRect(0,0,W,H);
+    const sx=W/2,sy=H*.28,sr=54;
+    c.shadowColor='#facc15';c.shadowBlur=45*dark;
+    c.fillStyle='#fde047';c.beginPath();c.arc(sx,sy,sr,0,7);c.fill();c.shadowBlur=0;
+    const mx=sx+(p-.5)*sr*3.2;
+    c.fillStyle='#0f172a';c.beginPath();c.arc(mx,sy,sr*.96,0,7);c.fill();
+  }else if(N.id==='sakura'||N.id==='autumn'){
+    c.fillStyle=N.id==='sakura'?'rgba(255,228,230,'+(.2*fade)+')':'rgba(254,243,199,'+(.22*fade)+')';c.fillRect(0,0,W,H);
+    c.globalAlpha=.95*fade;
+    const em=N.id==='sakura'?'🌸':'🍂';
+    for(const q of N.pts){
+      q.x=(q.x+dt*.32)%1;q.y=(q.y+dt*.26*q.vy)%1;
+      c.font=Math.round(14+q.sz*.8)+'px sans-serif';
+      c.fillText(em,q.x*W,q.y*H+Math.sin(t*3+q.ph)*12);
+    }
+  }else if(N.id==='sand'){
+    c.fillStyle='rgba(217,119,6,'+(.38*fade)+')';c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(253,230,138,'+(.55*fade)+')';
+    for(const q of N.pts){
+      q.x=(q.x+dt*1.9)%1;
+      c.beginPath();c.ellipse(q.x*W,q.y*H,26+q.sz*2,5,0,0,7);c.fill();
+    }
+  }else if(N.id==='fog'){
+    c.fillStyle='rgba(241,245,249,'+(.56*fade)+')';c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(255,255,255,'+(.42*fade)+')';
+    for(let i=0;i<14;i++){
+      const fx=((i*160+t*45)%(W+260))-130,fy=(i*97)%H;
+      c.beginPath();c.ellipse(fx,fy,150,55,0,0,7);c.fill();
+    }
+  }else if(N.id==='heat'){
+    c.fillStyle='rgba(251,146,60,'+(.26*fade)+')';c.fillRect(0,0,W,H);
+    c.fillStyle='#fde047';c.shadowColor='#f97316';c.shadowBlur=40;
+    c.beginPath();c.arc(W*.82,H*.18,48+Math.sin(t*6)*5,0,7);c.fill();c.shadowBlur=0;
+    c.strokeStyle='rgba(254,240,138,'+(.45*fade)+')';c.lineWidth=3;
+    for(let y=120;y<H;y+=90){c.beginPath();for(let x=0;x<=W;x+=30){const yy=y+Math.sin(x*.03+t*7)*8;if(x===0)c.moveTo(x,yy);else c.lineTo(x,yy);}c.stroke();}
+  }else if(N.id==='firefly'){
+    c.fillStyle='rgba(15,23,42,'+(.58*fade)+')';c.fillRect(0,0,W,H);
+    for(const q of N.pts){
+      const fx=(q.x+Math.sin(t*.8+q.ph)*.08)*W,fy=(q.y+Math.cos(t*.9+q.ph)*.08)*H;
+      const gl=.4+.6*Math.abs(Math.sin(t*4+q.ph));
+      c.fillStyle='rgba(253,224,71,'+(gl*fade)+')';c.shadowColor='#facc15';c.shadowBlur=16;
+      c.beginPath();c.arc(fx,fy,4+q.sz*.25,0,7);c.fill();
+    }
+    c.shadowBlur=0;
+  }else if(N.id==='bubbles'){
+    c.globalAlpha=.85*fade;
+    for(const q of N.pts){
+      q.y=(q.y-dt*.24*q.vy+1)%1;
+      const bx=q.x*W+Math.sin(t*2+q.ph)*18,by=q.y*H,r=14+q.sz*1.2;
+      c.strokeStyle=q.col;c.lineWidth=2.5;c.fillStyle='rgba(255,255,255,.25)';
+      c.beginPath();c.arc(bx,by,r,0,7);c.fill();c.stroke();
+      c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(bx-r*.35,by-r*.35,r*.2,0,7);c.fill();
+    }
+  }
+
+  // Top floating phenomenon badge
+  c.globalAlpha=fade;
+  const bw=Math.min(W-30,360),bx=(W-bw)/2,by=72;
+  c.fillStyle='rgba(15,23,42,.86)';c.beginPath();c.roundRect(bx,by,bw,42,21);c.fill();
+  c.strokeStyle=N.def[5];c.lineWidth=3;c.stroke();
+  c.font='900 16px system-ui,sans-serif';c.fillStyle='#ffd166';c.textAlign='center';c.textBaseline='middle';
+  c.fillText(N.def[1]+' '+N.def[2]+' · '+N.def[3],W/2,by+21);
+  c.restore();
+}
+
 // ---------- RENDER LOOP ----------
 let last=performance.now();
 var HOMEON=false,FRDEAD=false;
@@ -8768,7 +9212,7 @@ function frameInner(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#8fd66b';ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(W/2,H/2);
-  shake=0;
+  shake=0;if(NAT_CUR&&NAT_CUR.shk>0){ctx.translate((Math.random()-.5)*NAT_CUR.shk,(Math.random()-.5)*NAT_CUR.shk);}
   ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-cam.y);
   const vx0=cam.x-W/2/cam.z,vx1=cam.x+W/2/cam.z,vy0=cam.y-H/2/cam.z,vy1=cam.y+H/2/cam.z;
   if(drv)updateVehicle(dt,t);
@@ -8823,6 +9267,7 @@ function frameInner(now){
   if(drv)drawVehicle(t);
   ctx.restore();
   if(flashW>0){flashW-=dt;ctx.fillStyle='rgba(255,255,230,'+Math.max(0,flashW*2.5)+')';ctx.fillRect(0,0,W,H);}
+  drawNatureFx(ctx,W,H,dt,t);
 }
 
 function burst(x,y,s,n){const [a,b]=tp(x,y),[c,d]=tp(x+s,y+s),cx=(a+c)/2,cy=(b+d)/2-30;const cols=['#ff5a8a','#ffd23f','#6c5ce7','#2ec4b6','#ff9f1c','#fff'];for(let i=0;i<n;i++){const ang=Math.random()*Math.PI*2,sp=80+Math.random()*220;particles.push({x:cx,y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-220,life:.7+Math.random()*.7,c:cols[i%cols.length],r:3+Math.random()*3});}}
@@ -9423,7 +9868,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 let MSEQ=0;function stay(fn,ms){const q=MSEQ;setTimeout(()=>{if(MSEQ===q&&$('modal').classList.contains('show'))fn();},ms);}
 function openModal(html){MSEQ++;html=ZH(html);$('mbox').innerHTML=html;$('modal').classList.add('show');}
 $('mbox').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-close]');if(b){e.preventDefault();e.stopPropagation();try{snd(500,.06,'triangle',.06,.8);}catch(_){}closeModal();}});window.closeModal=closeModal;
-function closeModal(){MSEQ++;$('modal').classList.remove('show');}
+function closeModal(){MSEQ++;try{if(typeof stopStoryAudio==='function')stopStoryAudio();}catch(e){}$('modal').classList.remove('show');}
 $('modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal();});
 
 function openSave(){
@@ -12921,7 +13366,7 @@ function gbOpen(){if(typeof drv!=='undefined'&&drv)stopDrive();if(typeof camOn!=
   GB={on:true,S:gbLoad(),state:'menu',cv:$('gbCv'),cx:$('gbCv').getContext('2d'),tt:0,last:0,slot:0,score:[0,0],key:'',fx:[],proj:[],conf:[],deco:[],spr:new Map(),pl:null,time:0,fall:1,ff:getComputedStyle(document.body).fontFamily||'sans-serif',sat:0,sab:0};
   document.body.classList.add('gbon');gbResize();gbMenu();cancelAnimationFrame(gbRAF);gbRAF=requestAnimationFrame(gbLoop);gbSay('เพชรปะทะ','Gem Battle','宝石大作战');}
 function gbClose(){if(!GB)return;GB.on=false;cancelAnimationFrame(gbRAF);gbSave();GB.pl=null;$('gbMenu').className='';$('gb').classList.remove('play');document.body.classList.remove('gbon');try{speechSynthesis.cancel();}catch(e){}if(!window.__manual)requestAnimationFrame(frame);}
-function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><h4 class="hubh">🧸 เล่นสนุก <i>${LZ('Fun games','趣味游戏')}</i></h4><div class="gbhub"><button data-mg="hide"><span>${MGG.hide.e}</span><b>${MGG.hide.th}</b><i>${LZ(MGG.hide.en,MGG.hide.zh)}</i></button><button data-mg="color"><span>${MGG.color.e}</span><b>${MGG.color.th}</b><i>${LZ(MGG.color.en,MGG.color.zh)}</i></button><button data-mg="jigsaw"><span>${MGG.jigsaw.e}</span><b>${MGG.jigsaw.th}</b><i>${LZ(MGG.jigsaw.en,MGG.jigsaw.zh)}</i></button><button data-mg="spot"><span>${MGG.spot.e}</span><b>${MGG.spot.th}</b><i>${LZ(MGG.spot.en,MGG.spot.zh)}</i></button><button data-mg="fishpond"><span>${MGG.fishpond.e}</span><b>${MGG.fishpond.th}</b><i>${LZ(MGG.fishpond.en,MGG.fishpond.zh)}</i></button><button data-mg="santagift"><span>${MGG.santagift.e}</span><b>${MGG.santagift.th}</b><i>${LZ(MGG.santagift.en,MGG.santagift.zh)}</i></button><button data-mg="studio"><span>${MGG.studio.e}</span><b>${MGG.studio.th}</b><i>${LZ(MGG.studio.en,MGG.studio.zh)}</i></button><button data-mg="piano"><span>${MGG.piano.e}</span><b>${MGG.piano.th}</b><i>${LZ(MGG.piano.en,MGG.piano.zh)}</i></button><button data-mg="bubble"><span>${MGG.bubble.e}</span><b>${MGG.bubble.th}</b><i>${LZ(MGG.bubble.en,MGG.bubble.zh)}</i></button><button data-mg="rocket"><span>${MGG.rocket.e}</span><b>${MGG.rocket.th}</b><i>${LZ(MGG.rocket.en,MGG.rocket.zh)}</i></button><button data-mg="claw"><span>${MGG.claw.e}</span><b>${MGG.claw.th}</b><i>${LZ(MGG.claw.en,MGG.claw.zh)}</i></button><button data-mg="slide"><span>${MGG.slide.e}</span><b>${MGG.slide.th}</b><i>${LZ(MGG.slide.en,MGG.slide.zh)}</i></button></div><h4 class="hubh">🕹️ เกมคลาสสิก <i>${LZ('Classic games','经典游戏')}</i></h4><div class="gbhub"><button data-mg="fish"><span>${MGG.fish.e}</span><b>${MGG.fish.th}</b><i>${LZ(MGG.fish.en,MGG.fish.zh)}</i></button><button data-mg="maze"><span>${MGG.maze.e}</span><b>${MGG.maze.th}</b><i>${LZ(MGG.maze.en,MGG.maze.zh)}</i></button><button data-mg="toss"><span>${MGG.toss.e}</span><b>${MGG.toss.th}</b><i>${LZ(MGG.toss.en,MGG.toss.zh)}</i></button><button data-mg="volley"><span>${MGG.volley.e}</span><b>${MGG.volley.th}</b><i>${LZ(MGG.volley.en,MGG.volley.zh)}</i></button><button data-mg="cook"><span>${MGG.cook.e}</span><b>${MGG.cook.th}</b><i>${LZ(MGG.cook.en,MGG.cook.zh)}</i></button><button data-mg="snake"><span>${MGG.snake.e}</span><b>${MGG.snake.th}</b><i>${LZ(MGG.snake.en,MGG.snake.zh)}</i></button><button data-mg="dance"><span>${MGG.dance.e}</span><b>${MGG.dance.th}</b><i>${LZ(MGG.dance.en,MGG.dance.zh)}</i></button></div><h4 class="hubh">🏁 แข่งและสู้กัน <i>${LZ('Race & battle','比赛对战')}</i></h4><div class="gbhub g2"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button></div><h4 class="hubh">🎲 ผจญภัยและเกมกระดาน <i>${LZ('Adventure & board games','冒险和棋盘游戏')}</i></h4><div class="gbhub"><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><p class="hubn">🌾 ${LZ('Farms are on the Farm button · World map is in Learn → Science & World','农场在「农场」按钮里 · 世界地图在「学习 → 科学和世界」')}</p><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
+function gamesHub(){openModal(`<h2>🎮 ${LZ('Games','游戏')} <small style="font-size:15px;color:#6a4c93">เกม</small></h2><h4 class="hubh">🧸 เล่นสนุก <i>${LZ('Fun games','趣味游戏')}</i></h4><div class="gbhub"><button data-mg="colormix"><span>${MGG.colormix.e}</span><b>${MGG.colormix.th}</b><i>${LZ(MGG.colormix.en,MGG.colormix.zh)}</i></button><button data-mg="hide"><span>${MGG.hide.e}</span><b>${MGG.hide.th}</b><i>${LZ(MGG.hide.en,MGG.hide.zh)}</i></button><button data-mg="color"><span>${MGG.color.e}</span><b>${MGG.color.th}</b><i>${LZ(MGG.color.en,MGG.color.zh)}</i></button><button data-mg="jigsaw"><span>${MGG.jigsaw.e}</span><b>${MGG.jigsaw.th}</b><i>${LZ(MGG.jigsaw.en,MGG.jigsaw.zh)}</i></button><button data-mg="spot"><span>${MGG.spot.e}</span><b>${MGG.spot.th}</b><i>${LZ(MGG.spot.en,MGG.spot.zh)}</i></button><button data-mg="fishpond"><span>${MGG.fishpond.e}</span><b>${MGG.fishpond.th}</b><i>${LZ(MGG.fishpond.en,MGG.fishpond.zh)}</i></button><button data-mg="santagift"><span>${MGG.santagift.e}</span><b>${MGG.santagift.th}</b><i>${LZ(MGG.santagift.en,MGG.santagift.zh)}</i></button><button data-mg="studio"><span>${MGG.studio.e}</span><b>${MGG.studio.th}</b><i>${LZ(MGG.studio.en,MGG.studio.zh)}</i></button><button data-mg="piano"><span>${MGG.piano.e}</span><b>${MGG.piano.th}</b><i>${LZ(MGG.piano.en,MGG.piano.zh)}</i></button><button data-mg="bubble"><span>${MGG.bubble.e}</span><b>${MGG.bubble.th}</b><i>${LZ(MGG.bubble.en,MGG.bubble.zh)}</i></button><button data-mg="rocket"><span>${MGG.rocket.e}</span><b>${MGG.rocket.th}</b><i>${LZ(MGG.rocket.en,MGG.rocket.zh)}</i></button><button data-mg="claw"><span>${MGG.claw.e}</span><b>${MGG.claw.th}</b><i>${LZ(MGG.claw.en,MGG.claw.zh)}</i></button><button data-mg="slide"><span>${MGG.slide.e}</span><b>${MGG.slide.th}</b><i>${LZ(MGG.slide.en,MGG.slide.zh)}</i></button></div><h4 class="hubh">🕹️ เกมคลาสสิก <i>${LZ('Classic games','经典游戏')}</i></h4><div class="gbhub"><button data-mg="fish"><span>${MGG.fish.e}</span><b>${MGG.fish.th}</b><i>${LZ(MGG.fish.en,MGG.fish.zh)}</i></button><button data-mg="maze"><span>${MGG.maze.e}</span><b>${MGG.maze.th}</b><i>${LZ(MGG.maze.en,MGG.maze.zh)}</i></button><button data-mg="toss"><span>${MGG.toss.e}</span><b>${MGG.toss.th}</b><i>${LZ(MGG.toss.en,MGG.toss.zh)}</i></button><button data-mg="volley"><span>${MGG.volley.e}</span><b>${MGG.volley.th}</b><i>${LZ(MGG.volley.en,MGG.volley.zh)}</i></button><button data-mg="cook"><span>${MGG.cook.e}</span><b>${MGG.cook.th}</b><i>${LZ(MGG.cook.en,MGG.cook.zh)}</i></button><button data-mg="snake"><span>${MGG.snake.e}</span><b>${MGG.snake.th}</b><i>${LZ(MGG.snake.en,MGG.snake.zh)}</i></button><button data-mg="dance"><span>${MGG.dance.e}</span><b>${MGG.dance.th}</b><i>${LZ(MGG.dance.en,MGG.dance.zh)}</i></button></div><h4 class="hubh">🏁 แข่งและสู้กัน <i>${LZ('Race & battle','比赛对战')}</i></h4><div class="gbhub g2"><button id="ghKart"><span>🏎️</span><b>แข่งรถ</b><i>${LZ('Kart Race','卡丁车大赛')}</i></button><button id="ghGem"><span>💎</span><b>เพชรปะทะ</b><i>${LZ('Gem Battle · 1–2 players','宝石大作战 · 1–2人')}</i></button><button id="ghTank"><span>🫧</span><b>รถถังฟองสบู่</b><i>${LZ('Bubble Tanks · 1–2 players','泡泡坦克 · 1–2人')}</i></button><button id="ghBomb"><span>🎈</span><b>ลูกโป่งน้ำ</b><i>${LZ('Splash Balloons · 1–2 players','水气球大作战 · 1–2人')}</i></button></div><h4 class="hubh">🎲 ผจญภัยและเกมกระดาน <i>${LZ('Adventure & board games','冒险和棋盘游戏')}</i></h4><div class="gbhub"><button id="ghDd"><span>🏜️</span><b>ผจญภัยแดนทะเลทราย</b><i>${LZ('Desert Dash · jump, bounce & swing','沙漠大冒险 · 跳跃弹跳荡绳')}</i></button><button id="ghAmath"><span>➕</span><b>เอแม็ท</b><i>${LZ('A-Math · equation board game','A-Math 数学棋')}</i></button><button id="ghMn"><span>🎲</span><b>เศรษฐีแดนมหัศจรรย์</b><i>${LZ('Fantasy Tycoon · 2–4 players','奇幻大富翁 · 2–4人')}</i></button></div><p class="hubn">🌾 ${LZ('Farms are on the Farm button · World map is in Learn → Science & World','农场在「农场」按钮里 · 世界地图在「学习 → 科学和世界」')}</p><div class="row"><button class="btn w" id="ghX">✖ ${LZ('Close','关闭')}</button></div>`);
   $('ghKart').onclick=()=>{closeModal();ktOpen();};$('ghGem').onclick=()=>{closeModal();gbOpen();};$('ghTank').onclick=()=>{closeModal();arOpen('tank');};$('ghBomb').onclick=()=>{closeModal();arOpen('bomb');};$('ghAmath').onclick=()=>{closeModal();amOpen();};$('ghMn').onclick=()=>{closeModal();mnOpen();};$('ghDd').onclick=()=>{closeModal();ddOpen();};$('ghX').onclick=closeModal;document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{closeModal();mgOpen(b.dataset.mg);});}
 $('bKart')&&($('bKart').onclick=gamesHub);
 
@@ -15812,6 +16257,308 @@ MGG.piano={e:'🎹',th:'เปียโนสายรุ้ง',en:'Rainbow Mus
  },
  idle(x,W,H,t){x.fillStyle='#f3e8ff';x.fillRect(0,0,W,H);mgE(x,'🎹',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}};
 
+
+MGG.colormix={e:'🎨',th:'ผสมสีแสนสนุก',en:'Color Mix Lab',zh:'调色实验室',bg:'#fff8f0',unit:'🎨',
+ how:['แตะถังสี 2 สีลงในชามวิเศษ เพื่อดูว่าผสมกันแล้วได้สีอะไร! เล่นได้ทั้งโหมดผสมสีอิสระและโหมดทายสี','Tap 2 paint buckets to mix them in the magic bowl! Play Free Mix or Color Quiz!','点击2个颜料桶倒入魔法碗，看看会变成什么颜色！支持自由调色和调色挑战！'],
+ start(G){
+  G.base=[
+   {id:'red',hex:'#e63946',en:'Red',th:'สีแดง',zh:'红色',e:'🔴'},
+   {id:'yellow',hex:'#ffd166',en:'Yellow',th:'สีเหลือง',zh:'黄色',e:'🟡'},
+   {id:'blue',hex:'#2563eb',en:'Blue',th:'สีน้ำเงิน',zh:'蓝色',e:'🔵'},
+   {id:'white',hex:'#ffffff',en:'White',th:'สีขาว',zh:'白色',e:'⚪'},
+   {id:'black',hex:'#1e293b',en:'Black',th:'สีดำ',zh:'黑色',e:'⚫'},
+   {id:'green',hex:'#16a34a',en:'Green',th:'สีเขียว',zh:'绿色',e:'🟢'}
+  ];
+  G.mixMap={
+   'red+yellow':{hex:'#ff8c00',en:'Orange',th:'สีส้ม',zh:'橙色',e:'🍊'},
+   'blue+yellow':{hex:'#22c55e',en:'Green',th:'สีเขียว',zh:'绿色',e:'🐸'},
+   'blue+red':{hex:'#8b5cf6',en:'Purple',th:'สีม่วง',zh:'紫色',e:'🍇'},
+   'red+white':{hex:'#f472b6',en:'Pink',th:'สีชมพู',zh:'粉色',e:'🌸'},
+   'blue+white':{hex:'#38bdf8',en:'Sky Blue',th:'สีฟ้า',zh:'天蓝色',e:'☁️'},
+   'white+yellow':{hex:'#fef08a',en:'Cream',th:'สีครีม',zh:'奶油色',e:'🍦'},
+   'black+white':{hex:'#94a3b8',en:'Gray',th:'สีเทา',zh:'灰色',e:'🐘'},
+   'green+white':{hex:'#6ee7b7',en:'Mint',th:'สีเขียวมิ้นท์',zh:'薄荷绿',e:'🍃'},
+   'black+red':{hex:'#991b1b',en:'Dark Red',th:'สีแดงเข้ม',zh:'深红色',e:'🍒'},
+   'black+blue':{hex:'#1e3a8a',en:'Navy Blue',th:'สีกรมท่า',zh:'深蓝色',e:'🌌'},
+   'black+yellow':{hex:'#65a30d',en:'Olive',th:'สีเขียวมะกอก',zh:'橄榄绿',e:'🫒'},
+   'black+green':{hex:'#14532d',en:'Forest Green',th:'สีเขียวเข้ม',zh:'森林绿',e:'🌲'},
+   'green+red':{hex:'#92400e',en:'Brown',th:'สีน้ำตาล',zh:'棕色',e:'🐻'},
+   'green+yellow':{hex:'#84cc16',en:'Lime',th:'สีเขียวมะนาว',zh:'酸橙绿',e:'🍋'},
+   'blue+green':{hex:'#0d9488',en:'Teal',th:'สีน้ำเงินอมเขียว',zh:'青色',e:'🦚'},
+   'red+red':{hex:'#dc2626',en:'Bright Red',th:'สีแดงสด',zh:'鲜红色',e:'🍓'},
+   'yellow+yellow':{hex:'#facc15',en:'Bright Yellow',th:'สีเหลืองสด',zh:'鲜黄色',e:'🌻'},
+   'blue+blue':{hex:'#1d4ed8',en:'Bright Blue',th:'สีน้ำเงินสด',zh:'鲜蓝色',e:'🐳'},
+   'white+white':{hex:'#f8fafc',en:'Snow White',th:'สีขาวจั๊วะ',zh:'雪白色',e:'⛄'},
+   'black+black':{hex:'#0f172a',en:'Deep Black',th:'สีดำสนิท',zh:'漆黑色',e:'🐈‍⬛'},
+   'green+green':{hex:'#15803d',en:'Bright Green',th:'สีเขียวสด',zh:'鲜绿色',e:'🐢'}
+  };
+  G.quizKeys=['red+yellow','blue+yellow','blue+red','red+white','blue+white','black+white','green+red','green+yellow','blue+green','green+white','white+yellow','black+red'];
+  G.c1=null;G.c2=null;G.res=null;
+  G.swirl=0;G.fill=0;G.drops=[];G.bubbles=[];
+  G.found={};G.mode='free';G.qTarget=null;G.score=0;G.showGuide=false;G.msg='';
+  G.nextTimer=null;
+  this.pad(G);
+  mgSay('Let\'s mix colors! Tap two paint buckets!','มาเล่นผสมสีกันเถอะ แตะถังสี 2 สีเลย!','来玩调色吧！点2个颜料桶混合！');
+ },
+ stop(G){if(G.nextTimer)clearTimeout(G.nextTimer);},
+ mixKey(a,b){return a<b?(a+'+'+b):(b+'+'+a);},
+ pickQuiz(G){
+  const k=G.quizKeys[Math.floor(Math.random()*G.quizKeys.length)];
+  G.qTarget={key:k,res:G.mixMap[k]};
+  G.c1=null;G.c2=null;G.res=null;G.swirl=0;G.fill=0;G.msg='';
+  const r=G.qTarget.res;
+  mgSay('Can you make '+r.en+'?','ช่วยผสม '+r.th+' หน่อยสิ!','你能调出'+r.zh+'吗？');
+ },
+ addColor(G,c){
+  if(G.showGuide){G.showGuide=false;this.pad(G);return;}
+  if(G.nextTimer){clearTimeout(G.nextTimer);G.nextTimer=null;}
+  if(G.c1&&G.c2){G.c1=null;G.c2=null;G.res=null;G.swirl=0;G.fill=0;G.msg='';}
+  // Spawn splash drops
+  for(let i=0;i<10;i++)G.drops.push({x:G.W/2+(Math.random()-.5)*70,y:G.H*.36,vx:(Math.random()-.5)*140,vy:-120-Math.random()*110,r:5+Math.random()*7,col:c.hex,a:1});
+  if(!G.c1){
+   G.c1=c;G.fill=0.48;
+   snd(520,.09,'sine',.09,1.15);
+   mgSay(c.en,c.th,c.zh);
+   this.pad(G);
+   return;
+  }
+  G.c2=c;G.fill=0.92;G.swirl=1.0;
+  const k=this.mixKey(G.c1.id,G.c2.id);
+  const res=G.mixMap[k];
+  G.res=res;
+  if(G.c1.id!==G.c2.id)G.found[k]=true;
+  snd(780,.18,'triangle',.11,1.35);
+  mgBurst(G,G.W/2,G.H*.44,res.e,12,220);
+  if(G.mode==='quiz'&&G.qTarget){
+   if(res.en===G.qTarget.res.en){
+    G.score++;
+    G.msg=LZ('เก่งมาก! ถูกต้อง! 🎉','太棒了！答对了！🎉');
+    snd(1047,.22,'triangle',.12,1.3);
+    mgBurst(G,G.W/2,G.H*.35,'⭐',16,260);
+    mgSay('Yay! '+G.c1.en+' plus '+G.c2.en+' makes '+res.en+'!','เก่งมาก! '+G.c1.th+' ผสม '+G.c2.th+' ได้ '+res.th+'!','太棒了！'+G.c1.zh+'加'+G.c2.zh+'变成'+res.zh+'！');
+    G.nextTimer=setTimeout(()=>{if(MG&&MG.G===G&&MG.state==='play'&&G.mode==='quiz')this.pickQuiz(G);},2600);
+   }else{
+    G.msg=LZ('อันนี้ได้ '+res.th+' ลองใหม่อีกครั้งนะ!','这是'+res.zh+'，再试试看！');
+    snd(330,.12,'sine',.08,.85);
+    mgSay('That makes '+res.en+'. Try again for '+G.qTarget.res.en+'!','อันนี้ได้ '+res.th+' ลองผสม '+G.qTarget.res.th+' ใหม่นะ!','这是'+res.zh+'，再试试调出'+G.qTarget.res.zh+'！');
+   }
+  }else{
+   G.msg='';
+   mgSay(G.c1.en+' plus '+G.c2.en+' makes '+res.en+'!',G.c1.th+' ผสม '+G.c2.th+' ได้ '+res.th+'!',G.c1.zh+'加'+G.c2.zh+'变成'+res.zh+'！');
+  }
+  this.pad(G);
+ },
+ pad(G){
+  mgPad(`<div style="position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:0 8px;z-index:6">
+   <button id="cmMode" style="padding:8px 13px;font-size:13px;border-radius:16px;background:${G.mode==='quiz'?'#ff9f1c':'#8338ec'};color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)">${G.mode==='quiz'?('🎯 '+LZ('โหมดทายสี','调色挑战')):('🎨 '+LZ('ผสมสีอิสระ','自由调色'))}</button>
+   <button id="cmClear" style="padding:8px 12px;font-size:13px;border-radius:16px;background:#fff;color:#1d3557;box-shadow:0 3px 0 rgba(0,0,0,.15)">🔄 ${LZ('ล้างถ้วย','清空')}</button>
+   <button id="cmSay" style="padding:8px 12px;font-size:13px;border-radius:16px;background:#06d6a0;color:#fff;box-shadow:0 3px 0 #059669">🔊 ${LZ('ฟังซ้ำ','再听一次')}</button>
+   <button id="cmGuide" style="padding:8px 12px;font-size:13px;border-radius:16px;background:${G.showGuide?'#e63946':'#ffd166'};color:${G.showGuide?'#fff':'#1d3557'};box-shadow:0 3px 0 rgba(0,0,0,.18)">${G.showGuide?('✕ '+LZ('ปิดสูตร','关闭配方')):('📖 '+LZ('สูตรผสมสี','调色表'))}</button>
+  </div>`);
+  $('cmMode').onclick=()=>{
+   G.showGuide=false;
+   G.mode=(G.mode==='free')?'quiz':'free';
+   snd(660,.08,'sine',.08,1.2);
+   if(G.mode==='quiz')this.pickQuiz(G);
+   else{G.qTarget=null;G.c1=null;G.c2=null;G.res=null;G.fill=0;G.msg='';mgSay('Free color mixing!','โหมดผสมสีอิสระ ลองผสมสีตามใจชอบเลย!','自由调色模式！');}
+   this.pad(G);
+  };
+  $('cmClear').onclick=()=>{G.c1=null;G.c2=null;G.res=null;G.fill=0;G.swirl=0;G.msg='';snd(440,.06,'sine',.07,.9);this.pad(G);};
+  $('cmSay').onclick=()=>{
+   if(G.c1&&G.c2&&G.res)mgSay(G.c1.en+' plus '+G.c2.en+' makes '+G.res.en+'!',G.c1.th+' ผสม '+G.c2.th+' ได้ '+G.res.th+'!',G.c1.zh+'加'+G.c2.zh+'变成'+G.res.zh+'！');
+   else if(G.mode==='quiz'&&G.qTarget)mgSay('Can you make '+G.qTarget.res.en+'?','ช่วยผสม '+G.qTarget.res.th+' หน่อยสิ!','你能调出'+G.qTarget.res.zh+'吗？');
+   else mgSay('Tap two paint buckets to mix!','แตะถังสี 2 สีเพื่อผสมกันเลย!','点2个颜料桶来混合吧！');
+  };
+  $('cmGuide').onclick=()=>{G.showGuide=!G.showGuide;snd(620,.06,'sine',.07,1.1);this.pad(G);};
+ },
+ resize(G,W,H){
+  G.W=W;G.H=H;
+  const cols=6,padX=12,gap=Math.min(10,W*.016);
+  const bw=Math.min(108,(W-padX*2-gap*(cols-1))/cols);
+  const totalW=bw*cols+gap*(cols-1);
+  const startX=(W-totalW)/2;
+  const bh=Math.min(96,Math.max(70,H*.15));
+  const by=H-bh-62;
+  G.bRects=G.base.map((_,i)=>({x:startX+i*(bw+gap),y:by,w:bw,h:bh}));
+ },
+ down(G,x,y){
+  if(G.showGuide){G.showGuide=false;this.pad(G);return;}
+  if(!G.bRects)return;
+  for(let i=0;i<G.bRects.length;i++){
+   const r=G.bRects[i];
+   if(x>=r.x-4&&x<=r.x+r.w+4&&y>=r.y-8&&y<=r.y+r.h+8){this.addColor(G,G.base[i]);return;}
+  }
+ },
+ key(G,k){const i='123456'.indexOf(k);if(i>=0)this.addColor(G,G.base[i]);},
+ update(G,dt){
+  if(G.swirl>0)G.swirl=Math.max(0,G.swirl-dt*1.1);
+  G.drops.forEach(d=>{d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=420*dt;d.a-=dt*1.4;});
+  G.drops=G.drops.filter(d=>d.a>0);
+  if(G.fill>0.2&&Math.random()<dt*4){
+   G.bubbles.push({x:G.W/2+(Math.random()-.5)*110,y:G.H*.52,r:4+Math.random()*6,vy:-28-Math.random()*32,a:.75});
+  }
+  G.bubbles.forEach(b=>{b.y+=b.vy*dt;b.a-=dt*.7;});
+  G.bubbles=G.bubbles.filter(b=>b.a>0);
+  const cnt=Object.keys(G.found).length;
+  mgHud([G.mode==='quiz'?('⭐ '+G.score):('🎨 '+cnt+'/15'),G.res?(G.res.e+' '+G.res.en):'🧪']);
+ },
+ draw(G,x,W,H,t){
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fffbeb');bg.addColorStop(1,'#fce7f3');
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  // Subtle decorative paint dots
+  const dec=['#fca5a5','#fde047','#93c5fd','#86efac','#d8b4fe'];
+  for(let i=0;i<10;i++){
+   x.fillStyle=dec[i%dec.length];x.globalAlpha=.18;
+   x.beginPath();x.arc((i*137+40)%W,(i*89+90)%(H*.65),18+(i%3)*10,0,Math.PI*2);x.fill();
+  }
+  x.globalAlpha=1;
+  const topY=G.sat+62;
+  // Quiz Banner or Equation Banner
+  if(G.mode==='quiz'&&G.qTarget){
+   const tr=G.qTarget.res;
+   x.save();
+   x.fillStyle='#fff';x.strokeStyle=tr.hex==='#ffffff'?'#cbd5e1':tr.hex;x.lineWidth=4;
+   mgRR(x,W/2-Math.min(185,W*.45),topY-20,Math.min(370,W*.9),54,22);x.fill();x.stroke();
+   x.fillStyle=tr.hex;x.beginPath();x.arc(W/2-Math.min(145,W*.35),topY+7,17,0,Math.PI*2);x.fill();
+   x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=2;x.stroke();
+   mgT(x,LZ('ช่วยผสม: ','请调出: ')+tr.e+' '+tr.en+' ('+LZ(tr.th,tr.zh)+')',W/2+14,topY+7,Math.min(17,W/22),'#1d3557');
+   x.restore();
+  }else{
+   // Formula bar: [C1] + [C2] = [Result]
+   const fy=topY+8;
+   const pillW=Math.min(106,W*.26),pillH=40;
+   const drawPill=(cx,col,label)=>{
+    x.save();
+    x.fillStyle=col||'#f1f5f9';
+    x.strokeStyle=col?'rgba(0,0,0,.22)':'#cbd5e1';x.lineWidth=2.5;
+    mgRR(x,cx-pillW/2,fy-pillH/2,pillW,pillH,18);x.fill();x.stroke();
+    const dark=col&&(col==='#1e293b'||col==='#0f172a'||col==='#1e3a8a'||col==='#14532d'||col==='#991b1b'||col==='#92400e'||col==='#2563eb'||col==='#1d4ed8'||col==='#8b5cf6'||col==='#0d9488'||col==='#e63946'||col==='#dc2626'||col==='#16a34a'||col==='#15803d');
+    mgT(x,label,cx,fy,Math.min(14,W/26),dark?'#fff':'#1d3557');
+    x.restore();
+   };
+   const sp=Math.min(126,W*.31);
+   drawPill(W/2-sp,G.c1?G.c1.hex:null,G.c1?(G.c1.en):'?');
+   mgT(x,'+',W/2-sp/2,fy,24,'#64748b');
+   drawPill(W/2,G.c2?G.c2.hex:null,G.c2?(G.c2.en):'?');
+   mgT(x,'=',W/2+sp/2,fy,24,'#64748b');
+   drawPill(W/2+sp,G.res?G.res.hex:null,G.res?(G.res.e+' '+G.res.en):'?');
+  }
+  // Magic Mixing Bowl in center
+  const cx=W/2,cy=H*.46;
+  const bowlR=Math.min(115,W*.28,H*.18);
+  // Bowl shadow
+  x.fillStyle='rgba(0,0,0,.1)';x.beginPath();x.ellipse(cx,cy+bowlR*.82,bowlR*.95,bowlR*.2,0,0,Math.PI*2);x.fill();
+  // Liquid inside bowl (clipped)
+  x.save();
+  x.beginPath();x.arc(cx,cy,bowlR*.88,0,Math.PI);x.closePath();x.clip();
+  const liqCol=G.res?G.res.hex:(G.c1?G.c1.hex:'#e2e8f0');
+  if(G.fill>0){
+   const topLiq=cy+bowlR*(1-G.fill*1.05);
+   x.fillStyle=liqCol;
+   x.fillRect(cx-bowlR,topLiq,bowlR*2,bowlR*2);
+   // Swirl ribbons while mixing
+   if(G.swirl>0&&G.c1&&G.c2){
+    x.strokeStyle=G.c1.hex;x.lineWidth=10*G.swirl;x.globalAlpha=.65*G.swirl;
+    x.beginPath();x.arc(cx,cy+bowlR*.35,bowlR*.45,t*8,t*8+2.6);x.stroke();
+    x.strokeStyle=G.c2.hex;
+    x.beginPath();x.arc(cx,cy+bowlR*.35,bowlR*.32,t*8+3.1,t*8+5.4);x.stroke();
+    x.globalAlpha=1;
+   }
+  }
+  x.restore();
+  // Bowl outer shell
+  x.save();
+  x.strokeStyle='#475569';x.lineWidth=6;
+  x.beginPath();x.arc(cx,cy,bowlR*.9,0,Math.PI);x.stroke();
+  // Bowl rim
+  x.fillStyle=G.fill>0?liqCol:'#f1f5f9';
+  x.strokeStyle='#475569';x.lineWidth=5;
+  x.beginPath();x.ellipse(cx,cy,bowlR*.9,bowlR*.22,0,0,Math.PI*2);x.fill();x.stroke();
+  // Gloss highlight on bowl
+  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=5;x.lineCap='round';
+  x.beginPath();x.arc(cx,cy,bowlR*.76,Math.PI*.62,Math.PI*.85);x.stroke();
+  x.restore();
+  // Rising bubbles
+  G.bubbles.forEach(b=>{
+   x.save();x.globalAlpha=b.a;x.fillStyle=liqCol;x.strokeStyle='#fff';x.lineWidth=2;
+   x.beginPath();x.arc(b.x,b.y,b.r,0,Math.PI*2);x.fill();x.stroke();x.restore();
+  });
+  // Splash drops
+  G.drops.forEach(d=>{
+   x.save();x.globalAlpha=d.a;x.fillStyle=d.col;
+   x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);x.fill();x.restore();
+  });
+  // Result big callout above bowl
+  if(G.res){
+   const bob=Math.sin(t*4)*5;
+   mgE(x,G.res.e,cx,cy-bowlR*.62+bob,Math.min(58,bowlR*.58),Math.sin(t*3)*.06);
+   mgT(x,G.res.en+' · '+LZ(G.res.th,G.res.zh),cx,cy+bowlR*1.04,Math.min(22,W/17),'#1d3557');
+   if(G.c1&&G.c2){
+    mgT(x,LZ(G.c1.th+' + '+G.c2.th+' = '+G.res.th,G.c1.zh+' + '+G.c2.zh+' = '+G.res.zh),cx,cy+bowlR*1.28,Math.min(15,W/24),'#64748b');
+   }
+  }else if(G.c1){
+   mgT(x,G.c1.e+' '+G.c1.en+' + ? '+LZ('(เลือกอีก 1 สี)','(再选1种颜色)'),cx,cy+bowlR*1.06,Math.min(17,W/21),'#475569');
+  }else{
+   mgT(x,LZ('แตะถังสีด้านล่าง 2 สีเพื่อผสมกัน!','点击下方2个颜料桶来混合！'),cx,cy+bowlR*1.06,Math.min(16,W/22),'#64748b');
+  }
+  if(G.msg)mgT(x,G.msg,cx,cy-bowlR*1.12,Math.min(18,W/20),'#d97706');
+  // 6 Paint Buckets
+  if(G.bRects){
+   G.bRects.forEach((r,i)=>{
+    const c=G.base[i];
+    const sel=(G.c1&&G.c1.id===c.id)||(G.c2&&G.c2.id===c.id);
+    x.save();
+    x.fillStyle='#fff';
+    x.strokeStyle=sel?'#8338ec':'rgba(0,0,0,.15)';
+    x.lineWidth=sel?4:2;
+    mgRR(x,r.x,r.y-(sel?6:0),r.w,r.h,16);x.fill();x.stroke();
+    // Color blob circle
+    const cr=Math.min(r.w*.33,r.h*.3);
+    x.fillStyle=c.hex;
+    x.beginPath();x.arc(r.x+r.w/2,r.y-(sel?6:0)+r.h*.37,cr,0,Math.PI*2);x.fill();
+    x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=2;x.stroke();
+    // Specular shine
+    x.fillStyle='rgba(255,255,255,.45)';
+    x.beginPath();x.arc(r.x+r.w/2-cr*.3,r.y-(sel?6:0)+r.h*.37-cr*.3,cr*.25,0,Math.PI*2);x.fill();
+    // Labels
+    mgT(x,c.en,r.x+r.w/2,r.y-(sel?6:0)+r.h*.73,Math.min(13,r.w/4.8),'#1d3557');
+    mgT(x,LZ(c.th,c.zh),r.x+r.w/2,r.y-(sel?6:0)+r.h*.9,Math.min(11,r.w/5.6),'#64748b');
+    x.restore();
+   });
+  }
+  // Recipe Guide Overlay
+  if(G.showGuide){
+   x.save();
+   x.fillStyle='rgba(15,23,42,.72)';x.fillRect(0,0,W,H);
+   const pw=Math.min(540,W-24),ph=Math.min(460,H-130);
+   const px=(W-pw)/2,py=(H-ph)/2-14;
+   x.fillStyle='#fff';mgRR(x,px,py,pw,ph,22);x.fill();
+   mgT(x,'📖 '+LZ('สูตรผสมสี 15 คู่ (แตะเพื่อปิด)','15种调色配方 (点击关闭)'),W/2,py+26,17,'#1d3557');
+   const keys=Object.keys(G.mixMap).filter(k=>{const p=k.split('+');return p[0]!==p[1];});
+   const bMap={};G.base.forEach(b=>bMap[b.id]=b);
+   const cols=W<420?2:3,cw=(pw-24)/cols,ch=(ph-54)/Math.ceil(keys.length/cols);
+   keys.forEach((k,idx)=>{
+    const [a,b]=k.split('+'),ba=bMap[a],bb=bMap[b],res=G.mixMap[k];
+    const col=idx%cols,row=Math.floor(idx/cols);
+    const rx=px+12+col*cw,ry=py+46+row*ch;
+    x.fillStyle='#f8fafc';mgRR(x,rx+3,ry+3,cw-6,ch-6,12);x.fill();
+    // 3 color dots
+    const dy=ry+ch*.36,dr=Math.min(9,cw*.07);
+    const dot=(dx,hex)=>{x.fillStyle=hex;x.beginPath();x.arc(dx,dy,dr,0,Math.PI*2);x.fill();x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=1.2;x.stroke();};
+    dot(rx+cw*.22,ba.hex);
+    mgT(x,'+',rx+cw*.35,dy,12,'#64748b');
+    dot(rx+cw*.48,bb.hex);
+    mgT(x,'=',rx+cw*.61,dy,12,'#64748b');
+    dot(rx+cw*.76,res.hex);
+    mgT(x,res.e+' '+res.en+' ('+LZ(res.th,res.zh)+')',rx+cw/2,ry+ch*.76,Math.min(11.5,cw/11),'#1d3557');
+   });
+   x.restore();
+  }
+ },
+ thumb(x,W,H,t){x.fillStyle='#fff8f0';x.fillRect(0,0,W,H);mgE(x,'🎨',W/2,H*.35,Math.min(W,H)*.3,Math.sin(t*2)*.1);}
+};
+
+
 // 11) Bubble ABC — pop the bubbles with the target letter (hard: pictures that start with it)
 const BBW={A:[['🍎','Apple','แอปเปิล'],['🐜','Ant','มด'],['✈️','Airplane','เครื่องบิน']],B:[['⚽','Ball','ลูกบอล'],['🍌','Banana','กล้วย'],['🐻','Bear','หมี'],['🚌','Bus','รถบัส']],C:[['🐱','Cat','แมว'],['🚗','Car','รถยนต์'],['🍰','Cake','เค้ก'],['🐮','Cow','วัว']],D:[['🐶','Dog','หมา'],['🦆','Duck','เป็ด'],['🍩','Donut','โดนัท']],E:[['🥚','Egg','ไข่'],['🐘','Elephant','ช้าง'],['👁️','Eye','ตา']],F:[['🐟','Fish','ปลา'],['🐸','Frog','กบ'],['🌸','Flower','ดอกไม้']],G:[['🍇','Grapes','องุ่น'],['🦒','Giraffe','ยีราฟ'],['🎸','Guitar','กีตาร์']],H:[['🎩','Hat','หมวก'],['🐴','Horse','ม้า'],['🏠','House','บ้าน']],I:[['🍦','Ice cream','ไอศกรีม'],['🦎','Iguana','อีกัวน่า']],J:[['🧃','Juice','น้ำผลไม้'],['🕹️','Joystick','จอยสติ๊ก']],K:[['🪁','Kite','ว่าว'],['🔑','Key','กุญแจ'],['🦘','Kangaroo','จิงโจ้']],L:[['🦁','Lion','สิงโต'],['🍋','Lemon','มะนาว'],['🍃','Leaf','ใบไม้']],M:[['🌙','Moon','พระจันทร์'],['🐵','Monkey','ลิง'],['🥛','Milk','นม']],N:[['🪺','Nest','รังนก'],['👃','Nose','จมูก']],O:[['🍊','Orange','ส้ม'],['🐙','Octopus','ปลาหมึก'],['🦉','Owl','นกฮูก']],P:[['🐷','Pig','หมู'],['🍕','Pizza','พิซซ่า'],['🐧','Penguin','เพนกวิน']],Q:[['👑','Queen','ราชินี']],R:[['🐰','Rabbit','กระต่าย'],['🚀','Rocket','จรวด'],['🌈','Rainbow','รุ้ง']],S:[['☀️','Sun','ดวงอาทิตย์'],['⭐','Star','ดาว'],['🐍','Snake','งู']],T:[['🌳','Tree','ต้นไม้'],['🐯','Tiger','เสือ'],['🍅','Tomato','มะเขือเทศ']],U:[['☂️','Umbrella','ร่ม'],['🦄','Unicorn','ยูนิคอร์น']],V:[['🚐','Van','รถตู้'],['🎻','Violin','ไวโอลิน']],W:[['⌚','Watch','นาฬิกา'],['🐋','Whale','ปลาวาฬ'],['🍉','Watermelon','แตงโม']],Y:[['🪀','Yo-yo','โยโย่'],['🧶','Yarn','ไหมพรม']],Z:[['🦓','Zebra','ม้าลาย']]};
 const BBL=Object.keys(BBW),BBC=['#e63946','#ff8c1a','#2b9348','#1d4ed8','#8338ec','#ff5fa2','#0096c7'];
@@ -16922,6 +17669,8 @@ document.querySelectorAll('#home .hmT').forEach(b=>b.onclick=()=>{const k=b.data
   else if(k==='drive'){hideHome();$('bDrive').click();}else if(k==='photo'){hideHome();$('bCam').click();}else if(k==='coding'){hideHome();openCodingZone();}else if(k==='p1zone'){hideHome();openP1Zone();}else if(k==='cookzone'){hideHome();openCookZone();}else if(k==='superzone'){hideHome();openSuperZone();}});
 if($('bCookZone'))$('bCookZone').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openCookZone();};
 if($('bSuperZone'))$('bSuperZone').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openSuperZone();};
+if($('bNature'))$('bNature').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openNatureModal();};
+if($('bStory'))$('bStory').onclick=()=>{snd(523,.12,'sine',.09,1.1);openStoryModal();};
 if($('bP1Zone'))$('bP1Zone').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openP1Zone();};
 if($('bCoding'))$('bCoding').onclick=()=>{snd(720,.1,'triangle',.12,1.4);openCodingZone();};
 $('hmStar').onclick=()=>{snd(660,.08,'triangle',.1,1.3);openCollection();};
