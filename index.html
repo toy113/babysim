@@ -21,7 +21,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none}
 #bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.15);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);transition:transform .25s}
 #bottom.collapsed #tabs,#bottom.collapsed #items{display:none}
 #tools{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
-#tools::-webkit-scrollbar,#tabs::-webkit-scrollbar,#items::-webkit-scrollbar{display:none}
+#tools::-webkit-scrollbar{display:none}
+#items::-webkit-scrollbar,#tabs::-webkit-scrollbar{height:10px}
+#items::-webkit-scrollbar-track,#tabs::-webkit-scrollbar-track{background:#f1eefc;border-radius:8px}
+#items::-webkit-scrollbar-thumb,#tabs::-webkit-scrollbar-thumb{background:#9b87f5;border-radius:8px;border:2px solid #f1eefc}
+#items::-webkit-scrollbar-thumb:hover,#tabs::-webkit-scrollbar-thumb:hover{background:#6c5ce7}
 .tool{background:#f1eefc;border-radius:14px;height:46px;padding:0 12px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.08);flex:none}
 .tool.on{background:#6c5ce7;color:#fff}
 .tool.rm.on{background:#ff6b6b}
@@ -31,10 +35,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none}
 #subtabs::-webkit-scrollbar{display:none}
 .sub{flex:none;background:#eef7ff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
 .sub.on{background:#2ec4b6;color:#fff}
-#tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+#tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:#9b87f5 #f1eefc}
 .tab{flex:none;background:#f6f4ff;border-radius:12px;padding:8px 12px;font-size:15px;font-weight:600}
 .tab.on{background:#ffd23f}
-#items{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+#items{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#9b87f5 #f1eefc}
 .card{flex:none;width:84px;height:92px;background:#fff8e7;border-radius:16px;border:3px solid #ffe9a8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .card.on{border-color:#6c5ce7;background:#efeaff}
 .card .em{font-size:36px;line-height:1.1}
@@ -9153,6 +9157,7 @@ const ITEM_DESC_EN={
 function artA(w){return /^[aeiou]/i.test(String(w||'').trim())?'an':'a';}
 function itemDescEn(it){
   if(!it)return '';
+  if(it.wordChar){const wc=it.wordChar;return wc.pos==='V'?(wc.en+'! Look, I can '+wc.en.toLowerCase()+'! ('+wc.th+')'):(wc.en+'! I am '+wc.en.toLowerCase()+'! ('+wc.th+')');}
   if(ITEM_DESC_EN[it.id])return ITEM_DESC_EN[it.id];
   const nm=String(it.name||'').replace(/\(.*?\)/g,'').trim();
   if(it.kind==='lego')return 'A '+legoCol+' '+it.say+'! Let\'s stack and build something cool!';
@@ -9243,7 +9248,7 @@ let _lastDescId=null,_lastDescT=0;
 function sayItemDesc(it,stage){
   if(!it)return;
   if(ZHM){
-    if(stage==='pick')sayName(it.kind==='lego'?ZT(legoCol)+'的'+it.say:it.name);
+    if(stage==='pick')sayName(it.wordChar?it.wordChar.zh:(it.kind==='lego'?ZT(legoCol)+'的'+it.say:it.name));
     return;
   }
   const now=Date.now();
@@ -9269,7 +9274,8 @@ function sayItemDesc(it,stage){
 function sayName(text){if(!soundOn)return;text=ZT(text);try{const S=window.speechSynthesis;if(!S)return;
   const u=new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g,'').replace(/&/g,' and ').replace(/MEGA/g,'Mega').replace(/LEGO/g,'Lego').trim());
   u.lang=ZHM?'zh-CN':'en-US';u.rate=ZHM?.85:.92;u.pitch=1.15;u.volume=1;if(!ttsVoice)pickVoice();if(ttsVoice)u.voice=ttsVoice;ttsSpeak(u,1);}catch(e){}}
-function setMode(m){if(TB&&m!=='build')trExit();const was=mode;mode=m;document.body.classList.toggle('m-look',m==='look');document.body.classList.toggle('m-rm',m==='remove');document.querySelectorAll('.tool[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if((was==='wand')!==(m==='wand')){renderTabs();renderItems();}if(m==='wand'){toast('🪄 Pick a magic word, then tap something!');}}
+function setMode(m){if(TB&&m!=='build')trExit();const was=mode;mode=m;document.body.classList.toggle('m-look',m==='look');document.body.classList.toggle('m-rm',m==='remove');document.querySelectorAll('.tool[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));if((was==='wand')!==(m==='wand')){['items','tabs'].forEach(id=>{const el=$(id);if(el&&!el._wh){el._wh=1;el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});}});
+renderTabs();renderItems();}if(m==='wand'){toast('🪄 Pick a magic word, then tap something!');}}
 document.querySelectorAll('.tool[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);snd(600,.06,'triangle',.08,1.2);});
 $('zIn').onclick=()=>zoomBy(1.25);$('zOut').onclick=()=>zoomBy(.8);
 $('bHome').onclick=goHome;
