@@ -1204,6 +1204,8 @@ const CATS=[
   {id:'ground',name:'Ground',icon:'🛤️'},
   {id:'lego',name:'LEGO',icon:'🧱'},
   {id:'mega',name:'MEGA!',icon:'🔥'},
+  {id:'kidfun',name:'Kid Favorites (20)',icon:'🎠'},
+  {id:'spatial',name:'Spatial Connect (10)',icon:'🧩'},
   {id:'future',name:'Future',icon:'🤖'},
   {id:'people',name:'People',icon:'👥'},
   {id:'pathani',name:'Walking Animals',icon:'🐾'},
@@ -2046,6 +2048,38 @@ ROOMS.slice().reverse().forEach(it=>{if(it.pit)it.balls=makeBalls(it);ITEMS[it.i
 
 
 ITEMS.pinkdolphin={id:'pinkdolphin',e:'🐬',name:'Giant Pink Dolphin & Ball',zh:'巨型粉红海豚玩球',cat:'mega',s:4,kind:'pinkdolphin',col:'#ff8fab',anim:'none'};LIST.unshift(ITEMS.pinkdolphin);
+// --- 10 AUTO-CONNECTING SPATIAL ITEMS ---
+ITEMS.sp_slide={id:'sp_slide',e:'🛣️',name:"Aqua Tube Slide (สไลเดอร์น้ำท่อใส)",zh:"透明水上滑梯管道",cat:'spatial',s:1,kind:'spatial',col:'#06b6d4',anim:'none'};LIST.unshift(ITEMS.sp_slide);
+ITEMS.sp_maze={id:'sp_maze',e:'🌿',name:"Flower Maze (เขาวงกตพุ่มไม้ดอกไม้)",zh:"鲜花树篱迷宫",cat:'spatial',s:1,kind:'spatial',col:'#16a34a',anim:'none'};LIST.unshift(ITEMS.sp_maze);
+ITEMS.sp_circuit={id:'sp_circuit',e:'💡',name:"Light Circuit (วงจรไฟนีออนวิเศษ)",zh:"魔法霓虹电路",cat:'spatial',s:1,kind:'spatial',col:'#22c55e',anim:'none'};LIST.unshift(ITEMS.sp_circuit);
+ITEMS.sp_train={id:'sp_train',e:'🚂',name:"Wooden Train Track (รางรถไฟไม้)",zh:"木质小火车轨道",cat:'spatial',s:1,kind:'spatial',col:'#d97706',anim:'none'};LIST.unshift(ITEMS.sp_train);
+ITEMS.sp_castle={id:'sp_castle',e:'🧱',name:"Castle Wall (กำแพงปราสาท 3 มิติ)",zh:"拼搭城堡城墙",cat:'spatial',s:1,kind:'spatial',col:'#c084fc',anim:'none'};LIST.unshift(ITEMS.sp_castle);
+ITEMS.sp_domino={id:'sp_domino',e:'⚡',name:"Domino Chain (โดมิโนสายรุ้งลูกโซ่)",zh:"彩虹多米诺骨牌",cat:'spatial',s:1,kind:'spatial',col:'#fbbf24',anim:'none'};LIST.unshift(ITEMS.sp_domino);
+ITEMS.sp_bridge={id:'sp_bridge',e:'🌉',name:"Rainbow Skybridge (สะพานสายรุ้ง)",zh:"彩虹空中天桥",cat:'spatial',s:1,kind:'spatial',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.sp_bridge);
+ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่องแก่งเป็ดน้อย)",zh:"漂流河道",cat:'spatial',s:1,kind:'spatial',col:'#0ea5e9',anim:'none'};LIST.unshift(ITEMS.sp_river);
+ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
+ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
+// --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.kf_bounce={id:'kf_bounce',e:'🏰',name:"Bounce Castle (ปราสาทเด้งดึ๋ง)",zh:"充气蹦蹦城堡",cat:'kidfun',s:3,kind:'kidfun',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.kf_bounce);
+ITEMS.kf_bubble={id:'kf_bubble',e:'🫧',name:"Bubble Fountain (น้ำพุฟองสบู่)",zh:"彩虹泡泡喷泉",cat:'kidfun',s:3,kind:'kidfun',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.kf_bubble);
+ITEMS.kf_gondola={id:'kf_gondola',e:'🚡',name:"Rainbow Gondola (กระเช้าสายรุ้ง)",zh:"彩虹空中缆车",cat:'kidfun',s:4,kind:'kidfun',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.kf_gondola);
+ITEMS.kf_caterpillar={id:'kf_caterpillar',e:'🐛',name:"Caterpillar Coaster (รถไฟหนอนน้อย)",zh:"毛毛虫过山车",cat:'kidfun',s:4,kind:'kidfun',col:'#22c55e',anim:'none'};LIST.unshift(ITEMS.kf_caterpillar);
+ITEMS.kf_balloon={id:'kf_balloon',e:'🎈',name:"Balloon Tower (หอคอยลูกโป่ง)",zh:"热气球旋转塔",cat:'kidfun',s:3,kind:'kidfun',col:'#fb7185',anim:'none'};LIST.unshift(ITEMS.kf_balloon);
+ITEMS.kf_candy={id:'kf_candy',e:'🍭',name:"Candy Castle (ปราสาทขนมหวาน)",zh:"糖果巧克力城堡",cat:'kidfun',s:4,kind:'kidfun',col:'#f9a8d4',anim:'none'};LIST.unshift(ITEMS.kf_candy);
+ITEMS.kf_icecream={id:'kf_icecream',e:'🍦',name:"Ice Cream Tower (หอคอยไอศกรีม)",zh:"巨型冰淇淋塔",cat:'kidfun',s:3,kind:'kidfun',col:'#fde047',anim:'none'};LIST.unshift(ITEMS.kf_icecream);
+ITEMS.kf_cupcake={id:'kf_cupcake',e:'🧁',name:"Spinning Cupcakes (คัพเค้กหมุนติ้ว)",zh:"旋转纸杯蛋糕",cat:'kidfun',s:3,kind:'kidfun',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.kf_cupcake);
+ITEMS.kf_rainbowslide={id:'kf_rainbowslide',e:'🌈',name:"Rainbow Cloud Slide (สไลเดอร์สายรุ้ง)",zh:"彩虹云朵滑梯",cat:'kidfun',s:4,kind:'kidfun',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.kf_rainbowslide);
+ITEMS.kf_fairy={id:'kf_fairy',e:'🧚',name:"Fairy Treehouse (บ้านต้นไม้นางฟ้า)",zh:"发光精灵树屋",cat:'kidfun',s:3,kind:'kidfun',col:'#34d399',anim:'none'};LIST.unshift(ITEMS.kf_fairy);
+ITEMS.kf_unicorn={id:'kf_unicorn',e:'🦄',name:"Unicorn Stable (คอกม้ายูนิคอร์น)",zh:"飞马独角兽花园",cat:'kidfun',s:3,kind:'kidfun',col:'#e879f9',anim:'none'};LIST.unshift(ITEMS.kf_unicorn);
+ITEMS.kf_bunny={id:'kf_bunny',e:'🐰',name:"Bunny Garden (สวนกระต่ายแครอท)",zh:"胡萝卜兔子乐园",cat:'kidfun',s:3,kind:'kidfun',col:'#fb923c',anim:'none'};LIST.unshift(ITEMS.kf_bunny);
+ITEMS.kf_butterfly={id:'kf_butterfly',e:'🦋',name:"Butterfly Dome (โดมผีเสื้อสายรุ้ง)",zh:"彩虹蝴蝶温室",cat:'kidfun',s:3,kind:'kidfun',col:'#60a5fa',anim:'none'};LIST.unshift(ITEMS.kf_butterfly);
+ITEMS.kf_penguin={id:'kf_penguin',e:'🐧',name:"Penguin Ice Slide (ลานเพนกวิน)",zh:"企鹅冰雪滑梯",cat:'kidfun',s:4,kind:'kidfun',col:'#7dd3fc',anim:'none'};LIST.unshift(ITEMS.kf_penguin);
+ITEMS.kf_dinoegg={id:'kf_dinoegg',e:'🦕',name:"Dino Egg Park (สวนไข่ไดโนเสาร์)",zh:"孵化恐龙蛋公园",cat:'kidfun',s:3,kind:'kidfun',col:'#4ade80',anim:'none'};LIST.unshift(ITEMS.kf_dinoegg);
+ITEMS.kf_parade={id:'kf_parade',e:'🎆',name:"Parade & Fireworks (เวทีพาเหรดพลุ)",zh:"花车烟花广场",cat:'kidfun',s:4,kind:'kidfun',col:'#c084fc',anim:'none'};LIST.unshift(ITEMS.kf_parade);
+ITEMS.kf_piano={id:'kf_piano',e:'🎹',name:"Giant Floor Piano (เปียโนยักษ์)",zh:"巨型彩虹地板琴",cat:'kidfun',s:4,kind:'kidfun',col:'#facc15',anim:'none'};LIST.unshift(ITEMS.kf_piano);
+ITEMS.kf_sandcastle={id:'kf_sandcastle',e:'🏖️',name:"Sandcastle Pit (บ่อทรายปราสาท)",zh:"沙滩城堡沙池",cat:'kidfun',s:3,kind:'kidfun',col:'#fbbf24',anim:'none'};LIST.unshift(ITEMS.kf_sandcastle);
+ITEMS.kf_mermaid={id:'kf_mermaid',e:'🧜‍♀️',name:"Mermaid Tunnel (อุโมงค์นางเงือก)",zh:"美人鱼海底隧道",cat:'kidfun',s:4,kind:'kidfun',col:'#06b6d4',anim:'none'};LIST.unshift(ITEMS.kf_mermaid);
+ITEMS.kf_rocket={id:'kf_rocket',e:'🚀',name:"Rocket Playground (สนามเด็กเล่นจรวด)",zh:"太空火箭游乐场",cat:'kidfun',s:3,kind:'kidfun',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.kf_rocket);
 
 ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรียนอนุบาลดวงใจ (8×8)',zh:'ดวงใจ幼儿园 (8×8)',cat:'mega',s:8,kind:'duangjai',col:'#ffccd5',anim:'none'};LIST.unshift(ITEMS.duangjai_school);
 [
@@ -2383,6 +2417,8 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='cookzone'){drawCookZone(o,t,alpha,blocked);return;}
   if(it.kind==='superzone'){drawSuperZone(o,t,alpha,blocked);return;}
   if(it.kind==='pinkdolphin'){drawPinkDolphin(o,t,alpha,blocked);return;}
+  if(it.kind==='kidfun'){drawKidFun(o,t,alpha,blocked);return;}
+  if(it.kind==='spatial'){drawSpatial(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -3456,6 +3492,524 @@ function drawDuangjaiSchool(o,t,alpha,blocked){
 }
 
 // ---------- GIANT PINK DOLPHIN & BALL (4x4) + GIANT FISH WATERFALL (5x5) ----------
+
+
+function spTriggerChain(startObj){
+  const id=startObj.id,it=ITEMS[id],now=performance.now()/1000;
+  const q=[[startObj,0]],vis=new Set([key(startObj.x,startObj.y)]);
+  const notes=[261.63,293.66,329.63,349.23,392.00,440.00,493.88,523.25,587.33,659.25];
+  let maxD=0,lastObj=startObj;
+  while(q.length){
+    const [cur,d]=q.shift();
+    cur._wave=now+d*0.13;cur._waveId=(cur._waveId||0)+1;
+    if(d>maxD){maxD=d;lastObj=cur;}
+    const myWave=cur._waveId;
+    setTimeout(()=>{
+      if(cur._waveId!==myWave)return;
+      cur.bn=1;
+      const c=tp(cur.x+.5,cur.y+.5);
+      if(soundOn)snd(notes[d%notes.length],.11,'triangle',.09,1);
+      for(let i=0;i<5;i++){
+        P({k:'star',x:c[0],y:c[1]-22,vx:(Math.random()-.5)*110,vy:-90-Math.random()*90,g:340,life:.7,c:['#ff595e','#ffca3a','#8ac926','#1982c4','#a78bfa','#f472b6'][(d+i)%6],r:4});
+      }
+      if(cur===lastObj&&maxD>=2){
+        for(let i=0;i<18;i++){
+          const a=-Math.random()*Math.PI;
+          P({k:'star',x:c[0],y:c[1]-30,vx:Math.cos(a)*190,vy:Math.sin(a)*260,g:480,life:1.1,c:['#ff595e','#ffca3a','#8ac926','#38bdf8','#f472b6'][i%5],r:5.5});
+        }
+        if(soundOn)snd(1046.5,.2,'triangle',.11,1.2);
+      }
+    },d*130);
+    [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy])=>{
+      const nb=objAt(cur.x+dx,cur.y+dy);
+      if(nb&&nb.id===id){
+        const k=key(nb.x,nb.y);
+        if(!vis.has(k)){vis.add(k);q.push([nb,d+1]);}
+      }
+    });
+  }
+  const cnt=vis.size;
+  if(cnt<=1)sayItemDesc(it);
+  toast(it.e+' '+it.name+(cnt>1?(' ×'+cnt+' 🔗'):''));
+}
+
+function drawSpatial(o,t,alpha,blocked){
+  const id=o.id,T=tp(o.x,o.y),R=tp(o.x+1,o.y),B=tp(o.x+1,o.y+1),L=tp(o.x,o.y+1);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const has=(dx,dy)=>{const nb=objAt(o.x+dx,o.y+dy);return !!(nb&&nb.id===id);};
+  const nN=has(0,-1),nS=has(0,1),nW=has(-1,0),nE=has(1,0);
+  const deg=(nN?1:0)+(nS?1:0)+(nW?1:0)+(nE?1:0);
+  const now=performance.now()/1000;
+  const wdt=o._wave?(now-o._wave):-99;
+  const waveHit=(wdt>=0&&wdt<1.4);
+  const wavePulse=waveHit?Math.sin(Math.min(1,wdt/.45)*Math.PI):0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  // Edge midpoints at elevation z
+  const C=(z)=>G(.5,.5,z), eN=(z)=>G(.5,0,z), eS=(z)=>G(.5,1,z), eW=(z)=>G(0,.5,z), eE=(z)=>G(1,.5,z);
+  const arms=(z)=>{
+    const a=[];
+    if(nN)a.push(eN(z));if(nS)a.push(eS(z));if(nW)a.push(eW(z));if(nE)a.push(eE(z));
+    if(!a.length)a.push(eW(z),eE(z)); // default preview orientation when solo
+    return a;
+  };
+  const drawStrokePath=(z,col,lw)=>{
+    const c=C(z),a=arms(z);
+    ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';
+    if(a.length===2){
+      ctx.beginPath();ctx.moveTo(a[0][0],a[0][1]);ctx.quadraticCurveTo(c[0],c[1],a[1][0],a[1][1]);ctx.stroke();
+    }else{
+      a.forEach(p=>{ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();});
+    }
+  };
+  // Animated traveler point along arms(z)
+  const travelPt=(z,speed)=>{
+    const c=C(z),a=arms(z);
+    const u=((t*speed+(o.x*.23+o.y*.37))%1+1)%1;
+    if(a.length>=2){
+      const p0=a[0],p1=a[1],im=1-u;
+      return [im*im*p0[0]+2*im*u*c[0]+u*u*p1[0], im*im*p0[1]+2*im*u*c[1]+u*u*p1[1]];
+    }
+    const p0=a[0];
+    return [p0[0]+(c[0]-p0[0])*u, p0[1]+(c[1]-p0[1])*u];
+  };
+
+  if(id==='sp_coaster'){
+    // Elevated Rainbow Roller Coaster Track on pillars + zooming coaster car
+    const z=24+wavePulse*8,base=C(0),top=C(z);
+    ctx.strokeStyle='#64748b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(base[0],base[1]);ctx.lineTo(top[0],top[1]);ctx.stroke();
+    const rCol=['#ef4444','#f97316','#facc15','#22c55e','#38bdf8','#a855f7'][(o.x+o.y+100)%6];
+    drawStrokePath(z,'#1e293b',12);
+    drawStrokePath(z,rCol,8);
+    drawStrokePath(z+2,'rgba(255,255,255,.7)',2);
+    // Zooming coaster car
+    const cp=travelPt(z+5,1.1);
+    ctx.fillStyle='#f43f5e';ctx.beginPath();ctx.arc(cp[0],cp[1],6.5,0,7);ctx.fill();
+    ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.stroke();
+  }else if(id==='sp_marble'){
+    // 3D Translucent Marble Run Chute + shiny rolling rainbow marble
+    const z=20+((o.x+o.y)%3)*4+wavePulse*6,base=C(0),top=C(z);
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(base[0],base[1]);ctx.lineTo(top[0],top[1]);ctx.stroke();
+    drawStrokePath(z,'rgba(56,189,248,.45)',14);
+    drawStrokePath(z,'rgba(255,255,255,.75)',10);
+    drawStrokePath(z,'rgba(14,165,233,.35)',6);
+    const mp=travelPt(z+1,0.95);
+    const mc=['#ef4444','#facc15','#22c55e','#a855f7','#ec4899'][(o.x*3+o.y)%5];
+    ctx.fillStyle=mc;ctx.beginPath();ctx.arc(mp[0],mp[1],6,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mp[0]-2,mp[1]-2,2,0,7);ctx.fill();
+  }else if(id==='sp_river'){
+    // Sparkling Lazy River Canal + floating yellow ducky
+    poly([T,R,B,L]);ctx.fillStyle='#d6d3d1';ctx.fill();
+    drawStrokePath(1,'#0284c7',24);
+    drawStrokePath(2,'#38bdf8',18);
+    // Animated water shimmer
+    const wp=travelPt(2,0.55);
+    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(wp[0],wp[1],5,0,Math.PI);ctx.stroke();
+    // Cute duck on every other connected tile
+    if((o.x+o.y)%2===0){
+      const dp=travelPt(4,0.32);
+      ctx.font='16px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🦆',dp[0],dp[1]-2);
+    }
+  }else if(id==='sp_bridge'){
+    // Elevated Rainbow Skybridge with twinkling handrail lights
+    const z=18+wavePulse*6;
+    [G(.2,.2,0),G(.8,.8,0)].forEach(p=>{ctx.strokeStyle='#7c3aed';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-z);ctx.stroke();});
+    drawStrokePath(z,'#a78bfa',16);
+    drawStrokePath(z+1,'#fde68a',10);
+    drawStrokePath(z+6,'rgba(244,114,182,.85)',3);
+    const c=C(z+8);
+    ctx.fillStyle=(Math.floor(t*4+o.x+o.y)%2)?'#fde047':'#38bdf8';
+    ctx.beginPath();ctx.arc(c[0],c[1],3.5,0,7);ctx.fill();
+  }else if(id==='sp_domino'){
+    // Rainbow Domino Chain! Topples smoothly when triggered by spTriggerChain!
+    const col=['#ef4444','#f97316','#facc15','#22c55e','#38bdf8','#8b5cf6','#ec4899'][((o.x+o.y)%7+7)%7];
+    poly([T,R,B,L]);ctx.fillStyle='rgba(254,243,199,.35)';ctx.fill();
+    drawStrokePath(2,'rgba(255,255,255,.35)',6);
+    const tilt=(wdt>=0&&wdt<1.3)?Math.min(1,wdt/.25)*1.25:0;
+    const pts=[G(.35,.35,2),G(.65,.65,2)];
+    pts.forEach((pt,idx)=>{
+      ctx.save();ctx.translate(pt[0],pt[1]);ctx.rotate(tilt*(idx===0?1:.9));
+      ctx.fillStyle=col;ctx.strokeStyle='#fff';ctx.lineWidth=1.8;
+      ctx.fillRect(-5,-24,10,24);ctx.strokeRect(-5,-24,10,24);
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-17,2,0,7);ctx.arc(0,-7,2,0,7);ctx.fill();
+      ctx.restore();
+    });
+  }else if(id==='sp_castle'){
+    // Modular 3D Castle Walls & Corner Towers
+    const h=deg<=1||deg>=3?34:24;
+    const drawSeg=(p1,p2,h0)=>{
+      ctx.strokeStyle='#c4b5fd';ctx.lineWidth=14;ctx.lineCap='butt';
+      ctx.beginPath();ctx.moveTo(p1[0],p1[1]-h0/2);ctx.lineTo(p2[0],p2[1]-h0/2);ctx.stroke();
+      ctx.strokeStyle='#ede9fe';ctx.lineWidth=10;
+      ctx.beginPath();ctx.moveTo(p1[0],p1[1]-h0);ctx.lineTo(p2[0],p2[1]-h0);ctx.stroke();
+    };
+    const c0=C(0);
+    if(nN)drawSeg(c0,eN(0),22);if(nS)drawSeg(c0,eS(0),22);if(nW)drawSeg(c0,eW(0),22);if(nE)drawSeg(c0,eE(0),22);
+    // Center tower block
+    ctx.fillStyle='#a78bfa';ctx.fillRect(c0[0]-11,c0[1]-h,22,h);
+    ctx.fillStyle='#ddd6fe';ctx.beginPath();ctx.ellipse(c0[0],c0[1]-h,12,6,0,0,7);ctx.fill();
+    if(deg<=1||deg>=3){
+      // Pink fairy spire roof on towers & corners!
+      ctx.fillStyle='#ec4899';ctx.beginPath();ctx.moveTo(c0[0],c0[1]-h-20);ctx.lineTo(c0[0]-13,c0[1]-h);ctx.lineTo(c0[0]+13,c0[1]-h);ctx.fill();
+      ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(c0[0],c0[1]-h-20,3,0,7);ctx.fill();
+    }
+  }else if(id==='sp_train'){
+    // Classic Wooden Toy Train Track + chugging red steam train
+    drawStrokePath(2,'#b45309',16);
+    drawStrokePath(3,'#fde68a',11);
+    drawStrokePath(3,'#78350f',3);
+    if((o.x+o.y)%2===0){
+      const tp2=travelPt(6,0.65);
+      ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(tp2[0],tp2[1],6.5,0,7);ctx.fill();
+      ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(tp2[0],tp2[1]-5,3,0,7);ctx.fill();
+    }
+  }else if(id==='sp_circuit'){
+    // Glowing Magic Neon Light Circuit!
+    poly([T,R,B,L]);ctx.fillStyle='#0f172a';ctx.fill();
+    const glow=waveHit?'#fde047':(['#22c55e','#38bdf8','#f472b6','#a855f7'][Math.floor(t*2+o.x+o.y)%4]);
+    drawStrokePath(3,glow,waveHit?12:7);
+    const c=C(4);
+    ctx.fillStyle=waveHit?'#ffffff':glow;
+    ctx.beginPath();ctx.arc(c[0],c[1],waveHit?8:5,0,7);ctx.fill();
+  }else if(id==='sp_maze'){
+    // Lush Flower Hedge Maze
+    const c=C(0);
+    const bush=(pt)=>{
+      ctx.fillStyle='#15803d';ctx.beginPath();ctx.arc(pt[0],pt[1]-10,13,0,7);ctx.fill();
+      ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(pt[0],pt[1]-14,10,0,7);ctx.fill();
+    };
+    if(nN)bush(G(.5,.18,0));if(nS)bush(G(.5,.82,0));if(nW)bush(G(.18,.5,0));if(nE)bush(G(.82,.5,0));
+    bush(c);
+    // Blooming flowers on top
+    ctx.fillStyle=['#f472b6','#fde047','#93c5fd'][(o.x+o.y)%3];
+    ctx.beginPath();ctx.arc(c[0]-4,c[1]-16,3,0,7);ctx.arc(c[0]+5,c[1]-12,2.6,0,7);ctx.fill();
+  }else{
+    // sp_slide: Elevated Translucent Aqua Water Slide Tube
+    const z=22+wavePulse*6,base=C(0),top=C(z);
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(base[0],base[1]);ctx.lineTo(top[0],top[1]);ctx.stroke();
+    drawStrokePath(z,'rgba(6,182,212,.6)',16);
+    drawStrokePath(z+1,'rgba(224,242,254,.75)',10);
+    const sp=travelPt(z+1,1.25);
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(sp[0],sp[1],5.5,0,7);ctx.fill();
+    ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawKidFun(o,t,alpha,blocked){
+  const it=ITEMS[o.id],s=it.s||3,id=o.id;
+  const T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const cx=G(s/2,s/2,0)[0],cy=G(s/2,s/2,0)[1];
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*16:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  // Helper: isometric slab/box from (u0,v0) to (u1,v1), base z0, height h
+  const box=(u0,v0,u1,v1,z0,h,cTop,cL,cR)=>{
+    const p0=G(u0,v0,z0),p1=G(u1,v0,z0),p2=G(u1,v1,z0),p3=G(u0,v1,z0);
+    const q0=G(u0,v0,z0+h),q1=G(u1,v0,z0+h),q2=G(u1,v1,z0+h),q3=G(u0,v1,z0+h);
+    poly([q3,q2,p2,p3]);ctx.fillStyle=cL;ctx.fill();
+    poly([q2,q1,p1,p2]);ctx.fillStyle=cR;ctx.fill();
+    poly([q0,q1,q2,q3]);ctx.fillStyle=cTop;ctx.fill();
+  };
+  const em=(ch,px,py,sz,rot)=>{
+    ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);
+    ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore();
+  };
+
+  if(id==='kf_bounce'){
+    // Pastel bounce castle + colorful bouncing balls inside
+    const sq=1+Math.sin(t*5)*.05+(bn?0.12:0);
+    box(0.08,0.08,s-.08,s-.08,0,10,'#fbcfe8','#f472b6','#db2777');
+    // 4 corner bouncy turrets
+    const th=44*sq;
+    [[.15,.15,'#a78bfa'],[s-.65,.15,'#38bdf8'],[.15,s-.65,'#fde047'],[s-.65,s-.65,'#fb7185']].forEach(([u,v,c])=>{
+      box(u,v,u+.5,v+.5,10,th,c,c,'#6d28d9');
+      const top=G(u+.25,v+.25,10+th);
+      ctx.fillStyle='#f43f5e';ctx.beginPath();ctx.moveTo(top[0],top[1]-20);ctx.lineTo(top[0]-12,top[1]);ctx.lineTo(top[0]+12,top[1]);ctx.fill();
+    });
+    // Ball pit center
+    box(.65,.65,s-.65,s-.65,10,16,'#fef08a','#f9a8d4','#ec4899');
+    const bCols=['#ef4444','#3b82f6','#22c55e','#f59e0b','#a855f7','#ec4899'];
+    for(let i=0;i<10;i++){
+      const bp=G(.85+(i%4)*.38,.85+Math.floor(i/4)*.45,28+Math.abs(Math.sin(t*4+i*1.1))*16+bn);
+      ctx.fillStyle=bCols[i%bCols.length];ctx.beginPath();ctx.arc(bp[0],bp[1],6.5,0,7);ctx.fill();
+    }
+    em('🏰',cx,cy-48-bn,26,0);
+  }else if(id==='kf_bubble'){
+    // Tiered rainbow bubble fountain
+    box(.1,.1,s-.1,s-.1,0,10,'#bae6fd','#38bdf8','#0284c7');
+    const p=G(s/2,s/2,12);
+    ctx.fillStyle='#0ea5e9';ctx.beginPath();ctx.ellipse(p[0],p[1],42,21,0,0,7);ctx.fill();
+    ctx.fillStyle='#e0f2fe';ctx.beginPath();ctx.ellipse(p[0],p[1]-18,24,12,0,0,7);ctx.fill();
+    ctx.fillStyle='#7dd3fc';ctx.fillRect(p[0]-7,p[1]-44,14,28);
+    // Floating rainbow bubbles
+    for(let i=0;i<12;i++){
+      const ph=(t*.55+i*.19)%1;
+      const bx=p[0]+Math.sin(t*2+i*1.7)*(16+ph*34),by=p[1]-36-ph*75-bn;
+      const r=5+(i%3)*3.5;
+      ctx.save();ctx.globalAlpha=alpha*(1-ph*.75);
+      ctx.fillStyle=['rgba(244,114,182,.35)','rgba(56,189,248,.35)','rgba(167,139,250,.35)','rgba(253,224,71,.35)'][i%4];
+      ctx.strokeStyle='#fff';ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.fill();ctx.stroke();ctx.restore();
+    }
+  }else if(id==='kf_gondola'){
+    // Twin towers + cable + 3 gliding rainbow cabins
+    box(.08,.08,s-.08,s-.08,0,8,'#dcfce7','#86efac','#22c55e');
+    const pA=G(.6,s-.6,8),pB=G(s-.6,.6,8);
+    [pA,pB].forEach(pt=>{
+      ctx.strokeStyle='#6366f1';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(pt[0]-10,pt[1]);ctx.lineTo(pt[0],pt[1]-78);ctx.lineTo(pt[0]+10,pt[1]);ctx.stroke();
+      ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(pt[0],pt[1]-80,8,0,7);ctx.fill();
+    });
+    // Cable
+    ctx.strokeStyle='#334155';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(pA[0],pA[1]-80);ctx.lineTo(pB[0],pB[1]-80);ctx.stroke();
+    // 3 moving rainbow cabins
+    const cols=['#f43f5e','#f59e0b','#38bdf8'];
+    for(let i=0;i<3;i++){
+      const u=(t*.18+i*.33)%1;
+      const gx=pA[0]+(pB[0]-pA[0])*u,gy=(pA[1]-80)+(pB[1]-pA[1])*u;
+      ctx.strokeStyle='#475569';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+14);ctx.stroke();
+      ctx.fillStyle=cols[i];ctx.beginPath();ctx.roundRect?ctx.roundRect(gx-11,gy+14,22,17,6):ctx.fillRect(gx-11,gy+14,22,17);ctx.fill();
+      ctx.fillStyle='#e0f2fe';ctx.fillRect(gx-7,gy+17,14,7);
+    }
+  }else if(id==='kf_caterpillar'){
+    // Green meadow + elevated oval track + smiling 5-segment caterpillar train
+    box(.08,.08,s-.08,s-.08,0,9,'#bbf7d0','#4ade80','#16a34a');
+    const c=G(s/2,s/2,26);
+    // Track pillars & oval loop
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=9;ctx.beginPath();ctx.ellipse(c[0],c[1],56,28,0,0,7);ctx.stroke();
+    ctx.strokeStyle='#fef08a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(c[0],c[1],56,28,0,0,7);ctx.stroke();
+    const segCols=['#ef4444','#f97316','#facc15','#22c55e','#38bdf8'];
+    for(let i=4;i>=0;i--){
+      const ang=t*2.1-i*.26;
+      const sx=c[0]+Math.cos(ang)*56,sy=c[1]+Math.sin(ang)*28-8-bn*.4;
+      ctx.fillStyle=segCols[i];ctx.beginPath();ctx.arc(sx,sy,i===0?11:8.5,0,7);ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+      if(i===0){ctx.fillStyle='#000';ctx.beginPath();ctx.arc(sx-3,sy-2,1.6,0,7);ctx.arc(sx+3,sy-2,1.6,0,7);ctx.fill();}
+    }
+  }else if(id==='kf_balloon'){
+    // Candy tower + 4 orbiting bobbing balloons
+    box(.1,.1,s-.1,s-.1,0,10,'#fef3c7','#fcd34d','#f59e0b');
+    const p=G(s/2,s/2,10);
+    ctx.fillStyle='#ec4899';ctx.fillRect(p[0]-7,p[1]-82,14,82);
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(p[0],p[1]-84,11,0,7);ctx.fill();
+    const bCols=['#ef4444','#38bdf8','#a855f7','#22c55e'];
+    for(let i=0;i<4;i++){
+      const ang=t*1.4+i*Math.PI/2;
+      const bx=p[0]+Math.cos(ang)*36,by=p[1]-52+Math.sin(ang)*14+Math.sin(t*3+i)*8-bn;
+      ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p[0],p[1]-78);ctx.lineTo(bx,by);ctx.stroke();
+      ctx.fillStyle=bCols[i];ctx.beginPath();ctx.arc(bx,by,13,0,7);ctx.fill();
+      ctx.fillStyle='#92400e';ctx.fillRect(bx-5,by+14,10,7);
+    }
+  }else if(id==='kf_candy'){
+    // Candy Castle + Chocolate Fountain + spinning lollipops
+    box(.08,.08,s-.08,s-.08,0,10,'#fce7f3','#f9a8d4','#f472b6');
+    box(.8,.6,s-.8,s-.8,10,44,'#fbcfe8','#f472b6','#db2777');
+    // Chocolate fountain in front
+    const cf=G(s/2,s-.55,14);
+    ctx.fillStyle='#78350f';ctx.beginPath();ctx.ellipse(cf[0],cf[1],22,11,0,0,7);ctx.fill();
+    ctx.fillStyle='#92400e';ctx.beginPath();ctx.ellipse(cf[0],cf[1]-12,14,7,0,0,7);ctx.fill();
+    ctx.fillStyle='#451a03';ctx.fillRect(cf[0]-4,cf[1]-26,8,16);
+    // Spinning giant lollipops
+    [[.45,1.2],[s-.45,1.2]].forEach(([u,v],k)=>{
+      const lp=G(u,v,10);
+      ctx.fillStyle='#fff';ctx.fillRect(lp[0]-2.5,lp[1]-42,5,42);
+      em('🍭',lp[0],lp[1]-46-bn*.5,28,t*(k?2:-2));
+    });
+    em('🧁',cx,cy-68-bn,28,Math.sin(t*2)*.08);
+  }else if(id==='kf_icecream'){
+    // Giant 3-scoop ice cream tower with cherry
+    box(.1,.1,s-.1,s-.1,0,10,'#fef9c3','#fde047','#eab308');
+    const p=G(s/2,s/2,10);
+    // Waffle cone
+    ctx.fillStyle='#d97706';ctx.beginPath();ctx.moveTo(p[0],p[1]+2);ctx.lineTo(p[0]-24,p[1]-36);ctx.lineTo(p[0]+24,p[1]-36);ctx.fill();
+    // 3 scoops gently bobbing
+    const sw=Math.sin(t*2.6)*4;
+    [['#f472b6',-44,22],['#fef3c7',-62,18],['#6ee7b7',-77,15]].forEach(([col,dy,r],i)=>{
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0]+sw*(i*.3),p[1]+dy-bn*.6,r,0,7);ctx.fill();
+    });
+    em('🍒',p[0]+sw*.8,p[1]-95-bn,20,Math.sin(t*4)*.15);
+  }else if(id==='kf_cupcake'){
+    // Spinning cupcake turntable
+    box(.1,.1,s-.1,s-.1,0,10,'#fdf2f8','#f9a8d4','#ec4899');
+    const p=G(s/2,s/2,14);
+    ctx.fillStyle='#fbcfe8';ctx.beginPath();ctx.ellipse(p[0],p[1],44,22,0,0,7);ctx.fill();
+    ctx.strokeStyle='#f472b6';ctx.lineWidth=4;ctx.stroke();
+    for(let i=0;i<4;i++){
+      const ang=t*1.8+i*Math.PI/2;
+      em('🧁',p[0]+Math.cos(ang)*28,p[1]+Math.sin(ang)*14-12-bn*.5,26,Math.sin(t*3+i)*.12);
+    }
+    em('🎂',p[0],p[1]-22-bn,28,0);
+  }else if(id==='kf_rainbowslide'){
+    // Rainbow arched slide into fluffy cloud pool
+    box(.08,.08,s-.08,s-.08,0,9,'#e0f2fe','#7dd3fc','#38bdf8');
+    const c=G(s/2,s/2,14);
+    const rCols=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7'];
+    rCols.forEach((rc,i)=>{
+      ctx.strokeStyle=rc;ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(c[0],c[1]-4,44-i*4.5,Math.PI,0);ctx.stroke();
+    });
+    // Fluffy white cloud cushions at ends
+    [c[0]-42,c[0]+42].forEach(bx=>{
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bx,c[1]-2,14,0,7);ctx.arc(bx-10,c[1]+2,10,0,7);ctx.arc(bx+10,c[1]+2,10,0,7);ctx.fill();
+    });
+    const sp=(t*.7)%1;
+    const ang=Math.PI+sp*Math.PI;
+    em('⭐',c[0]+Math.cos(ang)*36,c[1]-4+Math.sin(ang)*36-bn,20,t*4);
+  }else if(id==='kf_fairy'){
+    // Glowing Fairy Treehouse + orbiting fireflies
+    box(.1,.1,s-.1,s-.1,0,10,'#bbf7d0','#4ade80','#15803d');
+    const p=G(s/2,s/2,10);
+    ctx.fillStyle='#78350f';ctx.fillRect(p[0]-12,p[1]-54,24,54);
+    // Cozy glowing door & window
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(p[0],p[1]-14,7,Math.PI,0);ctx.fillRect(p[0]-7,p[1]-14,14,14);ctx.fill();
+    // Lush canopy
+    ctx.fillStyle='#16a34a';ctx.beginPath();ctx.arc(p[0],p[1]-64,34,0,7);ctx.arc(p[0]-22,p[1]-52,22,0,7);ctx.arc(p[0]+22,p[1]-52,22,0,7);ctx.fill();
+    em('🧚',p[0]+Math.sin(t*2.4)*26,p[1]-78+Math.cos(t*2.4)*10-bn,24,0);
+    for(let i=0;i<6;i++){
+      const ang=t*1.6+i*1.05;
+      ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(p[0]+Math.cos(ang)*38,p[1]-58+Math.sin(ang)*22,3,0,7);ctx.fill();
+    }
+  }else if(id==='kf_unicorn'){
+    // Pastel Unicorn Stable with rainbow sparkle
+    box(.1,.1,s-.1,s-.1,0,10,'#fae8ff','#e879f9','#c026d3');
+    box(.4,.3,s-.4,1.1,10,34,'#fff','#f5d0fe','#d946ef');
+    const p=G(s/2,s*.65,14);
+    const gl=ctx.createRadialGradient(p[0],p[1]-26,4,p[0],p[1]-26,38);
+    gl.addColorStop(0,'rgba(244,114,182,.55)');gl.addColorStop(1,'rgba(244,114,182,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p[0],p[1]-26,38,0,7);ctx.fill();
+    em('🦄',p[0],p[1]-24-Math.abs(Math.sin(t*3))*10-bn,42,Math.sin(t*2)*.06);
+    em('✨',p[0]+24,p[1]-48+Math.sin(t*4)*5,18,0);
+  }else if(id==='kf_bunny'){
+    // Carrot Cottage & hopping bunnies
+    box(.1,.1,s-.1,s-.1,0,10,'#dcfce7','#86efac','#16a34a');
+    const p=G(s/2,s*.45,10);
+    // Giant carrot house
+    ctx.fillStyle='#f97316';ctx.beginPath();ctx.moveTo(p[0]-22,p[1]);ctx.quadraticCurveTo(p[0]-20,p[1]-50,p[0],p[1]-56);ctx.quadraticCurveTo(p[0]+20,p[1]-50,p[0]+22,p[1]);ctx.fill();
+    ctx.fillStyle='#16a34a';ctx.beginPath();ctx.arc(p[0],p[1]-60,12,0,7);ctx.arc(p[0]-10,p[1]-56,9,0,7);ctx.arc(p[0]+10,p[1]-56,9,0,7);ctx.fill();
+    ctx.fillStyle='#78350f';ctx.beginPath();ctx.arc(p[0],p[1]-12,8,Math.PI,0);ctx.fillRect(p[0]-8,p[1]-12,16,12);ctx.fill();
+    // 3 hopping bunnies
+    [[.65,2.2,0],[1.5,2.45,1.8],[2.3,2.1,3.5]].forEach(([u,v,ph])=>{
+      const bp=G(u,v,12+Math.abs(Math.sin(t*4+ph))*12+bn*.5);
+      em('🐰',bp[0],bp[1]-8,24,0);
+    });
+  }else if(id==='kf_butterfly'){
+    // Glass Butterfly Dome with fluttering butterflies
+    box(.1,.1,s-.1,s-.1,0,10,'#dcfce7','#86efac','#22c55e');
+    const p=G(s/2,s/2,12);
+    // Flowers inside
+    for(let i=0;i<6;i++){ctx.fillStyle=['#f472b6','#fde047','#60a5fa'][i%3];ctx.beginPath();ctx.arc(p[0]-24+i*10,p[1]+(i%2)*6,4,0,7);ctx.fill();}
+    // Fluttering butterflies
+    for(let i=0;i<5;i++){
+      const ang=t*1.7+i*1.25;
+      em('🦋',p[0]+Math.cos(ang)*24,p[1]-26+Math.sin(ang*1.5)*14-bn*.5,18,Math.sin(t*8+i)*.2);
+    }
+    // Translucent glass dome
+    ctx.fillStyle='rgba(186,230,253,.28)';ctx.strokeStyle='rgba(255,255,255,.78)';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(p[0],p[1],42,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+  }else if(id==='kf_penguin'){
+    // Glacier ice hill + penguins sliding into blue pool
+    box(.08,.08,s-.08,s-.08,0,10,'#bae6fd','#38bdf8','#0284c7');
+    const p=G(s/2,s/2,12);
+    // Snowy glacier slope
+    ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(p[0]-48,p[1]+8);ctx.lineTo(p[0]-14,p[1]-54);ctx.lineTo(p[0]+14,p[1]-48);ctx.lineTo(p[0]+48,p[1]+8);ctx.fill();
+    // Sliding penguins
+    for(let i=0;i<2;i++){
+      const sl=(t*.6+i*.5)%1;
+      em('🐧',p[0]-10+sl*46,p[1]-46+sl*52-bn*.5,24,sl*.4);
+    }
+    em('❄️',p[0]-24,p[1]-58+Math.sin(t*3)*4,18,t);
+  }else if(id==='kf_dinoegg'){
+    // Tropical nest + 3 spotted eggs + peek-a-boo baby dino
+    box(.1,.1,s-.1,s-.1,0,10,'#bbf7d0','#4ade80','#15803d');
+    const p=G(s/2,s/2,14);
+    ctx.fillStyle='#b45309';ctx.beginPath();ctx.ellipse(p[0],p[1],38,18,0,0,7);ctx.fill();
+    // Baby dino popping up from middle egg
+    const pop=Math.max(0,Math.sin(t*2.4))*18+bn;
+    em('🦕',p[0],p[1]-22-pop,32,0);
+    // 3 spotted eggs
+    [[-20,4,'#fef08a'],[0,8,'#fde68a'],[20,4,'#fed7aa']].forEach(([dx,dy,ec],k)=>{
+      const wob=Math.sin(t*4+k)*.12;
+      ctx.save();ctx.translate(p[0]+dx,p[1]+dy);ctx.rotate(wob);
+      ctx.fillStyle=ec;ctx.beginPath();ctx.ellipse(0,-10,11,14,0,0,7);ctx.fill();
+      ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(-3,-12,2.5,0,7);ctx.arc(4,-7,2,0,7);ctx.fill();
+      ctx.restore();
+    });
+  }else if(id==='kf_parade'){
+    // Concert Stage + chasing rainbow lights + sky fireworks
+    box(.08,.08,s-.08,s-.08,0,12,'#312e81','#4338ca','#1e1b4b');
+    box(.5,.4,s-.5,1.4,12,28,'#fde047','#f59e0b','#d97706');
+    const p=G(s/2,s/2,20);
+    // Chasing stage lights
+    const lCols=['#ef4444','#facc15','#22c55e','#38bdf8','#f472b6'];
+    for(let i=0;i<5;i++){
+      ctx.fillStyle=lCols[(i+Math.floor(t*5))%5];
+      ctx.beginPath();ctx.arc(p[0]-36+i*18,p[1]-28,4.5,0,7);ctx.fill();
+    }
+    // Dancing mascots
+    em('🐻',p[0]-18,p[1]-8-Math.abs(Math.sin(t*5))*8,24,0);
+    em('🐰',p[0]+18,p[1]-8-Math.abs(Math.sin(t*5+1.5))*8,24,0);
+    // Bursting fireworks above
+    const fw=(t*.75)%1;
+    for(let k=0;k<8;k++){
+      const ang=k*Math.PI/4,rad=fw*34;
+      ctx.save();ctx.globalAlpha=alpha*(1-fw);
+      ctx.fillStyle=lCols[k%5];ctx.beginPath();ctx.arc(p[0]+Math.cos(ang)*rad,p[1]-68+Math.sin(ang)*rad-bn,3.5,0,7);ctx.fill();ctx.restore();
+    }
+  }else if(id==='kf_piano'){
+    // 8 Giant glowing rainbow floor piano keys
+    box(.08,.08,s-.08,s-.08,0,8,'#1e293b','#334155','#0f172a');
+    const kCols=['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899'];
+    const active=Math.floor(t*4)%8;
+    for(let i=0;i<8;i++){
+      const u=.25+i*((s-.5)/8),uw=(s-.5)/8-.06;
+      const lit=(i===active);
+      box(u,.4,u+uw,s-.4,8,lit?14:8,lit?'#ffffff':kCols[i],kCols[i],kCols[i]);
+    }
+    const np=G(.25+(active+.5)*((s-.5)/8),s/2,34+Math.sin(t*6)*6+bn);
+    em('🎵',np[0],np[1],24,Math.sin(t*4)*.2);
+  }else if(id==='kf_sandcastle'){
+    // Golden sand pit + multi-tower sandcastle + striped umbrella
+    box(.1,.1,s-.1,s-.1,0,10,'#fde68a','#f59e0b','#d97706');
+    const p=G(s/2,s/2,12);
+    // Sandcastle towers
+    ctx.fillStyle='#f59e0b';ctx.fillRect(p[0]-22,p[1]-22,44,24);
+    ctx.fillRect(p[0]-26,p[1]-36,14,36);ctx.fillRect(p[0]+12,p[1]-36,14,36);ctx.fillRect(p[0]-8,p[1]-44,16,44);
+    // Little fluttering red flags
+    [p[0]-19,p[0],p[0]+19].forEach((fx,k)=>{
+      const fy=k===1?p[1]-44:p[1]-36;
+      ctx.fillStyle='#ef4444';ctx.beginPath();ctx.moveTo(fx,fy-14);ctx.lineTo(fx+10+Math.sin(t*5+k)*2,fy-10);ctx.lineTo(fx,fy-6);ctx.fill();
+    });
+    em('⛱️',p[0]+28,p[1]-14-bn*.5,28,0);
+  }else if(id==='kf_mermaid'){
+    // Arched glass aquarium tunnel + gliding mermaid & fish
+    box(.08,.08,s-.08,s-.08,0,10,'#0284c7','#0369a1','#075985');
+    const p=G(s/2,s/2,14);
+    // Swimming fish & mermaid
+    em('🐠',p[0]+Math.sin(t*2.1)*30,p[1]-18+Math.cos(t*2.5)*6,20,0);
+    em('🧜‍♀️',p[0]+Math.cos(t*1.4)*26,p[1]-28+Math.sin(t*2)*6-bn*.6,32,Math.sin(t*2)*.08);
+    // Glass tunnel arch
+    ctx.fillStyle='rgba(186,230,253,.26)';ctx.strokeStyle='rgba(255,255,255,.78)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(p[0],p[1]+4,48,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+  }else{
+    // kf_rocket: Space Rocket Playground + orbiting ringed planet
+    box(.1,.1,s-.1,s-.1,0,10,'#312e81','#4338ca','#1e1b4b');
+    const p=G(s/2,s/2,12);
+    // Glowing thruster
+    ctx.fillStyle='rgba(251,146,60,.7)';ctx.beginPath();ctx.ellipse(p[0],p[1]-4,14,7,0,0,7);ctx.fill();
+    em('🚀',p[0],p[1]-38-Math.sin(t*3)*5-bn,50,-0.45);
+    // Orbiting planet
+    const ang=t*1.8;
+    em('🪐',p[0]+Math.cos(ang)*38,p[1]-46+Math.sin(ang)*14,22,0);
+  }
+  ctx.restore();
+}
+
 function drawPinkDolphin(o,t,alpha,blocked){
   const s=4,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
   const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
@@ -9976,6 +10530,8 @@ const cid=ANI[g.ani].customId;
       
       toast((B.sp==='dog'?'🐕 ':'🐈 ')+B.name);return;}}
     const o=objAt(tt.x,tt.y);if(o&&ITEMS[o.id].kind==='zoo'){const it=ITEMS[o.id],st=zooState.get(key(o.x,o.y));if(st)st.forEach((a,i)=>{a.fx=i*.25;});toast(it.e+' '+it.name+' — SHOWTIME! 🎉');return;}
+    if(o&&ITEMS[o.id].kind==='spatial'){spTriggerChain(o);return;}
+    if(o&&ITEMS[o.id].kind==='kidfun'){o.bn=1;const itk=ITEMS[o.id],hs=itk.s/2,c=tp(o.x+hs,o.y+hs);for(let i=0;i<22;i++){const a=-Math.random()*Math.PI;P({k:'star',x:c[0],y:c[1]-34,vx:Math.cos(a)*170,vy:Math.sin(a)*260,g:520,life:1.05,c:['#ff595e','#ffca3a','#8ac926','#1982c4','#ff70a6','#a78bfa'][i%6],r:5+Math.random()*4});}snd(680,.14,'triangle',.12,1.35);sayItemDesc(itk);toast(itk.e+' '+itk.name+' ✨');return;}
     if(o&&ITEMS[o.id].kind==='pinkdolphin'){o.bn=1;const c=tp(o.x+2,o.y+2);for(let i=0;i<24;i++){const a=-Math.random()*Math.PI;P({k:'drop',x:c[0],y:c[1]-30,vx:Math.cos(a)*200,vy:Math.sin(a)*320,g:650,life:1.1,max:1.1,r:3});}snd(780,.12,'triangle',.14,1.6);toast('🐬 Pink Dolphin bounced the ball! 🏐✨');return;}
     if(o&&ITEMS[o.id].kind==='duangjai'){o.bn=1;const c=tp(o.x+4,o.y+4);for(let i=0;i<40;i++){const a=Math.random()*6.283,sp=120+Math.random()*260;P({k:'emo',e:['⭐','🌸','💖','📚','🎈'][i%5],x:c[0],y:c[1]-120,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-160,g:420,life:1.5,max:1.5,s:16,rot:0,vr:0});}chime();toast('🏫 ยินดีต้อนรับสู่โรงเรียนอนุบาลดวงใจ! Welcome to Duangjai Kindergarten! 🎉',3800);try{kidSay('ยินดีต้อนรับสู่โรงเรียนอนุบาลดวงใจค่ะ','Welcome to Duangjai Kindergarten!','欢迎来到ดวงใจ幼儿园！');}catch(e){}return;}
     if(o&&ITEMS[o.id].kind==='megawaterfall'){o.bn=1;const c=tp(o.x+2.5,o.y+2.5);for(let i=0;i<36;i++){const a=-Math.random()*Math.PI;P({k:'drop',x:c[0]+(Math.random()-.5)*80,y:c[1],vx:Math.cos(a)*220,vy:Math.sin(a)*360,g:650,life:1.3,max:1.3,r:3.5});}snd(520,.15,'sine',.12,1.4);toast('🌊 Giant Waterfall! Look at all the swimming fish! 🐠🐟');return;}
@@ -10077,6 +10633,36 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 const ITEM_DESC_EN={
   // MEGA!
   pinkdolphin:'Giant Pink Dolphin! Watch the cute pink dolphin bounce a colorful beach ball!',
+  sp_coaster:"Connect Rainbow Coaster tracks together to build your own roller coaster!",
+  sp_marble:"Build a 3D Marble Run! Watch shiny marbles roll along your connected track!",
+  sp_river:"Connect Lazy River tiles to make a winding river with floating rubber ducks!",
+  sp_bridge:"Connect Rainbow Skybridges across your park with twinkling golden lights!",
+  sp_domino:"Line up Rainbow Dominoes and tap the first one to trigger a musical chain reaction!",
+  sp_castle:"Build your own 3D Castle! Walls automatically connect into towers and corners!",
+  sp_train:"Snap Wooden Train Tracks together and watch the red train chug along!",
+  sp_circuit:"Connect Magic Light Circuits and tap any tile to send a glowing light wave!",
+  sp_maze:"Design your own Flower Hedge Maze with blooming flowers and fireflies!",
+  sp_slide:"Connect Aqua Water Slide tubes for a giant splashing water ride!",
+  kf_bounce:"Giant Bounce Castle and Ball Pit! Jump high with colorful bouncing balls!",
+  kf_bubble:"Giant Rainbow Bubble Fountain! Watch shiny bubbles float into the sky!",
+  kf_gondola:"Rainbow Sky Gondola! Ride high above the whole park in colorful cabins!",
+  kf_caterpillar:"Smiling Caterpillar Coaster! Zoom around the twisty green track!",
+  kf_balloon:"Balloon Tower Ride! Float up and down in bright flying balloons!",
+  kf_candy:"Candy Castle and Chocolate Fountain! Sweet lollipops spinning all day!",
+  kf_icecream:"Giant Spinning Ice Cream Tower! Three yummy scoops with a cherry on top!",
+  kf_cupcake:"Spinning Cupcake Ride! Twirl around inside cute frosted cupcakes!",
+  kf_rainbowslide:"Rainbow Cloud Slide! Whoosh down seven bright colors onto fluffy clouds!",
+  kf_fairy:"Glowing Fairy Treehouse! Fireflies and fairy lanterns sparkle in the leaves!",
+  kf_unicorn:"Winged Unicorn Stable! Look at the magical unicorn fluttering her wings!",
+  kf_bunny:"Bunny and Carrot Garden! Cute fluffy bunnies hopping by a giant carrot house!",
+  kf_butterfly:"Rainbow Butterfly Dome! Colorful butterflies fluttering among pretty flowers!",
+  kf_penguin:"Penguin Ice Slide Plaza! Watch happy penguins slide on their tummies!",
+  kf_dinoegg:"Hatching Dino Egg Park! Peek-a-boo baby dinosaur popping out of a spotted egg!",
+  kf_parade:"Parade Stage and Fireworks Plaza! Dancing mascots and colorful sky fireworks!",
+  kf_piano:"Giant Floor Piano Walk! Step on glowing rainbow keys to play music!",
+  kf_sandcastle:"Beach Sandcastle Pit! Build golden sandcastles under a striped beach umbrella!",
+  kf_mermaid:"Mermaid Aquarium Tunnel! Swim under glass with glowing fish and a mermaid!",
+  kf_rocket:"Space Rocket Playground! Blast off down the slide with orbiting planets!",
   duangjai_school:'Duangjai Kindergarten! A super giant school with a playground, school bus, and happy friends!',
   nongnat:'Nong Nat! A cute girl wearing a pink dress and a pretty pink hat!',
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
@@ -10330,9 +10916,10 @@ $('bSave').onclick=openSave;
 $('stCollect').onclick=openCollection;
 $('title').onclick=openSave;
 
-const CGRP=[['verbs','🏃','คำกริยา (200)','Verb (200)','动词 (200)',['v_move','v_daily','v_cook','v_play','v_school']],
+const CGRP=[['spatial','🧩','ต่อเชื่อม 3 มิติ (10)','Spatial Connect (10)','空间拼搭 (10)',['spatial']],
+ ['verbs','🏃','คำกริยา (200)','Verb (200)','动词 (200)',['v_move','v_daily','v_cook','v_play','v_school']],
  ['adjs','✨','คำคุณศัพท์ (200)','Adjective (200)','形容词 (200)',['a_body','a_mood','a_temp','a_qual','a_color']],
- ['rides','🎢','สวนสนุก','Rides','游乐设施',['mega','thrill','family','water','kids','space','fantasy','future']],
+ ['rides','🎢','สวนสนุก','Rides','游乐设施',['kidfun','mega','thrill','family','water','kids','space','fantasy','future']],
  ['animals','🐾','สัตว์','Animals','动物',['pathani','pets','critters','animals','zoo']],
  ['people','👥','คนและฮีโร่','People','人物',['people','chars','famous','music','sports']],
  ['town','🏘️','เมือง','Town','城镇',['town','vehicles','things','castles','eat','food']],
