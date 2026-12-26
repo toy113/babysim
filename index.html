@@ -1206,6 +1206,12 @@ const CATS=[
   {id:'mega',name:'MEGA!',icon:'🔥'},
   {id:'kidfun',name:'Kid Favorites (20)',icon:'🎠'},
   {id:'spatial',name:'Spatial Connect (10)',icon:'🧩'},
+  {id:'dh_rooms',name:'Cozy Rooms (ห้องต่างๆ)',icon:'🛏️'},
+  {id:'dh_routine',name:'Daily Routine (กิจวัตร)',icon:'🪥'},
+  {id:'dh_princess',name:'Princess (เจ้าหญิง)',icon:'👑'},
+  {id:'dh_mermaid',name:'Mermaid (นางเงือก)',icon:'🧜‍♀️'},
+  {id:'eq_feel',name:'Feelings (รู้จักอารมณ์)',icon:'😊'},
+  {id:'eq_kind',name:'Kindness (ความใจดี)',icon:'🤝'},
   {id:'future',name:'Future',icon:'🤖'},
   {id:'people',name:'People',icon:'👥'},
   {id:'pathani',name:'Walking Animals',icon:'🐾'},
@@ -2048,6 +2054,48 @@ ROOMS.slice().reverse().forEach(it=>{if(it.pit)it.balls=makeBalls(it);ITEMS[it.i
 
 
 ITEMS.pinkdolphin={id:'pinkdolphin',e:'🐬',name:'Giant Pink Dolphin & Ball',zh:'巨型粉红海豚玩球',cat:'mega',s:4,kind:'pinkdolphin',col:'#ff8fab',anim:'none'};LIST.unshift(ITEMS.pinkdolphin);
+// --- 16 FEELINGS & EQ ITEMS ---
+ITEMS.eq_please={id:'eq_please',e:'✨',name:"Say Please (พูดอย่างสุภาพ)",zh:"礼貌说请",cat:'eq_kind',s:2,kind:'eq',col:'#eab308',anim:'none'};LIST.unshift(ITEMS.eq_please);
+ITEMS.eq_listen={id:'eq_listen',e:'👂',name:"Listen Well (ตั้งใจฟัง)",zh:"认真倾听",cat:'eq_kind',s:2,kind:'eq',col:'#60a5fa',anim:'none'};LIST.unshift(ITEMS.eq_listen);
+ITEMS.eq_hug={id:'eq_hug',e:'🤗',name:"Warm Hug (กอดปลอบใจ)",zh:"温暖拥抱",cat:'eq_kind',s:2,kind:'eq',col:'#fb7185',anim:'none'};LIST.unshift(ITEMS.eq_hug);
+ITEMS.eq_turn={id:'eq_turn',e:'⏳',name:"Take Turns (รอคิว)",zh:"轮流排队",cat:'eq_kind',s:2,kind:'eq',col:'#22c55e',anim:'none'};LIST.unshift(ITEMS.eq_turn);
+ITEMS.eq_help={id:'eq_help',e:'🤝',name:"Helping (ช่วยเหลือ)",zh:"互相帮助",cat:'eq_kind',s:2,kind:'eq',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.eq_help);
+ITEMS.eq_thanks={id:'eq_thanks',e:'💐',name:"Thank You (ขอบคุณ)",zh:"说谢谢",cat:'eq_kind',s:2,kind:'eq',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.eq_thanks);
+ITEMS.eq_sorry={id:'eq_sorry',e:'🙏',name:"Say Sorry (ขอโทษ)",zh:"说对不起",cat:'eq_kind',s:2,kind:'eq',col:'#c084fc',anim:'none'};LIST.unshift(ITEMS.eq_sorry);
+ITEMS.eq_share={id:'eq_share',e:'🍪',name:"Sharing (แบ่งปัน)",zh:"学会分享",cat:'eq_kind',s:2,kind:'eq',col:'#fbbf24',anim:'none'};LIST.unshift(ITEMS.eq_share);
+ITEMS.eq_loved={id:'eq_loved',e:'🥰',name:"Loved (อบอุ่นถูกรัก)",zh:"满满的爱",cat:'eq_feel',s:2,kind:'eq',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.eq_loved);
+ITEMS.eq_calm={id:'eq_calm',e:'😌',name:"Calm (สงบใจ)",zh:"平静放松",cat:'eq_feel',s:2,kind:'eq',col:'#34d399',anim:'none'};LIST.unshift(ITEMS.eq_calm);
+ITEMS.eq_surprised={id:'eq_surprised',e:'😲',name:"Surprised (ประหลาดใจ)",zh:"惊喜",cat:'eq_feel',s:2,kind:'eq',col:'#fb923c',anim:'none'};LIST.unshift(ITEMS.eq_surprised);
+ITEMS.eq_scared={id:'eq_scared',e:'😨',name:"Scared (กลัว → บอกพ่อแม่)",zh:"害怕找爸妈",cat:'eq_feel',s:2,kind:'eq',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.eq_scared);
+ITEMS.eq_angry={id:'eq_angry',e:'😠',name:"Angry (โกรธ → หายใจลึกๆ)",zh:"生气深呼吸",cat:'eq_feel',s:2,kind:'eq',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.eq_angry);
+ITEMS.eq_sad={id:'eq_sad',e:'😢',name:"Sad (เสียใจ)",zh:"难过",cat:'eq_feel',s:2,kind:'eq',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.eq_sad);
+ITEMS.eq_proud={id:'eq_proud',e:'🥳',name:"Proud (ภูมิใจ)",zh:"自豪",cat:'eq_feel',s:2,kind:'eq',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.eq_proud);
+ITEMS.eq_happy={id:'eq_happy',e:'😊',name:"Happy (ดีใจ)",zh:"开心",cat:'eq_feel',s:2,kind:'eq',col:'#facc15',anim:'none'};LIST.unshift(ITEMS.eq_happy);
+// --- 24 COZY DOLLHOUSE & ROLEPLAY ITEMS ---
+ITEMS.dh_mm_palace={id:'dh_mm_palace',e:'🏰',name:"Mermaid Castle (ปราสาทปะการัง)",zh:"珊瑚人鱼城堡",cat:'dh_mermaid',s:3,kind:'dollhouse',col:'#0ea5e9',anim:'none'};LIST.unshift(ITEMS.dh_mm_palace);
+ITEMS.dh_mm_swing={id:'dh_mm_swing',e:'🫧',name:"Bubble Swing (ชิงช้าใต้น้ำ)",zh:"海底泡泡秋千",cat:'dh_mermaid',s:2,kind:'dollhouse',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.dh_mm_swing);
+ITEMS.dh_mm_treasure={id:'dh_mm_treasure',e:'💎',name:"Pearl Treasure (หีบสมบัติไข่มุก)",zh:"海底珍珠宝箱",cat:'dh_mermaid',s:2,kind:'dollhouse',col:'#fbbf24',anim:'none'};LIST.unshift(ITEMS.dh_mm_treasure);
+ITEMS.dh_mm_vanity={id:'dh_mm_vanity',e:'🪸',name:"Coral Vanity (โต๊ะแต่งตัวปะการัง)",zh:"珊瑚梳妆台",cat:'dh_mermaid',s:2,kind:'dollhouse',col:'#fb7185',anim:'none'};LIST.unshift(ITEMS.dh_mm_vanity);
+ITEMS.dh_mm_shellbed={id:'dh_mm_shellbed',e:'🐚',name:"Pearl Shell Bed (เตียงหอยมุก)",zh:"珍珠贝壳床",cat:'dh_mermaid',s:2,kind:'dollhouse',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.dh_mm_shellbed);
+ITEMS.dh_mm_doll={id:'dh_mm_doll',e:'🧜‍♀️',name:"Mermaid Doll (ตุ๊กตานางเงือก)",zh:"可爱美人鱼",cat:'dh_mermaid',s:2,kind:'dollhouse',col:'#06b6d4',anim:'none'};LIST.unshift(ITEMS.dh_mm_doll);
+ITEMS.dh_pr_garden={id:'dh_pr_garden',e:'🌹',name:"Rose Gazebo (ซุ้มกุหลาบเจ้าหญิง)",zh:"玫瑰花亭",cat:'dh_princess',s:2,kind:'dollhouse',col:'#f43f5e',anim:'none'};LIST.unshift(ITEMS.dh_pr_garden);
+ITEMS.dh_pr_piano={id:'dh_pr_piano',e:'🎹',name:"Crystal Piano (เปียโนเจ้าหญิง)",zh:"水晶三角钢琴",cat:'dh_princess',s:2,kind:'dollhouse',col:'#c084fc',anim:'none'};LIST.unshift(ITEMS.dh_pr_piano);
+ITEMS.dh_pr_carriage={id:'dh_pr_carriage',e:'🎃',name:"Pumpkin Carriage (รถม้าเจ้าหญิง)",zh:"梦幻南瓜马车",cat:'dh_princess',s:3,kind:'dollhouse',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.dh_pr_carriage);
+ITEMS.dh_pr_throne={id:'dh_pr_throne',e:'👑',name:"Royal Throne (บัลลังก์เจ้าหญิง)",zh:"粉色公主宝座",cat:'dh_princess',s:2,kind:'dollhouse',col:'#eab308',anim:'none'};LIST.unshift(ITEMS.dh_pr_throne);
+ITEMS.dh_pr_vanity={id:'dh_pr_vanity',e:'🪞',name:"Princess Vanity (โต๊ะเครื่องแป้ง)",zh:"公主梳妆台",cat:'dh_princess',s:2,kind:'dollhouse',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.dh_pr_vanity);
+ITEMS.dh_pr_doll={id:'dh_pr_doll',e:'👸',name:"Princess Doll (ตุ๊กตาเจ้าหญิง)",zh:"优雅小公主",cat:'dh_princess',s:2,kind:'dollhouse',col:'#ec4899',anim:'none'};LIST.unshift(ITEMS.dh_pr_doll);
+ITEMS.dh_nightlight={id:'dh_nightlight',e:'🌙',name:"Star Nightlight (โคมไฟดาวก่อนนอน)",zh:"星空小夜灯",cat:'dh_routine',s:2,kind:'dollhouse',col:'#818cf8',anim:'none'};LIST.unshift(ITEMS.dh_nightlight);
+ITEMS.dh_toybox={id:'dh_toybox',e:'🧸',name:"Tidy Toy Box (กล่องเก็บของเล่น)",zh:"整理玩具箱",cat:'dh_routine',s:2,kind:'dollhouse',col:'#fb923c',anim:'none'};LIST.unshift(ITEMS.dh_toybox);
+ITEMS.dh_studydesk={id:'dh_studydesk',e:'✏️',name:"Study Desk (โต๊ะทำการบ้าน)",zh:"学习书桌",cat:'dh_routine',s:2,kind:'dollhouse',col:'#34d399',anim:'none'};LIST.unshift(ITEMS.dh_studydesk);
+ITEMS.dh_breakfast={id:'dh_breakfast',e:'🥞',name:"Breakfast Table (โต๊ะอาหารเช้า)",zh:"温馨早餐桌",cat:'dh_routine',s:2,kind:'dollhouse',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.dh_breakfast);
+ITEMS.dh_bathtub={id:'dh_bathtub',e:'🛁',name:"Bubble Bathtub (อ่างอาบน้ำฟอง)",zh:"泡泡浴缸",cat:'dh_routine',s:2,kind:'dollhouse',col:'#60a5fa',anim:'none'};LIST.unshift(ITEMS.dh_bathtub);
+ITEMS.dh_brush={id:'dh_brush',e:'🪥',name:"Toothbrush Sink (อ่างแปรงฟัน)",zh:"刷牙洗手台",cat:'dh_routine',s:2,kind:'dollhouse',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.dh_brush);
+ITEMS.dh_teatable={id:'dh_teatable',e:'🫖',name:"Doll Tea Table (โต๊ะน้ำชาตุ๊กตา)",zh:"娃娃下午茶",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#f9a8d4',anim:'none'};LIST.unshift(ITEMS.dh_teatable);
+ITEMS.dh_closet={id:'dh_closet',e:'👗',name:"Dress-Up Closet (ตู้แต่งตัว)",zh:"换装衣橱",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#e879f9',anim:'none'};LIST.unshift(ITEMS.dh_closet);
+ITEMS.dh_artdesk={id:'dh_artdesk',e:'🎨',name:"Art Desk (โต๊ะวาดรูปศิลปะ)",zh:"小小画室",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#fb7185',anim:'none'};LIST.unshift(ITEMS.dh_artdesk);
+ITEMS.dh_bookshelf={id:'dh_bookshelf',e:'📚',name:"Reading Nook (มุมอ่านหนังสือ)",zh:"故事书角",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#fbbf24',anim:'none'};LIST.unshift(ITEMS.dh_bookshelf);
+ITEMS.dh_sofa={id:'dh_sofa',e:'🛋️',name:"Cloud Sofa (โซฟาก้อนเมฆ)",zh:"云朵沙发",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.dh_sofa);
+ITEMS.dh_bed={id:'dh_bed',e:'🛏️',name:"Canopy Bed (เตียงเจ้าหญิง)",zh:"公主纱幔床",cat:'dh_rooms',s:2,kind:'dollhouse',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.dh_bed);
 // --- 10 AUTO-CONNECTING SPATIAL ITEMS ---
 ITEMS.sp_slide={id:'sp_slide',e:'🛣️',name:"Aqua Tube Slide (สไลเดอร์น้ำท่อใส)",zh:"透明水上滑梯管道",cat:'spatial',s:1,kind:'spatial',col:'#06b6d4',anim:'none'};LIST.unshift(ITEMS.sp_slide);
 ITEMS.sp_maze={id:'sp_maze',e:'🌿',name:"Flower Maze (เขาวงกตพุ่มไม้ดอกไม้)",zh:"鲜花树篱迷宫",cat:'spatial',s:1,kind:'spatial',col:'#16a34a',anim:'none'};LIST.unshift(ITEMS.sp_maze);
@@ -2060,6 +2108,9 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.canal_restaurant={id:'canal_restaurant',e:'🍜',name:'Canal Garden Restaurant (สวนอาหารริมคลอง 10×10)',zh:'小河花园餐厅 (10×10)',cat:'kidfun',s:10,kind:'canal_restaurant',col:'#10b981',anim:'none'};LIST.unshift(ITEMS.canal_restaurant);
+ITEMS.xmas_party={id:'xmas_party',e:'🎄',name:'Christmas Party Park (งานคริสต์มาส 6×6)',zh:'圣诞节嘉年华派对 (6×6)',cat:'kidfun',s:6,kind:'xmas_party',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.xmas_party);
+
 ITEMS.kf_bounce={id:'kf_bounce',e:'🏰',name:"Bounce Castle (ปราสาทเด้งดึ๋ง)",zh:"充气蹦蹦城堡",cat:'kidfun',s:3,kind:'kidfun',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.kf_bounce);
 ITEMS.kf_bubble={id:'kf_bubble',e:'🫧',name:"Bubble Fountain (น้ำพุฟองสบู่)",zh:"彩虹泡泡喷泉",cat:'kidfun',s:3,kind:'kidfun',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.kf_bubble);
 ITEMS.kf_gondola={id:'kf_gondola',e:'🚡',name:"Rainbow Gondola (กระเช้าสายรุ้ง)",zh:"彩虹空中缆车",cat:'kidfun',s:4,kind:'kidfun',col:'#a78bfa',anim:'none'};LIST.unshift(ITEMS.kf_gondola);
@@ -2419,6 +2470,10 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='pinkdolphin'){drawPinkDolphin(o,t,alpha,blocked);return;}
   if(it.kind==='kidfun'){drawKidFun(o,t,alpha,blocked);return;}
   if(it.kind==='spatial'){drawSpatial(o,t,alpha,blocked);return;}
+  if(it.kind==='dollhouse'){drawDollhouse(o,t,alpha,blocked);return;}
+  if(it.kind==='eq'){drawEQ(o,t,alpha,blocked);return;}
+  if(it.kind==='xmas_party'){drawXmasParty(o,t,alpha,blocked);return;}
+  if(it.kind==='canal_restaurant'){drawCanalRestaurant(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -3493,6 +3548,629 @@ function drawDuangjaiSchool(o,t,alpha,blocked){
 
 // ---------- GIANT PINK DOLPHIN & BALL (4x4) + GIANT FISH WATERFALL (5x5) ----------
 
+
+
+
+
+
+function drawCanalRestaurant(o,t,alpha,blocked){
+  const s=10,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*14:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  const box=(u0,v0,u1,v1,z0,h,cTop,cL,cR)=>{
+    const p0=G(u0,v0,z0),p1=G(u1,v0,z0),p2=G(u1,v1,z0),p3=G(u0,v1,z0);
+    const q0=G(u0,v0,z0+h),q1=G(u1,v0,z0+h),q2=G(u1,v1,z0+h),q3=G(u0,v1,z0+h);
+    poly([q3,q2,p2,p3]);ctx.fillStyle=cL;ctx.fill();
+    poly([q2,q1,p1,p2]);ctx.fillStyle=cR;ctx.fill();
+    poly([q0,q1,q2,q3]);ctx.fillStyle=cTop;ctx.fill();
+  };
+  const em=(ch,px,py,sz,rot)=>{
+    ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);
+    ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore();
+  };
+
+  // 1. Lush 10x10 Tropical Garden Base with warm wooden border
+  box(0,0,s,s,0,12,'#86efac','#92400e','#78350f');
+  // Soft inner grass lawn
+  poly([G(.25,.25,12.2),G(9.75,.25,12.2),G(9.75,9.75,12.2),G(.25,9.75,12.2)]);
+  ctx.fillStyle='#4ade80';ctx.fill();
+
+  // 2. Winding Little Canal through the Garden (from u=0.3,v=4.8 curving to u=9.7,v=5.2 + side lagoon)
+  const canalPts=[
+    G(.2,3.6,12.5),G(2.2,4.4,12.5),G(4.8,5.1,12.5),G(7.4,4.5,12.5),G(9.8,5.6,12.5)
+  ];
+  const drawCanal=(col,lw)=>{
+    ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(canalPts[0][0],canalPts[0][1]);
+    for(let i=1;i<canalPts.length-1;i++){
+      const xc=(canalPts[i][0]+canalPts[i+1][0])/2,yc=(canalPts[i][1]+canalPts[i+1][1])/2;
+      ctx.quadraticCurveTo(canalPts[i][0],canalPts[i][1],xc,yc);
+    }
+    const last=canalPts[canalPts.length-1];ctx.lineTo(last[0],last[1]);ctx.stroke();
+  };
+  drawCanal('#b45309',52); // natural stone/wood bank
+  drawCanal('#0284c7',42); // deep canal water
+  drawCanal('#38bdf8',32); // shimmering surface
+
+  // Side little lotus pond branch at bottom-right
+  const pond=G(7.2,7.3,12.5);
+  ctx.fillStyle='#0284c7';ctx.beginPath();ctx.ellipse(pond[0],pond[1],54,28,0,0,7);ctx.fill();
+  ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.ellipse(pond[0],pond[1],44,22,0,0,7);ctx.fill();
+
+  // Helper to sample a point along the canal (u in [0..1])
+  const canalAt=(u)=>{
+    const seg=Math.min(canalPts.length-2,Math.floor(u*(canalPts.length-1)));
+    const f=u*(canalPts.length-1)-seg;
+    const a=canalPts[seg],b=canalPts[seg+1];
+    return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f];
+  };
+
+  // Animated water sparkles, koi fish, lotus flowers & drifting food boats in the canal!
+  for(let i=0;i<6;i++){
+    const u=(t*.08+i*.17)%1;
+    const wp=canalAt(u);
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(wp[0],wp[1],5+Math.sin(t*3+i)*2,0,Math.PI);ctx.stroke();
+  }
+  // Swimming Koi Fish!
+  for(let k=0;k<4;k++){
+    const ku=((t*.06+k*.25)%1);
+    const kp=canalAt(ku);
+    const ox=Math.sin(t*2.4+k)*8,oy=Math.cos(t*2.4+k)*4;
+    ctx.fillStyle=k%2?'#fb923c':'#fef08a';
+    ctx.beginPath();ctx.ellipse(kp[0]+ox,kp[1]+oy,6,3,Math.sin(t*3+k)*.3,0,7);ctx.fill();
+  }
+  // Blooming pink lotus pads on the water
+  [[1.4,4.0],[3.2,4.7],[6.4,4.7],[8.6,5.2],[7.0,7.2],[7.6,7.5]].forEach(([u,v],i)=>{
+    const lp=G(u,v,13);
+    ctx.fillStyle='#15803d';ctx.beginPath();ctx.ellipse(lp[0],lp[1],9,5,0,0,7);ctx.fill();
+    if(i%2===0)em('🪷',lp[0],lp[1]-4,14,0);
+  });
+  // 4 Festive Party Boats with BIG Dancing Cartoon Characters (Pink Pig, White Bear, Monkey, Dinosaur)!
+  const boatCrew=[
+    {e:'🐷',hull:'#f472b6',trim:'#fbcfe8',note:'🎵',off:0.00},
+    {e:'🐻‍❄️',hull:'#38bdf8',trim:'#e0f2fe',note:'🎶',off:0.25},
+    {e:'🐵',hull:'#f59e0b',trim:'#fef08a',note:'🎵',off:0.50},
+    {e:'🦕',hull:'#22c55e',trim:'#bbf7d0',note:'✨',off:0.75}
+  ];
+  boatCrew.forEach((bc,bi)=>{
+    const bu=(t*.052+bc.off)%1;
+    const bp=canalAt(bu);
+    const bx=bp[0],by=bp[1];
+    // Gentle water wake ripple under boat
+    ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(bx,by+4,22+Math.sin(t*4+bi)*2,8,0,0,7);ctx.stroke();
+    // Wooden curved party boat hull
+    ctx.fillStyle='#92400e';
+    ctx.beginPath();ctx.moveTo(bx-20,by-3);ctx.quadraticCurveTo(bx,by+12,bx+20,by-3);ctx.lineTo(bx+15,by+6);ctx.quadraticCurveTo(bx,by+14,bx-15,by+6);ctx.closePath();ctx.fill();
+    ctx.fillStyle=bc.hull;
+    ctx.beginPath();ctx.ellipse(bx,by-2,19,6.5,0,0,7);ctx.fill();
+    ctx.strokeStyle=bc.trim;ctx.lineWidth=2;ctx.stroke();
+    // BIG dancing cartoon character bouncing & swaying on the boat!
+    const jump=Math.abs(Math.sin(t*5.4+bi*1.6))*11+bn*.45;
+    const sway=Math.sin(t*5.4+bi*1.6)*0.22;
+    const side=Math.sin(t*2.7+bi)*4;
+    em(bc.e,bx+side,by-19-jump,36,sway);
+    // Floating musical note / dance sparkle above character
+    em(bc.note,bx+16+Math.sin(t*4+bi)*4,by-40-jump*.6,14,Math.sin(t*3+bi)*.2);
+  });
+
+  // 3. Cute Wooden Arched Bridge over the Center of the Canal!
+  const brA=G(4.5,3.8,13),brB=G(5.4,6.1,13),brM=[(brA[0]+brB[0])/2,(brA[1]+brB[1])/2-22];
+  ctx.strokeStyle='#78350f';ctx.lineWidth=22;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(brA[0],brA[1]);ctx.quadraticCurveTo(brM[0],brM[1],brB[0],brB[1]);ctx.stroke();
+  ctx.strokeStyle='#d97706';ctx.lineWidth=16;
+  ctx.beginPath();ctx.moveTo(brA[0],brA[1]);ctx.quadraticCurveTo(brM[0],brM[1],brB[0],brB[1]);ctx.stroke();
+  // Bridge lantern posts
+  [brA,brM,brB].forEach(bp=>{
+    ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(bp[0],bp[1]-12,4.5,0,7);ctx.fill();
+  });
+
+  // 4. Main Open-Air Garden Kitchen & Restaurant Hall (top-left, u=0.8..4.0, v=0.6..2.8)
+  box(.8,.6,4.0,2.8,12,10,'#fde68a','#b45309','#92400e'); // wooden deck
+  // 4 pillars + warm gable roof
+  [[.9,.7],[3.9,.7],[.9,2.7],[3.9,2.7]].forEach(([u,v])=>{
+    const p=G(u,v,22);ctx.strokeStyle='#78350f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-34);ctx.stroke();
+  });
+  box(.65,.45,4.15,2.95,52,14,'#b45309','#92400e','#78350f');
+  box(1.1,.85,3.7,2.55,66,9,'#d97706','#b45309','#92400e');
+  const kM=G(2.4,1.7,30);
+  em('👨‍🍳',kM[0]-18,kM[1]-6,24,0);
+  em('🍜',kM[0]+8,kM[1]-4-Math.sin(t*3)*2-bn*.4,22,0);
+  em('🍤',kM[0]+26,kM[1]+2,18,0);
+
+  // 5. Three Cozy Waterside Dining Pavilions (ซุ้มศาลาอาหารริมน้ำ!)
+  const drawSala=(u0,v0,food1,food2,guest)=>{
+    box(u0,v0,u0+2.1,v0+2.0,12,8,'#fef3c7','#b45309','#78350f');
+    [[u0+.1,v0+.1],[u0+2.0,v0+.1],[u0+.1,v0+1.9],[u0+2.0,v0+1.9]].forEach(([u,v])=>{
+      const p=G(u,v,20);ctx.strokeStyle='#92400e';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-28);ctx.stroke();
+    });
+    const top=G(u0+1.05,v0+1.0,48);
+    // Warm thatched conical roof
+    ctx.fillStyle='#d97706';
+    ctx.beginPath();ctx.moveTo(top[0],top[1]-26);ctx.lineTo(top[0]-36,top[1]+2);ctx.lineTo(top[0]+36,top[1]+2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#fef3c7';ctx.lineWidth=2;ctx.stroke();
+    // Hanging warm lantern under roof
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(top[0],top[1]+6,4.5,0,7);ctx.fill();
+    // Dining table & guests inside sala
+    const tb=G(u0+1.05,v0+1.0,24);
+    em(guest,tb[0]-14,tb[1]-4,20,0);
+    em(food1,tb[0]+4,tb[1]-2-bn*.3,18,0);
+    em(food2,tb[0]+18,tb[1]+2,16,0);
+  };
+  drawSala(6.2,.8,'🍲','🧋','👧');    // Top-right waterside pavilion
+  drawSala(.8,6.6,'🍰','🍓','👩');    // Bottom-left garden pavilion
+  drawSala(3.6,7.1,'🍛','🍉','👦');   // Bottom-center canal pavilion
+
+  // 6. Mango Sticky Rice & Ice Cream Garden Cart (right bank)
+  const ct=G(8.6,2.8,14);
+  box(8.0,2.2,9.3,3.4,12,14,'#fbcfe8','#f472b6','#db2777');
+  em('🍧',ct[0]-6,ct[1]-18-bn*.4,20,0);
+  em('🥭',ct[0]+12,ct[1]-16,18,0);
+
+  // 7. Tropical Garden Trees, Blooming Flowers & Warm Fairy String Lights!
+  [[.5,5.4],[4.8,1.2],[9.2,1.2],[9.2,7.8],[.6,9.2],[6.2,9.2]].forEach(([u,v],i)=>{
+    const tp2=G(u,v,12);
+    ctx.fillStyle='#78350f';ctx.fillRect(tp2[0]-4,tp2[1]-22,8,22);
+    ctx.fillStyle=i%2?'#16a34a':'#15803d';
+    ctx.beginPath();ctx.arc(tp2[0],tp2[1]-30,17,0,7);ctx.arc(tp2[0]-11,tp2[1]-23,12,0,7);ctx.arc(tp2[0]+11,tp2[1]-23,12,0,7);ctx.fill();
+    if(i%2===0){ctx.fillStyle='#f472b6';ctx.beginPath();ctx.arc(tp2[0]-5,tp2[1]-34,3,0,7);ctx.arc(tp2[0]+6,tp2[1]-28,3,0,7);ctx.fill();}
+  });
+  // Warm golden fairy lights twinkling over the canal
+  const flA=G(2.5,2.6,46),flB=G(7.2,2.6,46);
+  ctx.strokeStyle='rgba(254,240,138,.55)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(flA[0],flA[1]);ctx.quadraticCurveTo((flA[0]+flB[0])/2,(flA[1]+flB[1])/2+14,flB[0],flB[1]);ctx.stroke();
+  for(let k=1;k<=6;k++){
+    const u=k/7,im=1-u;
+    const lx=im*im*flA[0]+2*im*u*((flA[0]+flB[0])/2)+u*u*flB[0];
+    const ly=im*im*flA[1]+2*im*u*((flA[1]+flB[1])/2+14)+u*u*flB[1];
+    ctx.fillStyle=(Math.floor(t*3+k)%2)?'#fde047':'#fb923c';
+    ctx.beginPath();ctx.arc(lx,ly,3.2,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawXmasParty(o,t,alpha,blocked){
+  const s=6,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*16:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  const box=(u0,v0,u1,v1,z0,h,cTop,cL,cR)=>{
+    const p0=G(u0,v0,z0),p1=G(u1,v0,z0),p2=G(u1,v1,z0),p3=G(u0,v1,z0);
+    const q0=G(u0,v0,z0+h),q1=G(u1,v0,z0+h),q2=G(u1,v1,z0+h),q3=G(u0,v1,z0+h);
+    poly([q3,q2,p2,p3]);ctx.fillStyle=cL;ctx.fill();
+    poly([q2,q1,p1,p2]);ctx.fillStyle=cR;ctx.fill();
+    poly([q0,q1,q2,q3]);ctx.fillStyle=cTop;ctx.fill();
+  };
+  const em=(ch,px,py,sz,rot)=>{
+    ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);
+    ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore();
+  };
+
+  // 1. Snowy Christmas Plaza Base (6x6) with red-gold festive trim
+  box(0,0,s,s,0,12,'#f0f9ff','#dc2626','#b91c1c');
+  // Red velvet party carpet cross-path + central circular plaza
+  poly([G(.4,2.5,12.5),G(5.6,2.5,12.5),G(5.6,3.5,12.5),G(.4,3.5,12.5)]);ctx.fillStyle='#fca5a5';ctx.fill();
+  poly([G(2.5,.4,12.5),G(3.5,.4,12.5),G(3.5,5.6,12.5),G(2.5,5.6,12.5)]);ctx.fillStyle='#fca5a5';ctx.fill();
+  const mid=G(3,3,13);
+  ctx.fillStyle='#fef3c7';ctx.beginPath();ctx.ellipse(mid[0],mid[1],74,37,0,0,7);ctx.fill();
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=3.5;ctx.stroke();
+
+  // 2. Twinkling Festive String Lights around Perimeter
+  const lCols=['#ef4444','#facc15','#22c55e','#38bdf8','#f472b6'];
+  const corners=[G(.2,.2,12),G(5.8,.2,12),G(5.8,5.8,12),G(.2,5.8,12)];
+  corners.forEach((cp,ci)=>{
+    ctx.strokeStyle='#b91c1c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cp[0],cp[1]);ctx.lineTo(cp[0],cp[1]-40);ctx.stroke();
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(cp[0],cp[1]-42,5,0,7);ctx.fill();
+    const nx=corners[(ci+1)%4];
+    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(cp[0],cp[1]-38);ctx.quadraticCurveTo((cp[0]+nx[0])/2,(cp[1]+nx[1])/2-24,nx[0],nx[1]-38);ctx.stroke();
+    for(let k=1;k<=5;k++){
+      const u=k/6,im=1-u;
+      const lx=im*im*cp[0]+2*im*u*((cp[0]+nx[0])/2)+u*u*nx[0];
+      const ly=im*im*(cp[1]-38)+2*im*u*((cp[1]+nx[1])/2-24)+u*u*(nx[1]-38);
+      ctx.fillStyle=lCols[(k+ci+Math.floor(t*4))%5];
+      ctx.beginPath();ctx.arc(lx,ly,3.2,0,7);ctx.fill();
+    }
+  });
+
+  // 3. Carnival Game Booth (top-left: Ring Toss & Spinning Prize Wheel!)
+  box(.45,.45,2.05,1.65,12,26,'#fef3c7','#f59e0b','#d97706');
+  // Red-and-white striped carnival awning
+  box(.35,.35,2.15,1.75,38,10,'#ef4444','#dc2626','#991b1b');
+  const gB=G(1.25,1.05,36);
+  // Spinning colorful carnival wheel!
+  ctx.save();ctx.translate(gB[0],gB[1]-18);ctx.rotate(t*2.4);
+  for(let w=0;w<6;w++){
+    ctx.fillStyle=lCols[w%5];ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,14,w*Math.PI/3,(w+1)*Math.PI/3);ctx.fill();
+  }
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.stroke();
+  ctx.restore();
+  em('🎯',gB[0]-16,gB[1]-6,18,0);
+
+  // 4. Giant Prize & Gift Booth (top-right: Teddy Bears & Mystery Gifts!)
+  box(3.95,.45,5.55,1.65,12,26,'#fce7f3','#ec4899','#be185d');
+  box(3.85,.35,5.65,1.75,38,10,'#22c55e','#16a34a','#15803d');
+  const pB=G(4.75,1.05,36);
+  em('🎁',pB[0]-14,pB[1]-14-Math.abs(Math.sin(t*3))*4-bn*.4,22,0);
+  em('🧸',pB[0]+14,pB[1]-16-Math.abs(Math.sin(t*3+1.4))*4-bn*.4,22,0);
+  em('🏆',pB[0],pB[1]-32,18,0);
+
+  // 5. Hot Cocoa & Sweet Treats Stall (bottom-left)
+  box(.45,4.15,1.85,5.45,12,22,'#fed7aa','#fb923c','#ea580c');
+  box(.38,4.08,1.92,5.52,34,8,'#ef4444','#dc2626','#b91c1c');
+  const cB=G(1.15,4.8,34);
+  em('☕',cB[0]-8,cB[1]-10,18,0);
+  em('🍪',cB[0]+10,cB[1]-10,16,0);
+
+  // 6. GIANT CENTERPIECE CHRISTMAS TREE with Glowing Star, Ornaments & Gifts!
+  const tx=mid[0],ty=mid[1];
+  // Tree trunk
+  ctx.fillStyle='#78350f';ctx.fillRect(tx-10,ty-24,20,24);
+  // Piles of colorful wrapped gifts around the tree base
+  [[-36,2,'#ef4444'],[-18,12,'#38bdf8'],[18,12,'#facc15'],[36,2,'#ec4899'],[0,16,'#a855f7']].forEach(([dx,dy,gc])=>{
+    ctx.fillStyle=gc;ctx.fillRect(tx+dx-8,ty+dy-14,16,14);
+    ctx.fillStyle='#fef08a';ctx.fillRect(tx+dx-2,ty+dy-14,4,14);ctx.fillRect(tx+dx-8,ty+dy-9,16,3.5);
+  });
+  // 4 Lush Pine Tiers
+  const tiers=[[54,-18,44,'#15803d'],[45,-48,40,'#16a34a'],[35,-76,36,'#22c55e'],[24,-102,32,'#16a34a']];
+  tiers.forEach(([w,y0,h,col])=>{
+    ctx.fillStyle=col;
+    ctx.beginPath();ctx.moveTo(tx,ty+y0-h);ctx.lineTo(tx-w,ty+y0);ctx.lineTo(tx+w,ty+y0);ctx.closePath();ctx.fill();
+    // Snow trim on pine edge
+    ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(tx-w+4,ty+y0-2);ctx.quadraticCurveTo(tx,ty+y0+5,tx+w-4,ty+y0-2);ctx.stroke();
+  });
+  // Blinking colorful ornaments across the giant tree
+  const orns=[[-28,-28],[0,-24],[28,-28],[-22,-54],[6,-52],[24,-56],[-16,-80],[12,-82],[0,-104]];
+  orns.forEach(([ox,oy],i)=>{
+    const lit=(Math.floor(t*3+i)%2===0);
+    ctx.fillStyle=lCols[i%5];
+    ctx.beginPath();ctx.arc(tx+ox,ty+oy,lit?5.5:4.2,0,7);ctx.fill();
+    if(lit){ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(tx+ox-1.5,ty+oy-1.5,1.8,0,7);ctx.fill();}
+  });
+  // Giant Glowing Star Topper!
+  const sg=ctx.createRadialGradient(tx,ty-136-bn,2,tx,ty-136-bn,28);
+  sg.addColorStop(0,'rgba(253,224,71,.9)');sg.addColorStop(1,'rgba(253,224,71,0)');
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(tx,ty-136-bn,28,0,7);ctx.fill();
+  em('🌟',tx,ty-136-bn,30,Math.sin(t*3)*.12);
+
+  // 7. SANTA CLAUS WALKING AROUND INSIDE THE CHRISTMAS PARK!
+  const sAng=t*0.75;
+  const su=3+Math.cos(sAng)*1.75, sv=3+Math.sin(sAng)*1.75;
+  const sp=G(su,sv,14);
+  const step=Math.abs(Math.sin(t*7))*6;
+  ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(sp[0],sp[1]+2,12,5,0,0,7);ctx.fill();
+  em('🎅',sp[0],sp[1]-16-step-bn*.5,32,Math.sin(t*7)*.09);
+  em('🎁',sp[0]+14,sp[1]-10-step*.6,16,0);
+
+  // Cheerful Party Kids / Elves strolling on opposite side
+  const kAng=t*0.95+2.6;
+  const kp=G(3+Math.cos(kAng)*1.95,3+Math.sin(kAng)*1.6,14);
+  em('🧝',kp[0],kp[1]-13-Math.abs(Math.sin(t*6))*5,24,0);
+  const k2p=G(3+Math.cos(-t*.8+1)*1.8,3+Math.sin(-t*.8+1)*1.8,14);
+  em('👧',k2p[0],k2p[1]-13-Math.abs(Math.sin(t*6+1))*5,22,0);
+
+  // 8. Colorful Balloon Arch at Front Entrance + Corner Balloon Clusters!
+  const bCols=['#ef4444','#facc15','#22c55e','#38bdf8','#f472b6','#a855f7'];
+  const arch=G(4.5,5.3,14);
+  for(let i=0;i<9;i++){
+    const a=Math.PI+(i/8)*Math.PI;
+    const bx=arch[0]+Math.cos(a)*28,by=arch[1]-14+Math.sin(a)*26+Math.sin(t*3+i)*2;
+    ctx.fillStyle=bCols[i%6];ctx.beginPath();ctx.arc(bx,by,7.5,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(bx-2.5,by-2.5,2.2,0,7);ctx.fill();
+  }
+  // 4 Floating Colorful Balloon Clusters at plaza corners
+  [[.35,2.1],[5.65,2.1],[2.1,5.65],[5.55,4.2]].forEach(([u,v],ci)=>{
+    const bp=G(u,v,14);
+    for(let k=0;k<3;k++){
+      const ox=(k-1)*9,oy=-30-(k===1?9:0)+Math.sin(t*2.8+ci+k)*4;
+      ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(bp[0],bp[1]);ctx.lineTo(bp[0]+ox,bp[1]+oy+7);ctx.stroke();
+      ctx.fillStyle=bCols[(ci*2+k)%6];ctx.beginPath();ctx.arc(bp[0]+ox,bp[1]+oy,7.5,0,7);ctx.fill();
+    }
+  });
+  // Cute Snowman welcoming guests near entrance
+  const sm=G(2.6,5.35,14);
+  em('⛄',sm[0],sm[1]-14,26,Math.sin(t*2.5)*.08);
+
+  // 9. Gently Falling Snowflakes over the Christmas Plaza
+  for(let f=0;f<14;f++){
+    const fx=mid[0]+((f*47+Math.sin(t+f)*24)%210)-105;
+    const fy=mid[1]-130+((t*26+f*23)%155);
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(fx,fy,2.2+(f%2),0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawEQ(o,t,alpha,blocked){
+  const it=ITEMS[o.id],id=o.id,col=it.col;
+  const T=tp(o.x,o.y),R=tp(o.x+2,o.y),B=tp(o.x+2,o.y+2),L=tp(o.x,o.y+2);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const mid=G(1,1,0),cx=mid[0],cy=mid[1];
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*14:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  // Soft pastel stage base
+  const h=10,u=p=>[p[0],p[1]-h];
+  poly([u(L),u(B),B,L]);ctx.fillStyle=col;ctx.fill();
+  poly([u(B),u(R),R,B]);ctx.fillStyle='#475569';ctx.globalAlpha=alpha*.25;ctx.fill();ctx.globalAlpha=alpha;
+  poly([u(T),u(R),u(B),u(L)]);ctx.fillStyle='#ffffff';ctx.fill();
+  // Colored inner glowing circle pad
+  ctx.fillStyle=col;ctx.globalAlpha=alpha*.24;
+  ctx.beginPath();ctx.ellipse(cx,cy-10,30,15,0,0,7);ctx.fill();
+  ctx.globalAlpha=alpha;
+
+  const em=(ch,px,py,sz,rot)=>{
+    ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);
+    ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore();
+  };
+
+  // Breathing/glow aura behind character
+  const pulse=id==='eq_calm'?(26+Math.sin(t*1.6)*14):(28+Math.sin(t*3)*4);
+  const gl=ctx.createRadialGradient(cx,cy-32,4,cx,cy-32,pulse+10);
+  gl.addColorStop(0,col+'77');gl.addColorStop(1,col+'00');
+  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy-32,pulse+10,0,7);ctx.fill();
+
+  if(it.cat==='eq_feel'){
+    // Expressive single feeling character with emotion-specific motion & visual cue!
+    let dx=0,dy=0,rot=0;
+    if(id==='eq_happy'||id==='eq_proud'){dy=-Math.abs(Math.sin(t*4))*10;}
+    else if(id==='eq_scared'){dx=Math.sin(t*18)*2.5;}
+    else if(id==='eq_angry'){dx=Math.sin(t*10)*2;dy=-Math.abs(Math.sin(t*3))*3;}
+    else if(id==='eq_calm'){dy=Math.sin(t*1.6)*5;}
+    else{dy=Math.sin(t*2.4)*4;}
+
+    em(it.e,cx+dx,cy-32+dy-bn,42,rot);
+
+    // Emotion-specific floating cue
+    if(id==='eq_happy')em('✨',cx+20,cy-52+Math.sin(t*4)*4,16,0);
+    else if(id==='eq_proud')em('🏆',cx+22,cy-46+Math.sin(t*3)*3,18,0);
+    else if(id==='eq_sad')em('💧',cx+18,cy-44+((t*14)%12),14,0);
+    else if(id==='eq_angry'){
+      // Expanding calm breathing ring!
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.5;ctx.globalAlpha=alpha*(.4+.4*Math.sin(t*2));
+      ctx.beginPath();ctx.arc(cx,cy-32,24+Math.sin(t*2)*8,0,7);ctx.stroke();ctx.globalAlpha=alpha;
+      em('🌬️',cx+24,cy-48,16,0);
+    }else if(id==='eq_scared')em('🛡️',cx+20,cy-46,16,0);
+    else if(id==='eq_surprised')em('🎉',cx+20,cy-50+Math.sin(t*5)*3,16,0);
+    else if(id==='eq_calm'){
+      ctx.strokeStyle='#34d399';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.arc(cx,cy-32,20+Math.sin(t*1.6)*10,0,7);ctx.stroke();
+    }else if(id==='eq_loved'){
+      em('❤️',cx-18,cy-50+Math.sin(t*3)*4,14,0);
+      em('💖',cx+18,cy-52+Math.cos(t*3)*4,14,0);
+    }
+  }else{
+    // Kindness & Social Skills: 2 friendly characters interacting with floating icon!
+    const bob1=Math.sin(t*2.8)*3,bob2=Math.sin(t*2.8+1.5)*3;
+    em('👧',cx-16,cy-26+bob1-bn*.6,28,0);
+    em('👦',cx+16,cy-26+bob2-bn*.6,28,0);
+    // Floating kindness symbol above them
+    em(it.e,cx,cy-52+Math.sin(t*3.2)*4-bn,24,Math.sin(t*2.5)*.1);
+    em('❤️',cx,cy-34,13,0);
+  }
+  ctx.restore();
+}
+
+function drawDollhouse(o,t,alpha,blocked){
+  const it=ITEMS[o.id],s=it.s||2,id=o.id,cat=it.cat;
+  const T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const mid=G(s/2,s/2,0),cx=mid[0],cy=mid[1];
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*14:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){poly([T,R,B,L]);ctx.fillStyle=blocked?'rgba(255,80,80,.5)':'rgba(120,255,140,.45)';ctx.fill();}
+
+  const box=(u0,v0,u1,v1,z0,h,cTop,cL,cR)=>{
+    const p0=G(u0,v0,z0),p1=G(u1,v0,z0),p2=G(u1,v1,z0),p3=G(u0,v1,z0);
+    const q0=G(u0,v0,z0+h),q1=G(u1,v0,z0+h),q2=G(u1,v1,z0+h),q3=G(u0,v1,z0+h);
+    poly([q3,q2,p2,p3]);ctx.fillStyle=cL;ctx.fill();
+    poly([q2,q1,p1,p2]);ctx.fillStyle=cR;ctx.fill();
+    poly([q0,q1,q2,q3]);ctx.fillStyle=cTop;ctx.fill();
+  };
+  const em=(ch,px,py,sz,rot)=>{
+    ctx.save();ctx.translate(px,py);if(rot)ctx.rotate(rot);
+    ctx.font=sz+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore();
+  };
+
+  // Floor tile themed by room category
+  if(cat==='dh_mermaid'){
+    box(.04,.04,s-.04,s-.04,0,8,'#bae6fd','#38bdf8','#0284c7');
+    // Subtle shimmering underwater ripples
+    ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.ellipse(cx,cy-8,20+Math.sin(t*2)*4,9,0,0,7);ctx.stroke();
+  }else if(cat==='dh_princess'){
+    box(.04,.04,s-.04,s-.04,0,8,'#fce7f3','#f9a8d4','#ec4899');
+  }else if(cat==='dh_routine'){
+    box(.04,.04,s-.04,s-.04,0,8,'#e0f2fe','#93c5fd','#60a5fa');
+  }else{
+    box(.04,.04,s-.04,s-.04,0,8,'#fef3c7','#fcd34d','#f59e0b');
+  }
+
+  // Specific 3D Dollhouse Furniture & Roleplay Models
+  if(id==='dh_bed'){
+    // Princess Canopy Bed with sheer curtains + floating Zzz
+    box(.3,.3,1.7,1.7,8,12,'#fbcfe8','#f472b6','#db2777');
+    box(.35,.35,1.0,1.65,20,5,'#fff','#e2e8f0','#cbd5e1'); // pillow
+    box(1.0,.35,1.65,1.65,20,6,'#c084fc','#a855f7','#7e22ce'); // quilt
+    // 4 canopy posts & pastel canopy roof
+    [[.32,.32],[1.68,.32],[.32,1.68],[1.68,1.68]].forEach(([u,v])=>{
+      const p=G(u,v,20);ctx.strokeStyle='#fde047';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-34);ctx.stroke();
+    });
+    box(.28,.28,1.72,1.72,52,6,'#f9a8d4','#f472b6','#ec4899');
+    const zP=(t*.5)%1;ctx.save();ctx.globalAlpha=alpha*(1-zP);ctx.fillStyle='#818cf8';ctx.font='900 13px sans-serif';ctx.fillText('Z',cx+10+zP*14,cy-54-zP*22-bn);ctx.restore();
+  }else if(id==='dh_sofa'){
+    // Heart rug + fluffy cloud sofa + teddy bear
+    ctx.fillStyle='#f472b6';ctx.beginPath();ctx.ellipse(cx,cy-10,28,14,0,0,7);ctx.fill();
+    box(.3,.3,1.7,.85,8,22,'#e9d5ff','#c084fc','#9333ea');
+    box(.3,.8,1.7,1.4,8,12,'#f3e8ff','#d8b4fe','#a855f7');
+    em('🧸',cx,cy-26-Math.abs(Math.sin(t*2.5))*4-bn,24,0);
+  }else if(id==='dh_bookshelf'){
+    // Storybook shelf + warm reading lamp
+    box(.25,.25,1.75,.7,8,38,'#b45309','#92400e','#78350f');
+    const bCols=['#ef4444','#facc15','#22c55e','#38bdf8','#f472b6'];
+    for(let i=0;i<5;i++){
+      const bp=G(.42+i*.26,.65,24+(i%2)*10);
+      ctx.fillStyle=bCols[i];ctx.fillRect(bp[0]-3,bp[1]-10,6,11);
+    }
+    em('📚',cx-8,cy-18-bn*.5,22,0);
+    em('💡',cx+16,cy-42+Math.sin(t*3)*2,18,0);
+  }else if(id==='dh_artdesk'){
+    // Art easel + rainbow canvas + floating paint sparkles
+    box(.35,.35,1.65,1.25,8,14,'#fde68a','#f59e0b','#d97706');
+    const p=G(1,0.8,22);
+    ctx.fillStyle='#fff';ctx.strokeStyle='#b45309';ctx.lineWidth=3;ctx.fillRect(p[0]-16,p[1]-30,32,26);ctx.strokeRect(p[0]-16,p[1]-30,32,26);
+    ['#ef4444','#facc15','#38bdf8'].forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1]-10,12-i*3,Math.PI,0);ctx.stroke();});
+    em('🎨',cx+14,cy-24-bn,22,Math.sin(t*2.5)*.15);
+  }else if(id==='dh_closet'){
+    // Pastel Dress-Up Wardrobe + sparkling princess dress
+    box(.3,.25,1.7,.9,8,44,'#f5d0fe','#e879f9','#c026d3');
+    em('👗',cx-6,cy-30-bn*.6,26,Math.sin(t*2)*.08);
+    em('👑',cx+14,cy-46+Math.sin(t*3)*3,18,0);
+  }else if(id==='dh_teatable'){
+    // Pink lace tea table + cupcakes & steam
+    const p=G(1,1,10);
+    ctx.fillStyle='#f472b6';ctx.fillRect(p[0]-4,p[1]-18,8,18);
+    ctx.fillStyle='#fce7f3';ctx.beginPath();ctx.ellipse(p[0],p[1]-18,26,13,0,0,7);ctx.fill();
+    ctx.strokeStyle='#f472b6';ctx.lineWidth=2.5;ctx.stroke();
+    em('🫖',p[0]-8,p[1]-26-bn*.5,20,0);
+    em('🧁',p[0]+10,p[1]-24-bn*.5,18,0);
+  }else if(id==='dh_brush'){
+    // Cute Toothbrushing Sink + mirror + sparkling foam bubbles!
+    box(.25,.25,1.75,.95,8,20,'#ffffff','#bae6fd','#38bdf8');
+    // Mirror
+    const m=G(1,.45,38);
+    ctx.fillStyle='#e0f2fe';ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(m[0],m[1]-10,16,0,7);ctx.fill();ctx.stroke();
+    em('🪥',cx-6,cy-26-Math.sin(t*4)*3-bn,22,-0.4);
+    em('🫧',cx+14,cy-38-((t*16)%18),16,0);
+    em('✨',cx-16,cy-48+Math.sin(t*5)*3,14,0);
+  }else if(id==='dh_bathtub'){
+    // Bubble Bathtub + yellow ducky + rising bubbles
+    const p=G(1,1,12);
+    ctx.fillStyle='#fff';ctx.strokeStyle='#60a5fa';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(p[0],p[1]-8,28,15,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#93c5fd';ctx.beginPath();ctx.ellipse(p[0],p[1]-10,23,11,0,0,7);ctx.fill();
+    em('🦆',p[0],p[1]-18+Math.sin(t*3)*3-bn,22,Math.sin(t*2)*.1);
+    for(let i=0;i<5;i++){
+      const ph=(t*.6+i*.22)%1;
+      ctx.save();ctx.globalAlpha=alpha*(1-ph);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(p[0]+Math.sin(t*2+i*2)*16,p[1]-16-ph*32,4+(i%2)*2,0,7);ctx.stroke();ctx.restore();
+    }
+  }else if(id==='dh_breakfast'){
+    box(.3,.3,1.7,1.5,8,16,'#fef3c7','#fbbf24','#d97706');
+    em('🥞',cx-8,cy-28-bn*.5,22,0);
+    em('🥛',cx+12,cy-28-bn*.5,18,0);
+  }else if(id==='dh_studydesk'){
+    box(.25,.3,1.75,1.1,8,18,'#d1fae5','#34d399','#059669');
+    em('🌍',cx-12,cy-34,18,0);
+    em('✏️',cx+10,cy-30-bn*.5,20,Math.sin(t*3)*.12);
+  }else if(id==='dh_toybox'){
+    box(.3,.4,1.7,1.6,8,18,'#fed7aa','#fb923c','#ea580c');
+    em('🧸',cx-8,cy-32-Math.abs(Math.sin(t*2.5))*4-bn,22,0);
+    em('🚂',cx+12,cy-28-bn*.5,18,0);
+  }else if(id==='dh_nightlight'){
+    const p=G(1,1,12);
+    const gl=ctx.createRadialGradient(p[0],p[1]-26,4,p[0],p[1]-26,42);
+    gl.addColorStop(0,'rgba(253,224,71,.65)');gl.addColorStop(1,'rgba(129,140,248,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p[0],p[1]-26,42,0,7);ctx.fill();
+    em('🌙',p[0],p[1]-26+Math.sin(t*2)*4-bn,30,Math.sin(t*1.5)*.1);
+    for(let i=0;i<4;i++){const a=t*1.6+i*Math.PI/2;em('⭐',p[0]+Math.cos(a)*22,p[1]-34+Math.sin(a)*10,12,0);}
+  }else if(id==='dh_pr_doll'){
+    // Princess Doll with sparkling pink aura
+    const p=G(1,1,12);
+    const gl=ctx.createRadialGradient(p[0],p[1]-26,4,p[0],p[1]-26,34);
+    gl.addColorStop(0,'rgba(244,114,182,.55)');gl.addColorStop(1,'rgba(244,114,182,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p[0],p[1]-26,34,0,7);ctx.fill();
+    em('👸',p[0],p[1]-24-Math.abs(Math.sin(t*2.4))*6-bn,40,Math.sin(t*2)*.06);
+    em('✨',p[0]+18,p[1]-44+Math.sin(t*4)*4,15,0);
+  }else if(id==='dh_pr_vanity'){
+    box(.3,.3,1.7,.95,8,18,'#fbcfe8','#f472b6','#db2777');
+    const m=G(1,.55,40);
+    ctx.fillStyle='#fef9c3';ctx.strokeStyle='#f59e0b';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(m[0],m[1]-8,15,0,7);ctx.fill();ctx.stroke();
+    em('🪞',cx,cy-42-bn*.5,24,0);
+    em('👑',cx,cy-22,16,0);
+  }else if(id==='dh_pr_throne'){
+    box(.4,.35,1.6,1.15,8,34,'#fde047','#f43f5e','#be123c');
+    box(.45,.95,1.55,1.6,8,14,'#fda4af','#f43f5e','#be123c');
+    em('👑',cx,cy-46-Math.sin(t*3)*3-bn,24,0);
+  }else if(id==='dh_pr_carriage'){
+    // Magic Pastel Pumpkin Carriage (3x3)
+    const p=G(1.5,1.5,14);
+    const bob=Math.sin(t*3)*3+bn;
+    // Golden wheels
+    [p[0]-22,p[0]+22].forEach(wx=>{ctx.strokeStyle='#f59e0b';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(wx,p[1]-4,11,0,7);ctx.stroke();});
+    // Pearlescent coach body
+    ctx.fillStyle='#fbcfe8';ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(p[0],p[1]-24-bob,24,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#e0f2fe';ctx.beginPath();ctx.arc(p[0],p[1]-24-bob,10,0,7);ctx.fill();
+    em('👑',p[0],p[1]-52-bob,20,0);
+    em('✨',p[0]-28,p[1]-36+Math.sin(t*4)*5,16,0);
+  }else if(id==='dh_pr_piano'){
+    box(.3,.3,1.7,1.5,8,20,'#ffffff','#f3e8ff','#d8b4fe');
+    box(.4,1.15,1.6,1.5,24,5,'#1e293b','#334155','#0f172a');
+    const ph=(t*.7)%1;
+    ctx.save();ctx.globalAlpha=alpha*(1-ph);em('🎵',cx+Math.sin(t*3)*10,cy-36-ph*28-bn,18,0);ctx.restore();
+  }else if(id==='dh_pr_garden'){
+    const p=G(1,1,12);
+    ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(p[0],p[1]-10,26,Math.PI,0);ctx.stroke();
+    em('🌹',p[0]-18,p[1]-28,16,0);em('🌹',p[0]+18,p[1]-28,16,0);em('🌹',p[0],p[1]-38,18,0);
+    em('🦋',p[0]+Math.cos(t*2.4)*18,p[1]-44+Math.sin(t*3)*6-bn,18,0);
+  }else if(id==='dh_mm_doll'){
+    // Mermaid Princess gliding over glowing pearl bubbles
+    const p=G(1,1,12);
+    const gl=ctx.createRadialGradient(p[0],p[1]-26,4,p[0],p[1]-26,34);
+    gl.addColorStop(0,'rgba(56,189,248,.6)');gl.addColorStop(1,'rgba(56,189,248,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p[0],p[1]-26,34,0,7);ctx.fill();
+    em('🧜‍♀️',p[0],p[1]-26+Math.sin(t*2.4)*6-bn,40,Math.sin(t*2)*.08);
+    em('🫧',p[0]+18,p[1]-42-((t*14)%16),15,0);
+  }else if(id==='dh_mm_shellbed'){
+    // Giant Pastel Lavender Clam Shell Bed with glowing pearl!
+    const p=G(1,1,12);
+    ctx.fillStyle='#c4b5fd';ctx.beginPath();ctx.ellipse(p[0],p[1]-6,28,15,0,0,7);ctx.fill();
+    ctx.fillStyle='#a78bfa';ctx.beginPath();ctx.arc(p[0],p[1]-10,26,Math.PI,0);ctx.fill();
+    const gl=ctx.createRadialGradient(p[0],p[1]-16,2,p[0],p[1]-16,16);
+    gl.addColorStop(0,'#ffffff');gl.addColorStop(1,'rgba(244,114,182,0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(p[0],p[1]-16-bn*.5,14,0,7);ctx.fill();
+    em('🐚',p[0],p[1]-16-bn*.5,24,0);
+  }else if(id==='dh_mm_vanity'){
+    box(.3,.3,1.7,.95,8,18,'#fda4af','#fb7185','#e11d48');
+    em('🪸',cx-12,cy-32,20,0);
+    em('⭐',cx+8,cy-38+Math.sin(t*3)*3-bn,20,0);
+  }else if(id==='dh_mm_treasure'){
+    box(.35,.4,1.65,1.5,8,18,'#fbbf24','#b45309','#78350f');
+    em('💎',cx-6,cy-30-Math.sin(t*3)*3-bn,20,0);
+    em('✨',cx+12,cy-38+Math.sin(t*4)*4,16,0);
+  }else if(id==='dh_mm_swing'){
+    const p=G(1,1,12);
+    ctx.strokeStyle='#10b981';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p[0],p[1]-8,26,Math.PI,0);ctx.stroke();
+    const sw=Math.sin(t*2.6)*8;
+    em('🫧',p[0]+sw,p[1]-20-bn*.5,26,sw*.02);
+    em('🐠',p[0]-sw*1.4,p[1]-36,16,0);
+  }else{
+    // dh_mm_palace: Coral Mermaid Castle (3x3)
+    const p=G(1.5,1.5,10);
+    box(.5,.5,2.5,2.2,10,32,'#67e8f9','#22d3ee','#0891b2');
+    // 3 seashell spires
+    [[p[0]-24,p[1]-34,'#f472b6'],[p[0],p[1]-48,'#a78bfa'],[p[0]+24,p[1]-34,'#38bdf8']].forEach(([sx,sy,sc])=>{
+      ctx.fillStyle=sc;ctx.beginPath();ctx.moveTo(sx,sy-24);ctx.lineTo(sx-12,sy);ctx.lineTo(sx+12,sy);ctx.fill();
+      ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(sx,sy-25,4,0,7);ctx.fill();
+    });
+    em('🧜‍♀️',p[0],p[1]-18+Math.sin(t*2.5)*4-bn,28,0);
+    em('🫧',p[0]+22,p[1]-52-((t*18)%20),16,0);
+  }
+  ctx.restore();
+}
 
 function spTriggerChain(startObj){
   const id=startObj.id,it=ITEMS[id],now=performance.now()/1000;
@@ -10530,6 +11208,10 @@ const cid=ANI[g.ani].customId;
       
       toast((B.sp==='dog'?'🐕 ':'🐈 ')+B.name);return;}}
     const o=objAt(tt.x,tt.y);if(o&&ITEMS[o.id].kind==='zoo'){const it=ITEMS[o.id],st=zooState.get(key(o.x,o.y));if(st)st.forEach((a,i)=>{a.fx=i*.25;});toast(it.e+' '+it.name+' — SHOWTIME! 🎉');return;}
+    if(o&&ITEMS[o.id].kind==='canal_restaurant'){o.bn=1;const itk=ITEMS[o.id],c=tp(o.x+5,o.y+5);for(let i=0;i<28;i++){const a=-Math.random()*Math.PI;P({k:i%2?'drop':'star',x:c[0]+(Math.random()-.5)*140,y:c[1]-40,vx:Math.cos(a)*180,vy:Math.sin(a)*260,g:480,life:1.15,c:['#38bdf8','#fde047','#f472b6','#34d399','#fb923c'][i%5],r:4.5+Math.random()*3.5});}snd(523,.12,'sine',.1,1);setTimeout(()=>snd(659,.12,'sine',.1,1),100);setTimeout(()=>snd(784,.18,'sine',.11,1.1),200);sayItemDesc(itk);toast('🍜🌊 สวนอาหารริมคลอง (10×10) ยินดีต้อนรับ! 🪷🐟');return;}
+    if(o&&ITEMS[o.id].kind==='xmas_party'){o.bn=1;const itk=ITEMS[o.id],c=tp(o.x+3,o.y+3);for(let i=0;i<32;i++){const a=-Math.random()*Math.PI;P({k:'star',x:c[0]+(Math.random()-.5)*110,y:c[1]-40,vx:Math.cos(a)*210,vy:Math.sin(a)*300,g:520,life:1.25,c:['#ef4444','#22c55e','#fde047','#38bdf8','#f472b6','#ffffff'][i%6],r:5+Math.random()*4});}snd(659,.12,'triangle',.11,1);setTimeout(()=>snd(784,.12,'triangle',.11,1),110);setTimeout(()=>snd(1047,.22,'triangle',.12,1.1),220);sayItemDesc(itk);toast('🎄🎅 Merry Christmas Party! Ho Ho Ho! 🎁🎈');return;}
+    if(o&&ITEMS[o.id].kind==='eq'){o.bn=1;const itk=ITEMS[o.id],c=tp(o.x+1,o.y+1);for(let i=0;i<16;i++){const a=-Math.random()*Math.PI;P({k:'star',x:c[0],y:c[1]-30,vx:Math.cos(a)*130,vy:Math.sin(a)*200,g:380,life:.95,c:[itk.col,'#fde047','#f472b6','#ffffff'][i%4],r:4.5+Math.random()*3});}snd(587,.14,'sine',.1,1.2);sayItemDesc(itk);toast(itk.e+' '+itk.name+' ❤️');return;}
+    if(o&&ITEMS[o.id].kind==='dollhouse'){o.bn=1;const itk=ITEMS[o.id],hs=itk.s/2,c=tp(o.x+hs,o.y+hs);const isSea=itk.cat==='dh_mermaid'||itk.id==='dh_brush'||itk.id==='dh_bathtub';for(let i=0;i<18;i++){const a=-Math.random()*Math.PI;P({k:isSea?'drop':'star',x:c[0],y:c[1]-28,vx:Math.cos(a)*140,vy:Math.sin(a)*220,g:420,life:.95,c:isSea?['#38bdf8','#bae6fd','#f472b6','#a78bfa'][i%4]:['#f472b6','#fde047','#c084fc','#38bdf8'][i%4],r:4.5+Math.random()*3});}snd(isSea?784:659,.14,'sine',.1,1.25);sayItemDesc(itk);toast(itk.e+' '+itk.name+' ✨');return;}
     if(o&&ITEMS[o.id].kind==='spatial'){spTriggerChain(o);return;}
     if(o&&ITEMS[o.id].kind==='kidfun'){o.bn=1;const itk=ITEMS[o.id],hs=itk.s/2,c=tp(o.x+hs,o.y+hs);for(let i=0;i<22;i++){const a=-Math.random()*Math.PI;P({k:'star',x:c[0],y:c[1]-34,vx:Math.cos(a)*170,vy:Math.sin(a)*260,g:520,life:1.05,c:['#ff595e','#ffca3a','#8ac926','#1982c4','#ff70a6','#a78bfa'][i%6],r:5+Math.random()*4});}snd(680,.14,'triangle',.12,1.35);sayItemDesc(itk);toast(itk.e+' '+itk.name+' ✨');return;}
     if(o&&ITEMS[o.id].kind==='pinkdolphin'){o.bn=1;const c=tp(o.x+2,o.y+2);for(let i=0;i<24;i++){const a=-Math.random()*Math.PI;P({k:'drop',x:c[0],y:c[1]-30,vx:Math.cos(a)*200,vy:Math.sin(a)*320,g:650,life:1.1,max:1.1,r:3});}snd(780,.12,'triangle',.14,1.6);toast('🐬 Pink Dolphin bounced the ball! 🏐✨');return;}
@@ -10633,6 +11315,48 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 const ITEM_DESC_EN={
   // MEGA!
   pinkdolphin:'Giant Pink Dolphin! Watch the cute pink dolphin bounce a colorful beach ball!',
+  canal_restaurant:'Welcome to the Canal Garden Restaurant! Cross the little wooden bridge, watch the colorful koi fish and little boats in the canal, and enjoy yummy food in cozy waterside pavilions!',
+  xmas_party:'Ho ho ho! Merry Christmas Party Park! Look at the giant Christmas tree, colorful balloons, fun carnival games, prize booths, and Santa Claus walking around!',
+  eq_happy:"I feel happy! When I feel happy, I smile and laugh!",
+  eq_proud:"I feel proud! I tried my best and I did it!",
+  eq_sad:"It is okay to feel sad. A warm hug helps me feel better.",
+  eq_angry:"When I feel angry, I stop and take a deep breath. Breathe in, and breathe out.",
+  eq_scared:"When I feel scared, I can tell Mom or Dad and hold their hand.",
+  eq_surprised:"Whoa! I feel surprised! What a fun surprise!",
+  eq_calm:"I feel calm and peaceful. Let us breathe slowly together.",
+  eq_loved:"I feel loved! My family loves me so much!",
+  eq_share:"Sharing is caring! Would you like to share with me?",
+  eq_sorry:"I am sorry. Are you okay? Let us be friends again!",
+  eq_thanks:"Thank you so much! You are so kind!",
+  eq_help:"Can I help you? Working together is so much fun!",
+  eq_turn:"Let us take turns! First you, then me!",
+  eq_hug:"Here is a big warm hug to cheer you up!",
+  eq_listen:"I listen with my ears and my heart when my friends talk.",
+  eq_please:"May I play too, please? Polite words are magic!",
+  dh_bed:"Cozy Princess Canopy Bed! Pull up the soft pink quilt for sweet dreams!",
+  dh_sofa:"Fluffy Cloud Sofa! Sit with your teddy bear on a warm heart rug!",
+  dh_bookshelf:"Cozy Reading Nook! Pick a storybook and read under the warm lamp!",
+  dh_artdesk:"Creative Art Desk! Paint colorful rainbows on your easel!",
+  dh_closet:"Dress-Up Wardrobe! Try on sparkly dresses and pretty tiaras!",
+  dh_teatable:"Sweet Doll Tea Table! Pour warm tea and share yummy cupcakes!",
+  dh_brush:"Toothbrushing Sink! Brush, brush, brush your teeth until they sparkle clean!",
+  dh_bathtub:"Warm Bubble Bathtub! Splash with shiny soap bubbles and rubber ducky!",
+  dh_breakfast:"Yummy Breakfast Table! Fluffy pancakes, warm milk, and fresh berries!",
+  dh_studydesk:"Smart Study Desk! Practice writing ABCs and learning new things!",
+  dh_toybox:"Tidy Toy Box! Put all your toys neatly away after playtime!",
+  dh_nightlight:"Starry Nightlight! Soft golden stars glow gently to help you sleep!",
+  dh_pr_doll:"Princess Doll! Hello! Welcome to my sparkling pink palace!",
+  dh_pr_vanity:"Princess Vanity Mirror! Comb your hair and put on a shiny crown!",
+  dh_pr_throne:"Royal Pink Throne! Sit on the golden velvet chair like a kind princess!",
+  dh_pr_carriage:"Magic Pumpkin Carriage! Ride to the royal ball with sparkling fairy dust!",
+  dh_pr_piano:"Crystal Grand Piano! Play lovely royal melodies for your friends!",
+  dh_pr_garden:"Royal Rose Gazebo! Smell the blooming pink roses with pretty butterflies!",
+  dh_mm_doll:"Mermaid Princess! Swim and sing under the sparkling blue ocean!",
+  dh_mm_shellbed:"Giant Pearl Shell Bed! Rest softly on a glowing sea pearl cushion!",
+  dh_mm_vanity:"Coral Mirror Vanity! Brush your hair with a magic starfish comb!",
+  dh_mm_treasure:"Sea Treasure Chest! Shiny pearls and sparkling ocean gems!",
+  dh_mm_swing:"Bubble Seaweed Swing! Swing gently while cute fish swim by!",
+  dh_mm_palace:"Coral Mermaid Castle! A glowing seashell palace under the sea!",
   sp_coaster:"Connect Rainbow Coaster tracks together to build your own roller coaster!",
   sp_marble:"Build a 3D Marble Run! Watch shiny marbles roll along your connected track!",
   sp_river:"Connect Lazy River tiles to make a winding river with floating rubber ducks!",
@@ -10916,7 +11640,9 @@ $('bSave').onclick=openSave;
 $('stCollect').onclick=openCollection;
 $('title').onclick=openSave;
 
-const CGRP=[['spatial','🧩','ต่อเชื่อม 3 มิติ (10)','Spatial Connect (10)','空间拼搭 (10)',['spatial']],
+const CGRP=[['dollhouse','🏠','บ้านตุ๊กตา (24)','Cozy Dollhouse (24)','梦幻娃娃屋 (24)',['dh_rooms','dh_routine','dh_princess','dh_mermaid']],
+ ['eq','❤️','อารมณ์ & EQ (16)','Feelings & EQ (16)','情绪与礼貌 (16)',['eq_feel','eq_kind']],
+ ['spatial','🧩','ต่อเชื่อม 3 มิติ (10)','Spatial Connect (10)','空间拼搭 (10)',['spatial']],
  ['verbs','🏃','คำกริยา (200)','Verb (200)','动词 (200)',['v_move','v_daily','v_cook','v_play','v_school']],
  ['adjs','✨','คำคุณศัพท์ (200)','Adjective (200)','形容词 (200)',['a_body','a_mood','a_temp','a_qual','a_color']],
  ['rides','🎢','สวนสนุก','Rides','游乐设施',['kidfun','mega','thrill','family','water','kids','space','fantasy','future']],
