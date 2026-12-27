@@ -2138,7 +2138,8 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['akin','👦','อคิน (Akin)','阿金','chars','akin','#4cc9f0',"สวัสดีครับ อคินเอง! Hi, I am Akin!"],
   ['kruben','👩‍🏫','ครูเบญ (Kru Ben)','本老师','chars','kruben','#80ed99',"สวัสดีค่ะเด็กๆ ครูเบญเองนะคะ! Hello kids, I am Kru Ben!"],
   ['santa','🎅','ซานตาคลอส (Santa Claus)','圣诞老人','chars','santa','#e63946',"Ho ho ho! Tap me for a surprise gift!"],
-  ['red_trio','🎒','เชอ · คิริน · นากาน (ชุดแดง)','红校服三人组','chars','red_trio','#e63946',"สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! Hi! We are Cher, Kirin, and Nakan!"]
+  ['red_trio','🎒','เชอ · คิริน · นากาน (ชุดแดง)','红校服三人组','chars','red_trio','#e63946',"สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! Hi! We are Cher, Kirin, and Nakan!"],
+  ['cherry','🍒','เชอรี่ (Cherry)','雪莉 (Cherry)','chars','cherry','#ef4444',"มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨"]
 ].forEach(([id,e,name,zh,cat,cid,col,say])=>{
   const it={id,e,name,zh,cat,s:1,kind:'pathani',sz:44,col,anim:'none',customId:cid,say};
   ITEMS[id]=it;LIST.unshift(it);ANI[id]=it;
@@ -3392,6 +3393,78 @@ function drawWordChar(c,cx,cy,wc,t,g){
   c.restore();
 }
 function drawCustomChar(c,cx,cy,cid,t,g){
+  if(cid==='cherry'){
+    const ph=g.ph||0;
+    // Continuous energetic dancing bounce & sway!
+    const bounce=Math.abs(Math.sin(t*7.5+ph))*6.5;
+    const sway=Math.sin(t*3.75+ph)*0.14;
+    const armL=Math.sin(t*7.5+ph)*9;
+    const armR=Math.cos(t*7.5+ph)*9;
+    const legSw=Math.sin(t*7.5+ph)*4.5;
+    c.save();c.translate(cx,cy-bounce);
+    // Ground shadow
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(0,bounce,12,4.8,0,0,7);c.fill();
+    c.rotate(sway);
+    // Dancing legs & cute red shoes
+    c.fillStyle='#ffe0bd';
+    c.fillRect(-5,-11+legSw*.4,4,9);c.fillRect(1,-11-legSw*.4,4,9);
+    c.fillStyle='#dc2626';
+    c.beginPath();c.ellipse(-3,-1+legSw*.4,4.5,2.6,0,0,7);c.fill();
+    c.beginPath();c.ellipse(3,-1-legSw*.4,4.5,2.6,0,0,7);c.fill();
+    // Stylish navy skirt
+    c.fillStyle='#1e3a8a';
+    c.beginPath();c.moveTo(-8,-18);c.lineTo(8,-18);c.lineTo(12,-9);c.lineTo(-12,-9);c.closePath();c.fill();
+    // Bright RED shirt!
+    c.fillStyle='#ef4444';
+    c.beginPath();c.roundRect?c.roundRect(-8.5,-30,17,13,4):c.fillRect(-8.5,-30,17,13);c.fill();
+    // White shirt collar & cute button detail
+    c.fillStyle='#ffffff';
+    c.beginPath();c.moveTo(-4,-30);c.lineTo(0,-26);c.lineTo(4,-30);c.closePath();c.fill();
+    c.fillStyle='#fde047';c.beginPath();c.arc(0,-23,1.5,0,7);c.fill();
+    // Dancing raised waving arms!
+    c.strokeStyle='#ef4444';c.lineWidth=4.2;c.lineCap='round';
+    c.beginPath();c.moveTo(-8,-27);c.lineTo(-14,-23-armL*.5);c.stroke();
+    c.beginPath();c.moveTo(8,-27);c.lineTo(14,-23+armR*.5);c.stroke();
+    c.strokeStyle='#ffe0bd';c.lineWidth=3.4;
+    c.beginPath();c.moveTo(-14,-23-armL*.5);c.lineTo(-18,-31-armL);c.stroke();
+    c.beginPath();c.moveTo(14,-23+armR*.5);c.lineTo(18,-31+armR);c.stroke();
+    // Long flowing dark-brown hair behind head
+    c.fillStyle='#3b2314';
+    c.beginPath();c.ellipse(0,-37,12,11,0,0,7);c.fill();
+    // Head
+    c.fillStyle='#ffe0bd';c.beginPath();c.arc(0,-39,9.5,0,7);c.fill();
+    // Hair bangs
+    c.fillStyle='#3b2314';c.beginPath();c.arc(0,-41,9.7,Math.PI,0);c.fill();
+    // BIG SHINY GOLDEN EARRINGS (swinging as she dances!)
+    const earSw=Math.sin(t*7.5+ph)*2.2;
+    c.strokeStyle='#facc15';c.lineWidth=2.6;
+    c.beginPath();c.arc(-11.5+earSw,-34.5,5.2,0,7);c.stroke();
+    c.beginPath();c.arc(11.5+earSw,-34.5,5.2,0,7);c.stroke();
+    // Sparkle gem center on big earrings
+    c.fillStyle='#f472b6';
+    c.beginPath();c.arc(-11.5+earSw,-31,2,0,7);c.arc(11.5+earSw,-31,2,0,7);c.fill();
+    // Happy eyes, rosy cheeks & big cheerful smile
+    c.fillStyle='#1e293b';c.beginPath();c.arc(-3.2,-39,1.5,0,7);c.arc(3.2,-39,1.5,0,7);c.fill();
+    c.fillStyle='rgba(244,114,182,.5)';c.beginPath();c.arc(-5.8,-36.8,2,0,7);c.arc(5.8,-36.8,2,0,7);c.fill();
+    c.strokeStyle='#dc2626';c.lineWidth=1.5;c.beginPath();c.arc(0,-36,3.2,.15,3.0);c.stroke();
+    // BRIGHT ORANGE HAT with wide brim & golden ribbon!
+    c.fillStyle='#f97316';
+    c.beginPath();c.ellipse(0,-45.5,16.5,4.8,0,0,7);c.fill();
+    c.beginPath();c.arc(0,-46.5,10,Math.PI,0);c.fill();
+    c.fillStyle='#fde047';c.fillRect(-9.5,-48,19,2.8);
+    // Floating music note while dancing
+    c.font='13px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    c.textAlign='center';c.textBaseline='middle';
+    c.fillText(Math.floor(t*2)%2?'🎵':'🎶',16,-54-Math.abs(Math.sin(t*4))*5);
+    // Name pill "เชอรี่"
+    c.font='800 10px system-ui,sans-serif';
+    const tw=c.measureText('เชอรี่').width+10;
+    c.fillStyle='rgba(239,68,68,.92)';
+    c.beginPath();c.roundRect?c.roundRect(-tw/2,-68,tw,14,7):c.fillRect(-tw/2,-68,tw,14);c.fill();
+    c.fillStyle='#ffffff';c.fillText('เชอรี่',0,-61);
+    c.restore();
+    return;
+  }
   if(cid==='red_trio'){
     const walk=g.state==='walk'||g.state==='go';
     const drawKid=(ox,oy,name,isBoy,hairStyle,phOff)=>{
@@ -11261,6 +11334,13 @@ const cid=ANI[g.ani].customId;
             try{mgEn('Ho ho ho! '+gf[1]+'!');}catch(e){sayName(gf[1]);}
             return;
           }
+          if(cid==='cherry'){
+            const ln="มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨";
+            g.chatTxt=ln;g.chatT=4.0;snd(740,.12,'triangle',.12,1.35);
+            toast('🍒 เชอรี่: '+ln);
+            if(typeof stSpeakOne==='function'){stSpeakOne('มาอาบน้ำได้แล้วน้องบุ๊ค','th-TH',++ST_TOK,()=>{});}
+            return;
+          }
           const lines={
             nongnat:["สวัสดีค่ะ น้องนัทเอง! 🎀","I like my pink hat and dress! 🌸","ไปเล่นที่อนุบาลดวงใจกันเถอะ! 🏫","Let's play together! 💖"],
             red_trio:["สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! 🎒❤️","Hi! We are Cher, Kirin, and Nakan in red uniforms! ❤️","เดินเที่ยวสวนสนุกด้วยกันสามคนสนุกจัง! 🎢","Cher, Kirin, and Nakan are best friends! ✨"],
@@ -11467,6 +11547,7 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  cherry:'Cherry! A dancing lady in a red shirt, orange hat, and big earrings saying: Time for a bath, Nong Book!',
   santa:'Santa Claus! Tap Santa as he walks around to get a hundred surprise English gifts!',
   megawaterfall:'Giant Fish Waterfall! A huge sparkling waterfall with colorful fish swimming below!',
   cookzone:'Cooking Kitchen! Cook fifty yummy dishes and learn English kitchen words!',
