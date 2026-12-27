@@ -2111,6 +2111,8 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.rhino_zebra_feast={id:'rhino_zebra_feast',e:'🦏',name:'Greedy Rhino & Zebra Feast (คู่หูแรดกับม้าลายจอมตะกละ 15×15)',zh:'贪吃犀牛与斑马大餐 (15×15)',cat:'kidfun',s:15,kind:'rhino_zebra_feast',col:'#f97316',anim:'none'};LIST.unshift(ITEMS.rhino_zebra_feast);
+ITEMS.elephant_robot_kitchen={id:'elephant_robot_kitchen',e:'🐘',name:'Giant Elephant & Robot Cat Kitchen (ครัวคู่หูช้างยักษ์กับแมวหุ่นยนต์ 10×10)',zh:'巨象与蓝猫机器人厨房 (10×10)',cat:'kidfun',s:10,kind:'elephant_robot_kitchen',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.elephant_robot_kitchen);
 ITEMS.giant_chicken_duo={id:'giant_chicken_duo',e:'🐔',name:'Giant Flying Chicken Duo (คู่หูไก่ยักษ์ดุ๊กดิ๊ก 12×12)',zh:'巨型飞舞双鸡拍档 (12×12)',cat:'kidfun',s:12,kind:'giant_chicken_duo',col:'#facc15',anim:'none'};LIST.unshift(ITEMS.giant_chicken_duo);
 ITEMS.river_bboy_restaurant={id:'river_bboy_restaurant',e:'🍲',name:'Multi-River B-Boy Restaurant (สวนอาหารแม่น้ำหลายสาย 20×20)',zh:'多河街舞花园餐厅 (20×20)',cat:'kidfun',s:20,kind:'river_bboy_restaurant',col:'#0ea5e9',anim:'none'};LIST.unshift(ITEMS.river_bboy_restaurant);
 ITEMS.pink_bboy_bear={id:'pink_bboy_bear',e:'🧸',name:'Giant Pink B-Boy Bear (หมีสีชมพูบีบอย 20×20)',zh:'粉色街舞大熊 (20×20)',cat:'kidfun',s:20,kind:'pink_bboy_bear',col:'#ec4899',anim:'none'};LIST.unshift(ITEMS.pink_bboy_bear);
@@ -2496,6 +2498,8 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='pink_bboy_bear'){drawPinkBboyBear(o,t,alpha,blocked);return;}
   if(it.kind==='river_bboy_restaurant'){drawRiverBboyRestaurant(o,t,alpha,blocked);return;}
   if(it.kind==='giant_chicken_duo'){drawGiantChickenDuo(o,t,alpha,blocked);return;}
+  if(it.kind==='elephant_robot_kitchen'){drawElephantRobotKitchen(o,t,alpha,blocked);return;}
+  if(it.kind==='rhino_zebra_feast'){drawRhinoZebraFeast(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -4546,6 +4550,614 @@ function tapGiantChickenDuo(o){
       }
     }
   }catch(e){}
+}
+
+
+const ERK_DISHES=[
+  ['🍳','ไข่ดาวกระทะยักษ์','Giant Fried Egg'],
+  ['🍜','ก๋วยเตี๋ยวหอมกรุ่น','Hot Noodle Bowl'],
+  ['🍛','ข้าวแกงกะหรี่','Curry Rice'],
+  ['🥞','โดรายากิแสนอร่อย','Yummy Dorayaki'],
+  ['🍤','กุ้งทอดเทมปุระ','Crispy Tempura'],
+  ['🍲','ต้มยำกุ้งแซ่บ','Tom Yum Soup'],
+  ['🍣','ซูชิหลากหน้า','Colorful Sushi'],
+  ['🍕','พิซซ่าชีสยืด','Cheesy Pizza']
+];
+
+function tapElephantRobotKitchen(o){
+  o.bn=1;
+  o.dishIdx=((o.dishIdx==null?0:o.dishIdx)+1)%ERK_DISHES.length;
+  o.dishLockT=5.0;
+  o.flipT=1.0;
+  if(soundOn){
+    snd(520,.08,'triangle',.14,1.3);
+    setTimeout(()=>snd(740,.1,'triangle',.14,1.25),65);
+    setTimeout(()=>snd(980,.14,'sine',.15,1.15),130);
+  }
+  const d=ERK_DISHES[o.dishIdx];
+  toast('🐘🐱 คู่หูเชฟ: '+d[0]+' ทำ '+d[1]+' เสร็จแล้ว!',3200);
+  if(typeof stSpeakOne==='function'){
+    try{stSpeakOne('ช้างยักษ์กับแมวหุ่นยนต์ทำ'+d[1]+' หอมน่ากินจัง!','th-TH',Date.now(),null);}catch(e){}
+  }
+  try{
+    const c=tp(o.x+5,o.y+5);
+    for(let i=0;i<18;i++){
+      const an=Math.random()*6.2832,sp=40+Math.random()*85;
+      if(typeof fx!=='undefined'&&Array.isArray(fx)){
+        fx.push({x:c[0],y:c[1]-95,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-50,t:1.05,col:['#fde047','#38bdf8','#f472b6','#fb923c','#4ade80'][i%5],sz:5.5+Math.random()*4.5});
+      }
+    }
+  }catch(e){}
+}
+
+
+const RZF_FOODS=[
+  ['🍚','ข้าวสวยพูนจาน','Mountain of Rice'],
+  ['🍜','ก๋วยเตี๋ยวเส้นยาว','Slurpy Noodles'],
+  ['🍉','แตงโมหวานฉ่ำ','Juicy Watermelon'],
+  ['🍗','ไก่ทอดกรอบๆ','Crispy Chicken'],
+  ['🍕','พิซซ่าชีสยืด','Cheesy Pizza'],
+  ['🍔','เบอร์เกอร์ยักษ์','Giant Burger'],
+  ['🍛','ข้าวแกงกะหรี่','Curry Rice'],
+  ['🍰','เค้กสตรอว์เบอร์รี','Strawberry Cake']
+];
+
+function tapRhinoZebraFeast(o){
+  o.bn=1;
+  o.gobbleBoost=4.5;
+  o.foodIdx=((o.foodIdx==null?0:o.foodIdx)+1)%RZF_FOODS.length;
+  o.foodLockT=5.0;
+  if(soundOn){
+    // Funny playful "งั่มๆ! chomp-chomp!" SFX
+    [0,130,260,390].forEach((d,i)=>setTimeout(()=>snd(i%2?260:190,.09,'triangle',.16,1.35),d));
+  }
+  const f=RZF_FOODS[o.foodIdx];
+  toast('🦏🦓 คู่หูจอมตะกละ: งั่มๆ! กิน '+f[1]+' มูมมามอร่อยจัง! 😋',3300);
+  if(typeof stSpeakOne==='function'){
+    try{stSpeakOne('งั่มๆ! แรดกับม้าลายกิน'+f[1]+' มูมมามอร่อยสุดๆ เลย!','th-TH',Date.now(),null);}catch(e){}
+  }
+  try{
+    const c=tp(o.x+7.5,o.y+7.5);
+    for(let i=0;i<22;i++){
+      const an=Math.random()*6.2832,sp=45+Math.random()*95;
+      if(typeof fx!=='undefined'&&Array.isArray(fx)){
+        fx.push({x:c[0]+(Math.random()-.5)*110,y:c[1]-70,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-55,t:1.1,col:['#ffffff','#fef08a','#fb923c','#f472b6','#fde047'][i%5],sz:5+Math.random()*4.5});
+      }
+    }
+  }catch(e){}
+}
+
+function drawRhinoZebraFeast(o,t,alpha,blocked){
+  const s=15,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*18:0;
+  const boost=(o.gobbleBoost>0)?1:0;
+  if(alpha===1&&o.gobbleBoost>0)o.gobbleBoost=Math.max(0,o.gobbleBoost-0.016);
+
+  let foodIdx=Math.floor(t/3.2)%RZF_FOODS.length;
+  if(o.foodIdx!=null&&o.foodLockT>0){
+    foodIdx=o.foodIdx;
+    if(alpha===1)o.foodLockT=Math.max(0,o.foodLockT-0.016);
+  }
+  const food=RZF_FOODS[foodIdx];
+  const chompRate=boost?16.0:9.5;
+  const chomp=Math.abs(Math.sin(t*chompRate));
+
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.45)':'rgba(249,115,22,.32)';
+    ctx.fill();
+  }
+
+  // --- 1. 15x15 SUNNY PICNIC MEADOW & CHECKERED FEAST BLANKET ---
+  poly([L,B,[B[0],B[1]+15],[L[0],L[1]+15]]);ctx.fillStyle='#65a30d';ctx.fill();
+  poly([B,R,[R[0],R[1]+15],[B[0],B[1]+15]]);ctx.fillStyle='#4d7c0f';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#86efac';ctx.fill();
+
+  // Giant red & cream checkered picnic blanket in center (11x11 area)
+  for(let iu=0;iu<6;iu++){
+    for(let iv=0;iv<6;iv++){
+      const u0=1.5+iu*2, v0=1.5+iv*2;
+      poly([G(u0,v0),G(u0+2,v0),G(u0+2,v0+2),G(u0,v0+2)]);
+      ctx.fillStyle=((iu+iv)%2===0)?'#fef2f2':'#fca5a5';
+      ctx.fill();
+    }
+  }
+  // Blanket warm border
+  poly([G(1.5,1.5),G(13.5,1.5),G(13.5,13.5),G(1.5,13.5)]);
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=4;ctx.stroke();
+
+  // Scattered yummy side-snacks around the blanket!
+  [[2.8,3.2,'🍩'],[12.2,3.0,'🧁'],[2.6,11.8,'🍿'],[12.4,11.8,'🥤'],[7.5,2.2,'🍉'],[7.5,12.6,'🍓']].forEach(([su,sv,emj],idx)=>{
+    const p=G(su,sv,2);
+    ctx.font='26px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(emj,p[0],p[1]+Math.sin(t*3+idx)*2);
+  });
+
+  // --- 2. SIGN BANNER AT BACK ---
+  const ctr=G(7.5,7.5,0);
+  if(alpha===1){
+    const sg=G(7.5,1.6,165);
+    ctx.fillStyle='#7c2d12';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.roundRect(sg[0]-155,sg[1]-20,310,38,14);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef08a';ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🦏🦓 คู่หูแรดกับม้าลายจอมตะกละ 15×15',sg[0],sg[1]-1);
+  }
+
+  // --- 3. GIANT CUTE CHUBBY RHINO (LEFT, GOBBLING MESSILY!) ---
+  {
+    const rp=G(4.8,7.4,0);
+    const bounce=chomp*(boost?12:6)+bn*0.5;
+    const lean=Math.sin(t*chompRate*0.5)*0.08 + 0.14; // Leaning eagerly toward food!
+
+    ctx.fillStyle='rgba(0,0,0,0.24)';
+    ctx.beginPath();ctx.ellipse(rp[0],rp[1]+10,64,26,0,0,7);ctx.fill();
+
+    ctx.save();
+    ctx.translate(rp[0],rp[1]-70-bounce);
+    ctx.rotate(lean);
+
+    // Chubby stubby legs
+    ctx.fillStyle='#64748b';ctx.strokeStyle='#334155';ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(-42,36,28,38,12);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.roundRect(14,36,28,38,12);ctx.fill();ctx.stroke();
+
+    // Super fat round belly (expands slightly with every chomp!)
+    const bellyS=1+chomp*0.08+(boost?0.06:0);
+    ctx.save();ctx.scale(bellyS,bellyS);
+    ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=4.5;
+    ctx.beginPath();ctx.ellipse(0,10,60,52,0,0,7);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // Cute white baby bib with polka dots & rice stains!
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#f97316';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(18,8,28,24,0.2,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(10,4,4,0,7);ctx.arc(28,10,4,0,7);ctx.fill();
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(18,18,4.5,0,7);ctx.fill(); // crumb spot!
+
+    // Chubby rhino arms scooping rice with giant spoon!
+    ctx.save();ctx.translate(42,-4);ctx.rotate(-0.35-Math.sin(t*chompRate)*0.45);
+    ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(-10,-8,44,24,12);ctx.fill();ctx.stroke();
+    // Giant spoon piled with rice!
+    ctx.strokeStyle='#d97706';ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(28,0);ctx.lineTo(58,-10);ctx.stroke();
+    ctx.fillStyle='#fef9c3';ctx.strokeStyle='#b45309';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.ellipse(62,-12,13,8,-0.2,0,7);ctx.fill();ctx.stroke();
+    ctx.restore();
+
+    // Giant Rhino Head!
+    ctx.save();ctx.translate(22,-42);
+    // Tiny cute twitching ears
+    [-22,6].forEach(ex=>{
+      ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.ellipse(ex,-28,9,13,-0.2,0,7);ctx.fill();ctx.stroke();
+    });
+    // Head base
+    ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=4.5;
+    ctx.beginPath();ctx.ellipse(6,0,46,38,0,0,7);ctx.fill();ctx.stroke();
+    // Big chubby puffed chewing cheeks!
+    ctx.fillStyle='rgba(251,113,133,0.45)';
+    ctx.beginPath();ctx.ellipse(18,12,15+chomp*5,10+chomp*4,0,0,7);ctx.fill();
+    // Cute stubby ivory horns on snout!
+    ctx.fillStyle='#fef3c7';ctx.strokeStyle='#92400e';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(32,-18);ctx.quadraticCurveTo(50,-44,54,-10);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(18,-22);ctx.quadraticCurveTo(28,-38,34,-18);ctx.closePath();ctx.fill();ctx.stroke();
+    // Happy squinting eating eyes (^ ^)
+    ctx.strokeStyle='#0f172a';ctx.lineWidth=4;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(-6,-10,7,Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.arc(18,-10,7,Math.PI,0);ctx.stroke();
+    // Big chomping messy mouth!
+    ctx.fillStyle='#881337';ctx.strokeStyle='#334155';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(26,16,18,6+chomp*12,0.1,0,7);ctx.fill();ctx.stroke();
+    // White rice grains stuck around rhino's mouth!
+    [[14,26],[28,28],[40,22],[22,8],[36,12]].forEach(([rx,ry])=>{
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+      ctx.beginPath();ctx.ellipse(rx,ry,4,2.8,rx*0.1,0,7);ctx.fill();ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // --- 4. GIANT CUTE CHUBBY ZEBRA (RIGHT, SLURPING & CHOMPING!) ---
+  {
+    const zp=G(10.2,7.4,0);
+    const bounce=Math.abs(Math.sin(t*chompRate+0.8))*(boost?13:7)+bn*0.5;
+    const lean=-0.14 - Math.sin(t*chompRate*0.5+0.8)*0.08;
+
+    ctx.fillStyle='rgba(0,0,0,0.24)';
+    ctx.beginPath();ctx.ellipse(zp[0],zp[1]+10,60,24,0,0,7);ctx.fill();
+
+    ctx.save();
+    ctx.translate(zp[0],zp[1]-70-bounce);
+    ctx.rotate(lean);
+
+    // Striped legs
+    [-34,12].forEach(lx=>{
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=3.8;
+      ctx.beginPath();ctx.roundRect(lx,36,24,38,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#0f172a';ctx.fillRect(lx+2,48,20,6);ctx.fillRect(lx+2,60,20,6);
+    });
+
+    // Chubby striped zebra body!
+    const bellyS=1+Math.abs(Math.sin(t*chompRate+0.8))*0.08+(boost?0.06:0);
+    ctx.save();ctx.scale(bellyS,bellyS);
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=4.2;
+    ctx.beginPath();ctx.ellipse(0,10,56,48,0,0,7);ctx.fill();ctx.stroke();
+    // Bold zebra stripes
+    ctx.fillStyle='#1e293b';
+    [-30,-12,6,24].forEach(sx=>{
+      ctx.beginPath();ctx.roundRect(sx,-26,9,72,4);ctx.fill();
+    });
+    ctx.restore();
+
+    // Cute pastel blue baby bib with crumb spots!
+    ctx.fillStyle='#e0f2fe';ctx.strokeStyle='#0284c7';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(-16,8,26,22,-0.2,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(-18,12,4.5,0,7);ctx.fill();
+    ctx.fillStyle='#fb7185';ctx.beginPath();ctx.arc(-8,6,3.5,0,7);ctx.fill();
+
+    // Zebra arm holding chopsticks / fork scooping food!
+    ctx.save();ctx.translate(-40,-4);ctx.rotate(0.35+Math.sin(t*chompRate+0.8)*0.45);
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(-34,-8,44,22,11);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#1e293b';ctx.fillRect(-16,-6,7,18);ctx.fillRect(-4,-6,7,18);
+    ctx.restore();
+
+    // Giant Zebra Head!
+    ctx.save();ctx.translate(-22,-42);
+    // Fuzzy spiky black-white mane along neck!
+    ctx.fillStyle='#0f172a';
+    for(let k=0;k<4;k++){
+      ctx.beginPath();ctx.moveTo(22,-22+k*12);ctx.lineTo(44,-18+k*12);ctx.lineTo(26,-8+k*12);ctx.closePath();ctx.fill();
+    }
+    // Cute ears
+    [-6,22].forEach(ex=>{
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.ellipse(ex,-28,9,14,0.2,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fbcfe8';ctx.beginPath();ctx.ellipse(ex,-28,4.5,8,0.2,0,7);ctx.fill();
+    });
+    // Head base
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=4.2;
+    ctx.beginPath();ctx.ellipse(-6,0,42,36,0,0,7);ctx.fill();ctx.stroke();
+    // Face stripes
+    ctx.fillStyle='#1e293b';
+    ctx.fillRect(-4,-32,7,20);ctx.fillRect(10,-28,7,20);
+    // Dark snout
+    ctx.fillStyle='#334155';ctx.beginPath();ctx.ellipse(-28,12,20,16,0,0,7);ctx.fill();
+    // Happy squinting eyes
+    ctx.strokeStyle='#0f172a';ctx.lineWidth=4;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(-18,-10,6.5,Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.arc(8,-10,6.5,Math.PI,0);ctx.stroke();
+    // Chomping messy mouth + happy pink tongue!
+    ctx.fillStyle='#881337';
+    ctx.beginPath();ctx.ellipse(-28,18,15,5+chomp*10,-0.1,0,7);ctx.fill();
+    ctx.fillStyle='#fb7185';
+    ctx.beginPath();ctx.ellipse(-34,26+chomp*3,7,9,0.25,0,7);ctx.fill();
+    // White rice grains stuck on zebra snout!
+    [[-38,10],[-24,26],[-16,18],[-32,2]].forEach(([rx,ry])=>{
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+      ctx.beginPath();ctx.ellipse(rx,ry,4,2.8,rx*0.1,0,7);ctx.fill();ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  // --- 5. GIANT OVERFLOWING FEAST BOWL IN THE CENTER + FLYING RICE GRAINS! ---
+  {
+    const fp=G(7.5,8.0,0);
+    // Low wooden picnic table / giant bowl pedestal
+    ctx.fillStyle='#92400e';ctx.strokeStyle='#451a03';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(fp[0],fp[1]+8,72,30,0,0,7);ctx.fill();ctx.stroke();
+    // Giant porcelain rice bowl
+    ctx.fillStyle='#ef4444';ctx.strokeStyle='#7f1d1d';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.arc(fp[0],fp[1]-12,56,0,Math.PI);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef9c3';
+    ctx.beginPath();ctx.ellipse(fp[0],fp[1]-12,56,18,0,0,7);ctx.fill();ctx.stroke();
+    // Giant fluffy white rice mound!
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(fp[0],fp[1]-18,44,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+    // Current rotating dish emoji sitting on top!
+    ctx.font='44px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(food[0],fp[0],fp[1]-42-chomp*6);
+
+    // Messy flying rice grains & crumbs bursting outward nonstop!
+    const numGrains=boost?14:8;
+    for(let k=0;k<numGrains;k++){
+      const p=(t*(boost?2.6:1.7)+k/numGrains)%1;
+      const side=(k%2===0)?-1:1;
+      const gx=fp[0]+side*(18+p*92)+Math.sin(k*3.7)*14;
+      const gy=fp[1]-36-Math.sin(p*Math.PI)*(boost?85:52)+p*28;
+      ctx.fillStyle=(k%3===0)?'#fde047':((k%3===1)?'#ffffff':'#fb923c');
+      ctx.strokeStyle='#b45309';ctx.lineWidth=1;
+      ctx.beginPath();ctx.ellipse(gx,gy,4.5,3,t*8+k,0,7);ctx.fill();ctx.stroke();
+    }
+
+    // Floating funny "งั่มๆ!" bubble!
+    if(alpha===1){
+      const lbl=boost?'งั่มๆ!! มูมมามสุดๆ! 😋':'งั่มๆ! '+food[0]+' '+food[1];
+      ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      const tw=ctx.measureText(lbl).width+22;
+      const by=fp[1]-132-chomp*5;
+      ctx.fillStyle='rgba(255,255,255,0.94)';ctx.strokeStyle='#f97316';ctx.lineWidth=2.8;
+      ctx.beginPath();ctx.roundRect(fp[0]-tw/2,by-14,tw,28,14);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#c2410c';ctx.fillText(lbl,fp[0],by);
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawElephantRobotKitchen(o,t,alpha,blocked){
+  const s=10,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*16:0;
+  if(alpha===1&&o.flipT>0)o.flipT=Math.max(0,o.flipT-0.028);
+  let dishIdx=Math.floor(t/3.0)%ERK_DISHES.length;
+  if(o.dishIdx!=null&&o.dishLockT>0){
+    dishIdx=o.dishIdx;
+    if(alpha===1)o.dishLockT=Math.max(0,o.dishLockT-0.016);
+  }
+  const dish=ERK_DISHES[dishIdx];
+  const flipBounce=o.flipT>0?Math.sin(o.flipT*Math.PI)*78:0;
+
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.45)':'rgba(56,189,248,.32)';
+    ctx.fill();
+  }
+
+  // --- 1. 10x10 WARM CHECKERBOARD KITCHEN PLAZA & 3D RIM ---
+  poly([L,B,[B[0],B[1]+14],[L[0],L[1]+14]]);ctx.fillStyle='#0284c7';ctx.fill();
+  poly([B,R,[R[0],R[1]+14],[B[0],B[1]+14]]);ctx.fillStyle='#0369a1';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#fef3c7';ctx.fill();
+
+  // Checkered 5x5 warm cream & soft sky-blue tiles (each 2x2 grid units)
+  for(let iu=0;iu<5;iu++){
+    for(let iv=0;iv<5;iv++){
+      if((iu+iv)%2===0)continue;
+      poly([G(iu*2,iv*2),G(iu*2+2,iv*2),G(iu*2+2,iv*2+2),G(iu*2,iv*2+2)]);
+      ctx.fillStyle='#bae6fd';ctx.fill();
+    }
+  }
+  // Golden arena border
+  poly([T,R,B,L]);ctx.strokeStyle='#f59e0b';ctx.lineWidth=3.5;ctx.stroke();
+
+  // --- 2. ROTATING CONVEYOR BELT RING OF LOOPING DISHES! ---
+  const ctr=G(5,5,2);
+  ctx.save();ctx.translate(ctr[0],ctr[1]);ctx.scale(1,0.5);
+  // Conveyor outer rim
+  ctx.fillStyle='#e2e8f0';ctx.strokeStyle='#0284c7';ctx.lineWidth=5;
+  ctx.beginPath();ctx.arc(0,0,168,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fef9c3';ctx.beginPath();ctx.arc(0,0,126,0,7);ctx.fill();
+  ctx.restore();
+
+  // 8 yummy dishes orbiting endlessly around the two chefs!
+  for(let k=0;k<8;k++){
+    const a=t*0.85+k*(Math.PI*2/8);
+    const dx=ctr[0]+Math.cos(a)*148;
+    const dy=ctr[1]+Math.sin(a)*74;
+    ctx.save();
+    // Ceramic plate
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(dx,dy,15,8,0,0,7);ctx.fill();ctx.stroke();
+    // Dish emoji
+    ctx.font='20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(ERK_DISHES[k][0],dx,dy-6);
+    ctx.restore();
+  }
+
+  // --- 3. BACK KITCHEN COUNTER & GRAND SIGN ---
+  {
+    const bp=G(2.6,1.6,0), rp=G(7.4,1.6,0);
+    // Warm wooden stall awning poles
+    ctx.strokeStyle='#92400e';ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(bp[0],bp[1]);ctx.lineTo(bp[0],bp[1]-170);
+    ctx.moveTo(rp[0],rp[1]);ctx.lineTo(rp[0],rp[1]-170);ctx.stroke();
+    // Striped red & cream festival canopy
+    const mx=(bp[0]+rp[0])/2, my=(bp[1]+rp[1])/2-172;
+    ctx.fillStyle='#0284c7';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.roundRect(mx-138,my-22,276,40,14);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef08a';ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🐘🐱 ครัวคู่หูช้างยักษ์ & แมวหุ่นยนต์ 10×10',mx,my-2);
+  }
+
+  // --- 4. GIANT CUTE ELEPHANT CHEF (LEFT SIDE) ---
+  {
+    const ep=G(3.6,5.2,0);
+    const sway=Math.sin(t*3.8)*0.08;
+    const bounce=Math.abs(Math.sin(t*3.8))*8+bn*0.5;
+    const stir=Math.sin(t*7.5)*14;
+
+    // Shadow
+    ctx.fillStyle='rgba(0,0,0,0.22)';
+    ctx.beginPath();ctx.ellipse(ep[0],ep[1]+8,56,22,0,0,7);ctx.fill();
+
+    ctx.save();
+    ctx.translate(ep[0],ep[1]-68-bounce);
+    ctx.rotate(sway);
+
+    // Big flapping pastel blue-gray elephant ears!
+    const earFlap=Math.sin(t*4.5)*0.12;
+    [-1,1].forEach(sd=>{
+      ctx.save();ctx.translate(sd*42,-28);ctx.rotate(sd*earFlap);
+      ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=3.5;
+      ctx.beginPath();ctx.ellipse(sd*18,6,28,36,sd*0.2,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fbcfe8';
+      ctx.beginPath();ctx.ellipse(sd*16,6,16,22,sd*0.2,0,7);ctx.fill();
+      ctx.restore();
+    });
+
+    // Chunky round legs
+    ctx.fillStyle='#64748b';ctx.strokeStyle='#334155';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.roundRect(-34,36,24,38,10);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.roundRect(10,36,24,38,10);ctx.fill();ctx.stroke();
+
+    // Giant round body + white chef apron!
+    ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(0,12,50,48,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect(-30,-10,60,54,12);ctx.fill();ctx.stroke();
+    // Cute red bow tie
+    ctx.fillStyle='#ef4444';ctx.beginPath();ctx.ellipse(0,-8,14,6,0,0,7);ctx.fill();
+
+    // Head
+    ctx.fillStyle='#94a3b8';ctx.strokeStyle='#334155';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(0,-34,42,38,0,0,7);ctx.fill();ctx.stroke();
+    // Cute eyes & rosy cheeks
+    ctx.fillStyle='#0f172a';
+    ctx.beginPath();ctx.arc(-16,-40,5.5,0,7);ctx.arc(16,-40,5.5,0,7);ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(-14,-42,2,0,7);ctx.arc(18,-42,2,0,7);ctx.fill();
+    ctx.fillStyle='rgba(251,113,133,0.5)';
+    ctx.beginPath();ctx.ellipse(-26,-26,8,5,0,0,7);ctx.ellipse(26,-26,8,5,0,0,7);ctx.fill();
+
+    // Animated Trunk holding Giant Wooden Spatula stirring the wok!
+    ctx.save();
+    ctx.strokeStyle='#64748b';ctx.lineWidth=18;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(0,-24);ctx.quadraticCurveTo(18+stir*0.5,-8,38+stir,8);ctx.stroke();
+    ctx.strokeStyle='#334155';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(0,-24);ctx.quadraticCurveTo(18+stir*0.5,-8,38+stir,8);ctx.stroke();
+    // Spatula
+    ctx.strokeStyle='#b45309';ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(38+stir,8);ctx.lineTo(68+stir,26);ctx.stroke();
+    ctx.fillStyle='#d97706';ctx.beginPath();ctx.ellipse(72+stir,29,12,7,0.4,0,7);ctx.fill();
+    ctx.restore();
+
+    // Tall puffy White Chef Hat (Toque)!
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#475569';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(-24,-88,48,24,6);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(-18,-92,16,0,7);ctx.arc(0,-100,19,0,7);ctx.arc(18,-92,16,0,7);ctx.fill();ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // --- 5. CUTE BLUE ROBOT CAT CHEF (RIGHT SIDE, Doraemon-inspired!) ---
+  {
+    const rp=G(6.4,5.2,0);
+    const bounce=Math.abs(Math.sin(t*4.5+1.2))*9+bn*0.6;
+    const sway=Math.sin(t*4.5+1.2)*0.09;
+    const wave=Math.sin(t*8)*0.6;
+
+    // Shadow
+    ctx.fillStyle='rgba(0,0,0,0.22)';
+    ctx.beginPath();ctx.ellipse(rp[0],rp[1]+8,42,18,0,0,7);ctx.fill();
+
+    ctx.save();
+    ctx.translate(rp[0],rp[1]-56-bounce);
+    ctx.rotate(sway);
+
+    // Round white feet
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#1e3a8a';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(-16,44,15,9,0,0,7);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(16,44,15,9,0,0,7);ctx.fill();ctx.stroke();
+
+    // Round Blue Body + White Belly + Magic Half-Circle Pocket!
+    ctx.fillStyle='#0ea5e9';ctx.strokeStyle='#0c4a6e';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(0,12,34,36,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.ellipse(0,14,25,26,0,0,7);ctx.fill();
+    // Magic pocket!
+    ctx.strokeStyle='#334155';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,16,16,0,Math.PI);ctx.closePath();ctx.stroke();
+
+    // Cute round white hands waving/flipping pan!
+    [-1,1].forEach(sd=>{
+      ctx.save();ctx.translate(sd*32,2);ctx.rotate(sd*(0.45+wave*0.5));
+      ctx.fillStyle='#0ea5e9';ctx.strokeStyle='#0c4a6e';ctx.lineWidth=3;
+      ctx.beginPath();ctx.roundRect(-8,-6,16,26,8);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#334155';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.arc(0,22,11,0,7);ctx.fill();ctx.stroke();
+      ctx.restore();
+    });
+
+    // Red Collar + Shiny Golden Bell!
+    ctx.fillStyle='#ef4444';ctx.strokeStyle='#7f1d1d';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect(-24,-18,48,10,5);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#facc15';ctx.strokeStyle='#a16207';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,-9,9,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#713f12';ctx.beginPath();ctx.arc(0,-9,2.2,0,7);ctx.fill();
+
+    // Big Cute Blue Robot Cat Head!
+    ctx.fillStyle='#0ea5e9';ctx.strokeStyle='#0c4a6e';ctx.lineWidth=3.8;
+    ctx.beginPath();ctx.ellipse(0,-48,40,36,0,0,7);ctx.fill();ctx.stroke();
+    // White face patch
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.ellipse(0,-42,32,26,0,0,7);ctx.fill();
+    // Big oval happy eyes
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0f172a';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.ellipse(-10,-58,9.5,12,0,0,7);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(10,-58,9.5,12,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#0f172a';
+    ctx.beginPath();ctx.arc(-7,-56,3.5,0,7);ctx.arc(7,-56,3.5,0,7);ctx.fill();
+    // Bright red round nose
+    ctx.fillStyle='#ef4444';ctx.strokeStyle='#7f1d1d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,-46,7.5,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-2,-48,2.2,0,7);ctx.fill();
+    // Whiskers & huge happy grin!
+    ctx.strokeStyle='#0f172a';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(0,-24);
+    ctx.moveTo(-26,-40);ctx.lineTo(-10,-38);ctx.moveTo(-27,-33);ctx.lineTo(-10,-33);ctx.moveTo(-25,-26);ctx.lineTo(-10,-29);
+    ctx.moveTo(26,-40);ctx.lineTo(10,-38);ctx.moveTo(27,-33);ctx.lineTo(10,-33);ctx.moveTo(25,-26);ctx.lineTo(10,-29);
+    ctx.stroke();
+    ctx.fillStyle='#fb7185';ctx.strokeStyle='#7f1d1d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,-34,17,0.12*Math.PI,0.88*Math.PI);ctx.closePath();ctx.fill();ctx.stroke();
+
+    // Cute mini white chef hat on top!
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#475569';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect(-18,-92,36,16,5);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(-12,-96,11,0,7);ctx.arc(0,-102,13,0,7);ctx.arc(12,-96,11,0,7);ctx.fill();ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // --- 6. CENTER GIANT SIZZLING WOK + FLIPPING DISH + RISING STEAM! ---
+  {
+    const wp=G(5.0,5.6,0);
+    // Flame glow under wok
+    ctx.fillStyle=(Math.floor(t*10)%2)?'#f97316':'#facc15';
+    ctx.beginPath();ctx.ellipse(wp[0],wp[1]+4,34,11,0,0,7);ctx.fill();
+    // Giant black iron wok
+    ctx.fillStyle='#1e293b';ctx.strokeStyle='#0f172a';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.arc(wp[0],wp[1]-14,44,0,Math.PI);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#334155';
+    ctx.beginPath();ctx.ellipse(wp[0],wp[1]-14,44,14,0,0,7);ctx.fill();ctx.stroke();
+
+    // Current cooking dish bouncing / flipping out of the wok!
+    const dishBob=Math.abs(Math.sin(t*5.5))*16+flipBounce;
+    ctx.save();
+    ctx.translate(wp[0],wp[1]-26-dishBob);
+    if(o.flipT>0)ctx.rotate(o.flipT*Math.PI*4);
+    ctx.font='44px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(dish[0],0,0);
+    ctx.restore();
+
+    // Soft rising steam curls
+    for(let k=0;k<3;k++){
+      const sp=(t*0.9+k*0.33)%1;
+      ctx.fillStyle='rgba(255,255,255,'+(0.65*(1-sp))+')';
+      ctx.beginPath();
+      ctx.arc(wp[0]-18+k*18+Math.sin(t*4+k)*6,wp[1]-48-sp*58,8+sp*9,0,7);
+      ctx.fill();
+    }
+
+    // Current dish floating label
+    if(alpha===1){
+      const lbl=dish[0]+' '+dish[1];
+      ctx.font='900 14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      const tw=ctx.measureText(lbl).width+20;
+      const by=wp[1]-128;
+      ctx.fillStyle='rgba(255,255,255,0.92)';ctx.strokeStyle='#0284c7';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.roundRect(wp[0]-tw/2,by-14,tw,26,13);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#0c4a6e';ctx.fillText(lbl,wp[0],by-1);
+    }
+  }
+
+  ctx.restore();
 }
 
 function drawGiantChickenDuo(o,t,alpha,blocked){
@@ -11288,7 +11900,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='hay'||it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -13851,7 +14463,9 @@ function tap(sx,sy){
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='superzone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openSuperZone();return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='pink_bboy_bear'&&mode==='look'){tapPinkBboyBear(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='river_bboy_restaurant'&&mode==='look'){tapRiverBboyRestaurant(czo);return;}
-    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='giant_chicken_duo'&&mode==='look'){tapGiantChickenDuo(czo);return;}}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='giant_chicken_duo'&&mode==='look'){tapGiantChickenDuo(czo);return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='elephant_robot_kitchen'&&mode==='look'){tapElephantRobotKitchen(czo);return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='rhino_zebra_feast'&&mode==='look'){tapRhinoZebraFeast(czo);return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
@@ -14108,6 +14722,8 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  rhino_zebra_feast:'Giant 15 by 15 Greedy Rhino and Zebra Feast! Two chubby best friends wearing bibs, chomping and gobbling rice and yummy food messily with flying rice grains and crumbs! Tap for Mega Gobble!',
+  elephant_robot_kitchen:'Giant 10 by 10 Duo Chef Kitchen! A giant cute elephant and a blue robot cat cooking yummy dishes in an endless rotating loop together! Tap to flip and switch dishes!',
   giant_chicken_duo:'Two Colossal Cute Buddy Chickens! Wiggling, dancing, flapping their wings flap-flap, and flying all around the sky!',
   river_bboy_restaurant:'Giant 20 by 20 Multi-River Garden Restaurant! Three sparkling rivers with seven cute animals doing backflips and b-boy breakdancing in the water!',
   pink_bboy_bear:'Giant 20 by 20 Cute Pink B-Boy Bear! Doing backflips, sassy hip shakes, headspins, and cheeky breakdance moves! Tap to switch dance moves!',
