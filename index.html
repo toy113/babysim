@@ -2111,6 +2111,7 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.river_bboy_restaurant={id:'river_bboy_restaurant',e:'🍲',name:'Multi-River B-Boy Restaurant (สวนอาหารแม่น้ำหลายสาย 20×20)',zh:'多河街舞花园餐厅 (20×20)',cat:'kidfun',s:20,kind:'river_bboy_restaurant',col:'#0ea5e9',anim:'none'};LIST.unshift(ITEMS.river_bboy_restaurant);
 ITEMS.pink_bboy_bear={id:'pink_bboy_bear',e:'🧸',name:'Giant Pink B-Boy Bear (หมีสีชมพูบีบอย 20×20)',zh:'粉色街舞大熊 (20×20)',cat:'kidfun',s:20,kind:'pink_bboy_bear',col:'#ec4899',anim:'none'};LIST.unshift(ITEMS.pink_bboy_bear);
 ITEMS.canal_restaurant={id:'canal_restaurant',e:'🍜',name:'Canal Garden Restaurant (สวนอาหารริมคลอง 10×10)',zh:'小河花园餐厅 (10×10)',cat:'kidfun',s:10,kind:'canal_restaurant',col:'#10b981',anim:'none'};LIST.unshift(ITEMS.canal_restaurant);
 ITEMS.xmas_party={id:'xmas_party',e:'🎄',name:'Christmas Party Park (งานคริสต์มาส 6×6)',zh:'圣诞节嘉年华派对 (6×6)',cat:'kidfun',s:6,kind:'xmas_party',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.xmas_party);
@@ -2143,7 +2144,8 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['kruben','👩‍🏫','ครูเบญ (Kru Ben)','本老师','chars','kruben','#80ed99',"สวัสดีค่ะเด็กๆ ครูเบญเองนะคะ! Hello kids, I am Kru Ben!"],
   ['santa','🎅','ซานตาคลอส (Santa Claus)','圣诞老人','chars','santa','#e63946',"Ho ho ho! Tap me for a surprise gift!"],
   ['red_trio','🎒','เชอ · คิริน · นากาน (ชุดแดง)','红校服三人组','chars','red_trio','#e63946',"สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! Hi! We are Cher, Kirin, and Nakan!"],
-  ['cherry','🍒','เชอรี่ (Cherry)','雪莉 (Cherry)','chars','cherry','#ef4444',"มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨"]
+  ['cherry','🍒','เชอรี่ (Cherry)','雪莉 (Cherry)','chars','cherry','#ef4444',"มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨"],
+  ['dc_spider','🕷️','ไนท์สไปเดอร์ (DC Web-Hero)','暗夜蜘蛛侠 (DC英雄)','chars','dc_spider','#1e3a8a',"THWIP! 🕸️ ปล่อยใย ปีนป่าย กระเด้งไปไกลๆ!"]
 ].forEach(([id,e,name,zh,cat,cid,col,say])=>{
   const it={id,e,name,zh,cat,s:1,kind:'pathani',sz:44,col,anim:'none',customId:cid,say};
   ITEMS[id]=it;LIST.unshift(it);ANI[id]=it;
@@ -2481,6 +2483,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='xmas_party'){drawXmasParty(o,t,alpha,blocked);return;}
   if(it.kind==='canal_restaurant'){drawCanalRestaurant(o,t,alpha,blocked);return;}
   if(it.kind==='pink_bboy_bear'){drawPinkBboyBear(o,t,alpha,blocked);return;}
+  if(it.kind==='river_bboy_restaurant'){drawRiverBboyRestaurant(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -3397,7 +3400,426 @@ function drawWordChar(c,cx,cy,wc,t,g){
   c.fillStyle='#fff';c.fillText(lbl,cx,topY-4);
   c.restore();
 }
+
+function dcSpiderSfx(kind){
+  if(!soundOn)return;
+  if(kind==='thwip'){
+    // Classic sharp web-shooter "THWIP!"
+    snd(980,.06,'sawtooth',.12,2.2);
+    setTimeout(()=>snd(1480,.08,'triangle',.11,.45),45);
+  }else if(kind==='boing'){
+    // Springy comic super-bounce "BOING!"
+    snd(220,.18,'sine',.18,2.6);
+    setTimeout(()=>snd(520,.14,'triangle',.13,1.5),70);
+  }else if(kind==='climb'){
+    snd(460,.06,'square',.06,1.3);
+    setTimeout(()=>snd(620,.06,'triangle',.08,1.25),65);
+  }
+}
+
+function tapDcSpider(g,gx,gy){
+  const m=(g.spModeCount||0)%3;
+  g.spModeCount=(g.spModeCount||0)+1;
+  // Current grid position
+  const curX=g.px+(g.tx-g.px)*g.t;
+  const curY=g.py+(g.ty-g.py)*g.t;
+
+  // Pick a far-away landing spot 7..13 tiles away!
+  function pickFarTarget(minD,maxD){
+    let best=null,bestScore=-1;
+    if(typeof walk!=='undefined'&&walk.length){
+      for(let tries=0;tries<28;tries++){
+        const w=walk[(Math.random()*walk.length)|0];
+        const d=Math.hypot(w.x-curX,w.y-curY);
+        if(d>=minD&&d<=maxD+5){best={x:w.x,y:w.y};break;}
+        if(d>bestScore&&d<=maxD+8){bestScore=d;best={x:w.x,y:w.y};}
+      }
+    }
+    if(!best||Math.hypot(best.x-curX,best.y-curY)<5){
+      const ang=Math.random()*Math.PI*2;
+      const dist=minD+Math.random()*(maxD-minD);
+      best={x:Math.round(curX+Math.cos(ang)*dist),y:Math.round(curY+Math.sin(ang)*dist)};
+    }
+    return best;
+  }
+
+  g.px=curX;g.py=curY;g.tx=curX;g.ty=curY;g.t=0;
+  g.spZ=g.spZ||0;
+
+  if(m===0){
+    // MOVE 0: ปล่อยใย + โหนกระเด้งไปไกลๆ (Web-Slingshot + Giant Far Bounce!)
+    const tgt=pickFarTarget(8,13);
+    g.spAct={
+      type:'slingshot',
+      phase:'shoot', // shoot -> fly -> bounce1 -> bounce2 -> done
+      el:0,
+      sx:curX,sy:curY,
+      ex:tgt.x,ey:tgt.y,
+      bounces:0,
+      badge:'THWIP! 🕸️'
+    };
+    g.chatTxt='THWIP! ปล่อยใยกระเด้งไปไกลๆ! 🕸️💥';
+    g.chatT=3.4;
+    dcSpiderSfx('thwip');
+    toast('🕷️ ไนท์สไปเดอร์: ปล่อยใยแมงมุม & กระเด้งไปไกลๆ!',3000);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('ฟิ้ว! ปล่อยใยแมงมุม กระเด้งไปไกลๆ เลย!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+  }else if(m===1){
+    // MOVE 1: ปีนป่ายไปมา & ปล่อยใยแมงมุม (Wall-Crawl & Web-Climb Scramble!)
+    const tgt=pickFarTarget(3,6);
+    g.spAct={
+      type:'climb',
+      phase:'climb',
+      el:0,
+      dur:3.4,
+      sx:curX,sy:curY,
+      ex:tgt.x,ey:tgt.y,
+      badge:'CLIMB! 🕷️'
+    };
+    g.chatTxt='ปีนป่ายไต่ใยแมงมุม! 🕷️🕸️';
+    g.chatT=3.4;
+    dcSpiderSfx('thwip');
+    setTimeout(()=>dcSpiderSfx('climb'),260);
+    toast('🕷️ ไนท์สไปเดอร์: ปีนป่ายไปมา & ปล่อยใยแมงมุม!',3000);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('ชวิ้บ! ปีนป่ายไต่ใยแมงมุมสุดเท่!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+  }else{
+    // MOVE 2: คอมโบครบเซ็ต! ปีนใย -> ปล่อยใย -> กระเด้งซูเปอร์ไกล!
+    const tgt=pickFarTarget(10,15);
+    g.spAct={
+      type:'combo',
+      phase:'climb_up',
+      el:0,
+      sx:curX,sy:curY,
+      ex:tgt.x,ey:tgt.y,
+      bounces:0,
+      badge:'WEB COMBO! ⚡'
+    };
+    g.chatTxt='คอมโบ! ปีนใย ปล่อยใย กระเด้งซูเปอร์ไกล! ⚡🕸️';
+    g.chatT=4.0;
+    dcSpiderSfx('thwip');
+    toast('🕷️ ไนท์สไปเดอร์: คอมโบปีนใย + กระเด้งซูเปอร์ไกล!',3200);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('คอมโบไนท์สไปเดอร์! ปีนป่าย ปล่อยใย กระเด้งข้ามสวนสนุก!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+  }
+
+  // Comic burst particles on tap
+  try{
+    P({k:'emo',e:'🕸️',x:gx,y:gy-34,vx:(Math.random()-.5)*40,vy:-55,g:18,life:1.1,max:1.1,s:20,rot:0,vr:2});
+    P({k:'emo',e:'💥',x:gx+14,y:gy-28,vx:30,vy:-45,g:20,life:.9,max:.9,s:18,rot:0,vr:-2});
+  }catch(e){}
+}
+
+function dcSpiderStep(g,dt){
+  const a=g.spAct;
+  if(!a)return false;
+  a.el+=dt;
+  const finish=()=>{
+    g.px=Math.round(g.tx);g.py=Math.round(g.ty);
+    g.tx=g.px;g.ty=g.py;g.t=0;g.spZ=0;g.spRot=0;g.spAct=null;
+  };
+
+  if(a.type==='slingshot'){
+    if(a.phase==='shoot'){
+      // Brief 0.28s web-shoot windup
+      g.spZ=Math.sin((a.el/0.28)*Math.PI)*10;
+      if(a.el>=0.28){
+        a.phase='fly';a.el=0;a.flyDur=1.15;a.badge='WHOOSH! 🕸️';
+        dcSpiderSfx('boing');
+      }
+    }else if(a.phase==='fly'){
+      const p=Math.min(1,a.el/a.flyDur);
+      const ease=1-Math.pow(1-p,1.6);
+      const nx=a.sx+(a.ex-a.sx)*ease;
+      const ny=a.sy+(a.ey-a.sy)*ease;
+      g.px=g.tx=nx;g.py=g.ty=ny;g.t=0;
+      g.spZ=Math.sin(p*Math.PI)*155;
+      g.spRot=p*Math.PI*4; // Double acrobatic somersault in the air!
+      if(p>=1){
+        // Landing bounce 1!
+        a.phase='bounce';a.el=0;a.bounces=0;
+        const dx=a.ex-a.sx,dy=a.ey-a.sy,len=Math.hypot(dx,dy)||1;
+        a.bsx=a.ex;a.bsy=a.ey;
+        a.bex=a.ex+(dx/len)*2.6;a.bey=a.ey+(dy/len)*2.6;
+        a.badge='BOING! 💥';
+        dcSpiderSfx('boing');
+        const [wx,wy]=guestWorld(g);
+        try{P({k:'emo',e:'🕸️',x:wx,y:wy-10,vx:0,vy:-35,g:10,life:.9,max:.9,s:22,rot:0,vr:1});}catch(e){}
+      }
+    }else if(a.phase==='bounce'){
+      const dur=a.bounces===0?0.52:0.38;
+      const maxH=a.bounces===0?82:42;
+      const p=Math.min(1,a.el/dur);
+      const nx=a.bsx+(a.bex-a.bsx)*p;
+      const ny=a.bsy+(a.bey-a.bsy)*p;
+      g.px=g.tx=nx;g.py=g.ty=ny;g.t=0;
+      g.spZ=Math.sin(p*Math.PI)*maxH;
+      g.spRot=p*Math.PI*2;
+      if(p>=1){
+        a.bounces++;
+        if(a.bounces>=2){finish();return true;}
+        a.el=0;
+        const dx=a.bex-a.bsx,dy=a.bey-a.bsy;
+        a.bsx=a.bex;a.bsy=a.bey;
+        a.bex=a.bsx+dx*0.55;a.bey=a.bsy+dy*0.55;
+        dcSpiderSfx('boing');
+      }
+    }
+    return true;
+  }
+
+  if(a.type==='climb'){
+    const p=Math.min(1,a.el/a.dur);
+    if(p<0.25){
+      // Climb straight up rapidly!
+      const k=p/0.25;
+      g.px=g.tx=a.sx;g.py=g.ty=a.sy;g.t=0;
+      g.spZ=k*105;
+      g.spRot=0;
+      a.badge='CLIMB! 🧗';
+    }else if(p<0.78){
+      // Scuttle & climb sideways back and forth along spider-web!
+      const k=(p-0.25)/0.53;
+      const nx=a.sx+(a.ex-a.sx)*k+Math.sin(k*Math.PI*4)*0.6;
+      const ny=a.sy+(a.ey-a.sy)*k+Math.cos(k*Math.PI*4)*0.6;
+      g.px=g.tx=nx;g.py=g.ty=ny;g.t=0;
+      g.spZ=95+Math.sin(k*Math.PI*5)*22;
+      // Hang upside-down briefly in the middle!
+      g.spRot=(k>0.35&&k<0.65)?Math.PI:Math.sin(k*Math.PI*8)*0.25;
+      a.badge=(k>0.35&&k<0.65)?'UPSIDE DOWN! 🕷️':'WEB CRAWL! 🕸️';
+    }else{
+      // Springy superhero drop & mini-bounce landing!
+      const k=(p-0.78)/0.22;
+      g.px=g.tx=a.ex;g.py=g.ty=a.ey;g.t=0;
+      g.spZ=(1-k)*(1-k)*95;
+      g.spRot=(1-k)*Math.PI*2;
+      a.badge='LAND! 💥';
+    }
+    if(p>=1)finish();
+    return true;
+  }
+
+  if(a.type==='combo'){
+    if(a.phase==='climb_up'){
+      const p=Math.min(1,a.el/1.15);
+      g.px=g.tx=a.sx+Math.sin(p*Math.PI*4)*0.35;
+      g.py=g.ty=a.sy;g.t=0;
+      g.spZ=p*115;
+      g.spRot=Math.sin(p*Math.PI*6)*0.2;
+      a.badge='CLIMB UP! 🧗';
+      if(p>=1){
+        a.phase='mega_fly';a.el=0;a.flyDur=1.25;a.badge='MEGA WEB! 🕸️⚡';
+        dcSpiderSfx('thwip');
+        setTimeout(()=>dcSpiderSfx('boing'),90);
+      }
+    }else if(a.phase==='mega_fly'){
+      const p=Math.min(1,a.el/a.flyDur);
+      const ease=1-Math.pow(1-p,1.5);
+      g.px=g.tx=a.sx+(a.ex-a.sx)*ease;
+      g.py=g.ty=a.sy+(a.ey-a.sy)*ease;g.t=0;
+      g.spZ=115*(1-p)+Math.sin(p*Math.PI)*165;
+      g.spRot=p*Math.PI*6; // Triple spin!
+      if(p>=1){
+        a.phase='bounce';a.el=0;a.bounces=0;
+        const dx=a.ex-a.sx,dy=a.ey-a.sy,len=Math.hypot(dx,dy)||1;
+        a.bsx=a.ex;a.bsy=a.ey;
+        a.bex=a.ex+(dx/len)*3.2;a.bey=a.ey+(dy/len)*3.2;
+        a.badge='SUPER BOING! 💥';
+        dcSpiderSfx('boing');
+      }
+    }else if(a.phase==='bounce'){
+      const dur=0.45-a.bounces*0.07;
+      const maxH=95-a.bounces*28;
+      const p=Math.min(1,a.el/dur);
+      g.px=g.tx=a.bsx+(a.bex-a.bsx)*p;
+      g.py=g.ty=a.bsy+(a.bey-a.bsy)*p;g.t=0;
+      g.spZ=Math.sin(p*Math.PI)*maxH;
+      g.spRot=p*Math.PI*2;
+      if(p>=1){
+        a.bounces++;
+        if(a.bounces>=3){finish();return true;}
+        a.el=0;
+        const dx=a.bex-a.bsx,dy=a.bey-a.bsy;
+        a.bsx=a.bex;a.bsy=a.bey;
+        a.bex=a.bsx+dx*0.6;a.bey=a.bsy+dy*0.6;
+        dcSpiderSfx('boing');
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
+function drawDcSpider(c,cx,cy,t,g){
+  const ph=g.ph||0;
+  const act=g.spAct||null;
+  const z=g.spZ||0;
+  const rot=g.spRot||0;
+  const walking=!act&&(g.state==='walk'||g.state==='go');
+  const bob=walking?Math.abs(Math.sin(t*9.5+ph))*4.5:(act?0:Math.sin(t*3.2+ph)*1.5);
+  const limb=act?Math.sin(t*22+ph)*9:(walking?Math.sin(t*9.5+ph)*6:0);
+
+  // --- 1. DRAW GLOWING SPIDER WEBS WHEN ACTIVE ---
+  if(act){
+    c.save();
+    const hy=cy-z-22;
+    const drawWebLine=(x1,y1,x2,y2,bright)=>{
+      c.strokeStyle=bright?'rgba(255,255,255,0.95)':'rgba(224,242,254,0.85)';
+      c.lineWidth=bright?2.6:1.8;
+      c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+      // Subtle web-splat star at anchor
+      c.strokeStyle='rgba(255,255,255,0.75)';c.lineWidth=1.2;
+      for(let k=0;k<6;k++){
+        const a=k*Math.PI/3;
+        c.beginPath();c.moveTo(x2,y2);c.lineTo(x2+Math.cos(a)*8,y2+Math.sin(a)*8);c.stroke();
+      }
+    };
+    if(act.type==='climb'||(act.type==='combo'&&act.phase==='climb_up')){
+      // Criss-cross web net anchored above & sideways!
+      drawWebLine(cx,hy,cx,hy-115,true);
+      drawWebLine(cx,hy,cx-85,hy-65,false);
+      drawWebLine(cx,hy,cx+85,hy-65,false);
+      drawWebLine(cx,hy,cx-65,cy+6,false);
+      drawWebLine(cx,hy,cx+65,cy+6,false);
+      // Concentric cobweb rings around hero
+      c.strokeStyle='rgba(255,255,255,0.35)';c.lineWidth=1.1;
+      for(let r=22;r<=56;r+=17){
+        c.beginPath();c.arc(cx,hy-28,r,0,Math.PI*2);c.stroke();
+      }
+    }else if(act.phase==='shoot'||act.phase==='fly'||act.phase==='mega_fly'){
+      // Long diagonal web-swing tether shooting toward target sky anchor!
+      const tpEnd=tp(act.ex+0.5,act.ey+0.5);
+      const ax=(cx+tpEnd[0])*0.5 + (tpEnd[0]-cx)*0.25;
+      const ay=Math.min(hy,tpEnd[1])-140;
+      drawWebLine(cx+8,hy-4,ax,ay,true);
+      drawWebLine(cx-6,hy-2,tpEnd[0],tpEnd[1]-30,false);
+    }else if(act.phase==='bounce'){
+      // Elastic web trampoline ring on ground!
+      c.strokeStyle='rgba(255,255,255,0.85)';c.lineWidth=2.2;
+      c.beginPath();c.ellipse(cx,cy+2,24+(z*0.18),10+(z*0.07),0,0,Math.PI*2);c.stroke();
+    }
+    c.restore();
+  }
+
+  // --- 2. GROUND SHADOW (scales down with height z) ---
+  c.save();
+  const shK=Math.max(0.32,1-z/210);
+  c.fillStyle='rgba(0,0,0,.24)';
+  c.beginPath();c.ellipse(cx,cy+1,13*shK,5.2*shK,0,0,7);c.fill();
+  c.restore();
+
+  // --- 3. DRAW THE DC-STYLE COMIC SPIDER-HERO ---
+  c.save();
+  c.translate(cx, cy - bob - z - 22);
+  c.rotate(rot);
+
+  // Fluttering Crimson DC Tactical Scarf / Mini-Cape!
+  const capeWave=Math.sin(t*13+ph)*5 + (act?8:0);
+  c.fillStyle='#dc2626';c.strokeStyle='#450a0a';c.lineWidth=1.4;
+  c.beginPath();
+  c.moveTo(-6,-8);
+  c.quadraticCurveTo(-18,-2+capeWave*0.5,-22-capeWave*0.4,10+capeWave*0.3);
+  c.lineTo(-10,12+capeWave*0.2);
+  c.lineTo(4,-6);
+  c.closePath();c.fill();c.stroke();
+
+  // Armored Legs (Midnight Navy + Crimson Boots)
+  const isCrawl=act&&(act.type==='climb'||act.phase==='climb_up');
+  if(isCrawl){
+    // Classic wide spider wall-crawl legs!
+    c.strokeStyle='#0f172a';c.lineWidth=4.8;c.lineCap='round';
+    c.beginPath();c.moveTo(-5,8);c.lineTo(-15,12+limb*0.5);c.lineTo(-12,21+limb*0.5);c.stroke();
+    c.beginPath();c.moveTo(5,8);c.lineTo(15,12-limb*0.5);c.lineTo(12,21-limb*0.5);c.stroke();
+    // Red boots
+    c.fillStyle='#dc2626';
+    c.beginPath();c.arc(-12,21+limb*0.5,3.8,0,7);c.fill();
+    c.beginPath();c.arc(12,21-limb*0.5,3.8,0,7);c.fill();
+  }else{
+    c.fillStyle='#1e3a8a';c.strokeStyle='#0f172a';c.lineWidth=1.4;
+    c.fillRect(-7,8+limb*0.35,5,11);c.strokeRect(-7,8+limb*0.35,5,11);
+    c.fillRect(2,8-limb*0.35,5,11);c.strokeRect(2,8-limb*0.35,5,11);
+    // Crimson armored hero boots
+    c.fillStyle='#dc2626';
+    c.beginPath();c.roundRect(-8,16+limb*0.35,7,6,2);c.fill();c.stroke();
+    c.beginPath();c.roundRect(1,16-limb*0.35,7,6,2);c.fill();c.stroke();
+  }
+
+  // DC-Style Armored Comic Torso (Crimson chest + Midnight Navy sides)
+  c.fillStyle='#1e3a8a';c.strokeStyle='#0f172a';c.lineWidth=1.6;
+  c.beginPath();c.roundRect(-10,-9,20,19,5);c.fill();c.stroke();
+  // Crimson V-chest armor plate
+  c.fillStyle='#dc2626';
+  c.beginPath();c.moveTo(-9,-8);c.lineTo(9,-8);c.lineTo(6,6);c.lineTo(0,9);c.lineTo(-6,6);c.closePath();c.fill();
+  // Metallic Spider Emblem on chest!
+  c.fillStyle='#0f172a';
+  c.beginPath();c.ellipse(0,-1,3.2,4.2,0,0,7);c.fill();
+  c.strokeStyle='#f8fafc';c.lineWidth=1;
+  [-1,1].forEach(sd=>{
+    c.beginPath();c.moveTo(0,-2);c.lineTo(sd*5,-5);c.moveTo(0,0);c.lineTo(sd*5.5,0);c.moveTo(0,2);c.lineTo(sd*5,5);c.stroke();
+  });
+
+  // Golden DC-Style Utility Belt!
+  c.fillStyle='#facc15';c.strokeStyle='#713f12';c.lineWidth=1.2;
+  c.fillRect(-10,6,20,4.2);c.strokeRect(-10,6,20,4.2);
+  c.fillStyle='#fef08a';c.fillRect(-3,5.5,6,5.2);c.strokeRect(-3,5.5,6,5.2);
+
+  // Arms + Silver Wrist Web-Shooters
+  c.strokeStyle='#dc2626';c.lineWidth=4.6;c.lineCap='round';
+  if(act){
+    // Extended web-shooting / climbing arms!
+    c.beginPath();c.moveTo(-9,-5);c.lineTo(-17,-14+limb*0.5);c.stroke();
+    c.beginPath();c.moveTo(9,-5);c.lineTo(18,-15-limb*0.5);c.stroke();
+    // Silver web-shooters + glowing spark
+    c.fillStyle='#e2e8f0';
+    c.beginPath();c.arc(-17,-14+limb*0.5,3.2,0,7);c.fill();
+    c.beginPath();c.arc(18,-15-limb*0.5,3.2,0,7);c.fill();
+    c.fillStyle='#38bdf8';
+    c.beginPath();c.arc(18,-15-limb*0.5,1.8,0,7);c.fill();
+  }else{
+    c.beginPath();c.moveTo(-9,-5);c.lineTo(-14,4+limb*0.6);c.stroke();
+    c.beginPath();c.moveTo(9,-5);c.lineTo(14,4-limb*0.6);c.stroke();
+    c.fillStyle='#cbd5e1';
+    c.beginPath();c.arc(-14,4+limb*0.6,2.6,0,7);c.fill();
+    c.beginPath();c.arc(14,4-limb*0.6,2.6,0,7);c.fill();
+  }
+
+  // Sleek DC-Comic Spider Cowl / Mask Head
+  c.fillStyle='#dc2626';c.strokeStyle='#0f172a';c.lineWidth=1.8;
+  c.beginPath();c.ellipse(0,-19,10.5,11,0,0,7);c.fill();c.stroke();
+  // Dark midnight-navy top helmet ridge (DC tactical look!)
+  c.fillStyle='#1e3a8a';
+  c.beginPath();c.arc(0,-20,10.2,Math.PI*1.12,Math.PI*1.88);c.closePath();c.fill();
+  // Subtle comic web-lines on mask
+  c.strokeStyle='rgba(15,23,42,0.35)';c.lineWidth=0.9;
+  c.beginPath();c.moveTo(0,-29);c.lineTo(0,-9);c.moveTo(-10,-19);c.lineTo(10,-19);c.stroke();
+  // Sharp angular glowing white DC-hero eyes!
+  c.fillStyle='#ffffff';c.strokeStyle='#0f172a';c.lineWidth=1.5;
+  // Left eye
+  c.beginPath();c.moveTo(-8,-21);c.lineTo(-2,-18);c.lineTo(-3.5,-15);c.lineTo(-7.5,-16.5);c.closePath();c.fill();c.stroke();
+  // Right eye
+  c.beginPath();c.moveTo(8,-21);c.lineTo(2,-18);c.lineTo(3.5,-15);c.lineTo(7.5,-16.5);c.closePath();c.fill();c.stroke();
+
+  c.restore(); // end hero transform
+
+  // --- 4. COMIC ACTION BADGE OR NAME TAG ---
+  c.save();
+  const topY=cy-bob-z-56;
+  if(act&&act.badge){
+    c.font='900 11px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(act.badge).width+14;
+    c.fillStyle='#facc15';c.strokeStyle='#0f172a';c.lineWidth=2;
+    c.beginPath();c.roundRect(cx-bw/2,topY-9,bw,18,6);c.fill();c.stroke();
+    c.fillStyle='#0f172a';c.fillText(act.badge,cx,topY);
+  }else{
+    c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const lbl='ไนท์สไปเดอร์';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(30,58,138,0.88)';
+    c.beginPath();c.roundRect(cx-bw/2,topY-7,bw,14,6);c.fill();
+    c.fillStyle='#fde047';c.fillText(lbl,cx,topY);
+  }
+  c.restore();
+}
+
 function drawCustomChar(c,cx,cy,cid,t,g){
+  if(cid==='dc_spider'){drawDcSpider(c,cx,cy,t,g);return;}
   if(cid==='cherry'){
     const ph=g.ph||0;
     // Continuous energetic dancing bounce & sway!
@@ -3741,6 +4163,354 @@ function tapPinkBboyBear(o){
       }
     }
   }catch(e){}
+}
+
+
+function tapRiverBboyRestaurant(o){
+  o.bn=1;
+  o.partyBoost=4.5;
+  if(typeof pinkBearBeat==='function')pinkBearBeat();
+  toast('🍲 สวนอาหารแม่น้ำหลายสาย: 7 สัตว์บีบอยตีลังกากลางน้ำ! 🌊🤸‍♂️',3400);
+  if(typeof stSpeakOne==='function'){
+    try{stSpeakOne('โย่ว! สวนอาหารแม่น้ำหลายสาย สัตว์ทั้ง 7 ตัวเต้นตีลังกาบีบอยกลางน้ำสุดมันส์!','th-TH',Date.now(),null);}catch(e){}
+  }
+  try{
+    const c=tp(o.x+10,o.y+10);
+    for(let i=0;i<24;i++){
+      const an=Math.random()*6.2832,sp=50+Math.random()*95;
+      if(typeof fx!=='undefined'&&Array.isArray(fx)){
+        fx.push({x:c[0]+(Math.random()-.5)*220,y:c[1]-40,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-55,t:1.1,col:['#38bdf8','#f472b6','#fde047','#4ade80','#a855f7'][i%5],sz:5.5+Math.random()*5});
+      }
+    }
+  }catch(e){}
+}
+
+function drawRiverBboyRestaurant(o,t,alpha,blocked){
+  const s=20,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*16:0;
+  const boost=(o.partyBoost>0)?1:0;
+  if(alpha===1&&o.partyBoost>0)o.partyBoost=Math.max(0,o.partyBoost-0.016);
+
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.45)':'rgba(14,165,233,.32)';
+    ctx.fill();
+  }
+
+  // --- 1. 20x20 LUSH TROPICAL GARDEN BASE & 3D EARTH RIM ---
+  poly([L,B,[B[0],B[1]+16],[L[0],L[1]+16]]);ctx.fillStyle='#5c4033';ctx.fill();
+  poly([B,R,[R[0],R[1]+16],[B[0],B[1]+16]]);ctx.fillStyle='#3e2723';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#4ade80';ctx.fill();
+
+  // Subtle decorative garden grass patches & stone walkways
+  for(let k=0;k<4;k++){
+    const pu=[2.2,17.5,2.5,17.2][k], pv=[2.5,2.2,17.2,17.5][k];
+    const p=G(pu,pv);
+    ctx.fillStyle='rgba(34,197,94,0.45)';
+    ctx.beginPath();ctx.ellipse(p[0],p[1],85,42,0,0,7);ctx.fill();
+  }
+
+  // --- 2. MULTIPLE WINDING RIVERS (3 SPARKLING RIVERS + CENTRAL LAGOON!) ---
+  function drawRiverStrip(pts,wPx,col,edgeCol){
+    const scr=pts.map(([u,v])=>G(u,v,0));
+    ctx.save();
+    ctx.lineCap='round';ctx.lineJoin='round';
+    // Sandy/stone river bank outline
+    ctx.strokeStyle=edgeCol||'#d9f99d';ctx.lineWidth=wPx+16;
+    ctx.beginPath();scr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    // Deep water bed
+    ctx.strokeStyle='#0284c7';ctx.lineWidth=wPx+6;
+    ctx.beginPath();scr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    // Bright turquoise water
+    ctx.strokeStyle=col||'#38bdf8';ctx.lineWidth=wPx;
+    ctx.beginPath();scr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    // Animated shimmering ripples along river
+    ctx.strokeStyle='rgba(224,242,254,0.55)';ctx.lineWidth=3.5;
+    ctx.setLineDash([14,22]);ctx.lineDashOffset=-t*32;
+    ctx.beginPath();scr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  // River 1: Main Wide Diagonal River (West -> Center Lagoon -> East)
+  const rMain=[[0.6,9.5],[4.5,8.2],[9.5,10.0],[14.5,11.6],[19.4,10.2]];
+  // River 2: North Winding Branch (North -> Center Lagoon -> North-East)
+  const rNorth=[[7.5,0.6],[8.8,4.8],[10.0,9.8],[13.8,6.2],[19.4,4.2]];
+  // River 3: South Lotus Creek (South-West -> Center Lagoon -> South)
+  const rSouth=[[0.6,15.8],[5.5,14.8],[9.8,10.4],[11.8,15.2],[13.5,19.4]];
+
+  drawRiverStrip(rMain, 64, '#38bdf8', '#fde68a');
+  drawRiverStrip(rNorth, 50, '#22d3ee', '#fef08a');
+  drawRiverStrip(rSouth, 48, '#0ea5e9', '#fde68a');
+
+  // Central River Junction Lagoon (sparkling pool where rivers meet!)
+  const lag=G(10,10,0);
+  ctx.save();ctx.translate(lag[0],lag[1]);ctx.scale(1,0.5);
+  ctx.fillStyle='#0284c7';ctx.beginPath();ctx.arc(0,0,126,0,7);ctx.fill();
+  ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(0,0,114,0,7);ctx.fill();
+  // Pulsing concentric water ripples
+  const rp=(t*1.6)%1;
+  ctx.strokeStyle='rgba(255,255,255,'+(0.6*(1-rp))+')';ctx.lineWidth=4;
+  ctx.beginPath();ctx.arc(0,0,30+rp*85,0,7);ctx.stroke();
+  ctx.restore();
+
+  // Floating lotus pads, pink lotus blossoms & swimming koi fish!
+  [[3.2,8.8],[16.2,10.8],[8.2,3.4],[16.2,5.0],[4.0,15.2],[12.5,17.2]].forEach(([lu,lv],idx)=>{
+    const p=G(lu,lv,1);
+    const bob=Math.sin(t*3+idx)*2;
+    ctx.fillStyle='#16a34a';ctx.beginPath();ctx.ellipse(p[0],p[1]+bob,11,5.5,0,0,7);ctx.fill();
+    ctx.fillStyle='#f472b6';ctx.beginPath();ctx.arc(p[0],p[1]-2+bob,4.5,0,7);ctx.fill();
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(p[0],p[1]-2+bob,1.8,0,7);ctx.fill();
+  });
+  for(let k=0;k<6;k++){
+    const ku=10+Math.cos(t*1.2+k*1.05)*2.1, kv=10+Math.sin(t*1.2+k*1.05)*2.1;
+    const kp=G(ku,kv,1);
+    ctx.fillStyle=k%2?'#fb923c':'#fef08a';
+    ctx.beginPath();ctx.ellipse(kp[0],kp[1],6.5,3,t+k,0,7);ctx.fill();
+  }
+
+  // --- 3. ARCHED WOODEN BRIDGES ACROSS THE RIVERS ---
+  function drawBridge(u,v,flip){
+    const p=G(u,v,0);
+    ctx.save();ctx.translate(p[0],p[1]);
+    if(flip)ctx.scale(-1,1);
+    // Arch deck
+    ctx.fillStyle='#b45309';ctx.strokeStyle='#78350f';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-42,8);ctx.quadraticCurveTo(0,-24,42,8);
+    ctx.lineTo(42,20);ctx.quadraticCurveTo(0,-10,-42,20);ctx.closePath();ctx.fill();ctx.stroke();
+    // Red railings & warm lanterns
+    ctx.strokeStyle='#dc2626';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-40,-2);ctx.quadraticCurveTo(0,-34,40,-2);ctx.stroke();
+    [-36,0,36].forEach(lx=>{
+      const ly=lx===0?-22:-4;
+      ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(lx,ly-6,4.5,0,7);ctx.fill();
+    });
+    ctx.restore();
+  }
+  drawBridge(5.0,8.5,false);
+  drawBridge(14.8,11.2,true);
+  drawBridge(13.2,6.4,false);
+  drawBridge(6.2,14.2,true);
+
+  // --- 4. GARDEN RESTAURANT MAIN KITCHEN + 5 RIVERSIDE DINING GAZEBOS ---
+  function drawPavilion(u,v,scale,isMain,foodEmoji){
+    const p=G(u,v,0);
+    ctx.save();ctx.translate(p[0],p[1]-bn*0.35);
+    const w=78*scale, h=50*scale;
+    // Wooden deck floor
+    ctx.fillStyle='#d97706';ctx.strokeStyle='#78350f';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.ellipse(0,6,w*0.62,h*0.36,0,0,7);ctx.fill();ctx.stroke();
+    // Pillars
+    ctx.fillStyle='#92400e';
+    [-w*0.38,w*0.38].forEach(px=>ctx.fillRect(px-3.5,-h*0.95,7,h));
+    // Dining table & yummy food!
+    ctx.fillStyle='#fef3c7';ctx.strokeStyle='#b45309';ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(0,-4,w*0.26,h*0.16,0,0,7);ctx.fill();ctx.stroke();
+    ctx.font=(isMain?'26':'20')+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(foodEmoji||'🍜',0,-11);
+    // Warm Thai-garden curved roof
+    ctx.fillStyle=isMain?'#dc2626':'#ea580c';ctx.strokeStyle='#7c2d12';ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(-w*0.66,-h*0.75);
+    ctx.quadraticCurveTo(0,-h*1.75,w*0.66,-h*0.75);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    // Gold roof trim
+    ctx.fillStyle='#fde047';
+    ctx.beginPath();ctx.arc(0,-h*1.32,isMain?8:5.5,0,7);ctx.fill();
+    // Hanging warm lanterns
+    [-w*0.48,w*0.48].forEach(lx=>{
+      ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(lx,-h*0.66,5,0,7);ctx.fill();
+    });
+    if(isMain){
+      // Restaurant glowing sign!
+      ctx.fillStyle='#450a0a';ctx.strokeStyle='#fde047';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.roundRect(-64,-h*1.85,128,24,10);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fef08a';ctx.font='900 13px system-ui,sans-serif';
+      ctx.fillText('🍲 สวนอาหารแม่น้ำ',0,-h*1.85+12);
+    }
+    ctx.restore();
+  }
+
+  // Main Grand Kitchen & Dining Hall (North-West bank)
+  drawPavilion(3.2,3.4,1.35,true,'🍲');
+  // 5 Waterside Dining Gazebos around the rivers!
+  drawPavilion(12.2,2.2,0.95,false,'🍤');
+  drawPavilion(17.2,7.4,0.95,false,'🍜');
+  drawPavilion(2.8,12.4,0.95,false,'🍧');
+  drawPavilion(16.8,16.2,1.0,false,'🍉');
+  drawPavilion(7.4,17.8,0.92,false,'🍡');
+
+  // Lush palm/garden trees around perimeter
+  [[1.2,6.2],[5.8,1.2],[15.2,1.4],[18.6,13.5],[1.4,18.2],[18.2,18.5],[9.5,18.6]].forEach(([tu,tv],i)=>{
+    const tp0=G(tu,tv,0);
+    ctx.font='30px sans-serif';ctx.textAlign='center';
+    ctx.fillText(i%2?'🌴':'🌳',tp0[0],tp0[1]-8);
+  });
+
+  // --- 5. SEVEN (7) CUTE ANIMALS DOING BACKFLIPS & B-BOY BREAKDANCING IN THE WATER! ---
+  const dancers=[
+    // 1. Pink Pig in Main River (West -> Center)
+    {name:'หมูชมพู',body:'#f472b6',belly:'#fbcfe8',ear:'#db2777',cap:'#fde047',type:'pig',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*0.95);return[2.0+k*7.2, 8.8+Math.sin(k*3.14)*0.8];}, ph:0.0},
+    // 2. White Bear in Center Lagoon
+    {name:'หมีขาว',body:'#f8fafc',belly:'#e2e8f0',ear:'#cbd5e1',cap:'#ef4444',type:'bear',
+     pos:(tt)=>{return[10.0+Math.cos(tt*1.3)*1.8, 10.0+Math.sin(tt*1.3)*1.8];}, ph:1.1},
+    // 3. Cheeky Monkey in North River
+    {name:'ลิงจ๋อ',body:'#b45309',belly:'#fde68a',ear:'#92400e',cap:'#38bdf8',type:'monkey',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*1.15+1);return[7.9+k*2.0, 1.8+k*6.8];}, ph:2.2},
+    // 4. Cute Green Dino in Main River (Center -> East)
+    {name:'ไดโนเสาร์',body:'#22c55e',belly:'#bbf7d0',ear:'#15803d',cap:'#a855f7',type:'dino',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*0.9+2);return[11.4+k*6.8, 10.6+Math.sin(k*3.14)*0.7];}, ph:3.3},
+    // 5. Hip-Hop Frog in South-West Creek
+    {name:'กบเขียว',body:'#4ade80',belly:'#dcfce7',ear:'#16a34a',cap:'#f97316',type:'frog',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*1.25+0.5);return[1.8+k*6.8, 15.3-k*4.2];}, ph:4.4},
+    // 6. B-Boy Penguin in North-East River
+    {name:'เพนกวิน',body:'#1e293b',belly:'#ffffff',ear:'#0f172a',cap:'#ec4899',type:'penguin',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*1.1+3.5);return[11.2+k*6.8, 8.6-k*3.8];}, ph:5.5},
+    // 7. Funky Orange Cat in South Creek
+    {name:'แมวส้ม',body:'#fb923c',belly:'#ffedd5',ear:'#ea580c',cap:'#22d3ee',type:'cat',
+     pos:(tt)=>{const k=0.5+0.5*Math.sin(tt*1.05+4.2);return[10.2+k*2.8, 11.4+k*6.8];}, ph:6.6}
+  ];
+
+  // Sort dancers by depth (u+v) so closer animals draw in front!
+  const evalDancers=dancers.map((d,idx)=>{
+    const [u,v]=d.pos(t*(boost?1.45:1));
+    return {d,idx,u,v,depth:u+v};
+  }).sort((a,b)=>a.depth-b.depth);
+
+  evalDancers.forEach(({d,idx,u,v})=>{
+    const p=G(u,v,0);
+    const localT=t*(boost?1.6:1)+d.ph;
+    // Cycle between 3 moves per animal: 0=Backflip (ตีลังกา), 1=B-Boy Headspin (เฮดสปิน), 2=Hip-Shake Breakdance!
+    const mv=boost?0:(Math.floor(localT/3.2)%3);
+
+    let jumpZ=0, rot=0, hipSway=0, legKick=Math.sin(localT*13)*0.65, armWave=Math.cos(localT*13)*0.8;
+    if(mv===0){
+      // Giant Water Backflip (ตีลังกาในน้ำ!)
+      const fp=(localT*0.95)%1;
+      jumpZ=Math.sin(fp*Math.PI)*(boost?82:62);
+      rot=fp*Math.PI*4; // 720-degree somersault!
+    }else if(mv===1){
+      // Upside-down B-Boy Headspin right on the water surface!
+      jumpZ=18+Math.abs(Math.sin(localT*10))*8;
+      rot=Math.PI+Math.sin(localT*8)*0.16;
+      legKick=0.85+Math.sin(localT*15)*0.45;
+    }else{
+      // Sassy Hip-Shake & Breakdance bounce!
+      jumpZ=Math.abs(Math.sin(localT*8))*22;
+      hipSway=Math.sin(localT*10)*9;
+      rot=Math.sin(localT*10)*0.22;
+    }
+
+    // Animated white water splash ring under each dancing animal!
+    ctx.save();
+    ctx.translate(p[0],p[1]);
+    const sr=20+Math.abs(Math.sin(localT*7))*12;
+    ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(0,2,sr,sr*0.44,0,0,7);ctx.stroke();
+    // Flying water splash droplets
+    for(let sd=0;sd<4;sd++){
+      const ang=localT*5+sd*1.57;
+      const dx=Math.cos(ang)*(sr*0.85), dy=-Math.abs(Math.sin(localT*9+sd))*14;
+      ctx.fillStyle='#e0f2fe';ctx.beginPath();ctx.arc(dx,dy,2.8,0,7);ctx.fill();
+    }
+    ctx.restore();
+
+    // Draw the chunky cute B-Boy Animal!
+    ctx.save();
+    ctx.translate(p[0]+hipSway, p[1]-26-jumpZ);
+    ctx.rotate(rot);
+
+    // Legs kicking in breakdance sneakers
+    [-1,1].forEach(side=>{
+      ctx.save();ctx.translate(side*9,14);ctx.rotate(side*legKick);
+      ctx.fillStyle=d.body;ctx.strokeStyle='#1e293b';ctx.lineWidth=2;
+      ctx.beginPath();ctx.roundRect(-5,-2,10,16,5);ctx.fill();ctx.stroke();
+      // Mini sneaker
+      ctx.fillStyle=d.cap;ctx.beginPath();ctx.roundRect(-6,10,12,7,3);ctx.fill();ctx.stroke();
+      ctx.restore();
+    });
+
+    // Chubby Body + Belly + Gold B-Boy Chain
+    ctx.fillStyle=d.body;ctx.strokeStyle='#1e293b';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.ellipse(0,4,17,16,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=d.belly;ctx.beginPath();ctx.ellipse(0,6,11,11,0,0,7);ctx.fill();
+    // Mini gold bling chain
+    ctx.strokeStyle='#facc15';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,-6,8,0.2*Math.PI,0.8*Math.PI);ctx.stroke();
+
+    // Arms waving/freezing
+    [-1,1].forEach(side=>{
+      ctx.save();ctx.translate(side*15,-2);ctx.rotate(side*armWave-side*0.6);
+      ctx.fillStyle=d.body;ctx.strokeStyle='#1e293b';ctx.lineWidth=2;
+      ctx.beginPath();ctx.roundRect(-4.5,-2,9,17,4.5);ctx.fill();ctx.stroke();
+      ctx.restore();
+    });
+
+    // Animal Head & Species Ears
+    ctx.save();ctx.translate(0,-17);
+    if(d.type==='cat'||d.type==='dino'){
+      // Pointy ears / dino crest
+      [-11,11].forEach(ex=>{
+        ctx.fillStyle=d.ear;ctx.strokeStyle='#1e293b';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(ex-5,-6);ctx.lineTo(ex,-19);ctx.lineTo(ex+5,-6);ctx.closePath();ctx.fill();ctx.stroke();
+      });
+    }else if(d.type==='frog'){
+      // Big cute frog eyes on top
+      [-9,9].forEach(ex=>{
+        ctx.fillStyle=d.body;ctx.strokeStyle='#1e293b';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(ex,-11,6.5,0,7);ctx.fill();ctx.stroke();
+      });
+    }else{
+      // Round cute ears (pig/bear/monkey/penguin)
+      [-12,12].forEach(ex=>{
+        ctx.fillStyle=d.ear;ctx.strokeStyle='#1e293b';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(ex,-10,6.5,0,7);ctx.fill();ctx.stroke();
+      });
+    }
+    // Head base
+    ctx.fillStyle=d.body;ctx.strokeStyle='#1e293b';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.ellipse(0,0,16,14,0,0,7);ctx.fill();ctx.stroke();
+    // Cool hip-hop shades!
+    ctx.fillStyle='#0f172a';ctx.strokeStyle='#fde047';ctx.lineWidth=1.5;
+    ctx.fillRect(-12,-5,10,6);ctx.strokeRect(-12,-5,10,6);
+    ctx.fillRect(2,-5,10,6);ctx.strokeRect(2,-5,10,6);
+    ctx.beginPath();ctx.moveTo(-2,-2);ctx.lineTo(2,-2);ctx.stroke();
+    // Cute snout / beak / smile
+    if(d.type==='pig'){
+      ctx.fillStyle='#fbcfe8';ctx.beginPath();ctx.ellipse(0,5,6.5,4.2,0,0,7);ctx.fill();
+      ctx.fillStyle='#9d174d';ctx.beginPath();ctx.arc(-2,5,1.3,0,7);ctx.arc(2,5,1.3,0,7);ctx.fill();
+    }else if(d.type==='penguin'){
+      ctx.fillStyle='#f97316';ctx.beginPath();ctx.moveTo(-4,3);ctx.lineTo(4,3);ctx.lineTo(0,9);ctx.closePath();ctx.fill();
+    }else{
+      ctx.strokeStyle='#0f172a';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(0,3,5,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+    }
+    // Backward B-Boy Cap!
+    ctx.fillStyle=d.cap;ctx.strokeStyle='#1e293b';ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.arc(0,-9,11,Math.PI,0);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(9,-9,9,3,0.15,0,7);ctx.fill();ctx.stroke();
+
+    ctx.restore(); // end head
+    ctx.restore(); // end dancer
+  });
+
+  // --- 6. WARM FAIRY STRING LIGHTS CRISS-CROSSING OVER THE RIVERS ---
+  [[3.2,3.4,12.2,2.2],[3.2,3.4,2.8,12.4],[12.2,2.2,17.2,7.4],[17.2,7.4,16.8,16.2],[2.8,12.4,7.4,17.8]].forEach(([u1,v1,u2,v2])=>{
+    const a=G(u1,v1,58), b=G(u2,v2,52);
+    ctx.strokeStyle='rgba(254,240,138,0.5)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2+20,b[0],b[1]);ctx.stroke();
+    for(let k=1;k<=5;k++){
+      const f=k/6;
+      const lx=a[0]+(b[0]-a[0])*f, ly=a[1]+(b[1]-a[1])*f+Math.sin(f*Math.PI)*10;
+      ctx.fillStyle=(Math.floor(t*4+k)%2)?'#fde047':'#f472b6';
+      ctx.beginPath();ctx.arc(lx,ly,3.4,0,7);ctx.fill();
+    }
+  });
+
+  ctx.restore();
 }
 
 function drawPinkBboyBear(o,t,alpha,blocked){
@@ -9931,7 +10701,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='hay'||it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -10618,6 +11388,7 @@ function updateGuests(dt){
       continue;
     }
     if(g.ani&&kidStep(g))continue;
+    if(g.spAct&&dcSpiderStep(g,dt))continue;
     g.cool-=dt;g.t+=dt*g.sp*(g.zoom>0?3:1);
     if(g.t>=1){g.px=g.tx;g.py=g.ty;
       if(!isWalk(g.px,g.py)){if(g.job||g.keep||g.ani){if(walk.length){const w=walk[(Math.random()*walk.length)|0];g.px=g.tx=w.x;g.py=g.ty=w.y;}g.t=0;continue;}guests.splice(i,1);continue;}
@@ -12490,7 +13261,8 @@ function tap(sx,sy){
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='p1zone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openP1Zone();return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='cookzone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openCookZone();return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='superzone'){czo.bn=1;snd(760,.12,'triangle',.14,1.5);openSuperZone();return;}
-    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='pink_bboy_bear'&&mode==='look'){tapPinkBboyBear(czo);return;}}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='pink_bboy_bear'&&mode==='look'){tapPinkBboyBear(czo);return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='river_bboy_restaurant'&&mode==='look'){tapRiverBboyRestaurant(czo);return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
@@ -12511,7 +13283,7 @@ function tap(sx,sy){
       }
       if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){
         const [gx,gy]=guestWorld(g);
-        if(Math.hypot(w0.x-gx,w0.y-(gy-22))<28){
+        if(Math.hypot(w0.x-gx,w0.y-(gy-22-(g.spZ||0)))<(ANI[g.ani].customId==='dc_spider'?38:28)){
           const SANTA_GIFTS=[["🧸", "Teddy Bear", "ตุ๊กตาหมี", "泰迪熊"], ["🚗", "Toy Car", "รถของเล่น", "玩具车"], ["🚀", "Rocket", "จรวด", "火箭"], ["🤖", "Robot", "หุ่นยนต์", "机器人"], ["🚂", "Train", "รถไฟ", "小火车"], ["🚲", "Bicycle", "จักรยาน", "自行车"], ["🛸", "Flying Saucer", "จานบิน", "飞碟"], ["🦖", "Dinosaur", "ไดโนเสาร์", "恐龙"], ["🦄", "Unicorn", "ยูนิคอร์น", "独角兽"], ["🎈", "Balloon", "ลูกโป่ง", "气球"], ["🪁", "Kite", "ว่าว", "风筝"], ["🧩", "Puzzle", "จิ๊กซอว์", "拼图"], ["🎨", "Paint Set", "ชุดระบายสี", "颜料盒"], ["🖍️", "Crayon", "สีเทียน", "蜡笔"], ["✏️", "Pencil", "ดินสอ", "铅笔"], ["📚", "Story Book", "หนังสือนิทาน", "故事书"], ["🎒", "Backpack", "กระเป๋านักเรียน", "书包"], ["🎸", "Guitar", "กีตาร์", "吉他"], ["🎹", "Piano", "เปียโน", "钢琴"], ["🥁", "Drum", "กลอง", "鼓"], ["🎺", "Trumpet", "ทรัมเป็ต", "小号"], ["🎻", "Violin", "ไวโอลิน", "小提琴"], ["⚽", "Soccer Ball", "ลูกฟุตบอล", "足球"], ["🏀", "Basketball", "ลูกบาสเกตบอล", "篮球"], ["🎾", "Tennis Ball", "ลูกเทนนิส", "网球"], ["⚾", "Baseball", "ลูกเบสบอล", "棒球"], ["🪀", "Yo-yo", "โยโย่", "溜溜球"], ["🛹", "Skateboard", "สเก็ตบอร์ด", "滑板"], ["🛷", "Sled", "เลื่อนหิมะ", "雪橇"], ["⛸️", "Ice Skates", "รองเท้าสเก็ต", "溜冰鞋"], ["👑", "Crown", "มงกุฎ", "皇冠"], ["🪄", "Magic Wand", "ไม้กายสิทธิ์", "魔法棒"], ["🎀", "Ribbon", "โบว์ผูกผม", "蝴蝶结"], ["🧢", "Cap", "หมวกแก๊ป", "鸭舌帽"], ["👒", "Sun Hat", "หมวกปีกกว้าง", "太阳帽"], ["🧣", "Scarf", "ผ้าพันคอ", "围巾"], ["🧤", "Gloves", "ถุงมือ", "手套"], ["🧦", "Socks", "ถุงเท้า", "袜子"], ["👟", "Sneakers", "รองเท้าผ้าใบ", "运动鞋"], ["🕶️", "Sunglasses", "แว่นกันแดด", "太阳镜"], ["⌚", "Watch", "นาฬิกาข้อมือ", "手表"], ["📷", "Camera", "กล้องถ่ายรูป", "照相机"], ["🔭", "Telescope", "กล้องดูดาว", "望远镜"], ["🔬", "Microscope", "กล้องจุลทรรศน์", "显微镜"], ["🧭", "Compass", "เข็มทิศ", "指南针"], ["🗺️", "Treasure Map", "แผนที่สมบัติ", "藏宝图"], ["💎", "Diamond", "เพชร", "钻石"], ["🏆", "Trophy", "ถ้วยรางวัล", "奖杯"], ["🏅", "Gold Medal", "เหรียญทอง", "金牌"], ["🍪", "Cookie", "คุกกี้", "曲奇"], ["🧁", "Cupcake", "คัพเค้ก", "纸杯蛋糕"], ["🎂", "Birthday Cake", "เค้กวันเกิด", "生日蛋糕"], ["🍩", "Donut", "โดนัท", "甜甜圈"], ["🍫", "Chocolate", "ช็อกโกแลต", "巧克力"], ["🍭", "Lollipop", "อมยิ้ม", "棒棒糖"], ["🍬", "Candy", "ลูกอม", "糖果"], ["🍦", "Ice Cream", "ไอศกรีม", "冰淇淋"], ["🍰", "Cake", "เค้ก", "蛋糕"], ["🥐", "Croissant", "ครัวซองต์", "牛角包"], ["🍎", "Apple", "แอปเปิล", "苹果"], ["🍓", "Strawberry", "สตรอว์เบอร์รี", "草莓"], ["🍌", "Banana", "กล้วย", "香蕉"], ["🍉", "Watermelon", "แตงโม", "西瓜"], ["🍇", "Grapes", "องุ่น", "葡萄"], ["🍊", "Orange", "ส้ม", "橙子"], ["🍍", "Pineapple", "สับปะรด", "菠萝"], ["🥭", "Mango", "มะม่วง", "芒果"], ["🍒", "Cherry", "เชอร์รี", "樱桃"], ["🐶", "Puppy", "ลูกสุนัข", "小狗"], ["🐱", "Kitten", "ลูกแมว", "小猫"], ["🐰", "Bunny", "กระต่ายน้อย", "小兔子"], ["🐼", "Panda", "แพนด้า", "熊猫"], ["🦁", "Lion", "สิงโต", "狮子"], ["🐘", "Elephant", "ช้าง", "大象"], ["🦒", "Giraffe", "ยีราฟ", "长颈鹿"], ["🐬", "Dolphin", "โลมา", "海豚"], ["🦈", "Shark", "ฉลาม", "鲨鱼"], ["🐊", "Crocodile", "จระเข้", "鳄鱼"], ["🐢", "Turtle", "เต่า", "乌龟"], ["🐧", "Penguin", "เพนกวิน", "企鹅"], ["🦋", "Butterfly", "ผีเสื้อ", "蝴蝶"], ["🐝", "Bee", "ผึ้งน้อย", "小蜜蜂"], ["🦉", "Owl", "นกฮูก", "猫头鹰"], ["🦜", "Parrot", "นกแก้ว", "鹦鹉"], ["🌸", "Flower", "ดอกไม้", "花朵"], ["🌻", "Sunflower", "ดอกทานตะวัน", "向日葵"], ["🌈", "Rainbow", "สายรุ้ง", "彩虹"], ["⭐", "Star", "ดวงดาว", "星星"], ["🌙", "Moon", "พระจันทร์", "月亮"], ["☀️", "Sun", "ดวงอาทิตย์", "太阳"], ["❄️", "Snowflake", "เกล็ดหิมะ", "雪花"], ["⛄", "Snowman", "ตุ๊กตาหิมะ", "雪人"], ["🎄", "Christmas Tree", "ต้นคริสต์มาส", "圣诞树"], ["🔔", "Jingle Bell", "กระดิ่ง", "铃铛"], ["🕯️", "Candle", "เทียนหอม", "蜡烛"], ["🎁", "Gift Box", "กล่องของขวัญ", "礼物盒"], ["🚁", "Helicopter", "เฮลิคอปเตอร์", "直升机"], ["🚒", "Fire Truck", "รถดับเพลิง", "消防车"], ["⛵", "Sailboat", "เรือใบ", "帆船"], ["🏖️", "Beach Ball", "ลูกบอลชายหาด", "沙滩球"]];
 let SANTA_BAG=[];
 const cid=ANI[g.ani].customId;
@@ -12531,6 +13303,10 @@ const cid=ANI[g.ani].customId;
             g.chatTxt=ln;g.chatT=4.0;snd(740,.12,'triangle',.12,1.35);
             toast('🍒 เชอรี่: '+ln);
             if(typeof stSpeakOne==='function'){stSpeakOne('มาอาบน้ำได้แล้วน้องบุ๊ค','th-TH',++ST_TOK,()=>{});}
+            return;
+          }
+          if(cid==='dc_spider'){
+            tapDcSpider(g,gx,gy);
             return;
           }
           const lines={
@@ -12739,7 +13515,9 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  river_bboy_restaurant:'Giant 20 by 20 Multi-River Garden Restaurant! Three sparkling rivers with seven cute animals doing backflips and b-boy breakdancing in the water!',
   pink_bboy_bear:'Giant 20 by 20 Cute Pink B-Boy Bear! Doing backflips, sassy hip shakes, headspins, and cheeky breakdance moves! Tap to switch dance moves!',
+  dc_spider:'Night-Spider! A DC-style comic spider hero! Tap to shoot glowing webs, climb around, and super-bounce far across the park!',
   cherry:'Cherry! A dancing lady in a red shirt, orange hat, and big earrings saying: Time for a bath, Nong Book!',
   santa:'Santa Claus! Tap Santa as he walks around to get a hundred surprise English gifts!',
   megawaterfall:'Giant Fish Waterfall! A huge sparkling waterfall with colorful fish swimming below!',
