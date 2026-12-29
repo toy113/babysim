@@ -2148,6 +2148,11 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['santa','🎅','ซานตาคลอส (Santa Claus)','圣诞老人','chars','santa','#e63946',"Ho ho ho! Tap me for a surprise gift!"],
   ['red_trio','🎒','เชอ · คิริน · นากาน (ชุดแดง)','红校服三人组','chars','red_trio','#e63946',"สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! Hi! We are Cher, Kirin, and Nakan!"],
   ['cherry','🍒','เชอรี่ (Cherry)','雪莉 (Cherry)','chars','cherry','#ef4444',"มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨"],
+  ['nongbook','🐯','น้องบุ๊ก (ชุดนอนเสือเหลือง)','小书书 (老虎睡衣)','chars','nongbook','#facc15',"สวัสดีค่ะ น้องบุ๊กใส่ชุดนอนเสือสีเหลือง! 🐯✨"],
+  ['portoy','😄','พ่อทอย (เสื้อฟ้า)','托伊爸爸 (蓝衬衫)','chars','portoy','#38bdf8',"สวัสดีครับ พ่อทอยเอง! 😄💙"],
+  ['mae_eve','💚','แม่อีฟ (เสื้อเขียว)','伊芙妈妈 (绿衬衫)','chars','mae_eve','#22c55e',"สวัสดีค่ะ แม่อีฟเองนะคะ! 💚✨"],
+  ['grandma_thip','👓','คุณยายทิพย์ (ใส่แว่น)','蒂普外婆 (眼镜)','chars','grandma_thip','#a855f7',"สวัสดีจ้ะ คุณยายทิพย์เองจ้า! 👓💖"],
+  ['flying_witch','🧹','แม่มดขี่ไม้กวาด (บินไปมา)','飞天女巫','chars','flying_witch','#6b21a8',"น้องบุ๊กอยู่ไหน! 🧹✨"],
   ['dc_spider','🕷️','ไนท์สไปเดอร์ (DC Web-Hero)','暗夜蜘蛛侠 (DC英雄)','chars','dc_spider','#1e3a8a',"THWIP! 🕸️ ปล่อยใย ปีนป่าย กระเด้งไปไกลๆ!"],
   ['hero_flash','⚡','ธันเดอร์โบลต์ (Speed Hero)','闪电侠风 (极速英雄)','chars','hero_flash','#dc2626',"ZAP! ⚡ วิ่งสายฟ้าความเร็วสูง!"],
   ['hero_bat','🦇','ไนท์แบท (Shadow Wing)','暗夜蝙蝠 (影翼英雄)','chars','hero_bat','#1e293b',"SWOOSH! 🦇 กางปีกร่อน วาร์ปควันดำ!"],
@@ -4158,7 +4163,330 @@ function drawSuperHero(c,cx,cy,cid,t,g){
   c.restore();
 }
 
+
+function drawFamilyMember(c,cx,cy,cid,t,g){
+  const ph=g.ph||0;
+  const walk=g.state==='walk'||g.state==='go';
+  const bob=walk?Math.abs(Math.sin(t*9+ph))*4.2:Math.sin(t*3+ph)*1.2;
+  const swing=walk?Math.sin(t*9+ph)*4.5:0;
+
+  c.save();c.translate(cx,cy-bob);
+  // Ground shadow
+  c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(0,bob,11,4.4,0,0,7);c.fill();
+
+  if(cid==='nongbook'){
+    // Cute Nong Book: Yellow pajama shirt with tiger face + White pajama pants!
+    // White pajama pants legs + tiny pink slippers
+    c.fillStyle='#ffffff';c.strokeStyle='#cbd5e1';c.lineWidth=1.2;
+    c.fillRect(-6,-12+swing*.35,5,10);c.strokeRect(-6,-12+swing*.35,5,10);
+    c.fillRect(1,-12-swing*.35,5,10);c.strokeRect(1,-12-swing*.35,5,10);
+    c.fillStyle='#f472b6';
+    c.beginPath();c.ellipse(-3.5,-1+swing*.35,4.2,2.4,0,0,7);c.fill();
+    c.beginPath();c.ellipse(3.5,-1-swing*.35,4.2,2.4,0,0,7);c.fill();
+
+    // Bright yellow pajama shirt!
+    c.fillStyle='#facc15';c.strokeStyle='#ca8a04';c.lineWidth=1.4;
+    c.beginPath();c.roundRect(-9,-28,18,17,4.5);c.fill();c.stroke();
+    // Yellow sleeves
+    c.fillStyle='#fde047';
+    c.fillRect(-13,-26+swing*.3,4.5,9);c.fillRect(8.5,-26-swing*.3,4.5,9);
+    // Cute hands
+    c.fillStyle='#ffe0bd';
+    c.beginPath();c.arc(-11,-16+swing*.3,2.5,0,7);c.arc(11,-16-swing*.3,2.5,0,7);c.fill();
+    // Cute ORANGE TIGER picture printed right on the shirt!
+    c.fillStyle='#f97316';
+    c.beginPath();c.arc(0,-19,5.2,0,7);c.fill();
+    c.beginPath();c.arc(-3.8,-23.2,2,0,7);c.arc(3.8,-23.2,2,0,7);c.fill();
+    // Tiny tiger stripes & nose
+    c.fillStyle='#1e293b';
+    c.fillRect(-0.8,-23.8,1.6,2.2);
+    c.beginPath();c.arc(-1.8,-19.5,0.9,0,7);c.arc(1.8,-19.5,0.9,0,7);c.fill();
+    c.beginPath();c.arc(0,-17.8,1.1,0,7);c.fill();
+
+    // Cute girl head with twin ponytails & bow!
+    c.fillStyle='#292524';
+    c.beginPath();c.arc(-9.5,-39,4.2,0,7);c.arc(9.5,-39,4.2,0,7);c.fill();
+    c.fillStyle='#f472b6';
+    c.beginPath();c.arc(-8,-42,2.2,0,7);c.arc(8,-42,2.2,0,7);c.fill();
+    c.fillStyle='#ffe0bd';
+    c.beginPath();c.arc(0,-37,9,0,7);c.fill();
+    // Bangs
+    c.fillStyle='#292524';
+    c.beginPath();c.arc(0,-39,9,Math.PI,0);c.closePath();c.fill();
+    // Sparkling eyes, rosy cheeks & big smile
+    c.fillStyle='#1e293b';
+    c.beginPath();c.arc(-3.2,-36.5,1.5,0,7);c.arc(3.2,-36.5,1.5,0,7);c.fill();
+    c.fillStyle='rgba(251,113,133,0.55)';
+    c.beginPath();c.ellipse(-5.5,-33.5,2.2,1.3,0,0,7);c.ellipse(5.5,-33.5,2.2,1.3,0,0,7);c.fill();
+    c.strokeStyle='#be123c';c.lineWidth=1.4;
+    c.beginPath();c.arc(0,-34,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
+
+    // Name badge
+    const lbl='น้องบุ๊ก';
+    c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(202,138,4,0.92)';c.beginPath();c.roundRect(-bw/2,-62,bw,14,6);c.fill();
+    c.fillStyle='#fff';c.fillText(lbl,0,-55);
+
+  }else if(cid==='portoy'){
+    // Daddy Toy: Cheerful bald head + Bright sky-blue shirt!
+    // Dark trousers & shoes
+    c.fillStyle='#1e293b';
+    c.fillRect(-6,-14+swing*.35,5,12);c.fillRect(1,-14-swing*.35,5,12);
+    c.fillStyle='#0f172a';
+    c.beginPath();c.ellipse(-3.5,-1+swing*.35,4.8,2.5,0,0,7);c.fill();
+    c.beginPath();c.ellipse(3.5,-1-swing*.35,4.8,2.5,0,0,7);c.fill();
+
+    // Bright sky-blue shirt!
+    c.fillStyle='#38bdf8';c.strokeStyle='#0369a1';c.lineWidth=1.4;
+    c.beginPath();c.roundRect(-10,-33,20,20,4.5);c.fill();c.stroke();
+    // Blue sleeves & warm hands
+    c.fillStyle='#0ea5e9';
+    c.fillRect(-14.5,-31+swing*.3,5,11);c.fillRect(9.5,-31-swing*.3,5,11);
+    c.fillStyle='#f6c9a0';
+    c.beginPath();c.arc(-12,-19+swing*.3,2.8,0,7);c.arc(12,-19-swing*.3,2.8,0,7);c.fill();
+
+    // Friendly BALD head with cute shiny highlight!
+    c.fillStyle='#f6c9a0';c.strokeStyle='#d4a373';c.lineWidth=1.2;
+    c.beginPath();c.ellipse(0,-44,9.8,10.8,0,0,7);c.fill();c.stroke();
+    // Shiny bald dome gleam!
+    c.fillStyle='rgba(255,255,255,0.65)';
+    c.beginPath();c.ellipse(-3,-50.5,3.8,2,-0.35,0,7);c.fill();
+    // Cute ears
+    c.fillStyle='#f6c9a0';
+    c.beginPath();c.arc(-9.8,-44,2.5,0,7);c.arc(9.8,-44,2.5,0,7);c.fill();
+    // Warm smiling eyes & happy grin
+    c.fillStyle='#1e293b';
+    c.beginPath();c.arc(-3.5,-43.5,1.5,0,7);c.arc(3.5,-43.5,1.5,0,7);c.fill();
+    c.strokeStyle='#9a3412';c.lineWidth=1.5;
+    c.beginPath();c.arc(0,-40,3.5,0.12*Math.PI,0.88*Math.PI);c.stroke();
+
+    // Name badge
+    const lbl='พ่อทอย';
+    c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(2,132,199,0.92)';c.beginPath();c.roundRect(-bw/2,-70,bw,14,6);c.fill();
+    c.fillStyle='#fff';c.fillText(lbl,0,-63);
+
+  }else if(cid==='mae_eve'){
+    // Mommy Eve: Long hair + Bright fresh green shirt!
+    // Long flowing dark-brown hair behind shoulders
+    c.fillStyle='#3b2f2f';
+    c.beginPath();c.roundRect(-11.5,-48,23,24,7);c.fill();
+    // Dark pants & cute shoes
+    c.fillStyle='#334155';
+    c.fillRect(-5.5,-13+swing*.35,4.5,11);c.fillRect(1,-13-swing*.35,4.5,11);
+    c.fillStyle='#16a34a';
+    c.beginPath();c.ellipse(-3.2,-1+swing*.35,4.2,2.3,0,0,7);c.fill();
+    c.beginPath();c.ellipse(3.2,-1-swing*.35,4.2,2.3,0,0,7);c.fill();
+
+    // Fresh bright GREEN shirt!
+    c.fillStyle='#22c55e';c.strokeStyle='#15803d';c.lineWidth=1.4;
+    c.beginPath();c.roundRect(-9,-31,18,19,4.5);c.fill();c.stroke();
+    // White collar detail
+    c.fillStyle='#ffffff';
+    c.beginPath();c.moveTo(-4,-31);c.lineTo(0,-27);c.lineTo(4,-31);c.closePath();c.fill();
+    // Green sleeves & hands
+    c.fillStyle='#16a34a';
+    c.fillRect(-13,-29+swing*.3,4.5,10);c.fillRect(8.5,-29-swing*.3,4.5,10);
+    c.fillStyle='#ffe4c4';
+    c.beginPath();c.arc(-11,-18+swing*.3,2.5,0,7);c.arc(11,-18-swing*.3,2.5,0,7);c.fill();
+
+    // Smiling head & hair bangs
+    c.fillStyle='#ffe4c4';
+    c.beginPath();c.arc(0,-42,9.2,0,7);c.fill();
+    c.fillStyle='#3b2f2f';
+    c.beginPath();c.arc(0,-44,9.5,Math.PI,0);c.closePath();c.fill();
+    // Cute green hairclip
+    c.fillStyle='#4ade80';c.fillRect(4,-49,4.5,2.2);
+    // Warm eyes, rosy cheeks & smile
+    c.fillStyle='#1e293b';
+    c.beginPath();c.arc(-3.2,-41.5,1.4,0,7);c.arc(3.2,-41.5,1.4,0,7);c.fill();
+    c.fillStyle='rgba(251,113,133,0.45)';
+    c.beginPath();c.ellipse(-5.5,-39,2,1.2,0,0,7);c.ellipse(5.5,-39,2,1.2,0,0,7);c.fill();
+    c.strokeStyle='#be123c';c.lineWidth=1.4;
+    c.beginPath();c.arc(0,-39,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
+
+    // Name badge
+    const lbl='แม่อีฟ';
+    c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(22,163,74,0.92)';c.beginPath();c.roundRect(-bw/2,-66,bw,14,6);c.fill();
+    c.fillStyle='#fff';c.fillText(lbl,0,-59);
+
+  }else if(cid==='grandma_thip'){
+    // Grandma Thip: Silver hair bun + Round glasses + Warm pastel floral blouse!
+    // Skirt/pants & shoes
+    c.fillStyle='#475569';
+    c.fillRect(-5.5,-13+swing*.35,4.5,11);c.fillRect(1,-13-swing*.35,4.5,11);
+    c.fillStyle='#6b21a8';
+    c.beginPath();c.ellipse(-3.2,-1+swing*.35,4.2,2.3,0,0,7);c.fill();
+    c.beginPath();c.ellipse(3.2,-1-swing*.35,4.2,2.3,0,0,7);c.fill();
+
+    // Cozy pastel lavender blouse with tiny gold floral dots
+    c.fillStyle='#c084fc';c.strokeStyle='#7e22ce';c.lineWidth=1.4;
+    c.beginPath();c.roundRect(-9.5,-31,19,19,5);c.fill();c.stroke();
+    c.fillStyle='#fef08a';
+    c.beginPath();c.arc(-4,-24,1.3,0,7);c.arc(3,-22,1.3,0,7);c.arc(-1,-17,1.3,0,7);c.fill();
+    // Sleeves & hands
+    c.fillStyle='#a855f7';
+    c.fillRect(-13.5,-29+swing*.3,4.5,10);c.fillRect(9,-29-swing*.3,4.5,10);
+    c.fillStyle='#f8d5b8';
+    c.beginPath();c.arc(-11,-18+swing*.3,2.5,0,7);c.arc(11,-18-swing*.3,2.5,0,7);c.fill();
+
+    // Silver hair bun on top!
+    c.fillStyle='#cbd5e1';c.strokeStyle='#64748b';c.lineWidth=1.2;
+    c.beginPath();c.arc(0,-52.5,5.2,0,7);c.fill();c.stroke();
+    // Grandma head
+    c.fillStyle='#f8d5b8';
+    c.beginPath();c.arc(0,-42,9.2,0,7);c.fill();
+    // Soft silver-gray hair
+    c.fillStyle='#e2e8f0';
+    c.beginPath();c.arc(0,-44,9.5,Math.PI,0);c.closePath();c.fill();
+    // Signature round glasses!
+    c.strokeStyle='#4c1d95';c.lineWidth=1.5;
+    c.fillStyle='rgba(255,255,255,0.45)';
+    c.beginPath();c.arc(-3.8,-41.5,3.2,0,7);c.fill();c.stroke();
+    c.beginPath();c.arc(3.8,-41.5,3.2,0,7);c.fill();c.stroke();
+    c.beginPath();c.moveTo(-0.6,-41.5);c.lineTo(0.6,-41.5);c.stroke();
+    // Twinkling eyes inside glasses & gentle smile
+    c.fillStyle='#1e293b';
+    c.beginPath();c.arc(-3.8,-41.5,1.2,0,7);c.arc(3.8,-41.5,1.2,0,7);c.fill();
+    c.strokeStyle='#be123c';c.lineWidth=1.4;
+    c.beginPath();c.arc(0,-37.5,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
+
+    // Name badge
+    const lbl='คุณยายทิพย์';
+    c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(126,34,206,0.92)';c.beginPath();c.roundRect(-bw/2,-70,bw,14,6);c.fill();
+    c.fillStyle='#fff';c.fillText(lbl,0,-63);
+  }
+  c.restore();
+}
+
+
+function drawFlyingWitch(c,cx,cy,t,g){
+  const ph=g.ph||0;
+  if(g.wtBoost>0)g.wtBoost=Math.max(0,g.wtBoost-0.016);
+  const boost=g.wtBoost>0?1:0;
+
+  // Continuous swooping aerial flight above the park!
+  const flyZ=54 + Math.sin(t*2.6+ph)*14 + (boost?26:0);
+  g.wtZ=flyZ;
+  const dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];
+  if(Math.abs(dx)>0.5)g.face=dx>0?1:-1;
+  const face=(g.face||1)>=0?1:-1;
+  const tilt=Math.sin(t*3.5+ph)*0.12;
+
+  // Ground shadow below flying broomstick
+  c.save();
+  const shK=Math.max(0.38,1-flyZ/190);
+  c.fillStyle='rgba(0,0,0,.2)';
+  c.beginPath();c.ellipse(cx,cy+2,16*shK,6*shK,0,0,7);c.fill();
+  c.restore();
+
+  // Magical purple/green stardust trail behind the broom!
+  c.save();
+  for(let k=0;k<4;k++){
+    const tx=cx-face*(20+k*9+Math.sin(t*12+k)*3);
+    const ty=cy-flyZ+Math.cos(t*9+k)*4;
+    c.fillStyle=k%2?'#c084fc':'#4ade80';
+    c.globalAlpha=0.85-k*0.18;
+    c.beginPath();c.arc(tx,ty,3.8-k*0.6,0,7);c.fill();
+  }
+  c.restore();
+
+  // Witch + Broomstick transform
+  c.save();
+  c.translate(cx,cy-flyZ);
+  c.scale(face,1);
+  c.rotate(tilt);
+
+  // Wooden Broomstick Handle
+  c.strokeStyle='#78350f';c.lineWidth=4.2;c.lineCap='round';
+  c.beginPath();c.moveTo(-26,4);c.lineTo(26,-4);c.stroke();
+  // Straw Broom Bristles!
+  c.fillStyle='#facc15';c.strokeStyle='#a16207';c.lineWidth=1.5;
+  c.beginPath();
+  c.moveTo(-18,3);c.lineTo(-34,-5);c.lineTo(-38,5);c.lineTo(-32,12);c.lineTo(-18,7);
+  c.closePath();c.fill();c.stroke();
+  // Red tie band on broom
+  c.strokeStyle='#ef4444';c.lineWidth=2.4;
+  c.beginPath();c.moveTo(-18,1);c.lineTo(-18,8);c.stroke();
+
+  // Flowing dark purple cape!
+  const capeWv=Math.sin(t*11+ph)*4.5;
+  c.fillStyle='#4c1d95';c.strokeStyle='#1e1b4b';c.lineWidth=1.4;
+  c.beginPath();
+  c.moveTo(-4,-16);
+  c.quadraticCurveTo(-20,-10+capeWv,-26,-2+capeWv);
+  c.lineTo(-14,6+capeWv*0.5);
+  c.lineTo(2,-6);
+  c.closePath();c.fill();c.stroke();
+
+  // Witch dress & boots
+  c.fillStyle='#6b21a8';c.strokeStyle='#1e1b4b';c.lineWidth=1.4;
+  c.beginPath();c.moveTo(-8,-16);c.lineTo(8,-16);c.lineTo(10,0);c.lineTo(-10,0);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#0f172a';
+  c.beginPath();c.ellipse(5,3,5,2.5,0.2,0,7);c.fill();
+
+  // Green comical mischievous face!
+  c.fillStyle='#84cc16';c.strokeStyle='#365314';c.lineWidth=1.5;
+  c.beginPath();c.arc(2,-25,9.5,0,7);c.fill();c.stroke();
+  // Silly pointy nose
+  c.beginPath();c.moveTo(9,-26);c.lineTo(15,-23);c.lineTo(9,-21);c.closePath();c.fill();c.stroke();
+  // Mischievous glowing eyes & grin
+  c.fillStyle='#1e1b4b';
+  c.beginPath();c.arc(4,-27,1.5,0,7);c.arc(8,-27,1.3,0,7);c.fill();
+  c.strokeStyle='#1e1b4b';c.lineWidth=1.6;
+  c.beginPath();c.moveTo(-1,-21);c.quadraticCurveTo(4,-17,9,-21);c.stroke();
+  // Dark wavy witch hair
+  c.fillStyle='#1e1b4b';
+  c.beginPath();c.moveTo(-7,-29);c.quadraticCurveTo(-13,-22,-11,-14);c.lineTo(-4,-18);c.closePath();c.fill();
+
+  // Tall Pointy Purple Witch Hat + Gold Buckle Band!
+  c.fillStyle='#581c87';c.strokeStyle='#1e1b4b';c.lineWidth=1.6;
+  c.beginPath();c.ellipse(1,-33,15,4.2,0,0,7);c.fill();c.stroke();
+  c.beginPath();c.moveTo(-8,-33);c.lineTo(-4,-56);c.lineTo(10,-33);c.closePath();c.fill();c.stroke();
+  // Gold band
+  c.fillStyle='#facc15';c.fillRect(-7,-36,16,3.2);
+
+  // Arms holding broomstick!
+  c.strokeStyle='#6b21a8';c.lineWidth=3.6;c.lineCap='round';
+  c.beginPath();c.moveTo(3,-13);c.lineTo(14,-4);c.stroke();
+  c.fillStyle='#84cc16';c.beginPath();c.arc(14,-4,2.4,0,7);c.fill();
+
+  c.restore();
+
+  // Periodic automatic speech bubble: "น้องบุ๊กอยู่ไหน!"
+  const showAuto=(Math.sin(t*1.1+ph)>0.35);
+  if(showAuto&&!(g.chatT>0&&g.chatTxt)){
+    c.save();
+    const txt='น้องบุ๊กอยู่ไหน!';
+    const by=cy-flyZ-66;
+    c.font='bold 10.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(txt).width+14;
+    c.fillStyle='rgba(255,255,255,0.94)';c.strokeStyle='#7e22ce';c.lineWidth=2;
+    c.beginPath();c.roundRect(cx-bw/2,by-10,bw,20,9);c.fill();c.stroke();
+    c.fillStyle='#581c87';c.fillText(txt,cx,by);
+    c.restore();
+  }else{
+    c.save();
+    const lbl='แม่มดขี่ไม้กวาด';
+    const by=cy-flyZ-62;
+    c.font='bold 9px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    const bw=c.measureText(lbl).width+10;
+    c.fillStyle='rgba(88,28,135,0.88)';
+    c.beginPath();c.roundRect(cx-bw/2,by-7,bw,14,6);c.fill();
+    c.fillStyle='#fde047';c.fillText(lbl,cx,by);
+    c.restore();
+  }
+}
+
 function drawCustomChar(c,cx,cy,cid,t,g){
+  if(cid==='flying_witch'){drawFlyingWitch(c,cx,cy,t,g);return;}
+  if(cid==='nongbook'||cid==='portoy'||cid==='mae_eve'||cid==='grandma_thip'){drawFamilyMember(c,cx,cy,cid,t,g);return;}
   if(HERO_META[cid]){drawSuperHero(c,cx,cy,cid,t,g);return;}
   if(cid==='dc_spider'){drawDcSpider(c,cx,cy,t,g);return;}
   if(cid==='cherry'){
@@ -10626,7 +10954,7 @@ function drawGuest(g,t){
   const x=g.px+(g.tx-g.px)*g.t,y=g.py+(g.ty-g.py)*g.t;
   const _p=tp(x+.5,y+.5),cx=_p[0]+g.ox,cy=_p[1]+g.oy-(g.lift>0?Math.sin(Math.PI*Math.min(1,(2.4-g.lift)/2.4))*95:0);
   if(g.ani&&ANI[g.ani]&&ANI[g.ani].wordChar){drawWordChar(ctx,cx,cy,ANI[g.ani].wordChar,t,g);if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-72,g.chatTxt);}else if(g.sayOn>0){g.sayOn-=gdt;bubble(cx,cy-72,ANI[g.ani].say);}return;}
-  if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){drawCustomChar(ctx,cx,cy,ANI[g.ani].customId,t,g);if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-68,g.chatTxt);}else if(g.sayOn>0){g.sayOn-=gdt;bubble(cx,cy-68,ANI[g.ani].say);}return;}
+  if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){drawCustomChar(ctx,cx,cy,ANI[g.ani].customId,t,g);const _byOff=(ANI[g.ani].customId==='flying_witch'?(g.wtZ||54)+72:68);if(g.chatT>0&&g.chatTxt){g.chatT-=gdt;bubble(cx,cy-_byOff,g.chatTxt);}else if(g.sayOn>0){g.sayOn-=gdt;bubble(cx,cy-68,ANI[g.ani].say);}return;}
   if(g.ani){const A=ANI[g.ani],S=A.sz,dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];if(Math.abs(dx)>1)g.face=dx>0?1:-1;const f=((g.face||1)>0)!==nativeRight(A.e)?-1:1,b=Math.abs(Math.sin(t*8*Math.min(1.4,g.sp*1.6)+g.ph))*S*.07,wob=Math.sin(t*8+g.ph)*.06;
     ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(cx,cy,S*.32,S*.11,0,0,7);ctx.fill();
     const wk=g.state==='walk',bb=wk?b:g.state==='eat'?Math.abs(Math.sin(t*7+g.ph))*2:0;
@@ -14486,7 +14814,7 @@ function tap(sx,sy){
       }
       if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){
         const [gx,gy]=guestWorld(g);
-        const _isSh=(typeof HERO_META!=='undefined'&&HERO_META[ANI[g.ani].customId])||ANI[g.ani].customId==='dc_spider';if(Math.hypot(w0.x-gx,w0.y-(gy-22-(g.spZ||0)-(g.shZ||0)))<(_isSh?40:28)){
+        const _isWitch=ANI[g.ani].customId==='flying_witch';const _isSh=(typeof HERO_META!=='undefined'&&HERO_META[ANI[g.ani].customId])||ANI[g.ani].customId==='dc_spider'||_isWitch;if(Math.hypot(w0.x-gx,w0.y-(gy-22-(g.spZ||0)-(g.shZ||0)-(_isWitch?(g.wtZ||58):0)))<(_isSh?44:28)){
           const SANTA_GIFTS=[["🧸", "Teddy Bear", "ตุ๊กตาหมี", "泰迪熊"], ["🚗", "Toy Car", "รถของเล่น", "玩具车"], ["🚀", "Rocket", "จรวด", "火箭"], ["🤖", "Robot", "หุ่นยนต์", "机器人"], ["🚂", "Train", "รถไฟ", "小火车"], ["🚲", "Bicycle", "จักรยาน", "自行车"], ["🛸", "Flying Saucer", "จานบิน", "飞碟"], ["🦖", "Dinosaur", "ไดโนเสาร์", "恐龙"], ["🦄", "Unicorn", "ยูนิคอร์น", "独角兽"], ["🎈", "Balloon", "ลูกโป่ง", "气球"], ["🪁", "Kite", "ว่าว", "风筝"], ["🧩", "Puzzle", "จิ๊กซอว์", "拼图"], ["🎨", "Paint Set", "ชุดระบายสี", "颜料盒"], ["🖍️", "Crayon", "สีเทียน", "蜡笔"], ["✏️", "Pencil", "ดินสอ", "铅笔"], ["📚", "Story Book", "หนังสือนิทาน", "故事书"], ["🎒", "Backpack", "กระเป๋านักเรียน", "书包"], ["🎸", "Guitar", "กีตาร์", "吉他"], ["🎹", "Piano", "เปียโน", "钢琴"], ["🥁", "Drum", "กลอง", "鼓"], ["🎺", "Trumpet", "ทรัมเป็ต", "小号"], ["🎻", "Violin", "ไวโอลิน", "小提琴"], ["⚽", "Soccer Ball", "ลูกฟุตบอล", "足球"], ["🏀", "Basketball", "ลูกบาสเกตบอล", "篮球"], ["🎾", "Tennis Ball", "ลูกเทนนิส", "网球"], ["⚾", "Baseball", "ลูกเบสบอล", "棒球"], ["🪀", "Yo-yo", "โยโย่", "溜溜球"], ["🛹", "Skateboard", "สเก็ตบอร์ด", "滑板"], ["🛷", "Sled", "เลื่อนหิมะ", "雪橇"], ["⛸️", "Ice Skates", "รองเท้าสเก็ต", "溜冰鞋"], ["👑", "Crown", "มงกุฎ", "皇冠"], ["🪄", "Magic Wand", "ไม้กายสิทธิ์", "魔法棒"], ["🎀", "Ribbon", "โบว์ผูกผม", "蝴蝶结"], ["🧢", "Cap", "หมวกแก๊ป", "鸭舌帽"], ["👒", "Sun Hat", "หมวกปีกกว้าง", "太阳帽"], ["🧣", "Scarf", "ผ้าพันคอ", "围巾"], ["🧤", "Gloves", "ถุงมือ", "手套"], ["🧦", "Socks", "ถุงเท้า", "袜子"], ["👟", "Sneakers", "รองเท้าผ้าใบ", "运动鞋"], ["🕶️", "Sunglasses", "แว่นกันแดด", "太阳镜"], ["⌚", "Watch", "นาฬิกาข้อมือ", "手表"], ["📷", "Camera", "กล้องถ่ายรูป", "照相机"], ["🔭", "Telescope", "กล้องดูดาว", "望远镜"], ["🔬", "Microscope", "กล้องจุลทรรศน์", "显微镜"], ["🧭", "Compass", "เข็มทิศ", "指南针"], ["🗺️", "Treasure Map", "แผนที่สมบัติ", "藏宝图"], ["💎", "Diamond", "เพชร", "钻石"], ["🏆", "Trophy", "ถ้วยรางวัล", "奖杯"], ["🏅", "Gold Medal", "เหรียญทอง", "金牌"], ["🍪", "Cookie", "คุกกี้", "曲奇"], ["🧁", "Cupcake", "คัพเค้ก", "纸杯蛋糕"], ["🎂", "Birthday Cake", "เค้กวันเกิด", "生日蛋糕"], ["🍩", "Donut", "โดนัท", "甜甜圈"], ["🍫", "Chocolate", "ช็อกโกแลต", "巧克力"], ["🍭", "Lollipop", "อมยิ้ม", "棒棒糖"], ["🍬", "Candy", "ลูกอม", "糖果"], ["🍦", "Ice Cream", "ไอศกรีม", "冰淇淋"], ["🍰", "Cake", "เค้ก", "蛋糕"], ["🥐", "Croissant", "ครัวซองต์", "牛角包"], ["🍎", "Apple", "แอปเปิล", "苹果"], ["🍓", "Strawberry", "สตรอว์เบอร์รี", "草莓"], ["🍌", "Banana", "กล้วย", "香蕉"], ["🍉", "Watermelon", "แตงโม", "西瓜"], ["🍇", "Grapes", "องุ่น", "葡萄"], ["🍊", "Orange", "ส้ม", "橙子"], ["🍍", "Pineapple", "สับปะรด", "菠萝"], ["🥭", "Mango", "มะม่วง", "芒果"], ["🍒", "Cherry", "เชอร์รี", "樱桃"], ["🐶", "Puppy", "ลูกสุนัข", "小狗"], ["🐱", "Kitten", "ลูกแมว", "小猫"], ["🐰", "Bunny", "กระต่ายน้อย", "小兔子"], ["🐼", "Panda", "แพนด้า", "熊猫"], ["🦁", "Lion", "สิงโต", "狮子"], ["🐘", "Elephant", "ช้าง", "大象"], ["🦒", "Giraffe", "ยีราฟ", "长颈鹿"], ["🐬", "Dolphin", "โลมา", "海豚"], ["🦈", "Shark", "ฉลาม", "鲨鱼"], ["🐊", "Crocodile", "จระเข้", "鳄鱼"], ["🐢", "Turtle", "เต่า", "乌龟"], ["🐧", "Penguin", "เพนกวิน", "企鹅"], ["🦋", "Butterfly", "ผีเสื้อ", "蝴蝶"], ["🐝", "Bee", "ผึ้งน้อย", "小蜜蜂"], ["🦉", "Owl", "นกฮูก", "猫头鹰"], ["🦜", "Parrot", "นกแก้ว", "鹦鹉"], ["🌸", "Flower", "ดอกไม้", "花朵"], ["🌻", "Sunflower", "ดอกทานตะวัน", "向日葵"], ["🌈", "Rainbow", "สายรุ้ง", "彩虹"], ["⭐", "Star", "ดวงดาว", "星星"], ["🌙", "Moon", "พระจันทร์", "月亮"], ["☀️", "Sun", "ดวงอาทิตย์", "太阳"], ["❄️", "Snowflake", "เกล็ดหิมะ", "雪花"], ["⛄", "Snowman", "ตุ๊กตาหิมะ", "雪人"], ["🎄", "Christmas Tree", "ต้นคริสต์มาส", "圣诞树"], ["🔔", "Jingle Bell", "กระดิ่ง", "铃铛"], ["🕯️", "Candle", "เทียนหอม", "蜡烛"], ["🎁", "Gift Box", "กล่องของขวัญ", "礼物盒"], ["🚁", "Helicopter", "เฮลิคอปเตอร์", "直升机"], ["🚒", "Fire Truck", "รถดับเพลิง", "消防车"], ["⛵", "Sailboat", "เรือใบ", "帆船"], ["🏖️", "Beach Ball", "ลูกบอลชายหาด", "沙滩球"]];
 let SANTA_BAG=[];
 const cid=ANI[g.ani].customId;
@@ -14516,7 +14844,20 @@ const cid=ANI[g.ani].customId;
             tapSuperHero(g,cid,gx,gy);
             return;
           }
+          if(cid==='flying_witch'){
+            const ln='น้องบุ๊กอยู่ไหน! 🧹✨';
+            g.chatTxt=ln;g.chatT=4.0;g.wtBoost=3.5;
+            if(soundOn){snd(620,.09,'sawtooth',.09,1.35);setTimeout(()=>snd(520,.11,'sawtooth',.09,0.75),90);setTimeout(()=>snd(740,.14,'triangle',.11,1.25),190);}
+            toast('🧹 แม่มดขี่ไม้กวาด: '+ln,3200);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne('น้องบุ๊กอยู่ไหน','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:'✨',x:gx,y:gy-(g.wtZ||58)-38,vx:(Math.random()-.5)*40,vy:-45,g:15,life:1.1,max:1.1,s:18,rot:0,vr:2});}catch(e){}
+            return;
+          }
           const lines={
+            nongbook:["สวัสดีค่ะ น้องบุ๊กใส่ชุดนอนเสือสีเหลืองค่ะ! 🐯✨","ชุดนอนลายเสือสีเหลืองกับกางเกงขาวน่ารักไหมคะ? 💛","พ่อทอย แม่อีฟ คุณยายทิพย์ ไปเล่นกัน! 🎡","Hi! I am Nong Book in my tiger pajamas! 🐯"],
+            portoy:["สวัสดีครับ พ่อทอยเอง! 😄💙","น้องบุ๊กครับ มาเล่นด้วยกันนะ! 🎢","Hi! I am Daddy Toy in my blue shirt! 👕"],
+            mae_eve:["สวัสดีค่ะ แม่อีฟเองนะคะ! 💚✨","น้องบุ๊ก อย่าลืมกินข้าวและแปรงฟันนะลูก! 🍚🪥","Hi! I am Mommy Eve in my green shirt! 💚"],
+            grandma_thip:["สวัสดีจ้ะ คุณยายทิพย์เองจ้า! 👓💖","น้องบุ๊กหลานรัก มาให้ยายกอดหน่อยจ้า! 🤗","Hi! I am Grandma Thip with my glasses! 👓"],
             nongnat:["สวัสดีค่ะ น้องนัทเอง! 🎀","I like my pink hat and dress! 🌸","ไปเล่นที่อนุบาลดวงใจกันเถอะ! 🏫","Let's play together! 💖"],
             red_trio:["สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! 🎒❤️","Hi! We are Cher, Kirin, and Nakan in red uniforms! ❤️","เดินเที่ยวสวนสนุกด้วยกันสามคนสนุกจัง! 🎢","Cher, Kirin, and Nakan are best friends! ✨"],
             akin:["สวัสดีครับ อคินเอง! ⚽","I am Akin! Let's run and play! 🚀","ไปขึ้นสไลเดอร์กันไหม! 🛝","High five, my friend! 🙌"],
@@ -14738,6 +15079,11 @@ const ITEM_DESC_EN={
   hero_aqua:'Aqua-Tide! An ocean trident hero! Tap to surf a giant wave, launch on a water geyser, or dolphin-flip splash bounce!',
   hero_star:'Star-Gold! A cosmic flying heroine! Tap for shooting-star spiral flights, rainbow beam hovers, or anti-gravity twirls!',
   dc_spider:'Night-Spider! A DC-style comic spider hero! Tap to shoot glowing webs, climb around, and super-bounce far across the park!',
+  nongbook:'Nong Book! Wearing cute yellow tiger pajamas and cozy white pajama pants!',
+  portoy:'Daddy Toy! Cheerful bald dad wearing a bright sky-blue shirt!',
+  mae_eve:'Mommy Eve! Lovely smiling mom wearing a fresh green shirt!',
+  flying_witch:'Mischievous Flying Witch! Riding her broomstick all around the sky asking: Where is Nong Book?!',
+  grandma_thip:'Grandma Thip! Kind smiling grandma wearing round glasses!',
   cherry:'Cherry! A dancing lady in a red shirt, orange hat, and big earrings saying: Time for a bath, Nong Book!',
   santa:'Santa Claus! Tap Santa as he walks around to get a hundred surprise English gifts!',
   megawaterfall:'Giant Fish Waterfall! A huge sparkling waterfall with colorful fish swimming below!',
