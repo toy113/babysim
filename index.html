@@ -2111,6 +2111,7 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.sandcastle_book_house={id:'sandcastle_book_house',e:'🏰',name:'Nong Book Sandcastle House (บ้านปราสาททรายน้องบุ๊ก 10×10)',zh:'小书书的沙堡小屋 (10×10)',cat:'kidfun',s:10,kind:'sandcastle_book_house',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.sandcastle_book_house);
 ITEMS.rhino_zebra_feast={id:'rhino_zebra_feast',e:'🦏',name:'Greedy Rhino & Zebra Feast (คู่หูแรดกับม้าลายจอมตะกละ 15×15)',zh:'贪吃犀牛与斑马大餐 (15×15)',cat:'kidfun',s:15,kind:'rhino_zebra_feast',col:'#f97316',anim:'none'};LIST.unshift(ITEMS.rhino_zebra_feast);
 ITEMS.elephant_robot_kitchen={id:'elephant_robot_kitchen',e:'🐘',name:'Giant Elephant & Robot Cat Kitchen (ครัวคู่หูช้างยักษ์กับแมวหุ่นยนต์ 10×10)',zh:'巨象与蓝猫机器人厨房 (10×10)',cat:'kidfun',s:10,kind:'elephant_robot_kitchen',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.elephant_robot_kitchen);
 ITEMS.giant_chicken_duo={id:'giant_chicken_duo',e:'🐔',name:'Giant Flying Chicken Duo (คู่หูไก่ยักษ์ดุ๊กดิ๊ก 12×12)',zh:'巨型飞舞双鸡拍档 (12×12)',cat:'kidfun',s:12,kind:'giant_chicken_duo',col:'#facc15',anim:'none'};LIST.unshift(ITEMS.giant_chicken_duo);
@@ -2505,6 +2506,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='giant_chicken_duo'){drawGiantChickenDuo(o,t,alpha,blocked);return;}
   if(it.kind==='elephant_robot_kitchen'){drawElephantRobotKitchen(o,t,alpha,blocked);return;}
   if(it.kind==='rhino_zebra_feast'){drawRhinoZebraFeast(o,t,alpha,blocked);return;}
+  if(it.kind==='sandcastle_book_house'){drawSandcastleBookHouse(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -4953,6 +4955,337 @@ function tapRhinoZebraFeast(o){
       }
     }
   }catch(e){}
+}
+
+
+function openNoseWashModal(){
+  let ov=document.getElementById('nwOverlay');
+  if(ov)ov.remove();
+
+  // Inject keyframes once
+  if(!document.getElementById('nwStyles')){
+    const st=document.createElement('style');
+    st.id='nwStyles';
+    st.textContent=`
+      @keyframes nwWormFly{
+        0%{transform:translate(0,0) scale(0.4) rotate(0deg);opacity:1;}
+        35%{transform:translate(var(--wx),var(--wy)) scale(1.25) rotate(160deg);opacity:1;}
+        100%{transform:translate(calc(var(--wx)*1.8),180px) scale(0.7) rotate(360deg);opacity:0;}
+      }
+      @keyframes nwSpray{
+        0%{transform:translate(0,48px) scale(0.5);opacity:0.95;}
+        100%{transform:translate(var(--sx),-60px) scale(1.4);opacity:0;}
+      }
+      @keyframes nwBubFloat{
+        0%{transform:translateY(0) scale(0.7);opacity:0.95;}
+        100%{transform:translateY(-85px) scale(1.25);opacity:0;}
+      }
+      @keyframes nwBounce{
+        0%,100%{transform:scale(1);}
+        50%{transform:scale(1.08);}
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  ov=document.createElement('div');
+  ov.id='nwOverlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(12,74,110,0.68);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px;font-family:system-ui,sans-serif;';
+
+  let wormsOut=0;
+  let handPct=0;
+  let activeTab='nose'; // 'nose' or 'hands'
+
+  ov.innerHTML=`
+    <div style="width:min(440px,96vw);background:linear-gradient(180deg,#fef3c7 0%,#e0f2fe 100%);border:4px solid #f59e0b;border-radius:26px;box-shadow:0 16px 40px rgba(0,0,0,.35);padding:16px;position:relative;overflow:hidden;">
+      <button id="nwClose" style="position:absolute;top:10px;right:12px;border:none;background:#ef4444;color:#fff;font-weight:900;font-size:18px;width:36px;height:36px;border-radius:50%;cursor:pointer;box-shadow:0 3px 0 #991b1b;">✕</button>
+      <div style="text-align:center;font-weight:900;font-size:19px;color:#92400e;margin-bottom:8px;">🏰 บ้านปราสาททรายน้องบุ๊ก</div>
+
+      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">
+        <button id="nwTabNose" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#0ea5e9;color:#fff;box-shadow:0 3px 0 #0369a1;">💧 ล้างจมูกไล่หนอน</button>
+        <button id="nwTabHands" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#e2e8f0;color:#334155;">🧼 ล้างมือใหญ่ๆ</button>
+      </div>
+
+      <div id="nwNosePane" style="text-align:center;">
+        <div id="nwStage" style="position:relative;height:215px;background:radial-gradient(circle at 50% 40%,#ffffff,#bae6fd);border:3px solid #38bdf8;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px;user-select:none;cursor:pointer;">
+          <div style="position:relative;width:138px;height:138px;background:#ffe0bd;border:4px solid #d97706;border-radius:50%;box-shadow:0 6px 0 rgba(0,0,0,.08);">
+            <!-- Twin cute ponytails -->
+            <div style="position:absolute;left:-20px;top:16px;width:30px;height:30px;background:#292524;border-radius:50%;"></div>
+            <div style="position:absolute;right:-20px;top:16px;width:30px;height:30px;background:#292524;border-radius:50%;"></div>
+            <div style="position:absolute;left:-14px;top:6px;width:16px;height:12px;background:#f472b6;border-radius:50%;"></div>
+            <div style="position:absolute;right:-14px;top:6px;width:16px;height:12px;background:#f472b6;border-radius:50%;"></div>
+            <!-- Hair bangs -->
+            <div style="position:absolute;left:0;right:0;top:-2px;height:44px;background:#292524;border-radius:69px 69px 22px 22px;"></div>
+            <!-- Cute sparkling eyes -->
+            <div style="position:absolute;left:30px;top:52px;width:16px;height:18px;background:#1e293b;border-radius:50%;"><div style="width:6px;height:6px;background:#fff;border-radius:50%;margin:3px 0 0 3px;"></div></div>
+            <div style="position:absolute;right:30px;top:52px;width:16px;height:18px;background:#1e293b;border-radius:50%;"><div style="width:6px;height:6px;background:#fff;border-radius:50%;margin:3px 0 0 3px;"></div></div>
+            <!-- Rosy cheeks -->
+            <div style="position:absolute;left:16px;top:76px;width:20px;height:12px;background:rgba(251,113,133,.55);border-radius:50%;"></div>
+            <div style="position:absolute;right:16px;top:76px;width:20px;height:12px;background:rgba(251,113,133,.55);border-radius:50%;"></div>
+            <!-- Cute tappable NOSE! -->
+            <div id="nwNoseTarget" style="position:absolute;left:50%;top:72px;transform:translateX(-50%);width:34px;height:24px;background:#fda4af;border:3px solid #be123c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#881337;font-weight:900;animation:nwBounce 1.6s infinite;">
+              <div style="display:flex;gap:8px;"><span style="width:5px;height:5px;background:#881337;border-radius:50%;display:block;"></span><span style="width:5px;height:5px;background:#881337;border-radius:50%;display:block;"></span></div>
+            </div>
+            <!-- Happy smile -->
+            <div style="position:absolute;left:50%;top:102px;transform:translateX(-50%);width:30px;height:14px;border-bottom:4px solid #be123c;border-radius:0 0 20px 20px;"></div>
+          </div>
+          <div id="nwFxLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
+          <div style="font-size:12px;font-weight:800;color:#0369a1;margin-top:10px;">👆 จิ้มที่จมูกหรือกดปุ่มด้านล่าง ให้หนอนออกมานะ!</div>
+        </div>
+
+        <div id="nwWormStat" style="font-weight:900;font-size:16px;color:#0c4a6e;margin-bottom:10px;">ล้างหนอนออกมาได้แล้ว: <span id="nwWormCnt" style="color:#ea580c;font-size:20px;">0</span> ตัว! 🐛</div>
+        <div style="display:flex;gap:8px;">
+          <button id="nwRinseBtn" style="flex:2;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 4px 0 #075985;cursor:pointer;">💧 กดฉีดล้างจมูก!</button>
+          <button id="nwResetBtn" style="flex:1;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:14px;color:#78350f;background:#fde047;box-shadow:0 4px 0 #ca8a04;cursor:pointer;">🔄 เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <div id="nwHandsPane" style="display:none;text-align:center;">
+        <div id="nwSinkBox" style="position:relative;height:215px;background:linear-gradient(180deg,#e0f2fe 0%,#bae6fd 65%,#7dd3fc 100%);border:3px solid #0284c7;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;margin-bottom:10px;">
+          <div style="font-size:28px;margin-bottom:-6px;">🚰</div>
+          <div style="width:12px;height:36px;background:linear-gradient(180deg,#7dd3fc,#0284c7);border-radius:6px;margin-bottom:4px;"></div>
+          <div style="font-size:56px;line-height:1;">🙌</div>
+          <div style="font-size:13px;font-weight:800;color:#0c4a6e;margin-top:6px;">อ่างล้างมือใหญ่ๆ! แตะถูสบู่ให้สะอาดวิบวับ!</div>
+          <div id="nwBubLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
+        </div>
+        <div style="background:#e2e8f0;border-radius:12px;height:20px;overflow:hidden;margin-bottom:8px;border:2px solid #0284c7;">
+          <div id="nwHandBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width 0.2s;"></div>
+        </div>
+        <div id="nwHandStat" style="font-weight:900;font-size:15px;color:#0c4a6e;margin-bottom:8px;">ความสะอาดมือ: 0% 🫧</div>
+        <button id="nwWashBtn" style="width:100%;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 4px 0 #14532d;cursor:pointer;">🧼 ถูสบู่ล้างมือฟองฟู่!</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+
+  const tabNose=ov.querySelector('#nwTabNose');
+  const tabHands=ov.querySelector('#nwTabHands');
+  const nosePane=ov.querySelector('#nwNosePane');
+  const handsPane=ov.querySelector('#nwHandsPane');
+
+  function setTab(tb){
+    activeTab=tb;
+    if(tb==='nose'){
+      nosePane.style.display='block';handsPane.style.display='none';
+      tabNose.style.background='#0ea5e9';tabNose.style.color='#fff';tabNose.style.boxShadow='0 3px 0 #0369a1';
+      tabHands.style.background='#e2e8f0';tabHands.style.color='#334155';tabHands.style.boxShadow='none';
+    }else{
+      nosePane.style.display='none';handsPane.style.display='block';
+      tabHands.style.background='#16a34a';tabHands.style.color='#fff';tabHands.style.boxShadow='0 3px 0 #14532d';
+      tabNose.style.background='#e2e8f0';tabNose.style.color='#334155';tabNose.style.boxShadow='none';
+    }
+  }
+  tabNose.onclick=()=>setTab('nose');
+  tabHands.onclick=()=>setTab('hands');
+
+  ov.querySelector('#nwClose').onclick=()=>ov.remove();
+  ov.onclick=(e)=>{if(e.target===ov)ov.remove();};
+
+  // --- NOSE RINSE: POP CUTE SILLY WORMS OUT OF NOSE! ---
+  const fxLayer=ov.querySelector('#nwFxLayer');
+  const wormCntEl=ov.querySelector('#nwWormCnt');
+  function doNoseRinse(){
+    // Squirt splash SFX + funny pop!
+    if(soundOn){
+      snd(420,.1,'sine',.14,1.65);
+      setTimeout(()=>snd(760,.09,'triangle',.16,1.45),80);
+      setTimeout(()=>snd(980,.1,'sine',.12,1.25),140);
+    }
+    // Water spray particles shooting upward from nose
+    for(let i=0;i<5;i++){
+      const sp=document.createElement('div');
+      sp.textContent='💧';
+      sp.style.cssText=`position:absolute;left:50%;top:96px;font-size:20px;--sx:${(Math.random()-.5)*110}px;animation:nwSpray 0.65s ease-out forwards;`;
+      fxLayer.appendChild(sp);
+      setTimeout(()=>sp.remove(),700);
+    }
+    // Pop 1 to 2 cute silly worms out of the nose!
+    const count=Math.random()<0.45?2:1;
+    const wormIcons=['🐛','🪱','🦠','🐛'];
+    for(let i=0;i<count;i++){
+      wormsOut++;
+      const wm=document.createElement('div');
+      wm.textContent=wormIcons[wormsOut%wormIcons.length];
+      const wx=(Math.random()<.5?-1:1)*(48+Math.random()*58);
+      const wy=-(35+Math.random()*55);
+      wm.style.cssText=`position:absolute;left:calc(50% - 16px);top:90px;font-size:32px;--wx:${wx}px;--wy:${wy}px;animation:nwWormFly 1.15s cubic-bezier(.2,.8,.3,1) forwards;`;
+      fxLayer.appendChild(wm);
+      setTimeout(()=>wm.remove(),1200);
+    }
+    wormCntEl.textContent=wormsOut;
+
+    if(wormsOut%5===0){
+      if(typeof stSpeakOne==='function'){
+        try{stSpeakOne('เก่งมากเลยน้องบุ๊ก! ล้างจมูกสะอาดแล้ว หนอนออกมา '+wormsOut+' ตัวเลย!','th-TH',Date.now(),null);}catch(e){}
+      }
+      toast('🎉 เก่งมาก! ล้างหนอนออกจากจมูกได้ '+wormsOut+' ตัวแล้ว!',3200);
+    }else{
+      if(typeof stSpeakOne==='function'){
+        try{stSpeakOne('ปุ๋ง! หนอนออกมาแล้ว','th-TH',Date.now(),null);}catch(e){}
+      }
+    }
+  }
+  ov.querySelector('#nwRinseBtn').onclick=doNoseRinse;
+  ov.querySelector('#nwStage').onclick=doNoseRinse;
+  ov.querySelector('#nwResetBtn').onclick=()=>{
+    wormsOut=0;wormCntEl.textContent='0';
+    if(soundOn)snd(620,.1,'triangle',.12,1.2);
+  };
+
+  // --- BIG HANDWASHING SINK ---
+  const bubLayer=ov.querySelector('#nwBubLayer');
+  const handBar=ov.querySelector('#nwHandBar');
+  const handStat=ov.querySelector('#nwHandStat');
+  function doWashHands(){
+    handPct=Math.min(100,handPct+20);
+    handBar.style.width=handPct+'%';
+    if(soundOn){snd(520+handPct*3,.09,'sine',.14,1.35);}
+    for(let i=0;i<6;i++){
+      const b=document.createElement('div');
+      b.textContent='🫧';
+      b.style.cssText=`position:absolute;left:${15+Math.random()*70}%;bottom:${25+Math.random()*35}px;font-size:${18+Math.random()*16}px;animation:nwBubFloat 1.05s ease-out forwards;`;
+      bubLayer.appendChild(b);
+      setTimeout(()=>b.remove(),1100);
+    }
+    if(handPct>=100){
+      handStat.textContent='✨ มือสะอาดวิบวับ 100%! เก่งมากค่ะ!';
+      if(typeof stSpeakOne==='function'){
+        try{stSpeakOne('เย้! มือน้องบุ๊กสะอาดวิบวับแล้ว!','th-TH',Date.now(),null);}catch(e){}
+      }
+      setTimeout(()=>{handPct=0;handBar.style.width='0%';handStat.textContent='ความสะอาดมือ: 0% 🫧';},2600);
+    }else{
+      handStat.textContent=`ความสะอาดมือ: ${handPct}% 🫧`;
+    }
+  }
+  ov.querySelector('#nwWashBtn').onclick=doWashHands;
+  ov.querySelector('#nwSinkBox').onclick=doWashHands;
+}
+
+function drawSandcastleBookHouse(o,t,alpha,blocked){
+  const s=10,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*14:0;
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.45)':'rgba(245,158,11,.35)';
+    ctx.fill();
+  }
+
+  // --- 1. 10x10 BEACH SANDCASTLE ISLAND & GENTLE OCEAN WAVES ---
+  poly([L,B,[B[0],B[1]+14],[L[0],L[1]+14]]);ctx.fillStyle='#0284c7';ctx.fill();
+  poly([B,R,[R[0],R[1]+14],[B[0],B[1]+14]]);ctx.fillStyle='#0369a1';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#38bdf8';ctx.fill();
+
+  // Golden sandy island inside water border
+  poly([G(0.6,0.6),G(9.4,0.6),G(9.4,9.4),G(0.6,9.4)]);
+  ctx.fillStyle='#fde68a';ctx.fill();
+  poly([G(0.6,0.6),G(9.4,0.6),G(9.4,9.4),G(0.6,9.4)]);
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.setLineDash([12,10]);ctx.lineDashOffset=-t*18;ctx.stroke();ctx.setLineDash([]);
+
+  // Cute beach seashells & starfish
+  [[1.8,8.2,'🐚'],[8.2,8.4,'⭐'],[1.6,2.0,'🦀'],[8.4,2.2,'🐚']].forEach(([su,sv,e])=>{
+    const p=G(su,sv,2);ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(e,p[0],p[1]);
+  });
+
+  // --- 2. GRAND GOLDEN SANDCASTLE HOUSE (BACK HALF) ---
+  function drawTurret(u,v,r,h,flagCol){
+    const p=G(u,v,0);
+    ctx.save();ctx.translate(p[0],p[1]-bn*0.3);
+    // Cylinder body
+    ctx.fillStyle='#fbbf24';ctx.strokeStyle='#b45309';ctx.lineWidth=2.8;
+    ctx.beginPath();ctx.roundRect(-r,-h,r*2,h+8,8);ctx.fill();ctx.stroke();
+    // Battlement notches on top
+    for(let k=-1;k<=1;k++){
+      ctx.fillStyle='#fcd34d';ctx.fillRect(k*(r*0.65)-6,-h-8,12,12);
+    }
+    // Conical roof
+    ctx.fillStyle='#f59e0b';ctx.strokeStyle='#92400e';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(-r-6,-h);ctx.lineTo(0,-h-38);ctx.lineTo(r+6,-h);ctx.closePath();ctx.fill();ctx.stroke();
+    // Waving flag!
+    const fw=Math.sin(t*5+u)*4;
+    ctx.strokeStyle='#78350f';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(0,-h-38);ctx.lineTo(0,-h-62);ctx.stroke();
+    ctx.fillStyle=flagCol;
+    ctx.beginPath();ctx.moveTo(0,-h-62);ctx.lineTo(22,-h-54+fw);ctx.lineTo(0,-h-46);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+
+  // Main keep center wall
+  {
+    const cp=G(4.5,3.2,0);
+    ctx.save();ctx.translate(cp[0],cp[1]-bn*0.3);
+    ctx.fillStyle='#fcd34d';ctx.strokeStyle='#b45309';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(-78,-88,156,96,12);ctx.fill();ctx.stroke();
+    // Arched wooden door
+    ctx.fillStyle='#92400e';ctx.strokeStyle='#451a03';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(0,-20,20,Math.PI,0);ctx.lineTo(20,8);ctx.lineTo(-20,8);ctx.closePath();ctx.fill();ctx.stroke();
+    // Round shell windows
+    [-46,46].forEach(wx=>{
+      ctx.fillStyle='#e0f2fe';ctx.strokeStyle='#b45309';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.arc(wx,-46,14,0,7);ctx.fill();ctx.stroke();
+    });
+    ctx.restore();
+  }
+  drawTurret(2.2,2.8,24,108,'#ec4899');
+  drawTurret(6.8,2.8,24,108,'#38bdf8');
+  drawTurret(4.5,1.8,28,136,'#facc15');
+
+  // --- 3. GIANT BUBBLY HANDWASHING SINK IN FRONT COURTYARD! ---
+  {
+    const sp=G(6.2,6.4,0);
+    ctx.save();ctx.translate(sp[0],sp[1]-bn*0.4);
+    // Big white porcelain pedestal sink!
+    ctx.fillStyle='#e2e8f0';ctx.strokeStyle='#0284c7';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(-22,-18,44,34,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffffff';ctx.strokeStyle='#0284c7';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.ellipse(0,-24,52,24,0,0,7);ctx.fill();ctx.stroke();
+    // Sparkling blue water inside basin
+    ctx.fillStyle='#38bdf8';
+    ctx.beginPath();ctx.ellipse(0,-22,38,14,0,0,7);ctx.fill();
+    // Big shiny faucet + running water stream!
+    ctx.strokeStyle='#64748b';ctx.lineWidth=8;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(0,-66);ctx.quadraticCurveTo(0,-76,-14,-66);ctx.stroke();
+    ctx.fillStyle='#7dd3fc';
+    ctx.fillRect(-17,-62,6,38);
+    // Floating animated soap bubbles rising above the giant sink!
+    for(let k=0;k<4;k++){
+      const bp=(t*0.85+k*0.25)%1;
+      ctx.fillStyle='rgba(255,255,255,'+(0.85*(1-bp))+')';
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(-18+k*12+Math.sin(t*4+k)*5,-38-bp*48,5+bp*6,0,7);ctx.fill();ctx.stroke();
+    }
+    ctx.font='bold 11px system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillStyle='#0369a1';ctx.fillText('🧼 อ่างล้างมือใหญ่',0,28);
+    ctx.restore();
+  }
+
+  // --- 4. CUTE NONG BOOK STANDING & WAVING IN FRONT OF HER SANDCASTLE ---
+  {
+    const np=G(3.6,6.4,0);
+    if(typeof drawFamilyMember==='function'){
+      ctx.save();ctx.translate(np[0],np[1]);ctx.scale(1.35,1.35);
+      drawFamilyMember(ctx,0,0,'nongbook',t,{state:'walk',ph:0.5});
+      ctx.restore();
+    }
+  }
+
+  // --- 5. FLOATING SIGN BANNER & TAP INVITE ---
+  if(alpha===1){
+    const sg=G(4.5,1.8,206+Math.sin(t*3)*4);
+    ctx.fillStyle='#92400e';ctx.strokeStyle='#fde047';ctx.lineWidth=3.2;
+    ctx.beginPath();ctx.roundRect(sg[0]-138,sg[1]-19,276,36,14);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef08a';ctx.font='900 14.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🏰 บ้านปราสาททรายน้องบุ๊ก 10×10',sg[0],sg[1]-1);
+
+    const inv=G(5.0,8.2,4);
+    ctx.fillStyle='rgba(14,165,233,0.92)';ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(inv[0]-92,inv[1]-12,184,24,12);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font='bold 11.5px system-ui,sans-serif';
+    ctx.fillText('👆 จิ้มล้างมือ & ล้างจมูกไล่หนอน!',inv[0],inv[1]);
+  }
+
+  ctx.restore();
 }
 
 function drawRhinoZebraFeast(o,t,alpha,blocked){
@@ -12228,7 +12561,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.kind==='sandcastle_book_house')return 290;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='hay'||it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -14793,7 +15126,8 @@ function tap(sx,sy){
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='river_bboy_restaurant'&&mode==='look'){tapRiverBboyRestaurant(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='giant_chicken_duo'&&mode==='look'){tapGiantChickenDuo(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='elephant_robot_kitchen'&&mode==='look'){tapElephantRobotKitchen(czo);return;}
-    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='rhino_zebra_feast'&&mode==='look'){tapRhinoZebraFeast(czo);return;}}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='rhino_zebra_feast'&&mode==='look'){tapRhinoZebraFeast(czo);return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='sandcastle_book_house'&&mode==='look'){czo.bn=1;snd(760,.12,'triangle',.14,1.4);openNoseWashModal();return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
@@ -15063,6 +15397,7 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  sandcastle_book_house:'Nong Book Sandcastle House! With a giant bubbly handwashing sink and a funny nose-rinsing game! Tap to wash hands and rinse silly little worms right out of the nose!',
   rhino_zebra_feast:'Giant 15 by 15 Greedy Rhino and Zebra Feast! Two chubby best friends wearing bibs, chomping and gobbling rice and yummy food messily with flying rice grains and crumbs! Tap for Mega Gobble!',
   elephant_robot_kitchen:'Giant 10 by 10 Duo Chef Kitchen! A giant cute elephant and a blue robot cat cooking yummy dishes in an endless rotating loop together! Tap to flip and switch dishes!',
   giant_chicken_duo:'Two Colossal Cute Buddy Chickens! Wiggling, dancing, flapping their wings flap-flap, and flying all around the sky!',
