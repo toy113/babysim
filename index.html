@@ -2111,6 +2111,7 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.japan_matsuri_40={id:'japan_matsuri_40',e:'🏮',name:'Japan Matsuri Night Plaza (ลานเทศกาลญี่ปุ่นกลางคืน 40×40)',zh:'日本夏祭夜光广场 (40×40)',cat:'kidfun',s:40,kind:'japan_matsuri_40',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.japan_matsuri_40);
 ITEMS.sandcastle_book_house={id:'sandcastle_book_house',e:'🏰',name:'Nong Book Sandcastle House (บ้านปราสาททรายน้องบุ๊ก 10×10)',zh:'小书书的沙堡小屋 (10×10)',cat:'kidfun',s:10,kind:'sandcastle_book_house',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.sandcastle_book_house);
 ITEMS.rhino_zebra_feast={id:'rhino_zebra_feast',e:'🦏',name:'Greedy Rhino & Zebra Feast (คู่หูแรดกับม้าลายจอมตะกละ 15×15)',zh:'贪吃犀牛与斑马大餐 (15×15)',cat:'kidfun',s:15,kind:'rhino_zebra_feast',col:'#f97316',anim:'none'};LIST.unshift(ITEMS.rhino_zebra_feast);
 ITEMS.elephant_robot_kitchen={id:'elephant_robot_kitchen',e:'🐘',name:'Giant Elephant & Robot Cat Kitchen (ครัวคู่หูช้างยักษ์กับแมวหุ่นยนต์ 10×10)',zh:'巨象与蓝猫机器人厨房 (10×10)',cat:'kidfun',s:10,kind:'elephant_robot_kitchen',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.elephant_robot_kitchen);
@@ -2507,6 +2508,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='elephant_robot_kitchen'){drawElephantRobotKitchen(o,t,alpha,blocked);return;}
   if(it.kind==='rhino_zebra_feast'){drawRhinoZebraFeast(o,t,alpha,blocked);return;}
   if(it.kind==='sandcastle_book_house'){drawSandcastleBookHouse(o,t,alpha,blocked);return;}
+  if(it.kind==='japan_matsuri_40'){drawJapanMatsuri40(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -5159,6 +5161,391 @@ function openNoseWashModal(){
   }
   ov.querySelector('#nwWashBtn').onclick=doWashHands;
   ov.querySelector('#nwSinkBox').onclick=doWashHands;
+}
+
+
+function matsuriTaikoSfx(){
+  if(!soundOn)return;
+  // Deep resonant Taiko drum "DON! DON! KA-DON!" + bright festival bell
+  snd(95,.28,'sine',.24,.45);
+  setTimeout(()=>snd(92,.22,'sine',.22,.45),190);
+  setTimeout(()=>snd(620,.08,'triangle',.12,1.2),320);
+  setTimeout(()=>snd(104,.32,'sine',.24,.4),420);
+  setTimeout(()=>snd(880,.18,'sine',.1,1.0),520);
+}
+
+function tapJapanMatsuri40(o){
+  o.bn=1;
+  o.showMode=((o.showMode==null?0:o.showMode)+1)%3;
+  o.showLockT=12.0;
+  matsuriTaikoSfx();
+  const labels=[
+    ['🐼 พาเหรดมาสคอตเต้น!','ดงๆ! มาสคอตสุดน่ารักออกมาเต้นแล้วจ้า!'],
+    ['⚔️ โชว์ละครซามูไร & ควันเวที!','ว้าว! โชว์ซามูไรปล่อยควันบนเวทีหอคอยญี่ปุ่น!'],
+    ['🎆 พลุไฟเทศกาลกลางคืน!','ตู้ม! จุดพลุดอกไม้ไฟเหนือชิงช้าสวรรค์สวยจัง!']
+  ];
+  const m=labels[o.showMode];
+  toast('🏮 เทศกาลญี่ปุ่นกลางคืน: '+m[0],3400);
+  if(typeof stSpeakOne==='function'){
+    try{stSpeakOne(m[1],'th-TH',Date.now(),null);}catch(e){}
+  }
+}
+
+function drawJapanMatsuri40(o,t,alpha,blocked){
+  const s=40,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*18:0;
+
+  let showMode=Math.floor(t/9.0)%3;
+  if(o.showMode!=null&&o.showLockT>0){
+    showMode=o.showMode;
+    if(alpha===1)o.showLockT=Math.max(0,o.showLockT-0.016);
+  }
+
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.4)':'rgba(239,68,68,.28)';
+    ctx.fill();
+  }
+
+  // --- 1. 40x40 DEEP NIGHT FESTIVAL PLAZA BASE & 3D RIM ---
+  poly([L,B,[B[0],B[1]+22],[L[0],L[1]+22]]);ctx.fillStyle='#1e1b4b';ctx.fill();
+  poly([B,R,[R[0],R[1]+22],[B[0],B[1]+22]]);ctx.fillStyle='#0f172a';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#171923';ctx.fill();
+
+  // Warm sandy-earth glowing central festival courtyard illuminated by lanterns!
+  const ctr=G(20,22,0);
+  ctx.save();
+  ctx.translate(ctr[0],ctr[1]);ctx.scale(1,0.5);
+  const gFloor=ctx.createRadialGradient(0,-40,40,0,0,580);
+  gFloor.addColorStop(0,'rgba(194,120,68,0.82)');
+  gFloor.addColorStop(0.55,'rgba(104,64,44,0.68)');
+  gFloor.addColorStop(1,'rgba(23,25,35,0)');
+  ctx.fillStyle=gFloor;
+  ctx.beginPath();ctx.arc(0,0,590,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Subtle glowing amber plaza rim
+  poly([T,R,B,L]);
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=4;ctx.stroke();
+
+  // --- 2. LEFT ZONE: SPARKLING NIGHT POND & RAINBOW FOUNTAIN LIGHTS ---
+  {
+    const wp=G(7.5,14.5,0);
+    ctx.save();ctx.translate(wp[0],wp[1]);ctx.scale(1,0.5);
+    ctx.fillStyle='#0c4a6e';ctx.strokeStyle='#334155';ctx.lineWidth=8;
+    ctx.beginPath();ctx.ellipse(0,0,220,140,-0.25,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#075985';
+    ctx.beginPath();ctx.ellipse(0,0,190,115,-0.25,0,7);ctx.fill();
+    ctx.restore();
+
+    // Animated colorful illuminated fountain jets!
+    const fCols=['#38bdf8','#4ade80','#f472b6','#fde047','#c084fc'];
+    for(let k=0;k<7;k++){
+      const fu=4.2+k*1.15, fv=11.5+k*0.65;
+      const fp=G(fu,fv,0);
+      const fh=32+Math.abs(Math.sin(t*3.8+k*0.9))*52;
+      const col=fCols[(k+Math.floor(t*1.5))%fCols.length];
+      ctx.save();
+      // Water reflection glow on dark pond
+      ctx.fillStyle=col;ctx.globalAlpha=alpha*0.35;
+      ctx.beginPath();ctx.ellipse(fp[0],fp[1]+6,14,7,0,0,7);ctx.fill();
+      // Vertical glowing jet plume
+      ctx.globalAlpha=alpha*0.85;
+      ctx.strokeStyle=col;ctx.lineWidth=5;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(fp[0],fp[1]);ctx.lineTo(fp[0],fp[1]-fh);ctx.stroke();
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();ctx.arc(fp[0],fp[1]-fh,3.5,0,7);ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // --- 3. RIGHT-BACK ZONE: GIANT GLOWING RED FERRIS WHEEL ---
+  {
+    const fw=G(31.5,9.5,0);
+    ctx.save();ctx.translate(fw[0],fw[1]);
+    const r=136, cy=-158;
+    // Steel support A-frame
+    ctx.strokeStyle='#7f1d1d';ctx.lineWidth=9;
+    ctx.beginPath();ctx.moveTo(-78,12);ctx.lineTo(0,cy);ctx.lineTo(78,12);ctx.stroke();
+    // Outer glowing red wheel rim
+    ctx.save();ctx.translate(0,cy);
+    ctx.shadowColor='#ef4444';ctx.shadowBlur=18;
+    ctx.strokeStyle='#ef4444';ctx.lineWidth=7;
+    ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();
+    ctx.strokeStyle='#facc15';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.arc(0,0,r*0.72,0,Math.PI*2);ctx.stroke();
+    // Rotating spokes & glowing gondolas
+    ctx.shadowBlur=0;
+    const nG=12;
+    for(let k=0;k<nG;k++){
+      const a=t*0.28+k*(Math.PI*2/nG);
+      const gx=Math.cos(a)*r, gy=Math.sin(a)*r;
+      ctx.strokeStyle='rgba(248,113,113,0.8)';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(gx,gy);ctx.stroke();
+      ctx.fillStyle=k%2?'#fde047':'#fb7185';
+      ctx.beginPath();ctx.roundRect(gx-8,gy-6,16,13,4);ctx.fill();
+    }
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  // --- 4. CENTER-TOP: 2-STORY JAPANESE YAGURA TAIKO STAGE TOWER ---
+  {
+    const tp0=G(19.5,11.5,0);
+    ctx.save();ctx.translate(tp0[0],tp0[1]-bn*0.3);
+
+    // Stage floor platform with red & white striped matsuri skirt!
+    ctx.fillStyle='#dc2626';ctx.fillRect(-130,-32,260,36);
+    ctx.fillStyle='#f8fafc';
+    for(let sx=-120;sx<120;sx+=24)ctx.fillRect(sx,-32,12,36);
+    ctx.strokeStyle='#7f1d1d';ctx.lineWidth=3;ctx.strokeRect(-130,-32,260,36);
+    // Wooden stage deck top
+    ctx.fillStyle='#b45309';ctx.fillRect(-136,-38,272,8);
+
+    // Lower floor red wooden pillars
+    ctx.fillStyle='#b91c1c';
+    [-116,-56,56,116].forEach(px=>ctx.fillRect(px-6,-132,12,98));
+
+    // Giant Taiko Drum sitting right on the main stage!
+    ctx.fillStyle='#78350f';ctx.strokeStyle='#451a03';ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(0,-76,34,30,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef3c7';
+    ctx.beginPath();ctx.ellipse(0,-76,26,23,0,0,7);ctx.fill();
+    ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(0,-76,8,0,7);ctx.fill();
+
+    // Lower curved pagoda eaves roof
+    ctx.fillStyle='#44403c';ctx.strokeStyle='#1c1917';ctx.lineWidth=3.5;
+    ctx.beginPath();
+    ctx.moveTo(-162,-120);ctx.quadraticCurveTo(0,-168,162,-120);
+    ctx.lineTo(148,-108);ctx.lineTo(-148,-108);ctx.closePath();ctx.fill();ctx.stroke();
+
+    // Center curved matsuri crest plaque
+    ctx.fillStyle='#991b1b';ctx.strokeStyle='#facc15';ctx.lineWidth=3;
+    ctx.beginPath();ctx.roundRect(-56,-142,112,28,10);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fde047';ctx.font='900 13px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('⛩️ MATSURI',0,-128);
+
+    // 2nd Floor: Red & White vertical striped carnival wall!
+    ctx.fillStyle='#991b1b';ctx.fillRect(-102,-208,204,70);
+    ctx.fillStyle='#fecaca';
+    for(let sx=-94;sx<94;sx+=22)ctx.fillRect(sx,-208,10,70);
+    ctx.strokeStyle='#450a0a';ctx.lineWidth=3;ctx.strokeRect(-102,-208,204,70);
+
+    // Upper curved pagoda roof
+    ctx.fillStyle='#292524';ctx.strokeStyle='#0c0a09';ctx.lineWidth=3.5;
+    ctx.beginPath();
+    ctx.moveTo(-132,-200);ctx.quadraticCurveTo(0,-244,132,-200);
+    ctx.lineTo(118,-190);ctx.lineTo(-118,-190);ctx.closePath();ctx.fill();ctx.stroke();
+
+    // Glowing row of GOLDEN-YELLOW paper lanterns lining the very top roof!
+    for(let k=-6;k<=6;k++){
+      const lx=k*16, ly=-222+Math.abs(k)*1.2;
+      const gl=0.82+0.18*Math.sin(t*4+k);
+      ctx.save();
+      ctx.fillStyle='#facc15';ctx.globalAlpha=alpha*gl;
+      ctx.beginPath();ctx.ellipse(lx,ly,6.5,9,0,0,7);ctx.fill();
+      ctx.fillStyle='#fef9c3';
+      ctx.beginPath();ctx.ellipse(lx,ly,3.5,5,0,0,7);ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // --- 5. RIGHT-FRONT: GLOWING NEON CAROUSEL + GIANT DARUMA DOLLS + RABBIT LANTERNS ---
+  {
+    const cp=G(30.5,19.5,0);
+    ctx.save();ctx.translate(cp[0],cp[1]);
+    // Carousel base platform with neon lights
+    ctx.fillStyle='#1e293b';ctx.strokeStyle='#ec4899';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(0,0,98,38,0,0,7);ctx.fill();ctx.stroke();
+    // Green/cyan glowing center pillar
+    ctx.fillStyle='#10b981';ctx.fillRect(-16,-88,32,88);
+    // Bobbing glowing carousel horses
+    for(let k=0;k<6;k++){
+      const a=t*1.2+k*(Math.PI*2/6);
+      const hx=Math.cos(a)*68, hy=-18+Math.sin(a)*18+Math.sin(t*4+k)*6;
+      ctx.strokeStyle='#fde047';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(hx,-84);ctx.lineTo(hx,hy+18);ctx.stroke();
+      ctx.fillStyle=['#fbcfe8','#bae6fd','#fef08a'][k%3];
+      ctx.beginPath();ctx.ellipse(hx,hy,11,7,0,0,7);ctx.fill();
+    }
+    // Conical striped neon roof
+    ctx.fillStyle='#be123c';ctx.strokeStyle='#38bdf8';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.moveTo(-104,-82);ctx.lineTo(0,-142);ctx.lineTo(104,-82);ctx.closePath();ctx.fill();ctx.stroke();
+    // Twinkling rainbow neon bulbs around carousel roof rim
+    const nCols=['#38bdf8','#f472b6','#4ade80','#fde047'];
+    for(let k=-8;k<=8;k++){
+      ctx.fillStyle=nCols[(k+8+Math.floor(t*5))%4];
+      ctx.beginPath();ctx.arc(k*12,-82,4.2,0,7);ctx.fill();
+    }
+    ctx.restore();
+
+    // Glowing cute Rabbit Lanterns beside carousel!
+    [[25.8,19.0,'#f9a8d4'],[27.4,19.8,'#ffffff']].forEach(([ru,rv,rc])=>{
+      const rp=G(ru,rv,0);
+      ctx.save();ctx.translate(rp[0],rp[1]-24);
+      ctx.shadowColor=rc;ctx.shadowBlur=14;
+      ctx.fillStyle=rc;
+      ctx.beginPath();ctx.ellipse(-6,-28,4.5,12,-0.15,0,7);ctx.ellipse(6,-28,4.5,12,0.15,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(0,-12,13,0,7);ctx.fill();
+      ctx.beginPath();ctx.ellipse(0,8,12,14,0,0,7);ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(-4,-14,1.8,0,7);ctx.arc(4,-14,1.8,0,7);ctx.fill();
+      ctx.restore();
+    });
+
+    // Giant Glowing Daruma Dolls (Red, Blue, Yellow!)
+    [[33.5,24.2,'#dc2626'],[35.8,22.2,'#2563eb'],[31.8,26.2,'#eab308']].forEach(([du,dv,dc])=>{
+      const dp=G(du,dv,0);
+      ctx.save();ctx.translate(dp[0],dp[1]-26);
+      ctx.fillStyle=dc;ctx.strokeStyle='#fde047';ctx.lineWidth=2.8;
+      ctx.beginPath();ctx.ellipse(0,0,26,30,0,0,7);ctx.fill();ctx.stroke();
+      // Face oval
+      ctx.fillStyle='#fef3c7';ctx.beginPath();ctx.ellipse(0,-8,16,12,0,0,7);ctx.fill();
+      // Bold Daruma brows & eyes
+      ctx.fillStyle='#0f172a';
+      ctx.beginPath();ctx.arc(-6,-8,3.6,0,7);ctx.arc(6,-8,3.6,0,7);ctx.fill();
+      ctx.fillRect(-10,-15,7,2.5);ctx.fillRect(3,-15,7,2.5);
+      // Gold stripe
+      ctx.strokeStyle='#fde047';ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(0,12,12,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  // --- 6. CENTER PLAZA SHOW: MASCOT PARADE OR SAMURAI SMOKE SHOW ---
+  if(showMode===0 || showMode===2){
+    // 9 Giant Cute Mascot Characters lined up & dancing together (matching the video!)
+    const mascots=[
+      ['#ffffff','🐻‍❄️',13.2,21.5],
+      ['#ef4444','🎅',15.0,20.8],
+      ['#f8fafc','🐼',16.9,20.2],
+      ['#f8fafc','🐼',18.9,19.8],
+      ['#92400e','🐵',20.9,20.2],
+      ['#fbcfe8','🐰',22.8,20.8],
+      ['#e2e8f0','🐱',24.6,21.5],
+      ['#dc2626','🔴',17.6,23.2],
+      ['#22c55e','🐸',21.6,23.2]
+    ];
+    mascots.forEach(([col,emo,mu,mv],idx)=>{
+      const mp=G(mu,mv,0);
+      const bob=Math.abs(Math.sin(t*5.5+idx*0.8))*12+bn*0.3;
+      const sway=Math.sin(t*2.8+idx)*0.12;
+      ctx.save();ctx.translate(mp[0],mp[1]-bob);ctx.rotate(sway);
+      // Shadow
+      ctx.fillStyle='rgba(0,0,0,0.3)';ctx.beginPath();ctx.ellipse(0,bob+2,16,6,0,0,7);ctx.fill();
+      // Chubby mascot costume body
+      ctx.fillStyle=col;ctx.strokeStyle='#1e293b';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.ellipse(0,-20,16,20,0,0,7);ctx.fill();ctx.stroke();
+      // Waving arms
+      ctx.lineWidth=6;ctx.strokeStyle=col;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(-14,-24);ctx.lineTo(-24,-34+Math.sin(t*6+idx)*8);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(14,-24);ctx.lineTo(24,-34-Math.sin(t*6+idx)*8);ctx.stroke();
+      // Big cute head emoji!
+      ctx.font='30px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(emo,0,-42);
+      ctx.restore();
+    });
+  }else{
+    // SHOW MODE 1: Samurai / Circus Performance with Glowing Stage Smoke!
+    const sp=G(19.5,17.5,0);
+    // Billowing pink/white stage fog clouds!
+    for(let k=0;k<8;k++){
+      const fx=sp[0]-130+k*38+Math.sin(t*1.8+k)*20;
+      const fy=sp[1]-12+Math.cos(t*1.4+k)*12;
+      ctx.fillStyle='rgba(244,114,182,0.28)';
+      ctx.beginPath();ctx.ellipse(fx,fy,52,22,0,0,7);ctx.fill();
+    }
+    // Samurai performers posing on the plaza
+    [[16.2,18.2,'🥷'],[18.8,17.2,'⚔️'],[21.2,17.6,'🎭'],[23.5,18.5,'🥷']].forEach(([su,sv,emo],idx)=>{
+      const pp=G(su,sv,0);
+      const bob=Math.abs(Math.sin(t*4+idx))*7;
+      ctx.save();ctx.translate(pp[0],pp[1]-bob);
+      ctx.fillStyle='#dc2626';ctx.beginPath();ctx.roundRect(-9,-30,18,28,5);ctx.fill();
+      ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText(emo,0,-38);
+      ctx.restore();
+    });
+  }
+
+  // --- 7. FRONT SEMICIRCLE AUDIENCE ON PICNIC MATS & CHAIRS ---
+  const audColors=['#f472b6','#38bdf8','#fde047','#4ade80','#c084fc','#fb923c','#f8fafc'];
+  for(let k=0;k<18;k++){
+    const a=Math.PI*0.18 + (k/17)*Math.PI*0.64;
+    const au=20 + Math.cos(a)*14.5;
+    const av=19 + Math.sin(a)*14.5;
+    const ap=G(au,av,0);
+    ctx.fillStyle=audColors[k%audColors.length];
+    ctx.beginPath();ctx.ellipse(ap[0],ap[1]-8,8,10,0,0,7);ctx.fill();
+    ctx.fillStyle='#1e293b';
+    ctx.beginPath();ctx.arc(ap[0],ap[1]-20,6,0,7);ctx.fill();
+  }
+
+  // --- 8. RADIATING SKY OF GLOWING ORANGE & YELLOW JAPANESE LANTERNS! ---
+  function drawLanternString(u1,v1,z1,u2,v2,z2,count){
+    const a=G(u1,v1,z1), b=G(u2,v2,z2);
+    ctx.save();
+    // Dark wire rope
+    ctx.strokeStyle='rgba(30,27,75,0.8)';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);
+    ctx.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2+48,b[0],b[1]);ctx.stroke();
+
+    for(let i=1;i<count;i++){
+      const f=i/count;
+      const sway=Math.sin(t*2.5+i*0.6)*3;
+      const lx=a[0]+(b[0]-a[0])*f+sway;
+      const ly=a[1]+(b[1]-a[1])*f+Math.sin(f*Math.PI)*24;
+      const isOrange=(i%2===0);
+      ctx.save();
+      ctx.fillStyle=isOrange?'#f97316':'#facc15';
+      ctx.strokeStyle=isOrange?'#7c2d12':'#a16207';ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.ellipse(lx,ly+6,6.5,9.5,0,0,7);ctx.fill();ctx.stroke();
+      // Warm inner bulb glow
+      ctx.fillStyle='#fef9c3';
+      ctx.beginPath();ctx.ellipse(lx,ly+6,3.2,5.5,0,0,7);ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // 5 iconic radiating canopy strings across the sky!
+  drawLanternString(19.5,11.5,205, 1.5,28.0,155, 18);
+  drawLanternString(19.5,11.5,205, 12.0,38.0,165, 16);
+  drawLanternString(19.5,11.5,205, 38.5,20.0,160, 18);
+  drawLanternString(19.5,11.5,205, 36.0,36.0,155, 18);
+  drawLanternString(1.5,15.0,145, 38.0,14.0,150, 22);
+
+  // --- 9. OPTIONAL SHOW MODE 2: BURSTING FESTIVAL FIREWORKS ---
+  if(showMode===2){
+    const fwCols=['#fde047','#f472b6','#38bdf8','#4ade80','#fb923c'];
+    for(let f=0;f<3;f++){
+      const fp=((t*0.75)+f*0.33)%1;
+      const fx=G(12+f*9,6,265+f*20);
+      const col=fwCols[(f+Math.floor(t))%fwCols.length];
+      ctx.save();ctx.globalAlpha=alpha*(1-fp);
+      for(let r=0;r<12;r++){
+        const a=r*(Math.PI*2/12);
+        const rad=fp*95;
+        ctx.fillStyle=col;
+        ctx.beginPath();ctx.arc(fx[0]+Math.cos(a)*rad,fx[1]+Math.sin(a)*rad,4.5*(1-fp)+1.5,0,7);ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // --- 10. FLOATING FESTIVAL BANNER & TAP INVITE ---
+  if(alpha===1){
+    const modeNames=['🐼 โชว์: พาเหรดมาสคอตเต้น','⚔️ โชว์: ซามูไร & ควันเวที','🎆 โชว์: พลุไฟเทศกาลกลางคืน'];
+    const sg=G(19.5,11.5,315);
+    ctx.fillStyle='rgba(127,29,29,0.92)';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
+    ctx.beginPath();ctx.roundRect(sg[0]-165,sg[1]-22,330,42,16);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef08a';ctx.font='900 15.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🏮 ลานเทศกาลญี่ปุ่นกลางคืน 40×40 • '+modeNames[showMode],sg[0],sg[1]-1);
+  }
+
+  ctx.restore();
 }
 
 function drawSandcastleBookHouse(o,t,alpha,blocked){
@@ -12561,7 +12948,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.kind==='sandcastle_book_house')return 290;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.kind==='sandcastle_book_house')return 290;if(it.kind==='japan_matsuri_40')return 520;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='hay'||it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -15127,7 +15514,8 @@ function tap(sx,sy){
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='giant_chicken_duo'&&mode==='look'){tapGiantChickenDuo(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='elephant_robot_kitchen'&&mode==='look'){tapElephantRobotKitchen(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='rhino_zebra_feast'&&mode==='look'){tapRhinoZebraFeast(czo);return;}
-    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='sandcastle_book_house'&&mode==='look'){czo.bn=1;snd(760,.12,'triangle',.14,1.4);openNoseWashModal();return;}}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='sandcastle_book_house'&&mode==='look'){czo.bn=1;snd(760,.12,'triangle',.14,1.4);openNoseWashModal();return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='japan_matsuri_40'&&mode==='look'){tapJapanMatsuri40(czo);return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
@@ -15397,6 +15785,7 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  japan_matsuri_40:'Colossal 40 by 40 Japan Matsuri Night Plaza! Two-story Yagura Taiko tower, glowing orange lantern sky, neon carousel, red Ferris wheel, rainbow fountain pond, giant Daruma dolls, and dancing mascot parade! Tap to switch night shows!',
   sandcastle_book_house:'Nong Book Sandcastle House! With a giant bubbly handwashing sink and a funny nose-rinsing game! Tap to wash hands and rinse silly little worms right out of the nose!',
   rhino_zebra_feast:'Giant 15 by 15 Greedy Rhino and Zebra Feast! Two chubby best friends wearing bibs, chomping and gobbling rice and yummy food messily with flying rice grains and crumbs! Tap for Mega Gobble!',
   elephant_robot_kitchen:'Giant 10 by 10 Duo Chef Kitchen! A giant cute elephant and a blue robot cat cooking yummy dishes in an endless rotating loop together! Tap to flip and switch dishes!',
