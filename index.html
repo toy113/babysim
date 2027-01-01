@@ -2111,6 +2111,7 @@ ITEMS.sp_river={id:'sp_river',e:'🌊',name:"Lazy River (คลองล่อ�
 ITEMS.sp_marble={id:'sp_marble',e:'🔮',name:"Marble Run (รางลูกแก้ว 3 มิติ)",zh:"3D彩色滚珠轨道",cat:'spatial',s:1,kind:'spatial',col:'#38bdf8',anim:'none'};LIST.unshift(ITEMS.sp_marble);
 ITEMS.sp_coaster={id:'sp_coaster',e:'🎢',name:"Coaster Track (รางรถไฟเหาะต่อเอง)",zh:"自由拼装过山车轨道",cat:'spatial',s:1,kind:'spatial',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.sp_coaster);
 // --- 20 KID FAVORITES ATTRACTIONS ---
+ITEMS.five_pink_monkeys_bed={id:'five_pink_monkeys_bed',e:'🐒',name:'5 Pink Monkeys Dancing on Big Bed (5 ลิงสีชมพูเต้นบนเตียงใหญ่ 10×10)',zh:'五只粉红小猴大床跳舞 (10×10)',cat:'kidfun',s:10,kind:'five_pink_monkeys_bed',col:'#f472b6',anim:'none'};LIST.unshift(ITEMS.five_pink_monkeys_bed);
 ITEMS.japan_matsuri_40={id:'japan_matsuri_40',e:'🏮',name:'Japan Matsuri Night Plaza (ลานเทศกาลญี่ปุ่นกลางคืน 40×40)',zh:'日本夏祭夜光广场 (40×40)',cat:'kidfun',s:40,kind:'japan_matsuri_40',col:'#ef4444',anim:'none'};LIST.unshift(ITEMS.japan_matsuri_40);
 ITEMS.sandcastle_book_house={id:'sandcastle_book_house',e:'🏰',name:'Nong Book Sandcastle House (บ้านปราสาททรายน้องบุ๊ก 10×10)',zh:'小书书的沙堡小屋 (10×10)',cat:'kidfun',s:10,kind:'sandcastle_book_house',col:'#f59e0b',anim:'none'};LIST.unshift(ITEMS.sandcastle_book_house);
 ITEMS.rhino_zebra_feast={id:'rhino_zebra_feast',e:'🦏',name:'Greedy Rhino & Zebra Feast (คู่หูแรดกับม้าลายจอมตะกละ 15×15)',zh:'贪吃犀牛与斑马大餐 (15×15)',cat:'kidfun',s:15,kind:'rhino_zebra_feast',col:'#f97316',anim:'none'};LIST.unshift(ITEMS.rhino_zebra_feast);
@@ -2155,6 +2156,7 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['mae_eve','💚','แม่อีฟ (เสื้อเขียว)','伊芙妈妈 (绿衬衫)','chars','mae_eve','#22c55e',"สวัสดีค่ะ แม่อีฟเองนะคะ! 💚✨"],
   ['grandma_thip','👓','คุณยายทิพย์ (ใส่แว่น)','蒂普外婆 (眼镜)','chars','grandma_thip','#a855f7',"สวัสดีจ้ะ คุณยายทิพย์เองจ้า! 👓💖"],
   ['flying_witch','🧹','แม่มดขี่ไม้กวาด (บินไปมา)','飞天女巫','chars','flying_witch','#6b21a8',"น้องบุ๊กอยู่ไหน! 🧹✨"],
+  ['chore_elephant','🐘','ช้างน้อยม่วงจอมขยัน (ทำงานบ้านทั้งวันทั้งคืน)','勤劳紫小象 (全天做家务)','chars','chore_elephant','#8b5cf6',"มาช่วยทำงานบ้านกันเถอะ! 🧹🧺✨"],
   ['dc_spider','🕷️','ไนท์สไปเดอร์ (DC Web-Hero)','暗夜蜘蛛侠 (DC英雄)','chars','dc_spider','#1e3a8a',"THWIP! 🕸️ ปล่อยใย ปีนป่าย กระเด้งไปไกลๆ!"],
   ['hero_flash','⚡','ธันเดอร์โบลต์ (Speed Hero)','闪电侠风 (极速英雄)','chars','hero_flash','#dc2626',"ZAP! ⚡ วิ่งสายฟ้าความเร็วสูง!"],
   ['hero_bat','🦇','ไนท์แบท (Shadow Wing)','暗夜蝙蝠 (影翼英雄)','chars','hero_bat','#1e293b',"SWOOSH! 🦇 กางปีกร่อน วาร์ปควันดำ!"],
@@ -2509,6 +2511,7 @@ function drawObj0(o,t,alpha,blocked,riders){
   if(it.kind==='rhino_zebra_feast'){drawRhinoZebraFeast(o,t,alpha,blocked);return;}
   if(it.kind==='sandcastle_book_house'){drawSandcastleBookHouse(o,t,alpha,blocked);return;}
   if(it.kind==='japan_matsuri_40'){drawJapanMatsuri40(o,t,alpha,blocked);return;}
+  if(it.kind==='five_pink_monkeys_bed'){drawFivePinkMonkeysBed(o,t,alpha,blocked);return;}
   if(it.kind==='megawaterfall'){drawMegaWaterfall(o,t,alpha,blocked);return;}
   if(it.kind==='duangjai'){drawDuangjaiSchool(o,t,alpha,blocked);return;}
   if(it.kind==='giant'){drawNest(o,t,alpha,blocked);return;}
@@ -4488,8 +4491,141 @@ function drawFlyingWitch(c,cx,cy,t,g){
   }
 }
 
+
+const CHORE_EL_LIST=[
+  ['🧹','กวาดพื้น','กวาดพื้น'],
+  ['🧺','เก็บของใส่ตะกร้า','เก็บของใส่ตะกร้า'],
+  ['🧽','ถูพื้นฟองฟู่','เช็ดถูพื้น'],
+  ['🚿','รดน้ำต้นไม้','รดน้ำต้นไม้'],
+  ['🍽️','ล้างจานสะอาด','ล้างจาน'],
+  ['🛏️','จัดเตียงพับผ้า','จัดเตียงนอน'],
+  ['🍳','ทำกับข้าวอร่อย','ทำกับข้าว'],
+  ['🌙','เก็บกวาดตอนกลางคืน','เก็บห้องตอนกลางคืน']
+];
+
+function drawChoreElephant(c,cx,cy,t,g){
+  const ph=g.ph||0;
+  const walk=g.state==='walk'||g.state==='go';
+  const bob=walk?Math.abs(Math.sin(t*8.5+ph))*4.5:Math.abs(Math.sin(t*4+ph))*2.5;
+  const sway=Math.sin(t*4.5+ph)*0.1;
+
+  if(g.chLockT>0)g.chLockT=Math.max(0,g.chLockT-0.016);
+  let chIdx=Math.floor((t+ph)/4.0)%CHORE_EL_LIST.length;
+  if(g.chIdx!=null&&g.chLockT>0)chIdx=g.chIdx;
+  const chore=CHORE_EL_LIST[chIdx];
+
+  c.save();c.translate(cx,cy-bob);
+  // Shadow
+  c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(0,bob,13,5,0,0,7);c.fill();
+  c.rotate(sway);
+
+  // Cute stubby purple legs walking!
+  const lg=Math.sin(t*8.5+ph)*3.5;
+  c.fillStyle='#7c3aed';c.strokeStyle='#4c1d95';c.lineWidth=1.4;
+  c.beginPath();c.roundRect(-7,-11+lg*.35,5.5,10,2.5);c.fill();c.stroke();
+  c.beginPath();c.roundRect(1.5,-11-lg*.35,5.5,10,2.5);c.fill();c.stroke();
+  // Cute light-purple toenail pads
+  c.fillStyle='#ddd6fe';
+  c.beginPath();c.arc(-4.2,-1+lg*.35,2,0,7);c.arc(4.2,-1-lg*.35,2,0,7);c.fill();
+
+  // Chubby round purple body + soft pink tummy patch!
+  c.fillStyle='#8b5cf6';c.strokeStyle='#4c1d95';c.lineWidth=1.5;
+  c.beginPath();c.ellipse(0,-19,11,11.5,0,0,7);c.fill();c.stroke();
+  c.fillStyle='#fbcfe8';
+  c.beginPath();c.ellipse(0,-18,6.8,7.2,0,0,7);c.fill();
+
+  // Big round purple ears with bright PINK insides (matching uploaded image!)
+  const earFlap=Math.sin(t*6+ph)*0.12;
+  [-1,1].forEach(sd=>{
+    c.save();c.translate(sd*9,-36);c.rotate(sd*earFlap);
+    c.fillStyle='#9f7aea';c.strokeStyle='#4c1d95';c.lineWidth=1.5;
+    c.beginPath();c.ellipse(sd*5,0,7.5,8.5,sd*0.2,0,7);c.fill();c.stroke();
+    c.fillStyle='#f472b6';
+    c.beginPath();c.ellipse(sd*5,0,4.8,5.6,sd*0.2,0,7);c.fill();
+    c.restore();
+  });
+
+  // Tiny cute purple tuft on top of head!
+  c.fillStyle='#7c3aed';c.strokeStyle='#4c1d95';c.lineWidth=1.2;
+  c.beginPath();c.moveTo(-2,-46);c.quadraticCurveTo(0,-54,4,-46);c.closePath();c.fill();c.stroke();
+
+  // Round cute elephant head
+  c.fillStyle='#a78bfa';c.strokeStyle='#4c1d95';c.lineWidth=1.6;
+  c.beginPath();c.ellipse(0,-36,11.2,10.5,0,0,7);c.fill();c.stroke();
+
+  // Big sparkling eyes
+  c.fillStyle='#ffffff';
+  c.beginPath();c.arc(-4.2,-38.5,3,0,7);c.arc(4.2,-38.5,3,0,7);c.fill();
+  c.fillStyle='#1e3a8a';
+  c.beginPath();c.arc(-4.2,-38.5,1.8,0,7);c.arc(4.2,-38.5,1.8,0,7);c.fill();
+  c.fillStyle='#ffffff';
+  c.beginPath();c.arc(-3.6,-39.2,0.7,0,7);c.arc(4.8,-39.2,0.7,0,7);c.fill();
+
+  // Bright ORANGE-YELLOW round rosy cheeks (matching uploaded image!)
+  c.fillStyle='#f59e0b';
+  c.beginPath();c.arc(-7.2,-33.5,2.5,0,7);c.arc(7.2,-33.5,2.5,0,7);c.fill();
+
+  // Cute curved purple trunk bobbing happily!
+  const trSw=Math.sin(t*7+ph)*2.5;
+  c.strokeStyle='#7c3aed';c.lineWidth=5.2;c.lineCap='round';
+  c.beginPath();c.moveTo(0,-34);c.quadraticCurveTo(trSw,-27,1+trSw*1.1,-23);c.stroke();
+  c.strokeStyle='#a78bfa';c.lineWidth=2.6;
+  c.beginPath();c.moveTo(0,-34);c.quadraticCurveTo(trSw,-27,1+trSw*1.1,-23);c.stroke();
+
+  // Busy animated chore prop right in front/side of the elephant!
+  const actSw=Math.sin(t*9+ph)*4;
+  if(chIdx===1){
+    // Iconic BLUE MESH TOY BASKET (matching screenshot 3!)
+    c.fillStyle='rgba(56,189,248,0.85)';c.strokeStyle='#0369a1';c.lineWidth=1.4;
+    c.beginPath();c.moveTo(5,-22);c.lineTo(18,-22);c.lineTo(16,-9);c.lineTo(7,-9);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#e0f2fe';c.lineWidth=0.9;
+    c.beginPath();c.moveTo(7,-17);c.lineTo(16,-17);c.moveTo(11.5,-22);c.lineTo(11.5,-9);c.stroke();
+    c.fillStyle='#fde047';c.beginPath();c.arc(11.5,-23+Math.abs(actSw)*0.6,2.8,0,7);c.fill();
+  }else if(chIdx===0){
+    // Broom sweeping side to side
+    c.save();c.translate(10+actSw,-14);c.rotate(actSw*0.06);
+    c.strokeStyle='#b45309';c.lineWidth=2.2;
+    c.beginPath();c.moveTo(-2,-14);c.lineTo(2,4);c.stroke();
+    c.fillStyle='#facc15';c.beginPath();c.moveTo(-2,4);c.lineTo(6,4);c.lineTo(8,10);c.lineTo(-4,10);c.closePath();c.fill();
+    c.restore();
+  }else{
+    // Floating animated chore emoji prop + sparkle!
+    c.font='16px sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(chore[0],14,-18+actSw*0.7);
+  }
+
+  // Night moon indicator when doing night tidying (chIdx===7)
+  if(chIdx===7){
+    c.font='13px sans-serif';c.textAlign='center';
+    c.fillText('🌙',-12,-46+Math.sin(t*3)*2);
+  }
+
+  // Sparkling chore status badge above head!
+  const lbl=chore[0]+' '+chore[1];
+  c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  const bw=c.measureText(lbl).width+10;
+  c.fillStyle=chIdx===7?'rgba(30,27,75,0.9)':'rgba(109,40,217,0.9)';
+  c.beginPath();c.roundRect(-bw/2,-66,bw,15,7);c.fill();
+  c.fillStyle='#fef08a';c.fillText(lbl,0,-58.5);
+
+  c.restore();
+}
+
 function drawCustomChar(c,cx,cy,cid,t,g){
-  if(cid==='flying_witch'){drawFlyingWitch(c,cx,cy,t,g);return;}
+  if(cid==='chore_elephant'){drawChoreElephant(c,cx,cy,t,g);return;}
+  if(cid==='chore_elephant'){
+            const _ch=CHORE_EL_LIST;
+            g.chIdx=((g.chIdx==null?0:g.chIdx)+1)%_ch.length;
+            g.chLockT=6.0;
+            const cur=_ch[g.chIdx];
+            g.chatTxt=cur[0]+' '+cur[1]+'!';g.chatT=3.2;
+            if(soundOn){snd(640,.08,'triangle',.13,1.3);setTimeout(()=>snd(880,.1,'sine',.13,1.15),70);}
+            toast('🐘 ช้างน้อยม่วงจอมขยัน: '+cur[0]+' '+cur[1],3000);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne('ช้างน้อยกำลัง'+cur[2]+' สะอาดจัง!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:cur[0],x:gx,y:gy-40,vx:(Math.random()-.5)*35,vy:-45,g:15,life:1.1,max:1.1,s:18,rot:0,vr:1});}catch(e){}
+            return;
+          }
+          if(cid==='flying_witch'){drawFlyingWitch(c,cx,cy,t,g);return;}
   if(cid==='nongbook'||cid==='portoy'||cid==='mae_eve'||cid==='grandma_thip'){drawFamilyMember(c,cx,cy,cid,t,g);return;}
   if(HERO_META[cid]){drawSuperHero(c,cx,cy,cid,t,g);return;}
   if(cid==='dc_spider'){drawDcSpider(c,cx,cy,t,g);return;}
@@ -5189,6 +5325,233 @@ function tapJapanMatsuri40(o){
   if(typeof stSpeakOne==='function'){
     try{stSpeakOne(m[1],'th-TH',Date.now(),null);}catch(e){}
   }
+}
+
+
+function tapFivePinkMonkeysBed(o){
+  o.bn=1;
+  o.mkBoost=4.5;
+  if(soundOn){
+    // Cheerful playful bouncing xylophone notes!
+    const notes=[[0,523],[100,659],[200,784],[300,1047],[420,784],[520,1047]];
+    notes.forEach(([d,f])=>setTimeout(()=>snd(f,.11,'triangle',.14,1.2),d));
+  }
+  toast('🐒 5 ลิงสีชมพู: จับมือกันเต้นบนเตียงใหญ่ สนุกจังเลย! 💖🎵',3200);
+  if(typeof stSpeakOne==='function'){
+    try{stSpeakOne('เย้! ลิงสีชมพู 5 ตัวจับมือกันเต้นบนเตียงใหญ่ สนุกจังเลย!','th-TH',Date.now(),null);}catch(e){}
+  }
+  try{
+    const c=tp(o.x+5,o.y+5);
+    for(let i=0;i<20;i++){
+      const an=Math.random()*6.2832,sp=40+Math.random()*90;
+      if(typeof fx!=='undefined'&&Array.isArray(fx)){
+        fx.push({x:c[0]+(Math.random()-.5)*140,y:c[1]-90,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-55,t:1.15,col:['#f472b6','#fbcfe8','#fde047','#38bdf8','#c084fc'][i%5],sz:5.5+Math.random()*4.5});
+      }
+    }
+  }catch(e){}
+}
+
+function drawFivePinkMonkeysBed(o,t,alpha,blocked){
+  const s=10,T=tp(o.x,o.y),R=tp(o.x+s,o.y),B=tp(o.x+s,o.y+s),L=tp(o.x,o.y+s);
+  const G=(u,v,z)=>{const p=tp(o.x+u,o.y+v);return[p[0],p[1]-(z||0)];};
+  const bn=o.bn>0?Math.sin(o.bn*Math.PI)*18:0;
+  const boost=(o.mkBoost>0)?1:0;
+  if(alpha===1&&o.mkBoost>0)o.mkBoost=Math.max(0,o.mkBoost-0.016);
+
+  ctx.save();ctx.globalAlpha=alpha;
+  if(blocked!==undefined){
+    poly([T,R,B,L]);
+    ctx.fillStyle=blocked?'rgba(255,60,60,.45)':'rgba(244,114,182,.35)';
+    ctx.fill();
+  }
+
+  // --- 1. 10x10 COZY PASTEL BEDROOM RUG BASE ---
+  poly([L,B,[B[0],B[1]+12],[L[0],L[1]+12]]);ctx.fillStyle='#db2777';ctx.fill();
+  poly([B,R,[R[0],R[1]+12],[B[0],B[1]+12]]);ctx.fillStyle='#be185d';ctx.fill();
+  poly([T,R,B,L]);ctx.fillStyle='#fce7f3';ctx.fill();
+  poly([G(0.8,0.8),G(9.2,0.8),G(9.2,9.2),G(0.8,9.2)]);
+  ctx.fillStyle='#fbcfe8';ctx.fill();
+  poly([G(0.8,0.8),G(9.2,0.8),G(9.2,9.2),G(0.8,9.2)]);
+  ctx.strokeStyle='#f472b6';ctx.lineWidth=3.5;ctx.setLineDash([12,8]);ctx.stroke();ctx.setLineDash([]);
+
+  // --- 2. GIANT BOUNCY BIG BED ---
+  const ctr=G(5.0,5.2,0);
+  const bedBounce=Math.sin(t*(boost?11:6.5))*(boost?11:5)+bn*0.35;
+
+  ctx.save();
+  ctx.translate(ctr[0],ctr[1]);
+
+  // Shadow under giant bed
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.beginPath();ctx.ellipse(0,22,190,62,0,0,7);ctx.fill();
+
+  // Wooden Headboard (back of the big bed)
+  ctx.fillStyle='#b45309';ctx.strokeStyle='#78350f';ctx.lineWidth=4;
+  ctx.beginPath();ctx.roundRect(-162,-120,324,86,26);ctx.fill();ctx.stroke();
+  // Cute pink heart cushion inlay on headboard
+  ctx.fillStyle='#f472b6';
+  ctx.beginPath();ctx.roundRect(-132,-104,264,54,18);ctx.fill();
+  ctx.fillStyle='#fef08a';
+  [-92,-46,0,46,92].forEach(hx=>{
+    ctx.beginPath();ctx.arc(hx,-77,5,0,7);ctx.fill();
+  });
+
+  // Wooden Bed Frame Base
+  ctx.fillStyle='#92400e';ctx.strokeStyle='#451a03';ctx.lineWidth=4;
+  ctx.beginPath();ctx.roundRect(-172,-36,344,58,14);ctx.fill();ctx.stroke();
+  // Corner wooden bed posts with round finials
+  [-168,168].forEach(px=>{
+    ctx.fillStyle='#d97706';
+    ctx.beginPath();ctx.arc(px,-124,14,0,7);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(px,-36,12,0,7);ctx.fill();ctx.stroke();
+  });
+
+  // Giant Fluffy Bouncy Mattress (squashes up & down with the dancing monkeys!)
+  ctx.save();
+  ctx.translate(0,bedBounce*0.35);
+  ctx.fillStyle='#fff1f2';ctx.strokeStyle='#f472b6';ctx.lineWidth=4;
+  ctx.beginPath();ctx.roundRect(-162,-56,324,56,22);ctx.fill();ctx.stroke();
+  // Soft cozy folded rainbow/pink blanket across front half of bed
+  ctx.fillStyle='#ec4899';ctx.strokeStyle='#9d174d';ctx.lineWidth=3;
+  ctx.beginPath();ctx.roundRect(-156,-14,312,26,12);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fde047';
+  for(let k=-6;k<=6;k++){
+    ctx.beginPath();ctx.arc(k*22,-1,4,0,7);ctx.fill();
+  }
+
+  // Fluffy striped pillows bouncing slightly behind the monkeys!
+  [-110,-55,0,55,110].forEach((px,i)=>{
+    ctx.fillStyle=i%2?'#bae6fd':'#fef9c3';ctx.strokeStyle='#94a3b8';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.ellipse(px,-48-Math.abs(Math.sin(t*5+i))*3,28,15,0,0,7);ctx.fill();ctx.stroke();
+  });
+  ctx.restore();
+
+  // --- 3. FIVE (5) HAPPY PINK MONKEYS HOLDING HANDS & DANCING ON THE BED! ---
+  const monkeys=[];
+  const numM=5;
+  for(let i=0;i<numM;i++){
+    const mx=(i-2)*62;
+    const wavePh=t*(boost?10.5:6.2)+i*0.62;
+    const jump=Math.abs(Math.sin(wavePh))*(boost?54:30)+bn*0.4;
+    const sway=Math.sin(wavePh*0.5)*0.12;
+    const my=-54-jump;
+    monkeys.push({i,mx,my,sway,wavePh});
+  }
+
+  // First draw the CONNECTED HOLDING HANDS arms between adjacent monkeys so they form a joyful chain!
+  ctx.save();
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(let i=0;i<numM-1;i++){
+    const a=monkeys[i], b=monkeys[i+1];
+    const ax=a.mx+16, ay=a.my-26;
+    const bx=b.mx-16, by=b.my-26;
+    const midX=(ax+bx)/2;
+    const midY=(ay+by)/2+Math.sin(t*7+i)*8;
+    // Outline
+    ctx.strokeStyle='#9d174d';ctx.lineWidth=11;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(midX,midY,bx,by);ctx.stroke();
+    // Soft pink arm fill
+    ctx.strokeStyle='#f472b6';ctx.lineWidth=6.5;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(midX,midY,bx,by);ctx.stroke();
+    // Joined cute pink hands clasp!
+    ctx.fillStyle='#fbcfe8';ctx.strokeStyle='#9d174d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(midX,midY-1,6,0,7);ctx.fill();ctx.stroke();
+  }
+  // Outer two monkeys waving their free outside hands happily up!
+  [-1,1].forEach(side=>{
+    const m=side<0?monkeys[0]:monkeys[4];
+    const wv=Math.sin(t*9+side)*14;
+    ctx.strokeStyle='#9d174d';ctx.lineWidth=11;
+    ctx.beginPath();ctx.moveTo(m.mx+side*15,m.my-26);ctx.lineTo(m.mx+side*34,m.my-48+wv);ctx.stroke();
+    ctx.strokeStyle='#f472b6';ctx.lineWidth=6.5;
+    ctx.beginPath();ctx.moveTo(m.mx+side*15,m.my-26);ctx.lineTo(m.mx+side*34,m.my-48+wv);ctx.stroke();
+    ctx.fillStyle='#fbcfe8';ctx.strokeStyle='#9d174d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(m.mx+side*34,m.my-48+wv,6,0,7);ctx.fill();ctx.stroke();
+  });
+  ctx.restore();
+
+  // Now draw each of the 5 cheerful pink monkeys!
+  monkeys.forEach(m=>{
+    ctx.save();
+    ctx.translate(m.mx,m.my);
+    ctx.rotate(m.sway);
+
+    // Cute curly swaying pink tail!
+    ctx.strokeStyle='#db2777';ctx.lineWidth=4.5;ctx.lineCap='round';
+    const tw=Math.sin(t*8+m.i)*6;
+    ctx.beginPath();ctx.moveTo(12,-14);ctx.bezierCurveTo(28,-10,30+tw,-34,20+tw,-38);ctx.stroke();
+
+    // Cute bouncy legs
+    const lg=Math.sin(m.wavePh)*4;
+    ctx.fillStyle='#f472b6';ctx.strokeStyle='#9d174d';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.roundRect(-11,-12+lg,8,16,4);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.roundRect(3,-12-lg,8,16,4);ctx.fill();ctx.stroke();
+
+    // Round pink monkey body + cream-pink tummy!
+    ctx.fillStyle='#f472b6';ctx.strokeStyle='#9d174d';ctx.lineWidth=2.8;
+    ctx.beginPath();ctx.ellipse(0,-24,18,18,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fce7f3';
+    ctx.beginPath();ctx.ellipse(0,-22,11,11,0,0,7);ctx.fill();
+
+    // Cute big round pink ears!
+    [-16,16].forEach(ex=>{
+      ctx.fillStyle='#f472b6';ctx.strokeStyle='#9d174d';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.arc(ex,-52,8.5,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fbcfe8';ctx.beginPath();ctx.arc(ex,-52,4.8,0,7);ctx.fill();
+    });
+
+    // Cute pink monkey head + cream heart-shaped face mask!
+    ctx.fillStyle='#f472b6';ctx.strokeStyle='#9d174d';ctx.lineWidth=2.8;
+    ctx.beginPath();ctx.ellipse(0,-50,17,15,0,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fff1f2';
+    ctx.beginPath();ctx.ellipse(-5,-52,6.5,6.5,0,0,7);ctx.ellipse(5,-52,6.5,6.5,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.ellipse(0,-44,12,7.5,0,0,7);ctx.fill();
+
+    // Tiny adorable top hair tuft!
+    ctx.fillStyle='#db2777';
+    ctx.beginPath();ctx.moveTo(-4,-64);ctx.quadraticCurveTo(0,-72,5,-64);ctx.closePath();ctx.fill();
+
+    // Cheerful sparkling eyes (or happy squinting ^ ^ on boost!)
+    if(boost){
+      ctx.strokeStyle='#4c0519';ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.arc(-5.5,-52,3,Math.PI,0);ctx.stroke();
+      ctx.beginPath();ctx.arc(5.5,-52,3,Math.PI,0);ctx.stroke();
+    }else{
+      ctx.fillStyle='#1e1b4b';
+      ctx.beginPath();ctx.arc(-5.5,-52,2.4,0,7);ctx.arc(5.5,-52,2.4,0,7);ctx.fill();
+      ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(-4.7,-52.8,0.9,0,7);ctx.arc(6.3,-52.8,0.9,0,7);ctx.fill();
+    }
+    // Rosy blushing cheeks & big joyful grin!
+    ctx.fillStyle='rgba(251,113,133,0.6)';
+    ctx.beginPath();ctx.ellipse(-10,-46,3.5,2,0,0,7);ctx.ellipse(10,-46,3.5,2,0,0,7);ctx.fill();
+    ctx.strokeStyle='#881337';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(0,-46,6,0.12*Math.PI,0.88*Math.PI);ctx.stroke();
+
+    ctx.restore();
+  });
+
+  // Floating joyful music notes & pink hearts rising above the bed!
+  const floats=['💖','🎵','🎶','✨','💗'];
+  for(let k=0;k<5;k++){
+    const fp=(t*(boost?0.9:0.55)+k*0.2)%1;
+    const fx=-130+k*65+Math.sin(t*4+k)*10;
+    const fy=-135-fp*55;
+    ctx.save();ctx.globalAlpha=alpha*(1-fp);
+    ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(floats[k],fx,fy);
+    ctx.restore();
+  }
+
+  // Sign banner above the bed
+  if(alpha===1){
+    ctx.fillStyle='#be185d';ctx.strokeStyle='#fde047';ctx.lineWidth=3.2;
+    ctx.beginPath();ctx.roundRect(-142,-206,284,36,14);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fef08a';ctx.font='900 14.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🐒 5 ลิงสีชมพูจับมือกันเต้นบนเตียงใหญ่!',0,-188);
+  }
+
+  ctx.restore();
+  ctx.restore();
 }
 
 function drawJapanMatsuri40(o,t,alpha,blocked){
@@ -12948,7 +13311,7 @@ function modSprite(o,x,y,h,fn){const m=o&&o.mod;if(!m){fn();return;}const t=perf
   else if(m==='sleepy'){ctx.globalAlpha=.6+.4*Math.sin(t*2);ctx.drawImage(eimg('💤'),x+H*.2,top-Math.sin(t*2)*5,20,20);ctx.globalAlpha=1;}
   else if(m==='fast'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<3;i++){const yy=top+H*.3+i*H*.18,off=((t*300+i*40)%60);ctx.moveTo(x-H*.4-off,yy);ctx.lineTo(x-H*.4-off-20,yy);}ctx.stroke();}
   else if(m==='slow'){ctx.drawImage(eimg('🐌'),x+H*.25,y-18,18,18);}}
-function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.kind==='sandcastle_book_house')return 290;if(it.kind==='japan_matsuri_40')return 520;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
+function objTopH(it){const s=it.s;if(it.kind==='hay')return it.hk==='field'?30:it.hk==='pen'?70:it.hk==='board'?80:it.bld.fl*20+80;if(it.kind==='flag')return 96;if(it.kind==='musician')return 95;if(it.kind==='stadium')return 75;if(it.kind==='landmark')return it.lt==='castle'?s*55+60:it.lt==='sky'||it.lt==='needle'||it.lt==='eiffel'?(it.lp.h||220)+50:200;if(it.kind==='worldmap')return 330;if(it.kind==='pink_bboy_bear')return 360;if(it.kind==='river_bboy_restaurant')return 300;if(it.kind==='giant_chicken_duo')return 380;if(it.kind==='elephant_robot_kitchen')return 290;if(it.kind==='rhino_zebra_feast')return 320;if(it.kind==='sandcastle_book_house')return 290;if(it.kind==='japan_matsuri_40')return 520;if(it.kind==='five_pink_monkeys_bed')return 260;if(it.tt)return 70;if(it.kind==='coop'||it.kind==='garden')return 75;if(it.kind==='place')return it.bld.th?it.bld.th:(it.bld.stilt||0)+(it.bld.rt==='light'?185:it.bld.fl*20+70+(it.bld.ex.includes('tower')||it.bld.ex.includes('clocktower')||it.bld.ex.includes('steeple')?40:0));if(it.kind==='castle')return s*55+60;if(it.kind==='pool')return 110;if(it.fut)return s*70+90;if(it.resto)return 115;if(it.kind==='ride')return[0,95,150,200,240][s]||200;if(it.kind==='zoo')return 140;if(it.kind==='shop')return s>1?150:75;if(it.toy)return 62;if(it.kind==='decor')return emojiSize(it)+22;return s*45+50;}
 function needThumb(it){return it.kind==='hay'||it.kind==='landmark'||it.kind==='worldmap'||it.tt||it.kind==='castle'||it.kind==='coop'||it.kind==='garden'||it.kind==='place'||it.draw||it.fut||it.resto||it.kind==='pool'||it.kind==='stadium';}
 function makeThumb(it){const cv2=document.createElement('canvas');cv2.width=cv2.height=96;const c2=cv2.getContext('2d'),old=ctx,s=it.s,top=objTopH(it),w=s*64+8,h=s*32+top,k=Math.min(90/w,90/h),my=(s*32+s*16-top)/2;
   ctx=c2;try{c2.translate(48,50);c2.scale(k,k);c2.translate(0,-my);drawObj({id:it.id,x:0,y:0},0,.999,undefined,[]);it.thumb=cv2.toDataURL();}catch(e){}finally{ctx=old;ctx.globalAlpha=1;}}
@@ -15515,7 +15878,8 @@ function tap(sx,sy){
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='elephant_robot_kitchen'&&mode==='look'){tapElephantRobotKitchen(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='rhino_zebra_feast'&&mode==='look'){tapRhinoZebraFeast(czo);return;}
     if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='sandcastle_book_house'&&mode==='look'){czo.bn=1;snd(760,.12,'triangle',.14,1.4);openNoseWashModal();return;}
-    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='japan_matsuri_40'&&mode==='look'){tapJapanMatsuri40(czo);return;}}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='japan_matsuri_40'&&mode==='look'){tapJapanMatsuri40(czo);return;}
+    if(czo&&ITEMS[czo.id]&&ITEMS[czo.id].kind==='five_pink_monkeys_bed'&&mode==='look'){tapFivePinkMonkeysBed(czo);return;}}
   if((mode==='look'&&!quest)||mode==='build'){const mo=pickObjScreen(sx,sy);if(mo&&(mode==='look'||objAt(tt.x,tt.y))){const mi=ITEMS[mo.id];if(mi.kind==='flag'){flagTap(mo);return;}if(mi.kind==='musician'){msSing(mo,mi);return;}if(mi.kind==='stadium'){stTap(mo);return;}}}
   if((mode==='look'&&!quest)||mode==='build'){const fo=farmPick(sx,sy);if(fo){const fi=ITEMS[fo.id];fxPlay(fxCat(fi.e,fi.name,fi.kind));farmTap(fo,sx,sy);return;}const wo=worldPick(sx,sy);if(wo){if(ITEMS[wo.id].kind==='worldmap')mapTap(wo,sx,sy);else lmTap(wo);return;}}
   if(mode==='look'&&!quest){const tkp=trPick(sx,sy);if(tkp){trPlayTap(tkp);return;}}
@@ -15785,6 +16149,7 @@ const ITEM_DESC_EN={
   akin:'Akin! A cheerful boy in a blue shirt who loves to play!',
   kruben:'Kru Ben! A kind and friendly teacher holding a story book!',
   red_trio:'Cher, Kirin, and Nakan! Three best friends in matching red school uniforms walking together! Nakan is the boy in the middle!',
+  five_pink_monkeys_bed:'Five Happy Pink Monkeys Holding Hands and Dancing on a Giant Bouncy Bed! Watch the mattress bounce with hearts and music notes! Tap for a super happy bounce!',
   japan_matsuri_40:'Colossal 40 by 40 Japan Matsuri Night Plaza! Two-story Yagura Taiko tower, glowing orange lantern sky, neon carousel, red Ferris wheel, rainbow fountain pond, giant Daruma dolls, and dancing mascot parade! Tap to switch night shows!',
   sandcastle_book_house:'Nong Book Sandcastle House! With a giant bubbly handwashing sink and a funny nose-rinsing game! Tap to wash hands and rinse silly little worms right out of the nose!',
   rhino_zebra_feast:'Giant 15 by 15 Greedy Rhino and Zebra Feast! Two chubby best friends wearing bibs, chomping and gobbling rice and yummy food messily with flying rice grains and crumbs! Tap for Mega Gobble!',
@@ -15806,6 +16171,7 @@ const ITEM_DESC_EN={
   nongbook:'Nong Book! Wearing cute yellow tiger pajamas and cozy white pajama pants!',
   portoy:'Daddy Toy! Cheerful bald dad wearing a bright sky-blue shirt!',
   mae_eve:'Mommy Eve! Lovely smiling mom wearing a fresh green shirt!',
+  chore_elephant:'Hardworking Little Purple Elephant! Doing household chores day and night — sweeping, picking up toys in a blue basket, mopping, watering plants, washing dishes, making beds, cooking, and night tidying! Tap to switch chores!',
   flying_witch:'Mischievous Flying Witch! Riding her broomstick all around the sky asking: Where is Nong Book?!',
   grandma_thip:'Grandma Thip! Kind smiling grandma wearing round glasses!',
   cherry:'Cherry! A dancing lady in a red shirt, orange hat, and big earrings saying: Time for a bath, Nong Book!',
