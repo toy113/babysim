@@ -2157,6 +2157,10 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['grandma_thip','👓','คุณยายทิพย์ (ใส่แว่น)','蒂普外婆 (眼镜)','chars','grandma_thip','#a855f7',"สวัสดีจ้ะ คุณยายทิพย์เองจ้า! 👓💖"],
   ['flying_witch','🧹','แม่มดขี่ไม้กวาด (บินไปมา)','飞天女巫','chars','flying_witch','#6b21a8',"น้องบุ๊กอยู่ไหน! 🧹✨"],
   ['chore_elephant','🐘','ช้างน้อยม่วงจอมขยัน (ทำงานบ้านทั้งวันทั้งคืน)','勤劳紫小象 (全天做家务)','chars','chore_elephant','#8b5cf6',"มาช่วยทำงานบ้านกันเถอะ! 🧹🧺✨"],
+  ['big_panther','🐆','เสือดำตัวใหญ่ (วิ่งเร็วมาก/จิ้มหยุด)','巨型黑豹 (极速奔跑/点击停)','chars','big_panther','#111827',"โฮก! จิ้มเพื่อหยุดเสือดำ! 🐾"],
+  ['big_tiger','🐅','เสือโคร่งตัวใหญ่ (วิ่งเร็วมาก/จิ้มหยุด)','巨型老虎 (极速奔跑/点击停)','chars','big_tiger','#f97316',"โฮก! จิ้มเพื่อหยุดเสือโคร่ง! 🐾"],
+  ['yokai_red','🏮','โคมไฟผีแดงตาเดียว (ลิ้นยาวมาก)','红灯笼小妖 (独眼长舌)','chars','yokai_red','#ef4444',"แบร่! ผีโคมแดงลิ้นยาวมาก! 🏮😛"],
+  ['yokai_yellow','💛','โคมไฟผีเหลืองตาเดียว (ลิ้นม้วนยาว)','黄灯笼小妖 (独眼卷舌)','chars','yokai_yellow','#facc15',"แบร่! ผีโคมเหลืองลิ้นม้วนยาว! ✨😛"],
   ['dc_spider','🕷️','ไนท์สไปเดอร์ (DC Web-Hero)','暗夜蜘蛛侠 (DC英雄)','chars','dc_spider','#1e3a8a',"THWIP! 🕸️ ปล่อยใย ปีนป่าย กระเด้งไปไกลๆ!"],
   ['hero_flash','⚡','ธันเดอร์โบลต์ (Speed Hero)','闪电侠风 (极速英雄)','chars','hero_flash','#dc2626',"ZAP! ⚡ วิ่งสายฟ้าความเร็วสูง!"],
   ['hero_bat','🦇','ไนท์แบท (Shadow Wing)','暗夜蝙蝠 (影翼英雄)','chars','hero_bat','#1e293b',"SWOOSH! 🦇 กางปีกร่อน วาร์ปควันดำ!"],
@@ -4611,8 +4615,325 @@ function drawChoreElephant(c,cx,cy,t,g){
   c.restore();
 }
 
+
+function drawBigCat(c,cx,cy,cid,t,g){
+  const ph=g.ph||0;
+  const paused=!!g.catPaused;
+  const isPanther=(cid==='big_panther');
+
+  const dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];
+  if(!paused&&Math.abs(dx)>0.5)g.face=dx>0?1:-1;
+  const face=(g.face||1)>=0?1:-1;
+
+  // Super fast bounding gallop cycle!
+  const gall=paused?0:Math.sin(t*22+ph);
+  const hop=paused?0:Math.abs(Math.sin(t*11+ph))*12;
+
+  // Trailing wind / dust speed lines when zooming!
+  if(!paused){
+    c.save();
+    for(let k=0;k<4;k++){
+      const lx=cx-face*(34+k*14+((t*180+k*23)%22));
+      const ly=cy-14-k*7;
+      c.strokeStyle='rgba(255,255,255,0.72)';c.lineWidth=3-k*0.4;c.lineCap='round';
+      c.beginPath();c.moveTo(lx,ly);c.lineTo(lx-face*22,ly);c.stroke();
+    }
+    c.fillStyle='rgba(255,255,255,0.5)';
+    c.beginPath();c.arc(cx-face*42,cy-4-Math.abs(gall)*6,7,0,7);c.fill();
+    c.restore();
+  }
+
+  // Ground shadow
+  c.save();
+  const shK=Math.max(0.45,1-hop/80);
+  c.fillStyle='rgba(0,0,0,.28)';
+  c.beginPath();c.ellipse(cx,cy+2,38*shK,11*shK,0,0,7);c.fill();
+  c.restore();
+
+  // Giant Big Cat Transform (large imposing scale!)
+  c.save();
+  c.translate(cx,cy-hop);
+  c.scale(face*1.32,1.32);
+
+  const mainCol=isPanther?'#18181b':'#f97316';
+  const hiCol=isPanther?'#334155':'#fb923c';
+  const outCol=isPanther?'#000000':'#7c2d12';
+  const bellyCol=isPanther?'#27272a':'#fff7ed';
+
+  // Long whipping tail!
+  const tailWv=Math.sin(t*(paused?4:18)+ph)*9;
+  c.strokeStyle=mainCol;c.lineWidth=6.5;c.lineCap='round';
+  c.beginPath();c.moveTo(-22,-16);c.quadraticCurveTo(-38,-22+tailWv*0.5,-44,-34+tailWv);c.stroke();
+
+  // Back legs galloping
+  c.strokeStyle=mainCol;c.lineWidth=7.5;c.lineCap='round';
+  c.beginPath();c.moveTo(-16,-12);c.lineTo(-22-gall*12,0);c.stroke();
+  c.beginPath();c.moveTo(14,-12);c.lineTo(22+gall*12,0);c.stroke();
+
+  // Sleek muscular big-cat torso!
+  c.fillStyle=mainCol;c.strokeStyle=outCol;c.lineWidth=2;
+  c.beginPath();c.ellipse(0,-16,26,13,paused?0:(gall*0.08),0,7);c.fill();c.stroke();
+  // Belly highlight
+  c.fillStyle=bellyCol;
+  c.beginPath();c.ellipse(2,-9,17,5,0,0,7);c.fill();
+
+  // Bold Bengal Tiger Stripes OR Panther glossy sheen!
+  if(isPanther){
+    c.fillStyle='rgba(148,163,184,0.28)';
+    c.beginPath();c.ellipse(-4,-21,16,4,0,0,7);c.fill();
+  }else{
+    c.fillStyle='#1c1917';
+    [-14,-6,2,10,16].forEach(sx=>{
+      c.beginPath();c.moveTo(sx-2,-28);c.lineTo(sx+2,-28);c.lineTo(sx,-16);c.closePath();c.fill();
+    });
+  }
+
+  // Front paws galloping
+  c.strokeStyle=hiCol;c.lineWidth=7;c.lineCap='round';
+  c.beginPath();c.moveTo(-12,-10);c.lineTo(-16+gall*13,1);c.stroke();
+  c.beginPath();c.moveTo(12,-10);c.lineTo(18-gall*13,1);c.stroke();
+
+  // Big Fierce-Cute Head!
+  c.save();c.translate(24,-22);
+  // Ears
+  c.fillStyle=mainCol;c.strokeStyle=outCol;c.lineWidth=1.8;
+  c.beginPath();c.arc(-6,-11,5.2,0,7);c.fill();c.stroke();
+  c.beginPath();c.arc(6,-11,5.2,0,7);c.fill();c.stroke();
+  // Head circle
+  c.fillStyle=mainCol;
+  c.beginPath();c.ellipse(2,-2,13.5,11.5,0,0,7);c.fill();c.stroke();
+  if(!isPanther){
+    // Fluffy white tiger cheeks & forehead stripes
+    c.fillStyle='#fff7ed';
+    c.beginPath();c.ellipse(10,3,6,4.5,0,0,7);c.fill();
+    c.fillStyle='#1c1917';
+    c.fillRect(-3,-12,2.5,5);c.fillRect(1,-12,2.5,5);c.fillRect(5,-11,2.5,4.5);
+  }
+  // Glowing fierce eyes!
+  c.fillStyle=isPanther?'#4ade80':'#fde047';
+  c.beginPath();c.ellipse(5,-4,2.8,2.2,0,0,7);c.fill();
+  c.fillStyle='#000000';
+  c.beginPath();c.arc(5.8,-4,1.2,0,7);c.fill();
+  // Nose & little roar mouth
+  c.fillStyle=isPanther?'#334155':'#fb7185';
+  c.beginPath();c.arc(13,0,2.4,0,7);c.fill();
+  if(!paused){
+    c.fillStyle='#ef4444';c.beginPath();c.ellipse(12,4,3.5,2.2,0,0,7);c.fill();
+  }
+  c.restore();
+
+  c.restore();
+
+  // Floating status badge above giant cat!
+  c.save();
+  const lbl=paused?('🛑 '+(isPanther?'เสือดำ':'เสือโคร่ง')+' (หยุด)'):('💨 '+(isPanther?'เสือดำ!':'เสือโคร่ง!'));
+  const by=cy-hop-56;
+  c.font='bold 10px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  const bw=c.measureText(lbl).width+12;
+  c.fillStyle=paused?'rgba(220,38,38,0.92)':(isPanther?'rgba(17,24,39,0.9)':'rgba(234,88,12,0.92)');
+  c.beginPath();c.roundRect(cx-bw/2,by-8,bw,16,8);c.fill();
+  c.fillStyle='#fde047';c.fillText(lbl,cx,by);
+  c.restore();
+}
+
+
+function drawYokaiLantern(c,cx,cy,cid,t,g){
+  const ph=g.ph||0;
+  const isRed=(cid==='yokai_red');
+  if(g.ykBoost>0)g.ykBoost=Math.max(0,g.ykBoost-0.016);
+  const boost=g.ykBoost>0?1:0;
+
+  // Giant floating lantern bounce!
+  const hover=isRed
+    ? 34+Math.abs(Math.sin(t*(boost?7:3.8)+ph))*(boost?34:18)
+    : 42+Math.sin(t*(boost?6:2.8)+ph)*(boost?28:14);
+  const sway=Math.sin(t*(isRed?3.2:2.1)+ph)*(isRed?0.12:0.09);
+
+  // Orbiting blue hitodama ghost-fire wisps for Yellow Lantern!
+  if(!isRed){
+    c.save();
+    for(let k=0;k<3;k++){
+      const a=t*2.4+k*(Math.PI*2/3);
+      const wx=cx+Math.cos(a)*46;
+      const wy=cy-hover-34+Math.sin(a)*16;
+      c.fillStyle='rgba(56,189,248,0.85)';
+      c.beginPath();c.arc(wx,wy,6.5,0,7);c.fill();
+      c.fillStyle='#e0f2fe';
+      c.beginPath();c.arc(wx,wy,3.2,0,7);c.fill();
+    }
+    c.restore();
+  }
+
+  // Ground shadow
+  c.save();
+  const shK=Math.max(0.38,1-hover/160);
+  c.fillStyle='rgba(0,0,0,.24)';
+  c.beginPath();c.ellipse(cx,cy+2,30*shK,11*shK,0,0,7);c.fill();
+  c.restore();
+
+  // Giant Chōchin-obake Lantern Transform!
+  c.save();
+  c.translate(cx,cy-hover-34);
+  c.rotate(sway);
+
+  // Bamboo Hanging Handle Arc on top
+  c.strokeStyle='#78350f';c.lineWidth=3.5;
+  c.beginPath();c.arc(0,-42,14,Math.PI,0);c.stroke();
+
+  // Hanging tassel at bottom
+  const tasSw=Math.sin(t*5+ph)*6;
+  c.strokeStyle=isRed?'#facc15':'#38bdf8';c.lineWidth=4;c.lineCap='round';
+  c.beginPath();c.moveTo(0,36);c.lineTo(tasSw,54);c.stroke();
+
+  // Giant Glowing Paper Lantern Body!
+  const lg=c.createRadialGradient(-8,-10,8,0,0,46);
+  if(isRed){
+    lg.addColorStop(0,'#fca5a5');
+    lg.addColorStop(0.55,'#ef4444');
+    lg.addColorStop(1,'#991b1b');
+  }else{
+    lg.addColorStop(0,'#fef9c3');
+    lg.addColorStop(0.55,'#facc15');
+    lg.addColorStop(1,'#ca8a04');
+  }
+  c.fillStyle=lg;
+  c.strokeStyle=isRed?'#450a0a':'#713f12';
+  c.lineWidth=3.2;
+  c.beginPath();c.ellipse(0,0,34,38,0,0,7);c.fill();c.stroke();
+
+  // Horizontal bamboo lantern ribs
+  c.strokeStyle=isRed?'rgba(127,29,29,0.45)':'rgba(133,77,14,0.38)';
+  c.lineWidth=2;
+  [-20,-6,12,24].forEach(ry=>{
+    const rx=Math.sqrt(Math.max(0,1-(ry/38)*(ry/38)))*33;
+    c.beginPath();c.moveTo(-rx,ry);c.quadraticCurveTo(0,ry+5,rx,ry);c.stroke();
+  });
+
+  // Top & Bottom Wooden/Lacquer Caps (Black for Red, Indigo-Blue for Yellow!)
+  const capCol=isRed?'#1e293b':'#1e3a8a';
+  c.fillStyle=capCol;c.strokeStyle='#0f172a';c.lineWidth=2.5;
+  c.beginPath();c.roundRect(-20,-42,40,10,4);c.fill();c.stroke();
+  c.beginPath();c.roundRect(-18,32,36,10,4);c.fill();c.stroke();
+
+  // Decorative side blush cheeks
+  c.fillStyle=isRed?'rgba(253,224,71,0.5)':'rgba(244,114,182,0.55)';
+  c.beginPath();c.ellipse(-20,0,6,3.5,0,0,7);c.ellipse(20,0,6,3.5,0,0,7);c.fill();
+
+  // SINGLE HUGE EXPRESSIVE EYE!
+  const eyeX=Math.sin(t*(boost?12:2.6)+ph)*4;
+  c.fillStyle='#ffffff';c.strokeStyle='#0f172a';c.lineWidth=2.8;
+  if(isRed){
+    // Big round wide mischievous red-yokai eye!
+    c.beginPath();c.arc(0,-14,13.5,0,7);c.fill();c.stroke();
+    c.fillStyle='#0f172a';
+    c.beginPath();c.arc(eyeX,-14,6.5,0,7);c.fill();
+    c.fillStyle='#ffffff';
+    c.beginPath();c.arc(eyeX+2.5,-16.5,2.5,0,7);c.fill();
+    // Playful eyebrow ridge
+    c.strokeStyle='#450a0a';c.lineWidth=3;
+    c.beginPath();c.moveTo(-12,-28);c.quadraticCurveTo(0,-23,12,-28);c.stroke();
+  }else{
+    // Cute sparkling yellow-yokai eye + forehead gem dot!
+    c.fillStyle='#38bdf8';c.beginPath();c.arc(0,-29,4,0,7);c.fill();
+    c.fillStyle='#ffffff';
+    c.beginPath();c.ellipse(0,-14,14,11.5,0,0,7);c.fill();c.stroke();
+    c.fillStyle='#1e3a8a';
+    c.beginPath();c.arc(eyeX,-14,6,0,7);c.fill();
+    c.fillStyle='#fde047';
+    c.beginPath();c.arc(eyeX+2,-16,2.3,0,7);c.fill();
+  }
+
+  // Wide Open Slit Mouth!
+  c.fillStyle='#450a0a';c.strokeStyle='#0f172a';c.lineWidth=2.5;
+  c.beginPath();
+  c.moveTo(-24,8);c.quadraticCurveTo(0,2,24,8);
+  c.quadraticCurveTo(0,26,-24,8);
+  c.closePath();c.fill();c.stroke();
+
+  // SUPER LONG STICKING-OUT TONGUE! (Waving for Red, Curly-Spiral for Yellow!)
+  c.save();
+  const lenExtra=boost?28:0;
+  if(isRed){
+    // Giant waving side-to-side super-long pink tongue!
+    const w1=Math.sin(t*(boost?14:6)+ph)*20;
+    const w2=Math.cos(t*(boost?14:6)+ph)*14;
+    const tLen=68+lenExtra;
+    c.strokeStyle='#be123c';c.lineWidth=16;c.lineCap='round';
+    c.beginPath();c.moveTo(0,14);c.bezierCurveTo(w1,32,-w2,50,w1*0.8,tLen);c.stroke();
+    c.strokeStyle='#fb7185';c.lineWidth=11;
+    c.beginPath();c.moveTo(0,14);c.bezierCurveTo(w1,32,-w2,50,w1*0.8,tLen);c.stroke();
+    // Center tongue crease line
+    c.strokeStyle='#e11d48';c.lineWidth=2;
+    c.beginPath();c.moveTo(0,16);c.bezierCurveTo(w1,32,-w2,50,w1*0.8,tLen-6);c.stroke();
+  }else{
+    // Extra-long curly spiral pink tongue rolling wildly downward!
+    const sw=Math.sin(t*(boost?12:4.5)+ph)*14;
+    const tLen=74+lenExtra;
+    c.strokeStyle='#9d174d';c.lineWidth=15;c.lineCap='round';
+    c.beginPath();
+    c.moveTo(0,14);
+    c.quadraticCurveTo(24+sw,32,-18+sw,48);
+    c.quadraticCurveTo(22-sw,62,sw*0.6,tLen);
+    c.stroke();
+    c.strokeStyle='#f472b6';c.lineWidth=10;
+    c.beginPath();
+    c.moveTo(0,14);
+    c.quadraticCurveTo(24+sw,32,-18+sw,48);
+    c.quadraticCurveTo(22-sw,62,sw*0.6,tLen);
+    c.stroke();
+  }
+  c.restore();
+
+  c.restore();
+
+  // Floating Name Badge above top handle
+  c.save();
+  const lbl=isRed?'🏮 โคมไฟผีแดง':'💛 โคมไฟผีเหลือง';
+  const by=cy-hover-94;
+  c.font='bold 10px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  const bw=c.measureText(lbl).width+12;
+  c.fillStyle=isRed?'rgba(153,27,27,0.92)':'rgba(161,98,7,0.92)';
+  c.beginPath();c.roundRect(cx-bw/2,by-8,bw,16,8);c.fill();
+  c.fillStyle='#fef08a';c.fillText(lbl,cx,by);
+  c.restore();
+}
+
 function drawCustomChar(c,cx,cy,cid,t,g){
-  if(cid==='chore_elephant'){drawChoreElephant(c,cx,cy,t,g);return;}
+  if(cid==='yokai_red'||cid==='yokai_yellow'){drawYokaiLantern(c,cx,cy,cid,t,g);return;}
+  if(cid==='yokai_red'||cid==='yokai_yellow'){
+            g.ykBoost=3.8;
+            const isRed=(cid==='yokai_red');
+            const ln=isRed?'แบร่! ผีโคมแดงลิ้นยาวมาก! 😛':'แบร่! ผีโคมเหลืองลิ้นม้วนยาว! 😛';
+            g.chatTxt=ln;g.chatT=3.2;
+            if(soundOn){
+              snd(isRed?480:620,.08,'triangle',.14,1.7);
+              setTimeout(()=>snd(isRed?340:820,.14,'sine',.14,isRed?.6:1.4),75);
+            }
+            toast('🏮 '+(isRed?'โคมไฟผีแดง':'โคมไฟผีเหลือง')+': '+ln,3000);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne(isRed?'แบร่! โคมไฟผีแดงแลบลิ้นยาวมากๆ เลย!':'แบร่! โคมไฟผีเหลืองแลบลิ้นม้วนยาวเลย!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:'😛',x:gx,y:gy-68,vx:(Math.random()-.5)*35,vy:-45,g:12,life:1.1,max:1.1,s:22,rot:0,vr:2});}catch(e){}
+            return;
+          }
+          if(cid==='big_panther'||cid==='big_tiger'){drawBigCat(c,cx,cy,cid,t,g);return;}
+  if(cid==='big_panther'||cid==='big_tiger'){
+            g.catPaused=!g.catPaused;
+            const nm=(cid==='big_panther')?'เสือดำ':'เสือโคร่ง';
+            const ico=(cid==='big_panther')?'🐆':'🐅';
+            if(g.catPaused){
+              g.chatTxt='🛑 หยุดแล้ว! (จิ้มอีกทีวิ่งต่อ)';g.chatT=3.5;
+              if(soundOn){snd(180,.18,'sawtooth',.12,.55);setTimeout(()=>snd(135,.2,'triangle',.14,.4),90);}
+              toast(ico+' '+nm+': หยุดแล้ว! จิ้มอีกครั้งเพื่อให้วิ่งต่อ',3000);
+              if(typeof stSpeakOne==='function'){try{stSpeakOne(nm+'หยุดแล้วครับ จิ้มอีกครั้งเพื่อให้วิ่งต่อ','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            }else{
+              g.chatTxt='💨 ฟิ้ว! วิ่งเร็วสุดๆ!';g.chatT=2.8;
+              if(soundOn){snd(320,.09,'sawtooth',.1,2.2);setTimeout(()=>snd(640,.1,'triangle',.12,1.6),60);}
+              toast(ico+' '+nm+': ฟิ้ว! ออกวิ่งเร็วมากแล้ว!',2800);
+              if(typeof stSpeakOne==='function'){try{stSpeakOne('ฟิ้ว! '+nm+'ออกวิ่งเร็วมากแล้ว!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            }
+            try{P({k:'emo',e:g.catPaused?'🛑':'💨',x:gx,y:gy-42,vx:0,vy:-40,g:10,life:1.0,max:1.0,s:20,rot:0,vr:0});}catch(e){}
+            return;
+          }
+          if(cid==='chore_elephant'){drawChoreElephant(c,cx,cy,t,g);return;}
   if(cid==='chore_elephant'){
             const _ch=CHORE_EL_LIST;
             g.chIdx=((g.chIdx==null?0:g.chIdx)+1)%_ch.length;
@@ -14000,6 +14321,7 @@ function updateGuests(dt){
     if(g.ani&&kidStep(g))continue;
     if(g.spAct&&dcSpiderStep(g,dt))continue;
     if(g.shAct&&superHeroStep(g,dt))continue;
+    if(g.ani&&ANI[g.ani]&&(ANI[g.ani].customId==='big_panther'||ANI[g.ani].customId==='big_tiger')){if(g.catPaused)continue;g.t+=dt*g.sp*3.4;}
     g.cool-=dt;g.t+=dt*g.sp*(g.zoom>0?3:1);
     if(g.t>=1){g.px=g.tx;g.py=g.ty;
       if(!isWalk(g.px,g.py)){if(g.job||g.keep||g.ani){if(walk.length){const w=walk[(Math.random()*walk.length)|0];g.px=g.tx=w.x;g.py=g.ty=w.y;}g.t=0;continue;}guests.splice(i,1);continue;}
@@ -15900,7 +16222,7 @@ function tap(sx,sy){
       }
       if(g.ani&&ANI[g.ani]&&ANI[g.ani].customId){
         const [gx,gy]=guestWorld(g);
-        const _isWitch=ANI[g.ani].customId==='flying_witch';const _isSh=(typeof HERO_META!=='undefined'&&HERO_META[ANI[g.ani].customId])||ANI[g.ani].customId==='dc_spider'||_isWitch;if(Math.hypot(w0.x-gx,w0.y-(gy-22-(g.spZ||0)-(g.shZ||0)-(_isWitch?(g.wtZ||58):0)))<(_isSh?44:28)){
+        const _isYokai=(ANI[g.ani].customId==='yokai_red'||ANI[g.ani].customId==='yokai_yellow');const _isCat=(ANI[g.ani].customId==='big_panther'||ANI[g.ani].customId==='big_tiger');const _isWitch=ANI[g.ani].customId==='flying_witch';const _isSh=(typeof HERO_META!=='undefined'&&HERO_META[ANI[g.ani].customId])||ANI[g.ani].customId==='dc_spider'||_isWitch;if(Math.hypot(w0.x-gx,w0.y-(gy-22-(g.spZ||0)-(g.shZ||0)-(_isWitch?(g.wtZ||58):0)-(_isYokai?36:0)))<((_isCat||_isYokai)?54:(_isSh?44:28))){
           const SANTA_GIFTS=[["🧸", "Teddy Bear", "ตุ๊กตาหมี", "泰迪熊"], ["🚗", "Toy Car", "รถของเล่น", "玩具车"], ["🚀", "Rocket", "จรวด", "火箭"], ["🤖", "Robot", "หุ่นยนต์", "机器人"], ["🚂", "Train", "รถไฟ", "小火车"], ["🚲", "Bicycle", "จักรยาน", "自行车"], ["🛸", "Flying Saucer", "จานบิน", "飞碟"], ["🦖", "Dinosaur", "ไดโนเสาร์", "恐龙"], ["🦄", "Unicorn", "ยูนิคอร์น", "独角兽"], ["🎈", "Balloon", "ลูกโป่ง", "气球"], ["🪁", "Kite", "ว่าว", "风筝"], ["🧩", "Puzzle", "จิ๊กซอว์", "拼图"], ["🎨", "Paint Set", "ชุดระบายสี", "颜料盒"], ["🖍️", "Crayon", "สีเทียน", "蜡笔"], ["✏️", "Pencil", "ดินสอ", "铅笔"], ["📚", "Story Book", "หนังสือนิทาน", "故事书"], ["🎒", "Backpack", "กระเป๋านักเรียน", "书包"], ["🎸", "Guitar", "กีตาร์", "吉他"], ["🎹", "Piano", "เปียโน", "钢琴"], ["🥁", "Drum", "กลอง", "鼓"], ["🎺", "Trumpet", "ทรัมเป็ต", "小号"], ["🎻", "Violin", "ไวโอลิน", "小提琴"], ["⚽", "Soccer Ball", "ลูกฟุตบอล", "足球"], ["🏀", "Basketball", "ลูกบาสเกตบอล", "篮球"], ["🎾", "Tennis Ball", "ลูกเทนนิส", "网球"], ["⚾", "Baseball", "ลูกเบสบอล", "棒球"], ["🪀", "Yo-yo", "โยโย่", "溜溜球"], ["🛹", "Skateboard", "สเก็ตบอร์ด", "滑板"], ["🛷", "Sled", "เลื่อนหิมะ", "雪橇"], ["⛸️", "Ice Skates", "รองเท้าสเก็ต", "溜冰鞋"], ["👑", "Crown", "มงกุฎ", "皇冠"], ["🪄", "Magic Wand", "ไม้กายสิทธิ์", "魔法棒"], ["🎀", "Ribbon", "โบว์ผูกผม", "蝴蝶结"], ["🧢", "Cap", "หมวกแก๊ป", "鸭舌帽"], ["👒", "Sun Hat", "หมวกปีกกว้าง", "太阳帽"], ["🧣", "Scarf", "ผ้าพันคอ", "围巾"], ["🧤", "Gloves", "ถุงมือ", "手套"], ["🧦", "Socks", "ถุงเท้า", "袜子"], ["👟", "Sneakers", "รองเท้าผ้าใบ", "运动鞋"], ["🕶️", "Sunglasses", "แว่นกันแดด", "太阳镜"], ["⌚", "Watch", "นาฬิกาข้อมือ", "手表"], ["📷", "Camera", "กล้องถ่ายรูป", "照相机"], ["🔭", "Telescope", "กล้องดูดาว", "望远镜"], ["🔬", "Microscope", "กล้องจุลทรรศน์", "显微镜"], ["🧭", "Compass", "เข็มทิศ", "指南针"], ["🗺️", "Treasure Map", "แผนที่สมบัติ", "藏宝图"], ["💎", "Diamond", "เพชร", "钻石"], ["🏆", "Trophy", "ถ้วยรางวัล", "奖杯"], ["🏅", "Gold Medal", "เหรียญทอง", "金牌"], ["🍪", "Cookie", "คุกกี้", "曲奇"], ["🧁", "Cupcake", "คัพเค้ก", "纸杯蛋糕"], ["🎂", "Birthday Cake", "เค้กวันเกิด", "生日蛋糕"], ["🍩", "Donut", "โดนัท", "甜甜圈"], ["🍫", "Chocolate", "ช็อกโกแลต", "巧克力"], ["🍭", "Lollipop", "อมยิ้ม", "棒棒糖"], ["🍬", "Candy", "ลูกอม", "糖果"], ["🍦", "Ice Cream", "ไอศกรีม", "冰淇淋"], ["🍰", "Cake", "เค้ก", "蛋糕"], ["🥐", "Croissant", "ครัวซองต์", "牛角包"], ["🍎", "Apple", "แอปเปิล", "苹果"], ["🍓", "Strawberry", "สตรอว์เบอร์รี", "草莓"], ["🍌", "Banana", "กล้วย", "香蕉"], ["🍉", "Watermelon", "แตงโม", "西瓜"], ["🍇", "Grapes", "องุ่น", "葡萄"], ["🍊", "Orange", "ส้ม", "橙子"], ["🍍", "Pineapple", "สับปะรด", "菠萝"], ["🥭", "Mango", "มะม่วง", "芒果"], ["🍒", "Cherry", "เชอร์รี", "樱桃"], ["🐶", "Puppy", "ลูกสุนัข", "小狗"], ["🐱", "Kitten", "ลูกแมว", "小猫"], ["🐰", "Bunny", "กระต่ายน้อย", "小兔子"], ["🐼", "Panda", "แพนด้า", "熊猫"], ["🦁", "Lion", "สิงโต", "狮子"], ["🐘", "Elephant", "ช้าง", "大象"], ["🦒", "Giraffe", "ยีราฟ", "长颈鹿"], ["🐬", "Dolphin", "โลมา", "海豚"], ["🦈", "Shark", "ฉลาม", "鲨鱼"], ["🐊", "Crocodile", "จระเข้", "鳄鱼"], ["🐢", "Turtle", "เต่า", "乌龟"], ["🐧", "Penguin", "เพนกวิน", "企鹅"], ["🦋", "Butterfly", "ผีเสื้อ", "蝴蝶"], ["🐝", "Bee", "ผึ้งน้อย", "小蜜蜂"], ["🦉", "Owl", "นกฮูก", "猫头鹰"], ["🦜", "Parrot", "นกแก้ว", "鹦鹉"], ["🌸", "Flower", "ดอกไม้", "花朵"], ["🌻", "Sunflower", "ดอกทานตะวัน", "向日葵"], ["🌈", "Rainbow", "สายรุ้ง", "彩虹"], ["⭐", "Star", "ดวงดาว", "星星"], ["🌙", "Moon", "พระจันทร์", "月亮"], ["☀️", "Sun", "ดวงอาทิตย์", "太阳"], ["❄️", "Snowflake", "เกล็ดหิมะ", "雪花"], ["⛄", "Snowman", "ตุ๊กตาหิมะ", "雪人"], ["🎄", "Christmas Tree", "ต้นคริสต์มาส", "圣诞树"], ["🔔", "Jingle Bell", "กระดิ่ง", "铃铛"], ["🕯️", "Candle", "เทียนหอม", "蜡烛"], ["🎁", "Gift Box", "กล่องของขวัญ", "礼物盒"], ["🚁", "Helicopter", "เฮลิคอปเตอร์", "直升机"], ["🚒", "Fire Truck", "รถดับเพลิง", "消防车"], ["⛵", "Sailboat", "เรือใบ", "帆船"], ["🏖️", "Beach Ball", "ลูกบอลชายหาด", "沙滩球"]];
 let SANTA_BAG=[];
 const cid=ANI[g.ani].customId;
@@ -16171,6 +16493,10 @@ const ITEM_DESC_EN={
   nongbook:'Nong Book! Wearing cute yellow tiger pajamas and cozy white pajama pants!',
   portoy:'Daddy Toy! Cheerful bald dad wearing a bright sky-blue shirt!',
   mae_eve:'Mommy Eve! Lovely smiling mom wearing a fresh green shirt!',
+  big_panther:'Giant Black Panther! Sprinting super fast all over the park! Tap it to make it stop, tap again to zoom!',
+  yokai_red:'Giant Red Japanese Lantern Ghost! One big blinking eye and a super-long waving pink tongue! Tap to stretch its tongue and jump!',
+  yokai_yellow:'Giant Yellow Japanese Lantern Ghost! One big sparkly eye, floating blue wisps, and an extra-long curly spiral tongue! Tap to twirl and jump!',
+  big_tiger:'Giant Bengal Tiger! Sprinting super fast all over the park! Tap it to make it stop, tap again to zoom!',
   chore_elephant:'Hardworking Little Purple Elephant! Doing household chores day and night — sweeping, picking up toys in a blue basket, mopping, watering plants, washing dishes, making beds, cooking, and night tidying! Tap to switch chores!',
   flying_witch:'Mischievous Flying Witch! Riding her broomstick all around the sky asking: Where is Nong Book?!',
   grandma_thip:'Grandma Thip! Kind smiling grandma wearing round glasses!',
