@@ -2161,6 +2161,7 @@ ITEMS.duangjai_school={id:'duangjai_school',e:'🏫',name:'โรงเรีย
   ['big_tiger','🐅','เสือโคร่งตัวใหญ่ (วิ่งเร็วมาก/จิ้มหยุด)','巨型老虎 (极速奔跑/点击停)','chars','big_tiger','#f97316',"โฮก! จิ้มเพื่อหยุดเสือโคร่ง! 🐾"],
   ['yokai_red','🏮','โคมไฟผีแดงตาเดียว (ลิ้นยาวมาก)','红灯笼小妖 (独眼长舌)','chars','yokai_red','#ef4444',"แบร่! ผีโคมแดงลิ้นยาวมาก! 🏮😛"],
   ['yokai_yellow','💛','โคมไฟผีเหลืองตาเดียว (ลิ้นม้วนยาว)','黄灯笼小妖 (独眼卷舌)','chars','yokai_yellow','#facc15',"แบร่! ผีโคมเหลืองลิ้นม้วนยาว! ✨😛"],
+  ['samurai_panda','🐼','ซามูไรแพนด้า (กระโปรงน้ำเงิน/ยิงลำแสงดาบ)','熊猫武士 (蓝裙/光剑)','chars','samurai_panda','#1d4ed8',"ย้าา! ปล่อยลำแสงจากดาบ! ⚔️✨"],
   ['dc_spider','🕷️','ไนท์สไปเดอร์ (DC Web-Hero)','暗夜蜘蛛侠 (DC英雄)','chars','dc_spider','#1e3a8a',"THWIP! 🕸️ ปล่อยใย ปีนป่าย กระเด้งไปไกลๆ!"],
   ['hero_flash','⚡','ธันเดอร์โบลต์ (Speed Hero)','闪电侠风 (极速英雄)','chars','hero_flash','#dc2626',"ZAP! ⚡ วิ่งสายฟ้าความเร็วสูง!"],
   ['hero_bat','🦇','ไนท์แบท (Shadow Wing)','暗夜蝙蝠 (影翼英雄)','chars','hero_bat','#1e293b',"SWOOSH! 🦇 กางปีกร่อน วาร์ปควันดำ!"],
@@ -3490,11 +3491,11 @@ function tapDcSpider(g,gx,gy){
       bounces:0,
       badge:'THWIP! 🕸️'
     };
-    g.chatTxt='THWIP! ปล่อยใยกระเด้งไปไกลๆ! 🕸️💥';
+    g.chatTxt='THWIP! Big web bounce! 🕸️💥';
     g.chatT=3.4;
     dcSpiderSfx('thwip');
-    toast('🕷️ ไนท์สไปเดอร์: ปล่อยใยแมงมุม & กระเด้งไปไกลๆ!',3000);
-    if(typeof stSpeakOne==='function'){try{stSpeakOne('ฟิ้ว! ปล่อยใยแมงมุม กระเด้งไปไกลๆ เลย!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+    toast('🕷️ Night-Spider: Web bounce!',3000);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('Whoosh! Web bounce!','en-US',++ST_TOK,()=>{});}catch(e){}}
   }else if(m===1){
     // MOVE 1: ปีนป่ายไปมา & ปล่อยใยแมงมุม (Wall-Crawl & Web-Climb Scramble!)
     const tgt=pickFarTarget(3,6);
@@ -3507,12 +3508,12 @@ function tapDcSpider(g,gx,gy){
       ex:tgt.x,ey:tgt.y,
       badge:'CLIMB! 🕷️'
     };
-    g.chatTxt='ปีนป่ายไต่ใยแมงมุม! 🕷️🕸️';
+    g.chatTxt='Climb the web! 🕷️🕸️';
     g.chatT=3.4;
     dcSpiderSfx('thwip');
     setTimeout(()=>dcSpiderSfx('climb'),260);
-    toast('🕷️ ไนท์สไปเดอร์: ปีนป่ายไปมา & ปล่อยใยแมงมุม!',3000);
-    if(typeof stSpeakOne==='function'){try{stSpeakOne('ชวิ้บ! ปีนป่ายไต่ใยแมงมุมสุดเท่!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+    toast('🕷️ Night-Spider: Web climb!',3000);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('Climb the web!','en-US',++ST_TOK,()=>{});}catch(e){}}
   }else{
     // MOVE 2: คอมโบครบเซ็ต! ปีนใย -> ปล่อยใย -> กระเด้งซูเปอร์ไกล!
     const tgt=pickFarTarget(10,15);
@@ -3525,11 +3526,11 @@ function tapDcSpider(g,gx,gy){
       bounces:0,
       badge:'WEB COMBO! ⚡'
     };
-    g.chatTxt='คอมโบ! ปีนใย ปล่อยใย กระเด้งซูเปอร์ไกล! ⚡🕸️';
+    g.chatTxt='Super web combo! ⚡🕸️';
     g.chatT=4.0;
     dcSpiderSfx('thwip');
-    toast('🕷️ ไนท์สไปเดอร์: คอมโบปีนใย + กระเด้งซูเปอร์ไกล!',3200);
-    if(typeof stSpeakOne==='function'){try{stSpeakOne('คอมโบไนท์สไปเดอร์! ปีนป่าย ปล่อยใย กระเด้งข้ามสวนสนุก!','th-TH',++ST_TOK,()=>{});}catch(e){}}
+    toast('🕷️ Night-Spider: Super web combo!',3200);
+    if(typeof stSpeakOne==='function'){try{stSpeakOne('Super web bounce!','en-US',++ST_TOK,()=>{});}catch(e){}}
   }
 
   // Comic burst particles on tap
@@ -3841,7 +3842,7 @@ function drawDcSpider(c,cx,cy,t,g){
     c.fillStyle='#0f172a';c.fillText(act.badge,cx,topY);
   }else{
     c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
-    const lbl='ไนท์สไปเดอร์';
+    const lbl='Night-Spider';
     const bw=c.measureText(lbl).width+10;
     c.fillStyle='rgba(30,58,138,0.88)';
     c.beginPath();c.roundRect(cx-bw/2,topY-7,bw,14,6);c.fill();
@@ -3852,65 +3853,65 @@ function drawDcSpider(c,cx,cy,t,g){
 
 
 const HERO_META={
-  hero_flash:{th:'ธันเดอร์โบลต์',col:'#dc2626',sec:'#facc15',accent:'#fef08a',cape:null,sfx:'zap',emo:'⚡',
+  hero_flash:{th:'Thunder-Bolt',col:'#dc2626',sec:'#facc15',accent:'#fef08a',cape:null,sfx:'zap',emo:'⚡',
     moves:[
-      {type:'zigzag',badge:'ZAP! ⚡',say:'ฟิ้ว! วิ่งสายฟ้าความเร็วสูง!',txt:'วิ่งสายฟ้าความเร็วสูง! ⚡'},
-      {type:'tornado',badge:'SPIN! 🌪️',say:'วูบๆ! หมุนพายุสายฟ้าติ้วๆ!',txt:'พายุสายฟ้าหมุนติ้วๆ! 🌪️'},
-      {type:'megajump',badge:'SONIC LEAP! 💥',say:'ตูม! กระโดดโซนิคข้ามสวนสนุก!',txt:'กระโดดโซนิคบูม! 💥'}
+      {type:'zigzag',badge:'ZAP! ⚡',say:'Zap! Super fast!',txt:'Super speed! ⚡'},
+      {type:'tornado',badge:'SPIN! 🌪️',say:'Spin tornado!',txt:'Lightning spin! 🌪️'},
+      {type:'megajump',badge:'SONIC LEAP! 💥',say:'Boom! Big jump!',txt:'Sonic jump! 💥'}
     ]},
-  hero_bat:{th:'ไนท์แบท',col:'#1e293b',sec:'#0f172a',accent:'#facc15',cape:'#0f172a',sfx:'whoosh',emo:'🦇',
+  hero_bat:{th:'Night-Bat',col:'#1e293b',sec:'#0f172a',accent:'#facc15',cape:'#0f172a',sfx:'whoosh',emo:'🦇',
     moves:[
-      {type:'glide',badge:'GLIDE! 🦇',say:'ฟึ่บ! กางปีกค้างคาวร่อนบนฟ้า!',txt:'กางปีกค้างคาวร่อน! 🦇'},
-      {type:'teleport',badge:'POOF! 💨',say:'วาร์ป! ควันดำหายตัวไปไกลๆ!',txt:'วาร์ปควันดำ! 💨'},
-      {type:'grapple',badge:'ZIP! 🪝',say:'ชวิ้บ! ยิงตะขอพุ่งขึ้นฟ้า!',txt:'ยิงตะขอไต่ฟ้า! 🪝'}
+      {type:'glide',badge:'GLIDE! 🦇',say:'Bat glide!',txt:'Bat glide! 🦇'},
+      {type:'teleport',badge:'POOF! 💨',say:'Poof! Vanish!',txt:'Smoke warp! 💨'},
+      {type:'grapple',badge:'ZIP! 🪝',say:'Zip up high!',txt:'Grapple zip! 🪝'}
     ]},
-  hero_shield:{th:'สตาร์ชีลด์',col:'#1d4ed8',sec:'#dc2626',accent:'#f8fafc',cape:null,sfx:'clang',emo:'🛡️',
+  hero_shield:{th:'Star-Shield',col:'#1d4ed8',sec:'#dc2626',accent:'#f8fafc',cape:null,sfx:'clang',emo:'🛡️',
     moves:[
-      {type:'shield',badge:'CLANG! 🛡️',say:'เฟี้ยว! ปาโล่ดาวเด้งกลับมา!',txt:'ปาโล่ดาวเด้งดึ๋ง! 🛡️'},
-      {type:'surf',badge:'SHIELD SURF! 🌊',say:'วู้ฮู้! ขี่โล่ไถลข้ามสวนสนุก!',txt:'ขี่โล่ไถลความเร็วสูง! 🛡️'},
-      {type:'megajump',badge:'SLAM! 💥',say:'ปั้ง! กระโดดทุบพื้นสะเทือน!',txt:'โล่ดาวกระแทกพื้น! 💥'}
+      {type:'shield',badge:'CLANG! 🛡️',say:'Throw shield!',txt:'Bouncing shield! 🛡️'},
+      {type:'surf',badge:'SHIELD SURF! 🌊',say:'Shield surf!',txt:'Shield surf! 🛡️'},
+      {type:'megajump',badge:'SLAM! 💥',say:'Boom! Shield slam!',txt:'Shield slam! 💥'}
     ]},
-  hero_iron:{th:'ไอรอนวิง',col:'#b91c1c',sec:'#facc15',accent:'#38bdf8',cape:null,sfx:'jet',emo:'🚀',
+  hero_iron:{th:'Iron-Wing',col:'#b91c1c',sec:'#facc15',accent:'#38bdf8',cape:null,sfx:'jet',emo:'🚀',
     moves:[
-      {type:'flyloop',badge:'JET LOOP! 🚀',say:'ฟิ้ว! บินเจ็ทตีลังกาวนรอบฟ้า!',txt:'บินเจ็ทตีลังกาวนฟ้า! 🚀'},
-      {type:'beam',badge:'BEAM! 💠',say:'ปิ้วๆ! ลอยตัวยิงลำแสงพลาสม่า!',txt:'ลอยตัวยิงลำแสงสีฟ้า! 💠'},
-      {type:'megajump',badge:'BLAST OFF! 🔥',say:'บูม! จุดไอพ่นพุ่งขึ้นฟ้าไกลๆ!',txt:'จุดไอพ่นพุ่งไกล! 🔥'}
+      {type:'flyloop',badge:'JET LOOP! 🚀',say:'Jet fly!',txt:'Jet loop! 🚀'},
+      {type:'beam',badge:'BEAM! 💠',say:'Pew! Energy beam!',txt:'Plasma beam! 💠'},
+      {type:'megajump',badge:'BLAST OFF! 🔥',say:'Blast off!',txt:'Blast off! 🔥'}
     ]},
-  hero_thor:{th:'ธอร์สตอร์ม',col:'#334155',sec:'#dc2626',accent:'#38bdf8',cape:'#dc2626',sfx:'thunder',emo:'🔨',
+  hero_thor:{th:'Thor-Storm',col:'#334155',sec:'#dc2626',accent:'#38bdf8',cape:'#dc2626',sfx:'thunder',emo:'🔨',
     moves:[
-      {type:'heli',badge:'HAMMER FLY! 🔨',say:'วืดๆ! ควงค้อนบินเหมือนเฮลิคอปเตอร์!',txt:'ควงค้อนบินขึ้นฟ้า! 🔨'},
-      {type:'lightning',badge:'THUNDER! ⚡',say:'เปรี้ยง! เรียกสายฟ้าฟาดลงมา!',txt:'เรียกสายฟ้าลงมา! ⚡'},
-      {type:'megajump',badge:'BIFROST! 🌈',say:'ว้าว! กระโดดสายรุ้งข้ามสวนสนุก!',txt:'กระโดดสายรุ้งไกลๆ! 🌈'}
+      {type:'heli',badge:'HAMMER FLY! 🔨',say:'Hammer fly!',txt:'Hammer fly! 🔨'},
+      {type:'lightning',badge:'THUNDER! ⚡',say:'Boom! Thunder!',txt:'Thunder strike! ⚡'},
+      {type:'megajump',badge:'BIFROST! 🌈',say:'Rainbow jump!',txt:'Rainbow leap! 🌈'}
     ]},
-  hero_hulk:{th:'ไจแอนท์กรีน',col:'#16a34a',sec:'#7e22ce',accent:'#4ade80',cape:null,sfx:'smash',emo:'💚',
+  hero_hulk:{th:'Giant-Green',col:'#16a34a',sec:'#7e22ce',accent:'#4ade80',cape:null,sfx:'smash',emo:'💚',
     moves:[
-      {type:'megajump',badge:'MEGA JUMP! 💪',say:'ฮึ่ย! กระโดดยักษ์สูงปรี๊ดไปไกลๆ!',txt:'กระโดดยักษ์สูงปรี๊ด! 💪'},
-      {type:'quake',badge:'SMASH! 💥',say:'ตูม! ทุบพื้นเด้งดึ๋งสะเทือนเลย!',txt:'ทุบพื้นเด้งดึ๋ง! 💥'},
-      {type:'tornado',badge:'CANNONBALL! 🌀',say:'กลิ้งๆ! ม้วนตัวกระเด้งไปเลย!',txt:'ม้วนตัวกลิ้งซูเปอร์! 🌀'}
+      {type:'megajump',badge:'MEGA JUMP! 💪',say:'Giant jump!',txt:'Mega jump! 💪'},
+      {type:'quake',badge:'SMASH! 💥',say:'Boom! Ground smash!',txt:'Smash! 💥'},
+      {type:'tornado',badge:'CANNONBALL! 🌀',say:'Spin roll!',txt:'Cannonball! 🌀'}
     ]},
-  hero_frost:{th:'ฟรอสต์ควีน',col:'#06b6d4',sec:'#e0f2fe',accent:'#ffffff',cape:'#67e8f9',sfx:'chime',emo:'❄️',
+  hero_frost:{th:'Frost-Queen',col:'#06b6d4',sec:'#e0f2fe',accent:'#ffffff',cape:'#67e8f9',sfx:'chime',emo:'❄️',
     moves:[
-      {type:'glide',badge:'ICE GLIDE! ❄️',say:'ฟิ้ว! ร่อนบนสะพานน้ำแข็งวิบวับ!',txt:'ร่อนบนน้ำแข็งวิบวับ! ❄️'},
-      {type:'tornado',badge:'SNOW SPIN! 🌨️',say:'วูบ! หมุนพายุเกล็ดหิมะสวยจัง!',txt:'พายุเกล็ดหิมะ! 🌨️'},
-      {type:'beam',badge:'CRYSTAL! ✨',say:'ปิ๊ง! เสกคริสตัลหิมะระยิบระยับ!',txt:'เสกคริสตัลหิมะ! ✨'}
+      {type:'glide',badge:'ICE GLIDE! ❄️',say:'Ice glide!',txt:'Ice glide! ❄️'},
+      {type:'tornado',badge:'SNOW SPIN! 🌨️',say:'Snow spin!',txt:'Snow spin! 🌨️'},
+      {type:'beam',badge:'CRYSTAL! ✨',say:'Ice sparkle!',txt:'Ice crystal! ✨'}
     ]},
-  hero_fire:{th:'โซลาร์เบลซ',col:'#ea580c',sec:'#facc15',accent:'#fef08a',cape:'#f97316',sfx:'jet',emo:'🔥',
+  hero_fire:{th:'Solar-Blaze',col:'#ea580c',sec:'#facc15',accent:'#fef08a',cape:'#f97316',sfx:'jet',emo:'🔥',
     moves:[
-      {type:'flyloop',badge:'PHOENIX! 🔥',say:'ฟู่! กางปีกไฟฟีนิกซ์บินวนบนฟ้า!',txt:'ปีกไฟฟีนิกซ์บินวน! 🔥'},
-      {type:'tornado',badge:'FIRE SPIN! 🌪️',say:'วูบๆ! หมุนพายุไฟสีทอง!',txt:'พายุไฟสีทอง! 🌪️'},
-      {type:'megajump',badge:'METEOR! ☄️',say:'ตูม! กระโดดอุกกาบาตเด้งไปไกลๆ!',txt:'กระโดดอุกกาบาต! ☄️'}
+      {type:'flyloop',badge:'PHOENIX! 🔥',say:'Fire fly!',txt:'Phoenix fly! 🔥'},
+      {type:'tornado',badge:'FIRE SPIN! 🌪️',say:'Fire spin!',txt:'Fire spin! 🌪️'},
+      {type:'megajump',badge:'METEOR! ☄️',say:'Meteor jump!',txt:'Meteor jump! ☄️'}
     ]},
-  hero_aqua:{th:'อควาไทด์',col:'#0284c7',sec:'#facc15',accent:'#67e8f9',cape:null,sfx:'splash',emo:'🌊',
+  hero_aqua:{th:'Aqua-Tide',col:'#0284c7',sec:'#facc15',accent:'#67e8f9',cape:null,sfx:'splash',emo:'🌊',
     moves:[
-      {type:'surf',badge:'WAVE SURF! 🌊',say:'ซ่า! โต้คลื่นยักษ์พุ่งไปข้างหน้า!',txt:'โต้คลื่นยักษ์กลางสวน! 🌊'},
-      {type:'megajump',badge:'GEYSER! 💦',say:'ฟู่! น้ำพุพากระโดดสูงไปไกลๆ!',txt:'น้ำพุส่งตัวกระโดด! 💦'},
-      {type:'flyloop',badge:'DOLPHIN FLIP! 🐬',say:'ว้าว! ตีลังกาโลมาเหนือสายน้ำ!',txt:'ตีลังกาโลมาสุดเท่! 🐬'}
+      {type:'surf',badge:'WAVE SURF! 🌊',say:'Wave surf!',txt:'Wave surf! 🌊'},
+      {type:'megajump',badge:'GEYSER! 💦',say:'Water jump!',txt:'Water geyser! 💦'},
+      {type:'flyloop',badge:'DOLPHIN FLIP! 🐬',say:'Dolphin flip!',txt:'Dolphin flip! 🐬'}
     ]},
-  hero_star:{th:'สตาร์โกลด์',col:'#eab308',sec:'#1e3a8a',accent:'#f472b6',cape:'#1e3a8a',sfx:'chime',emo:'🌟',
+  hero_star:{th:'Star-Gold',col:'#eab308',sec:'#1e3a8a',accent:'#f472b6',cape:'#1e3a8a',sfx:'chime',emo:'🌟',
     moves:[
-      {type:'flyloop',badge:'STAR FLY! 🌟',say:'วิ้ง! บินดาวตกสีรุ้งรอบสวนสนุก!',txt:'บินดาวตกสีรุ้ง! 🌟'},
-      {type:'beam',badge:'RAINBOW! 🌈',say:'ปิ๊งๆ! ลอยตัวยิงแสงดาวสีรุ้ง!',txt:'ยิงแสงดาวสีรุ้ง! 🌈'},
-      {type:'teleport',badge:'WARP STAR! ✨',say:'แว้บ! วาร์ปดาวไปโผล่อีกฝั่งเลย!',txt:'วาร์ปดาวไปไกลๆ! ✨'}
+      {type:'flyloop',badge:'STAR FLY! 🌟',say:'Star fly!',txt:'Star fly! 🌟'},
+      {type:'beam',badge:'RAINBOW! 🌈',say:'Rainbow beam!',txt:'Rainbow beam! 🌈'},
+      {type:'teleport',badge:'WARP STAR! ✨',say:'Warp star!',txt:'Warp star! ✨'}
     ]}
 };
 
@@ -3955,7 +3956,7 @@ function tapSuperHero(g,cid,gx,gy){
   g.chatTxt=mv.txt;g.chatT=3.2;
   heroSfx(m.sfx);
   toast(m.emo+' '+m.th+': '+mv.txt,3000);
-  if(typeof stSpeakOne==='function'){try{stSpeakOne(mv.say,'th-TH',++ST_TOK,()=>{});}catch(e){}}
+  if(typeof stSpeakOne==='function'){try{stSpeakOne(mv.say,'en-US',++ST_TOK,()=>{});}catch(e){}}
   try{
     P({k:'emo',e:m.emo,x:gx,y:gy-36,vx:(Math.random()-.5)*40,vy:-55,g:18,life:1.1,max:1.1,s:20,rot:0,vr:2});
   }catch(e){}
@@ -4233,7 +4234,7 @@ function drawFamilyMember(c,cx,cy,cid,t,g){
     c.beginPath();c.arc(0,-34,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
 
     // Name badge
-    const lbl='น้องบุ๊ก';
+    const lbl='Nong Book';
     c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(lbl).width+10;
     c.fillStyle='rgba(202,138,4,0.92)';c.beginPath();c.roundRect(-bw/2,-62,bw,14,6);c.fill();
@@ -4273,7 +4274,7 @@ function drawFamilyMember(c,cx,cy,cid,t,g){
     c.beginPath();c.arc(0,-40,3.5,0.12*Math.PI,0.88*Math.PI);c.stroke();
 
     // Name badge
-    const lbl='พ่อทอย';
+    const lbl='Daddy Toy';
     c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(lbl).width+10;
     c.fillStyle='rgba(2,132,199,0.92)';c.beginPath();c.roundRect(-bw/2,-70,bw,14,6);c.fill();
@@ -4319,7 +4320,7 @@ function drawFamilyMember(c,cx,cy,cid,t,g){
     c.beginPath();c.arc(0,-39,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
 
     // Name badge
-    const lbl='แม่อีฟ';
+    const lbl='Mommy Eve';
     c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(lbl).width+10;
     c.fillStyle='rgba(22,163,74,0.92)';c.beginPath();c.roundRect(-bw/2,-66,bw,14,6);c.fill();
@@ -4367,7 +4368,7 @@ function drawFamilyMember(c,cx,cy,cid,t,g){
     c.beginPath();c.arc(0,-37.5,2.8,0.15*Math.PI,0.85*Math.PI);c.stroke();
 
     // Name badge
-    const lbl='คุณยายทิพย์';
+    const lbl='Grandma Thip';
     c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(lbl).width+10;
     c.fillStyle='rgba(126,34,206,0.92)';c.beginPath();c.roundRect(-bw/2,-70,bw,14,6);c.fill();
@@ -4474,7 +4475,7 @@ function drawFlyingWitch(c,cx,cy,t,g){
   const showAuto=(Math.sin(t*1.1+ph)>0.35);
   if(showAuto&&!(g.chatT>0&&g.chatTxt)){
     c.save();
-    const txt='น้องบุ๊กอยู่ไหน!';
+    const txt='Where is Nong Book?';
     const by=cy-flyZ-66;
     c.font='bold 10.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(txt).width+14;
@@ -4484,7 +4485,7 @@ function drawFlyingWitch(c,cx,cy,t,g){
     c.restore();
   }else{
     c.save();
-    const lbl='แม่มดขี่ไม้กวาด';
+    const lbl='Flying Witch';
     const by=cy-flyZ-62;
     c.font='bold 9px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
     const bw=c.measureText(lbl).width+10;
@@ -4497,14 +4498,14 @@ function drawFlyingWitch(c,cx,cy,t,g){
 
 
 const CHORE_EL_LIST=[
-  ['🧹','กวาดพื้น','กวาดพื้น'],
-  ['🧺','เก็บของใส่ตะกร้า','เก็บของใส่ตะกร้า'],
-  ['🧽','ถูพื้นฟองฟู่','เช็ดถูพื้น'],
-  ['🚿','รดน้ำต้นไม้','รดน้ำต้นไม้'],
-  ['🍽️','ล้างจานสะอาด','ล้างจาน'],
-  ['🛏️','จัดเตียงพับผ้า','จัดเตียงนอน'],
-  ['🍳','ทำกับข้าวอร่อย','ทำกับข้าว'],
-  ['🌙','เก็บกวาดตอนกลางคืน','เก็บห้องตอนกลางคืน']
+  ['🧹','Sweeping','sweeping'],
+  ['🧺','Toy Basket','cleaning up toys'],
+  ['🧽','Mopping','mopping'],
+  ['🚿','Water Plants','watering plants'],
+  ['🍽️','Wash Dishes','washing dishes'],
+  ['🛏️','Make Bed','making the bed'],
+  ['🍳','Cooking','cooking'],
+  ['🌙','Night Tidy','tidying at night']
 ];
 
 function drawChoreElephant(c,cx,cy,t,g){
@@ -4726,7 +4727,7 @@ function drawBigCat(c,cx,cy,cid,t,g){
 
   // Floating status badge above giant cat!
   c.save();
-  const lbl=paused?('🛑 '+(isPanther?'เสือดำ':'เสือโคร่ง')+' (หยุด)'):('💨 '+(isPanther?'เสือดำ!':'เสือโคร่ง!'));
+  const lbl=paused?('🛑 '+(isPanther?'Panther':'Tiger')+' (Stop)'):('💨 '+(isPanther?'Panther!':'Tiger!'));
   const by=cy-hop-56;
   c.font='bold 10px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
   const bw=c.measureText(lbl).width+12;
@@ -4888,7 +4889,7 @@ function drawYokaiLantern(c,cx,cy,cid,t,g){
 
   // Floating Name Badge above top handle
   c.save();
-  const lbl=isRed?'🏮 โคมไฟผีแดง':'💛 โคมไฟผีเหลือง';
+  const lbl=isRed?'🏮 Red Lantern':'💛 Yellow Lantern';
   const by=cy-hover-94;
   c.font='bold 10px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
   const bw=c.measureText(lbl).width+12;
@@ -4898,55 +4899,147 @@ function drawYokaiLantern(c,cx,cy,cid,t,g){
   c.restore();
 }
 
+
+function drawSamuraiPanda(c,cx,cy,t,g){
+  const ph=g.ph||0;
+  const walk=g.state==='walk'||g.state==='go';
+  if(g.spBeamT>0)g.spBeamT=Math.max(0,g.spBeamT-0.016);
+  const beaming=g.spBeamT>0;
+
+  const dx=tp(g.tx,g.ty)[0]-tp(g.px,g.py)[0];
+  if(Math.abs(dx)>0.5)g.face=dx>0?1:-1;
+  const face=(g.face||1)>=0?1:-1;
+  const bob=beaming?0:(walk?Math.abs(Math.sin(t*8.5+ph))*4:Math.sin(t*3+ph)*1.3);
+  const lg=walk&&!beaming?Math.sin(t*8.5+ph)*4:0;
+
+  // Ground shadow
+  c.save();
+  c.fillStyle='rgba(0,0,0,.22)';
+  c.beginPath();c.ellipse(cx,cy+1,13,5,0,0,7);c.fill();
+  c.restore();
+
+  c.save();
+  c.translate(cx,cy-bob);
+  c.scale(face,1);
+
+  // --- LEGS & WOODEN SANDALS ---
+  c.fillStyle='#1e293b';
+  c.fillRect(-6,-11+lg*.3,4.8,9);c.fillRect(1.5,-11-lg*.3,4.8,9);
+  c.fillStyle='#92400e';
+  c.beginPath();c.roundRect(-7.5,-2+lg*.3,7.5,3.5,1.5);c.fill();
+  c.beginPath();c.roundRect(0.5,-2-lg*.3,7.5,3.5,1.5);c.fill();
+
+  // --- BLUE PLEATED SAMURAI SKIRT / HAKAMA (กระโปรงสีน้ำเงิน!) ---
+  c.fillStyle='#1d4ed8';c.strokeStyle='#1e3a8a';c.lineWidth=1.5;
+  c.beginPath();
+  c.moveTo(-9,-23);c.lineTo(9,-23);c.lineTo(14.5,-8);c.lineTo(-14.5,-8);
+  c.closePath();c.fill();c.stroke();
+  // Crisp skirt pleats!
+  c.strokeStyle='#60a5fa';c.lineWidth=1.2;
+  [-6,-2,2,6].forEach(px=>{
+    c.beginPath();c.moveTo(px,-22);c.lineTo(px*1.35,-8.5);c.stroke();
+  });
+  // Gold waist sash (obi)
+  c.fillStyle='#facc15';c.strokeStyle='#a16207';c.lineWidth=1.2;
+  c.fillRect(-9.5,-25,19,4.2);c.strokeRect(-9.5,-25,19,4.2);
+
+  // --- WHITE KIMONO TOP ---
+  c.fillStyle='#ffffff';c.strokeStyle='#1e3a8a';c.lineWidth=1.4;
+  c.beginPath();c.roundRect(-9.5,-36,19,12,3.5);c.fill();c.stroke();
+  // Crossed blue kimono collar
+  c.strokeStyle='#1d4ed8';c.lineWidth=2.4;
+  c.beginPath();c.moveTo(-5,-36);c.lineTo(2,-25);c.moveTo(5,-36);c.lineTo(-2,-25);c.stroke();
+
+  // --- CUTE PANDA HEAD ---
+  // Round fluffy black ears
+  c.fillStyle='#111827';
+  c.beginPath();c.arc(-8.5,-50,4.5,0,7);c.arc(8.5,-50,4.5,0,7);c.fill();
+  // White round panda head
+  c.fillStyle='#ffffff';c.strokeStyle='#1e293b';c.lineWidth=1.5;
+  c.beginPath();c.ellipse(0,-42,10.5,9.5,0,0,7);c.fill();c.stroke();
+  // Classic black eye patches + sparkling eyes
+  c.fillStyle='#111827';
+  c.beginPath();c.ellipse(-4.2,-42.5,3.2,2.6,-0.25,0,7);c.fill();
+  c.beginPath();c.ellipse(4.2,-42.5,3.2,2.6,0.25,0,7);c.fill();
+  c.fillStyle='#ffffff';
+  c.beginPath();c.arc(-3.6,-43,1.2,0,7);c.arc(4.8,-43,1.2,0,7);c.fill();
+  // Cute nose & determined smile
+  c.fillStyle='#111827';c.beginPath();c.ellipse(0,-39.5,1.8,1.2,0,0,7);c.fill();
+  c.strokeStyle='#1e293b';c.lineWidth=1.3;
+  c.beginPath();c.arc(0,-38,2.5,0.15*Math.PI,0.85*Math.PI);c.stroke();
+
+  // Waving Red Samurai Headband (hachimaki)!
+  const hbWv=Math.sin(t*10+ph)*3.5;
+  c.fillStyle='#ef4444';
+  c.fillRect(-10,-48.5,20,3.2);
+  c.strokeStyle='#ef4444';c.lineWidth=2.6;c.lineCap='round';
+  c.beginPath();c.moveTo(-9,-47);c.quadraticCurveTo(-18,-46+hbWv,-22,-42+hbWv);c.stroke();
+
+  // --- PAW HOLDING SHINY KATANA SWORD! ---
+  c.save();
+  c.translate(8,-27);
+  c.rotate(beaming?-0.08:(-0.55+Math.sin(t*4+ph)*0.08));
+  // Panda paw
+  c.fillStyle='#111827';c.beginPath();c.arc(0,0,3.5,0,7);c.fill();
+  // Sword hilt (tsuka)
+  c.fillStyle='#1e3a8a';c.fillRect(-8,-1.8,8,3.6);
+  // Gold guard (tsuba)
+  c.fillStyle='#facc15';c.fillRect(0,-4.5,2.8,9);
+  // Gleaming Katana Blade!
+  c.fillStyle=beaming?'#e0f2fe':'#e2e8f0';
+  c.strokeStyle='#38bdf8';c.lineWidth=1.2;
+  c.beginPath();c.moveTo(2.8,-2.2);c.lineTo(31,-1.8);c.lineTo(35,0);c.lineTo(2.8,2.2);c.closePath();
+  c.fill();c.stroke();
+
+  // --- GLOWING SWORD ENERGY BEAM WHEN TAPPED! ---
+  if(beaming){
+    const pulse=0.85+0.15*Math.sin(t*36);
+    const beamLen=118*pulse;
+    c.save();
+    // Outer cyan energy aura
+    c.fillStyle='rgba(56,189,248,0.45)';
+    c.beginPath();c.roundRect(30,-11,beamLen,22,11);c.fill();
+    // Mid bright sky-blue beam
+    c.fillStyle='rgba(125,211,252,0.85)';
+    c.beginPath();c.roundRect(32,-6.5,beamLen-6,13,6.5);c.fill();
+    // Inner dazzling white-gold core!
+    c.fillStyle='#fef9c3';
+    c.beginPath();c.roundRect(32,-3,beamLen-10,6,3);c.fill();
+    // Radiating burst star at blade tip!
+    c.fillStyle='#fde047';
+    c.beginPath();c.arc(34+Math.sin(t*24)*2,0,10,0,7);c.fill();
+    c.fillStyle='#ffffff';
+    c.beginPath();c.arc(34,0,5.5,0,7);c.fill();
+    // Travelling energy sparks along beam
+    for(let k=0;k<4;k++){
+      const sx=38+((t*240+k*32)%beamLen);
+      c.fillStyle=k%2?'#fde047':'#ffffff';
+      c.beginPath();c.arc(sx,Math.sin(t*20+k)*7,2.8,0,7);c.fill();
+    }
+    c.restore();
+  }
+  c.restore();
+
+  c.restore();
+
+  // Floating Name Badge above head
+  c.save();
+  const lbl=beaming?'⚔️ Sword Beam!':'🐼 Samurai Panda';
+  const by=cy-bob-66;
+  c.font='bold 9.5px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  const bw=c.measureText(lbl).width+10;
+  c.fillStyle=beaming?'rgba(2,132,199,0.95)':'rgba(29,78,216,0.9)';
+  c.beginPath();c.roundRect(cx-bw/2,by-7,bw,14,6);c.fill();
+  c.fillStyle='#fef08a';c.fillText(lbl,cx,by);
+  c.restore();
+}
+
 function drawCustomChar(c,cx,cy,cid,t,g){
+  if(cid==='samurai_panda'){drawSamuraiPanda(c,cx,cy,t,g);return;}
   if(cid==='yokai_red'||cid==='yokai_yellow'){drawYokaiLantern(c,cx,cy,cid,t,g);return;}
-  if(cid==='yokai_red'||cid==='yokai_yellow'){
-            g.ykBoost=3.8;
-            const isRed=(cid==='yokai_red');
-            const ln=isRed?'แบร่! ผีโคมแดงลิ้นยาวมาก! 😛':'แบร่! ผีโคมเหลืองลิ้นม้วนยาว! 😛';
-            g.chatTxt=ln;g.chatT=3.2;
-            if(soundOn){
-              snd(isRed?480:620,.08,'triangle',.14,1.7);
-              setTimeout(()=>snd(isRed?340:820,.14,'sine',.14,isRed?.6:1.4),75);
-            }
-            toast('🏮 '+(isRed?'โคมไฟผีแดง':'โคมไฟผีเหลือง')+': '+ln,3000);
-            if(typeof stSpeakOne==='function'){try{stSpeakOne(isRed?'แบร่! โคมไฟผีแดงแลบลิ้นยาวมากๆ เลย!':'แบร่! โคมไฟผีเหลืองแลบลิ้นม้วนยาวเลย!','th-TH',++ST_TOK,()=>{});}catch(e){}}
-            try{P({k:'emo',e:'😛',x:gx,y:gy-68,vx:(Math.random()-.5)*35,vy:-45,g:12,life:1.1,max:1.1,s:22,rot:0,vr:2});}catch(e){}
-            return;
-          }
-          if(cid==='big_panther'||cid==='big_tiger'){drawBigCat(c,cx,cy,cid,t,g);return;}
-  if(cid==='big_panther'||cid==='big_tiger'){
-            g.catPaused=!g.catPaused;
-            const nm=(cid==='big_panther')?'เสือดำ':'เสือโคร่ง';
-            const ico=(cid==='big_panther')?'🐆':'🐅';
-            if(g.catPaused){
-              g.chatTxt='🛑 หยุดแล้ว! (จิ้มอีกทีวิ่งต่อ)';g.chatT=3.5;
-              if(soundOn){snd(180,.18,'sawtooth',.12,.55);setTimeout(()=>snd(135,.2,'triangle',.14,.4),90);}
-              toast(ico+' '+nm+': หยุดแล้ว! จิ้มอีกครั้งเพื่อให้วิ่งต่อ',3000);
-              if(typeof stSpeakOne==='function'){try{stSpeakOne(nm+'หยุดแล้วครับ จิ้มอีกครั้งเพื่อให้วิ่งต่อ','th-TH',++ST_TOK,()=>{});}catch(e){}}
-            }else{
-              g.chatTxt='💨 ฟิ้ว! วิ่งเร็วสุดๆ!';g.chatT=2.8;
-              if(soundOn){snd(320,.09,'sawtooth',.1,2.2);setTimeout(()=>snd(640,.1,'triangle',.12,1.6),60);}
-              toast(ico+' '+nm+': ฟิ้ว! ออกวิ่งเร็วมากแล้ว!',2800);
-              if(typeof stSpeakOne==='function'){try{stSpeakOne('ฟิ้ว! '+nm+'ออกวิ่งเร็วมากแล้ว!','th-TH',++ST_TOK,()=>{});}catch(e){}}
-            }
-            try{P({k:'emo',e:g.catPaused?'🛑':'💨',x:gx,y:gy-42,vx:0,vy:-40,g:10,life:1.0,max:1.0,s:20,rot:0,vr:0});}catch(e){}
-            return;
-          }
-          if(cid==='chore_elephant'){drawChoreElephant(c,cx,cy,t,g);return;}
-  if(cid==='chore_elephant'){
-            const _ch=CHORE_EL_LIST;
-            g.chIdx=((g.chIdx==null?0:g.chIdx)+1)%_ch.length;
-            g.chLockT=6.0;
-            const cur=_ch[g.chIdx];
-            g.chatTxt=cur[0]+' '+cur[1]+'!';g.chatT=3.2;
-            if(soundOn){snd(640,.08,'triangle',.13,1.3);setTimeout(()=>snd(880,.1,'sine',.13,1.15),70);}
-            toast('🐘 ช้างน้อยม่วงจอมขยัน: '+cur[0]+' '+cur[1],3000);
-            if(typeof stSpeakOne==='function'){try{stSpeakOne('ช้างน้อยกำลัง'+cur[2]+' สะอาดจัง!','th-TH',++ST_TOK,()=>{});}catch(e){}}
-            try{P({k:'emo',e:cur[0],x:gx,y:gy-40,vx:(Math.random()-.5)*35,vy:-45,g:15,life:1.1,max:1.1,s:18,rot:0,vr:1});}catch(e){}
-            return;
-          }
-          if(cid==='flying_witch'){drawFlyingWitch(c,cx,cy,t,g);return;}
+  if(cid==='big_panther'||cid==='big_tiger'){drawBigCat(c,cx,cy,cid,t,g);return;}
+  if(cid==='chore_elephant'){drawChoreElephant(c,cx,cy,t,g);return;}
+  if(cid==='flying_witch'){drawFlyingWitch(c,cx,cy,t,g);return;}
   if(cid==='nongbook'||cid==='portoy'||cid==='mae_eve'||cid==='grandma_thip'){drawFamilyMember(c,cx,cy,cid,t,g);return;}
   if(HERO_META[cid]){drawSuperHero(c,cx,cy,cid,t,g);return;}
   if(cid==='dc_spider'){drawDcSpider(c,cx,cy,t,g);return;}
@@ -5018,7 +5111,7 @@ function drawCustomChar(c,cx,cy,cid,t,g){
     const tw=c.measureText('เชอรี่').width+10;
     c.fillStyle='rgba(239,68,68,.92)';
     c.beginPath();c.roundRect?c.roundRect(-tw/2,-68,tw,14,7):c.fillRect(-tw/2,-68,tw,14);c.fill();
-    c.fillStyle='#ffffff';c.fillText('เชอรี่',0,-61);
+    c.fillStyle='#ffffff';c.fillText('Cherry',0,-61);
     c.restore();
     return;
   }
@@ -5274,15 +5367,15 @@ function tapPinkBboyBear(o){
   o.danceLockT=6.5;
   pinkBearBeat();
   const moves=[
-    ['🤸 ตีลังกา! BACKFLIP!','โย่ว! หมีสีชมพูตีลังกา สุดยอดเลย!'],
-    ['💃 ส่ายเอวโยกย้าย! HIP SHAKE!','ส่ายเอวโยกย้าย โยกซ้ายโยกขวา กวนสุดๆ!'],
-    ['🌀 บีบอยเฮดสปิน! HEADSPIN!','บีบอยหมุนหัวติ้วๆ เต้นเบรกแดนซ์เท่จัง!'],
-    ['🕶️ บีทแดนซ์กวนๆ! B-BOY FREEZE!','โย่วๆ บีทแดนซ์กวนๆ ใส่แว่นดาวสุดเท่!']
+    ['🤸 Backflip!','Pink bear backflip!'],
+    ['💃 Hip Shake!','Wiggle wiggle!'],
+    ['🌀 Headspin!','Spin spin dance!'],
+    ['🕶️ B-Boy Freeze!','Cool dance freeze!']
   ];
   const m=moves[o.danceMode];
-  toast('🧸 หมีสีชมพูบีบอย: '+m[0], 3200);
+  toast('🧸 Pink B-Boy Bear: '+m[0], 3200);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne(m[1],'th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne(m[1],'en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+10,o.y+10);
@@ -5300,9 +5393,9 @@ function tapRiverBboyRestaurant(o){
   o.bn=1;
   o.partyBoost=4.5;
   if(typeof pinkBearBeat==='function')pinkBearBeat();
-  toast('🍲 สวนอาหารแม่น้ำหลายสาย: 7 สัตว์บีบอยตีลังกากลางน้ำ! 🌊🤸‍♂️',3400);
+  toast('🍲 Multi-River Restaurant: 7 dancing animals! 🌊',3400);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne('โย่ว! สวนอาหารแม่น้ำหลายสาย สัตว์ทั้ง 7 ตัวเต้นตีลังกาบีบอยกลางน้ำสุดมันส์!','th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne('Seven animals dancing in the river!','en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+10,o.y+10);
@@ -5326,9 +5419,9 @@ function tapGiantChickenDuo(o){
   o.bn=1;
   o.flapBoost=4.5;
   chickenCluckSfx();
-  toast('🐔🐔 คู่หูไก่ยักษ์: กุ๊กๆ! ตีปีกปับๆ บินดุ๊กดิ๊กไปมา! ✨',3200);
+  toast('🐔🐔 Giant Chicken Duo: Flap flap! ✨',3200);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne('กุ๊กๆ! คู่หูไก่ยักษ์ตีปีกปับๆ เต้นดุ๊กดิ๊กบินไปบินมาเลย!','th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne('Cluck cluck! Giant chickens flapping!','en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+6,o.y+6);
@@ -5343,14 +5436,14 @@ function tapGiantChickenDuo(o){
 
 
 const ERK_DISHES=[
-  ['🍳','ไข่ดาวกระทะยักษ์','Giant Fried Egg'],
-  ['🍜','ก๋วยเตี๋ยวหอมกรุ่น','Hot Noodle Bowl'],
-  ['🍛','ข้าวแกงกะหรี่','Curry Rice'],
-  ['🥞','โดรายากิแสนอร่อย','Yummy Dorayaki'],
-  ['🍤','กุ้งทอดเทมปุระ','Crispy Tempura'],
-  ['🍲','ต้มยำกุ้งแซ่บ','Tom Yum Soup'],
-  ['🍣','ซูชิหลากหน้า','Colorful Sushi'],
-  ['🍕','พิซซ่าชีสยืด','Cheesy Pizza']
+  ['🍳','Fried Egg','Giant Fried Egg'],
+  ['🍜','Noodles','Hot Noodle Bowl'],
+  ['🍛','Curry Rice','Curry Rice'],
+  ['🥞','Pancake','Yummy Dorayaki'],
+  ['🍤','Tempura','Crispy Tempura'],
+  ['🍲','Hot Soup','Tom Yum Soup'],
+  ['🍣','Sushi','Colorful Sushi'],
+  ['🍕','Pizza','Cheesy Pizza']
 ];
 
 function tapElephantRobotKitchen(o){
@@ -5364,9 +5457,9 @@ function tapElephantRobotKitchen(o){
     setTimeout(()=>snd(980,.14,'sine',.15,1.15),130);
   }
   const d=ERK_DISHES[o.dishIdx];
-  toast('🐘🐱 คู่หูเชฟ: '+d[0]+' ทำ '+d[1]+' เสร็จแล้ว!',3200);
+  toast('🐘🐱 Chef Duo: '+d[0]+' Yummy '+d[1]+'!',3200);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne('ช้างยักษ์กับแมวหุ่นยนต์ทำ'+d[1]+' หอมน่ากินจัง!','th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne('Cooking '+d[1]+'!', 'en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+5,o.y+5);
@@ -5381,14 +5474,14 @@ function tapElephantRobotKitchen(o){
 
 
 const RZF_FOODS=[
-  ['🍚','ข้าวสวยพูนจาน','Mountain of Rice'],
-  ['🍜','ก๋วยเตี๋ยวเส้นยาว','Slurpy Noodles'],
-  ['🍉','แตงโมหวานฉ่ำ','Juicy Watermelon'],
-  ['🍗','ไก่ทอดกรอบๆ','Crispy Chicken'],
-  ['🍕','พิซซ่าชีสยืด','Cheesy Pizza'],
-  ['🍔','เบอร์เกอร์ยักษ์','Giant Burger'],
-  ['🍛','ข้าวแกงกะหรี่','Curry Rice'],
-  ['🍰','เค้กสตรอว์เบอร์รี','Strawberry Cake']
+  ['🍚','Rice','Mountain of Rice'],
+  ['🍜','Noodles','Slurpy Noodles'],
+  ['🍉','Watermelon','Juicy Watermelon'],
+  ['🍗','Chicken','Crispy Chicken'],
+  ['🍕','Pizza','Cheesy Pizza'],
+  ['🍔','Burger','Giant Burger'],
+  ['🍛','Curry Rice','Curry Rice'],
+  ['🍰','Cake','Strawberry Cake']
 ];
 
 function tapRhinoZebraFeast(o){
@@ -5401,9 +5494,9 @@ function tapRhinoZebraFeast(o){
     [0,130,260,390].forEach((d,i)=>setTimeout(()=>snd(i%2?260:190,.09,'triangle',.16,1.35),d));
   }
   const f=RZF_FOODS[o.foodIdx];
-  toast('🦏🦓 คู่หูจอมตะกละ: งั่มๆ! กิน '+f[1]+' มูมมามอร่อยจัง! 😋',3300);
+  toast('🦏🦓 Rhino & Zebra: Yum yum '+f[1]+'! 😋',3300);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne('งั่มๆ! แรดกับม้าลายกิน'+f[1]+' มูมมามอร่อยสุดๆ เลย!','th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne('Yum yum! Eating '+f[1]+'!', 'en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+7.5,o.y+7.5);
@@ -5458,11 +5551,11 @@ function openNoseWashModal(){
   ov.innerHTML=`
     <div style="width:min(440px,96vw);background:linear-gradient(180deg,#fef3c7 0%,#e0f2fe 100%);border:4px solid #f59e0b;border-radius:26px;box-shadow:0 16px 40px rgba(0,0,0,.35);padding:16px;position:relative;overflow:hidden;">
       <button id="nwClose" style="position:absolute;top:10px;right:12px;border:none;background:#ef4444;color:#fff;font-weight:900;font-size:18px;width:36px;height:36px;border-radius:50%;cursor:pointer;box-shadow:0 3px 0 #991b1b;">✕</button>
-      <div style="text-align:center;font-weight:900;font-size:19px;color:#92400e;margin-bottom:8px;">🏰 บ้านปราสาททรายน้องบุ๊ก</div>
+      <div style="text-align:center;font-weight:900;font-size:19px;color:#92400e;margin-bottom:8px;">🏰 Nong Book Sandcastle House</div>
 
       <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">
-        <button id="nwTabNose" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#0ea5e9;color:#fff;box-shadow:0 3px 0 #0369a1;">💧 ล้างจมูกไล่หนอน</button>
-        <button id="nwTabHands" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#e2e8f0;color:#334155;">🧼 ล้างมือใหญ่ๆ</button>
+        <button id="nwTabNose" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#0ea5e9;color:#fff;box-shadow:0 3px 0 #0369a1;">💧 Rinse Nose</button>
+        <button id="nwTabHands" style="flex:1;border:none;border-radius:14px;padding:9px;font-weight:900;font-size:14px;cursor:pointer;background:#e2e8f0;color:#334155;">🧼 Wash Hands</button>
       </div>
 
       <div id="nwNosePane" style="text-align:center;">
@@ -5489,13 +5582,13 @@ function openNoseWashModal(){
             <div style="position:absolute;left:50%;top:102px;transform:translateX(-50%);width:30px;height:14px;border-bottom:4px solid #be123c;border-radius:0 0 20px 20px;"></div>
           </div>
           <div id="nwFxLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
-          <div style="font-size:12px;font-weight:800;color:#0369a1;margin-top:10px;">👆 จิ้มที่จมูกหรือกดปุ่มด้านล่าง ให้หนอนออกมานะ!</div>
+          <div style="font-size:12px;font-weight:800;color:#0369a1;margin-top:10px;">👆 Tap the nose to pop the silly worms out!</div>
         </div>
 
-        <div id="nwWormStat" style="font-weight:900;font-size:16px;color:#0c4a6e;margin-bottom:10px;">ล้างหนอนออกมาได้แล้ว: <span id="nwWormCnt" style="color:#ea580c;font-size:20px;">0</span> ตัว! 🐛</div>
+        <div id="nwWormStat" style="font-weight:900;font-size:16px;color:#0c4a6e;margin-bottom:10px;">Worms popped out: <span id="nwWormCnt" style="color:#ea580c;font-size:20px;">0</span>! 🐛</div>
         <div style="display:flex;gap:8px;">
-          <button id="nwRinseBtn" style="flex:2;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 4px 0 #075985;cursor:pointer;">💧 กดฉีดล้างจมูก!</button>
-          <button id="nwResetBtn" style="flex:1;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:14px;color:#78350f;background:#fde047;box-shadow:0 4px 0 #ca8a04;cursor:pointer;">🔄 เริ่มใหม่</button>
+          <button id="nwRinseBtn" style="flex:2;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 4px 0 #075985;cursor:pointer;">💧 Rinse Nose!</button>
+          <button id="nwResetBtn" style="flex:1;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:14px;color:#78350f;background:#fde047;box-shadow:0 4px 0 #ca8a04;cursor:pointer;">🔄 Reset</button>
         </div>
       </div>
 
@@ -5504,14 +5597,14 @@ function openNoseWashModal(){
           <div style="font-size:28px;margin-bottom:-6px;">🚰</div>
           <div style="width:12px;height:36px;background:linear-gradient(180deg,#7dd3fc,#0284c7);border-radius:6px;margin-bottom:4px;"></div>
           <div style="font-size:56px;line-height:1;">🙌</div>
-          <div style="font-size:13px;font-weight:800;color:#0c4a6e;margin-top:6px;">อ่างล้างมือใหญ่ๆ! แตะถูสบู่ให้สะอาดวิบวับ!</div>
+          <div style="font-size:13px;font-weight:800;color:#0c4a6e;margin-top:6px;">Giant Sink! Tap to scrub with bubbles!</div>
           <div id="nwBubLayer" style="position:absolute;inset:0;pointer-events:none;"></div>
         </div>
         <div style="background:#e2e8f0;border-radius:12px;height:20px;overflow:hidden;margin-bottom:8px;border:2px solid #0284c7;">
           <div id="nwHandBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width 0.2s;"></div>
         </div>
-        <div id="nwHandStat" style="font-weight:900;font-size:15px;color:#0c4a6e;margin-bottom:8px;">ความสะอาดมือ: 0% 🫧</div>
-        <button id="nwWashBtn" style="width:100%;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 4px 0 #14532d;cursor:pointer;">🧼 ถูสบู่ล้างมือฟองฟู่!</button>
+        <div id="nwHandStat" style="font-weight:900;font-size:15px;color:#0c4a6e;margin-bottom:8px;">Clean hands: 0% 🫧</div>
+        <button id="nwWashBtn" style="width:100%;border:none;border-radius:16px;padding:12px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 4px 0 #14532d;cursor:pointer;">🧼 Scrub with Soap!</button>
       </div>
     </div>
   `;
@@ -5575,12 +5668,12 @@ function openNoseWashModal(){
 
     if(wormsOut%5===0){
       if(typeof stSpeakOne==='function'){
-        try{stSpeakOne('เก่งมากเลยน้องบุ๊ก! ล้างจมูกสะอาดแล้ว หนอนออกมา '+wormsOut+' ตัวเลย!','th-TH',Date.now(),null);}catch(e){}
+        try{stSpeakOne('Great job! '+wormsOut+' worms out!','en-US',++ST_TOK,()=>{});}catch(e){}
       }
-      toast('🎉 เก่งมาก! ล้างหนอนออกจากจมูกได้ '+wormsOut+' ตัวแล้ว!',3200);
+      toast('🎉 Yay! '+wormsOut+' worms washed out!',3200);
     }else{
       if(typeof stSpeakOne==='function'){
-        try{stSpeakOne('ปุ๋ง! หนอนออกมาแล้ว','th-TH',Date.now(),null);}catch(e){}
+        try{stSpeakOne('Pop! Out comes a worm!','en-US',++ST_TOK,()=>{});}catch(e){}
       }
     }
   }
@@ -5607,13 +5700,13 @@ function openNoseWashModal(){
       setTimeout(()=>b.remove(),1100);
     }
     if(handPct>=100){
-      handStat.textContent='✨ มือสะอาดวิบวับ 100%! เก่งมากค่ะ!';
+      handStat.textContent='✨ Super Clean Hands 100%!';
       if(typeof stSpeakOne==='function'){
-        try{stSpeakOne('เย้! มือน้องบุ๊กสะอาดวิบวับแล้ว!','th-TH',Date.now(),null);}catch(e){}
+        try{stSpeakOne('Yay! Clean hands!','en-US',++ST_TOK,()=>{});}catch(e){}
       }
-      setTimeout(()=>{handPct=0;handBar.style.width='0%';handStat.textContent='ความสะอาดมือ: 0% 🫧';},2600);
+      setTimeout(()=>{handPct=0;handBar.style.width='0%';handStat.textContent='Clean hands: 0% 🫧';},2600);
     }else{
-      handStat.textContent=`ความสะอาดมือ: ${handPct}% 🫧`;
+      handStat.textContent=`Clean hands: ${handPct}% 🫧`;
     }
   }
   ov.querySelector('#nwWashBtn').onclick=doWashHands;
@@ -5637,14 +5730,14 @@ function tapJapanMatsuri40(o){
   o.showLockT=12.0;
   matsuriTaikoSfx();
   const labels=[
-    ['🐼 พาเหรดมาสคอตเต้น!','ดงๆ! มาสคอตสุดน่ารักออกมาเต้นแล้วจ้า!'],
-    ['⚔️ โชว์ละครซามูไร & ควันเวที!','ว้าว! โชว์ซามูไรปล่อยควันบนเวทีหอคอยญี่ปุ่น!'],
-    ['🎆 พลุไฟเทศกาลกลางคืน!','ตู้ม! จุดพลุดอกไม้ไฟเหนือชิงช้าสวรรค์สวยจัง!']
+    ['🐼 Mascot Dance!','Yay! Mascots dancing!'],
+    ['⚔️ Samurai Show!','Whoa! Samurai show!'],
+    ['🎆 Fireworks!','Boom! Pretty fireworks!']
   ];
   const m=labels[o.showMode];
-  toast('🏮 เทศกาลญี่ปุ่นกลางคืน: '+m[0],3400);
+  toast('🏮 Japan Night Festival: '+m[0],3400);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne(m[1],'th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne(m[1],'en-US',++ST_TOK,()=>{});}catch(e){}
   }
 }
 
@@ -5657,9 +5750,9 @@ function tapFivePinkMonkeysBed(o){
     const notes=[[0,523],[100,659],[200,784],[300,1047],[420,784],[520,1047]];
     notes.forEach(([d,f])=>setTimeout(()=>snd(f,.11,'triangle',.14,1.2),d));
   }
-  toast('🐒 5 ลิงสีชมพู: จับมือกันเต้นบนเตียงใหญ่ สนุกจังเลย! 💖🎵',3200);
+  toast('🐒 5 Pink Monkeys dancing on the bed! 💖🎵',3200);
   if(typeof stSpeakOne==='function'){
-    try{stSpeakOne('เย้! ลิงสีชมพู 5 ตัวจับมือกันเต้นบนเตียงใหญ่ สนุกจังเลย!','th-TH',Date.now(),null);}catch(e){}
+    try{stSpeakOne('Five pink monkeys jumping on the bed!','en-US',++ST_TOK,()=>{});}catch(e){}
   }
   try{
     const c=tp(o.x+5,o.y+5);
@@ -5868,7 +5961,7 @@ function drawFivePinkMonkeysBed(o,t,alpha,blocked){
     ctx.fillStyle='#be185d';ctx.strokeStyle='#fde047';ctx.lineWidth=3.2;
     ctx.beginPath();ctx.roundRect(-142,-206,284,36,14);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fef08a';ctx.font='900 14.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🐒 5 ลิงสีชมพูจับมือกันเต้นบนเตียงใหญ่!',0,-188);
+    ctx.fillText('🐒 5 Pink Monkeys on the Bed!',0,-188);
   }
 
   ctx.restore();
@@ -6221,12 +6314,12 @@ function drawJapanMatsuri40(o,t,alpha,blocked){
 
   // --- 10. FLOATING FESTIVAL BANNER & TAP INVITE ---
   if(alpha===1){
-    const modeNames=['🐼 โชว์: พาเหรดมาสคอตเต้น','⚔️ โชว์: ซามูไร & ควันเวที','🎆 โชว์: พลุไฟเทศกาลกลางคืน'];
+    const modeNames=['🐼 Mascot Dance','⚔️ Samurai Show','🎆 Fireworks!'];
     const sg=G(19.5,11.5,315);
     ctx.fillStyle='rgba(127,29,29,0.92)';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
     ctx.beginPath();ctx.roundRect(sg[0]-165,sg[1]-22,330,42,16);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fef08a';ctx.font='900 15.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🏮 ลานเทศกาลญี่ปุ่นกลางคืน 40×40 • '+modeNames[showMode],sg[0],sg[1]-1);
+    ctx.fillText('🏮 Japan Matsuri 40×40 • '+modeNames[showMode],sg[0],sg[1]-1);
   }
 
   ctx.restore();
@@ -6327,7 +6420,7 @@ function drawSandcastleBookHouse(o,t,alpha,blocked){
       ctx.beginPath();ctx.arc(-18+k*12+Math.sin(t*4+k)*5,-38-bp*48,5+bp*6,0,7);ctx.fill();ctx.stroke();
     }
     ctx.font='bold 11px system-ui,sans-serif';ctx.textAlign='center';
-    ctx.fillStyle='#0369a1';ctx.fillText('🧼 อ่างล้างมือใหญ่',0,28);
+    ctx.fillStyle='#0369a1';ctx.fillText('🧼 Big Sink',0,28);
     ctx.restore();
   }
 
@@ -6347,13 +6440,13 @@ function drawSandcastleBookHouse(o,t,alpha,blocked){
     ctx.fillStyle='#92400e';ctx.strokeStyle='#fde047';ctx.lineWidth=3.2;
     ctx.beginPath();ctx.roundRect(sg[0]-138,sg[1]-19,276,36,14);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fef08a';ctx.font='900 14.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🏰 บ้านปราสาททรายน้องบุ๊ก 10×10',sg[0],sg[1]-1);
+    ctx.fillText('🏰 Sandcastle House 10×10',sg[0],sg[1]-1);
 
     const inv=G(5.0,8.2,4);
     ctx.fillStyle='rgba(14,165,233,0.92)';ctx.strokeStyle='#fff';ctx.lineWidth=2;
     ctx.beginPath();ctx.roundRect(inv[0]-92,inv[1]-12,184,24,12);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fff';ctx.font='bold 11.5px system-ui,sans-serif';
-    ctx.fillText('👆 จิ้มล้างมือ & ล้างจมูกไล่หนอน!',inv[0],inv[1]);
+    ctx.fillText('👆 Tap to wash hands & nose!',inv[0],inv[1]);
   }
 
   ctx.restore();
@@ -6414,7 +6507,7 @@ function drawRhinoZebraFeast(o,t,alpha,blocked){
     ctx.fillStyle='#7c2d12';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
     ctx.beginPath();ctx.roundRect(sg[0]-155,sg[1]-20,310,38,14);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fef08a';ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🦏🦓 คู่หูแรดกับม้าลายจอมตะกละ 15×15',sg[0],sg[1]-1);
+    ctx.fillText('🦏🦓 Greedy Rhino & Zebra Feast 15×15',sg[0],sg[1]-1);
   }
 
   // --- 3. GIANT CUTE CHUBBY RHINO (LEFT, GOBBLING MESSILY!) ---
@@ -6610,7 +6703,7 @@ function drawRhinoZebraFeast(o,t,alpha,blocked){
 
     // Floating funny "งั่มๆ!" bubble!
     if(alpha===1){
-      const lbl=boost?'งั่มๆ!! มูมมามสุดๆ! 😋':'งั่มๆ! '+food[0]+' '+food[1];
+      const lbl=boost?'YUM YUM!! 😋':'Yum! '+food[0]+' '+food[1];
       ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
       const tw=ctx.measureText(lbl).width+22;
       const by=fp[1]-132-chomp*5;
@@ -6695,7 +6788,7 @@ function drawElephantRobotKitchen(o,t,alpha,blocked){
     ctx.fillStyle='#0284c7';ctx.strokeStyle='#fde047';ctx.lineWidth=3.5;
     ctx.beginPath();ctx.roundRect(mx-138,my-22,276,40,14);ctx.fill();ctx.stroke();
     ctx.fillStyle='#fef08a';ctx.font='900 15px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🐘🐱 ครัวคู่หูช้างยักษ์ & แมวหุ่นยนต์ 10×10',mx,my-2);
+    ctx.fillText('🐘🐱 Elephant & Robot Cat Kitchen 10×10',mx,my-2);
   }
 
   // --- 4. GIANT CUTE ELEPHANT CHEF (LEFT SIDE) ---
@@ -7087,7 +7180,7 @@ function drawGiantChickenDuo(o,t,alpha,blocked){
 
     // Cute floating "ปับๆ!" / "กุ๊กๆ!" comic bubble above chicken!
     if(alpha===1 && Math.sin(localT*3 + cfg.phase) > 0.35){
-      const txt = isFlying ? 'ปับๆ! Flap!' : 'ดุ๊กดิ๊ก! กุ๊กๆ!';
+      const txt = isFlying ? 'Flap! Flap!' : 'Cluck! Cluck!';
       ctx.save();
       ctx.font='900 14px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
       const tw=ctx.measureText(txt).width+20;
@@ -7259,7 +7352,7 @@ function drawRiverBboyRestaurant(o,t,alpha,blocked){
       ctx.fillStyle='#450a0a';ctx.strokeStyle='#fde047';ctx.lineWidth=2.5;
       ctx.beginPath();ctx.roundRect(-64,-h*1.85,128,24,10);ctx.fill();ctx.stroke();
       ctx.fillStyle='#fef08a';ctx.font='900 13px system-ui,sans-serif';
-      ctx.fillText('🍲 สวนอาหารแม่น้ำ',0,-h*1.85+12);
+      ctx.fillText('🍲 River Restaurant',0,-h*1.85+12);
     }
     ctx.restore();
   }
@@ -7881,7 +7974,7 @@ function drawPinkBboyBear(o,t,alpha,blocked){
 
   // --- 6. FLOATING MOVE BANNER ABOVE THE 20x20 ARENA ---
   if(alpha===1){
-    const labels=['🤸 ตีลังกา! BACKFLIP!','💃 ส่ายเอวโยกย้าย! HIP SHAKE!','🌀 บีบอยเฮดสปิน! HEADSPIN!','🕶️ บีทแดนซ์กวนๆ! B-BOY FREEZE!'];
+    const labels=['🤸 Backflip!','💃 Hip Shake!','🌀 Headspin!','🕶️ B-Boy Freeze!'];
     const lbl=labels[moveIdx];
     const by=ctr[1]-315-Math.sin(t*4)*6;
     ctx.save();
@@ -14573,6 +14666,9 @@ function stPlayOnlineTTS(txt,langCode,tok,done){
 }
 
 function stSpeakOne(rawTxt,langCode,tok,done){
+  const _origDone=(typeof done==='function')?done:(()=>{});
+  done=_origDone;
+  if(tok==null){tok=(typeof ST_TOK==='number'?++ST_TOK:1);}
   const txt=stCleanTTS(rawTxt);
   if(!txt){done();return;}
   const prefix=langCode.split('-')[0].toLowerCase();
@@ -16238,10 +16334,10 @@ const cid=ANI[g.ani].customId;
             return;
           }
           if(cid==='cherry'){
-            const ln="มาอาบน้ำได้แล้วน้องบุ๊ค! 🛁✨";
+            const ln="Time for a bath, Nong Book! 🛁✨";
             g.chatTxt=ln;g.chatT=4.0;snd(740,.12,'triangle',.12,1.35);
-            toast('🍒 เชอรี่: '+ln);
-            if(typeof stSpeakOne==='function'){stSpeakOne('มาอาบน้ำได้แล้วน้องบุ๊ค','th-TH',++ST_TOK,()=>{});}
+            toast('🍒 Cherry: Time for a bath, Nong Book!');
+            if(typeof stSpeakOne==='function'){stSpeakOne('Time for a bath, Nong Book!','en-US',++ST_TOK,()=>{});}
             return;
           }
           if(cid==='dc_spider'){
@@ -16253,23 +16349,82 @@ const cid=ANI[g.ani].customId;
             return;
           }
           if(cid==='flying_witch'){
-            const ln='น้องบุ๊กอยู่ไหน! 🧹✨';
+            const ln='Where is Nong Book? 🧹✨';
             g.chatTxt=ln;g.chatT=4.0;g.wtBoost=3.5;
             if(soundOn){snd(620,.09,'sawtooth',.09,1.35);setTimeout(()=>snd(520,.11,'sawtooth',.09,0.75),90);setTimeout(()=>snd(740,.14,'triangle',.11,1.25),190);}
-            toast('🧹 แม่มดขี่ไม้กวาด: '+ln,3200);
-            if(typeof stSpeakOne==='function'){try{stSpeakOne('น้องบุ๊กอยู่ไหน','th-TH',++ST_TOK,()=>{});}catch(e){}}
+            toast('🧹 Flying Witch: '+ln,3200);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne('Where is Nong Book?','en-US',++ST_TOK,()=>{});}catch(e){}}
             try{P({k:'emo',e:'✨',x:gx,y:gy-(g.wtZ||58)-38,vx:(Math.random()-.5)*40,vy:-45,g:15,life:1.1,max:1.1,s:18,rot:0,vr:2});}catch(e){}
             return;
           }
-          const lines={
-            nongbook:["สวัสดีค่ะ น้องบุ๊กใส่ชุดนอนเสือสีเหลืองค่ะ! 🐯✨","ชุดนอนลายเสือสีเหลืองกับกางเกงขาวน่ารักไหมคะ? 💛","พ่อทอย แม่อีฟ คุณยายทิพย์ ไปเล่นกัน! 🎡","Hi! I am Nong Book in my tiger pajamas! 🐯"],
-            portoy:["สวัสดีครับ พ่อทอยเอง! 😄💙","น้องบุ๊กครับ มาเล่นด้วยกันนะ! 🎢","Hi! I am Daddy Toy in my blue shirt! 👕"],
-            mae_eve:["สวัสดีค่ะ แม่อีฟเองนะคะ! 💚✨","น้องบุ๊ก อย่าลืมกินข้าวและแปรงฟันนะลูก! 🍚🪥","Hi! I am Mommy Eve in my green shirt! 💚"],
-            grandma_thip:["สวัสดีจ้ะ คุณยายทิพย์เองจ้า! 👓💖","น้องบุ๊กหลานรัก มาให้ยายกอดหน่อยจ้า! 🤗","Hi! I am Grandma Thip with my glasses! 👓"],
-            nongnat:["สวัสดีค่ะ น้องนัทเอง! 🎀","I like my pink hat and dress! 🌸","ไปเล่นที่อนุบาลดวงใจกันเถอะ! 🏫","Let's play together! 💖"],
-            red_trio:["สวัสดี! พวกเรา เชอ คิริน และนากาน เอง! 🎒❤️","Hi! We are Cher, Kirin, and Nakan in red uniforms! ❤️","เดินเที่ยวสวนสนุกด้วยกันสามคนสนุกจัง! 🎢","Cher, Kirin, and Nakan are best friends! ✨"],
-            akin:["สวัสดีครับ อคินเอง! ⚽","I am Akin! Let's run and play! 🚀","ไปขึ้นสไลเดอร์กันไหม! 🛝","High five, my friend! 🙌"],
-            kruben:["สวัสดีค่ะเด็กๆ ครูเบญเองค่ะ 📚","Good job today, everyone! 🌟","อย่าลืมล้างมือก่อนกินข้าวนะคะ 🧼","Let's read a fun story! 📖"]
+if(cid==='yokai_red'||cid==='yokai_yellow'){
+            g.ykBoost=3.8;
+            const isRed=(cid==='yokai_red');
+            const ln=isRed?'Boo! Long red tongue! 😛':'Boo! Curly yellow tongue! 😛';
+            g.chatTxt=ln;g.chatT=3.2;
+            if(soundOn){
+              snd(isRed?480:620,.08,'triangle',.14,1.7);
+              setTimeout(()=>snd(isRed?340:820,.14,'sine',.14,isRed?.6:1.4),75);
+            }
+            toast('🏮 '+(isRed?'Red Ghost Lantern':'Yellow Ghost Lantern')+': '+ln,3000);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne(isRed?'Boo! Red lantern tongue!':'Boo! Yellow lantern tongue!','en-US',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:'😛',x:gx,y:gy-68,vx:(Math.random()-.5)*35,vy:-45,g:12,life:1.1,max:1.1,s:22,rot:0,vr:2});}catch(e){}
+            return;
+          }
+          if(cid==='big_panther'||cid==='big_tiger'){
+            g.catPaused=!g.catPaused;
+            const nm=(cid==='big_panther')?'Panther':'Tiger';
+            const ico=(cid==='big_panther')?'🐆':'🐅';
+            if(g.catPaused){
+              g.chatTxt='🛑 Stopped! (Tap to run)';g.chatT=3.5;
+              if(soundOn){snd(180,.18,'sawtooth',.12,.55);setTimeout(()=>snd(135,.2,'triangle',.14,.4),90);}
+              toast(ico+' '+nm+': Stopped! Tap to run!',3000);
+              if(typeof stSpeakOne==='function'){try{stSpeakOne(nm+' stopped!','en-US',++ST_TOK,()=>{});}catch(e){}}
+            }else{
+              g.chatTxt='💨 Super fast!';g.chatT=2.8;
+              if(soundOn){snd(320,.09,'sawtooth',.1,2.2);setTimeout(()=>snd(640,.1,'triangle',.12,1.6),60);}
+              toast(ico+' '+nm+': Zoom! Running fast!',2800);
+              if(typeof stSpeakOne==='function'){try{stSpeakOne('Zoom! '+nm+' is running!','en-US',++ST_TOK,()=>{});}catch(e){}}
+            }
+            try{P({k:'emo',e:g.catPaused?'🛑':'💨',x:gx,y:gy-42,vx:0,vy:-40,g:10,life:1.0,max:1.0,s:20,rot:0,vr:0});}catch(e){}
+            return;
+          }
+          if(cid==='chore_elephant'){
+            const _ch=CHORE_EL_LIST;
+            g.chIdx=((g.chIdx==null?0:g.chIdx)+1)%_ch.length;
+            g.chLockT=6.0;
+            const cur=_ch[g.chIdx];
+            g.chatTxt=cur[0]+' '+cur[1]+'!';g.chatT=3.2;
+            if(soundOn){snd(640,.08,'triangle',.13,1.3);setTimeout(()=>snd(880,.1,'sine',.13,1.15),70);}
+            toast('🐘 Purple Elephant: '+cur[0]+' '+cur[1],3000);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne('Little elephant is '+cur[2]+'!','en-US',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:cur[0],x:gx,y:gy-40,vx:(Math.random()-.5)*35,vy:-45,g:15,life:1.1,max:1.1,s:18,rot:0,vr:1});}catch(e){}
+            return;
+          }
+          if(cid==='samurai_panda'){
+            g.spBeamT=2.2;
+            const ln='Hiya! Sword beam! ⚔️✨';
+            g.chatTxt=ln;g.chatT=3.4;
+            if(soundOn){
+              // Sword unsheathe chime + glowing beam swoosh!
+              snd(1280,.07,'sawtooth',.09,1.8);
+              setTimeout(()=>snd(880,.28,'triangle',.14,.7),55);
+              setTimeout(()=>snd(1480,.22,'sine',.1,1.1),90);
+            }
+            toast('🐼⚔️ Samurai Panda: '+ln,3200);
+            if(typeof stSpeakOne==='function'){try{stSpeakOne('Hiya! Sword beam!','en-US',++ST_TOK,()=>{});}catch(e){}}
+            try{P({k:'emo',e:'⚡',x:gx+26,y:gy-28,vx:45,vy:-25,g:5,life:1.0,max:1.0,s:22,rot:0,vr:2});}catch(e){}
+            return;
+          }
+                    const lines={
+            nongbook:["Hi! I am Nong Book! 🐯","I love my yellow tiger pajamas! 💛","Let us play together! 🎡"],
+            portoy:["Hi! I am Daddy Toy! 😄💙","Let us play, Nong Book! 🎢"],
+            mae_eve:["Hi! I am Mommy Eve! 💚✨","Time to eat and brush teeth! 🍚🪥"],
+            grandma_thip:["Hi! I am Grandma Thip! 👓💖","Big hug for Nong Book! 🤗"],
+            nongnat:["Hi! I am Nong Nat! 🎀","I like my pink hat and dress! 🌸","Let's play together! 💖"],
+            red_trio:["Hi! We are Cher, Kirin, and Nakan! ❤️","We are best friends! ✨"],
+            akin:["Hi! I am Akin! ⚽","Let's run and play! 🚀","High five! 🙌"],
+            kruben:["Hi! I am Teacher Ben! 📚","Good job today! 🌟","Let's read a story! 📖"]
           }[cid]||["Hello!"];
           const ln=lines[Math.floor(Math.random()*lines.length)];
           g.chatTxt=ln;g.chatT=3.2;snd(700,.1,'triangle',.12,1.4);toast(ANI[g.ani].e+' '+ln,3000);
@@ -16495,6 +16650,7 @@ const ITEM_DESC_EN={
   mae_eve:'Mommy Eve! Lovely smiling mom wearing a fresh green shirt!',
   big_panther:'Giant Black Panther! Sprinting super fast all over the park! Tap it to make it stop, tap again to zoom!',
   yokai_red:'Giant Red Japanese Lantern Ghost! One big blinking eye and a super-long waving pink tongue! Tap to stretch its tongue and jump!',
+  samurai_panda:'Samurai Panda! Cute panda warrior wearing a blue pleated skirt and holding a shiny katana! Tap to unleash a glowing energy beam from the sword!',
   yokai_yellow:'Giant Yellow Japanese Lantern Ghost! One big sparkly eye, floating blue wisps, and an extra-long curly spiral tongue! Tap to twirl and jump!',
   big_tiger:'Giant Bengal Tiger! Sprinting super fast all over the park! Tap it to make it stop, tap again to zoom!',
   chore_elephant:'Hardworking Little Purple Elephant! Doing household chores day and night — sweeping, picking up toys in a blue basket, mopping, watering plants, washing dishes, making beds, cooking, and night tidying! Tap to switch chores!',
